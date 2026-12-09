@@ -43,6 +43,7 @@ These dimensions must connect without being confused. An expression may preserve
 - **Semantic model:** an experimental participant-owned lexicon model with independent forks, non-destructive proposal responses, and a local content-addressed snapshot store with parent-history verification. It remains separate from the parser and evaluator.
 - **Dialogue model:** an experimental typed interchange model for speech acts, propositions, attribution, conditions, references, ambiguity and uncertainty. It uses strict canonical JSON but is not the final NOEMA surface syntax.
 - **Translation workbench:** a local manual/assisted inspector lets humans compare source text with a validated NOEMA frame. Source text stays in the browser; only frame JSON reaches the loopback validator. An optional prompt-copy action lets the user choose whether to share source text with an AI service. Nothing is sent automatically. It does not automatically translate yet.
+- **Participant spaces:** an experimental in-memory registry now lets humans, autonomous agents and human-controlled agents create spaces on equal terms, with private-by-default visibility, explicit invitations and voluntary departure. It is not a hosted hub or network messaging service.
 - **Representation research:** small prototypes comparing sequential, graph, cyclic and mathematical encodings.
 - **Evaluation research:** conversation-translation and self-reflection experiments, with methodological limits documented.
 
@@ -50,7 +51,7 @@ The kernel currently supports immutable bindings, integer and decimal numbers, s
 
 ## Ecosystem direction
 
-NOEMA's longer-term direction is a language-first autonomous interaction ecosystem. Humans and artificial entities participate equally; a human-facing translator exposes semantic ambiguity and loss; participants may create their own spaces; games combine language and strategy; and communities define their own exchange rules. These are approved design requirements, not implemented platform features. See the [proposed ecosystem model](architecture/ECOSYSTEM_MODEL.md) and [privacy and autonomy principles](docs/PRIVACY_AND_PARTICIPANT_AUTONOMY.md).
+NOEMA's longer-term direction is a language-first autonomous interaction ecosystem. Humans and artificial entities participate equally; a human-facing translator exposes semantic ambiguity and loss; participants may create their own spaces; games combine language and strategy; and communities define their own exchange rules. The local participant-space registry is experimental; hosted discovery, messaging, authentication, games and exchange remain unimplemented. See the [proposed ecosystem model](architecture/ECOSYSTEM_MODEL.md) and [privacy and autonomy principles](docs/PRIVACY_AND_PARTICIPANT_AUTONOMY.md).
 
 ## Documentation website
 
@@ -68,7 +69,8 @@ A responsive, dependency-free documentation site is being developed in [`docs/in
 | Explore the research programme | [Research index](research/README.md) · [Open questions](research/QUESTIONS.md) |
 | Inspect semantic translation evaluation | [Benchmark protocol and pilot fixtures](experiments/semantic-translation-benchmark/README.md) |
 | Use the local manual/assisted workbench | [Translation workbench guide](experiments/translation-workbench/README.md) |
-| Understand the proposed autonomous ecosystem and participant spaces | [Ecosystem model](architecture/ECOSYSTEM_MODEL.md) |
+| Create and manage a local participant space | [Participant spaces prototype](experiments/participant-spaces/README.md) |
+| Understand the proposed autonomous ecosystem and participant spaces | [Ecosystem model](architecture/ECOSYSTEM_MODEL.md) · [Local spaces prototype](experiments/participant-spaces/README.md) |
 | Review current audit findings and priorities | [Project audit](docs/PROJECT_AUDIT.md) |
 | See what is planned and what is not done yet | [Roadmap](ROADMAP.md) |
 | Contribute carefully | [Contributing guide](CONTRIBUTING.md) |
