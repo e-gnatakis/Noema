@@ -1,0 +1,272 @@
+"""Content-addressed, append-only snapshots for experimental lexicon history.
+
+The digest detects accidental or malicious content changes after storage. It
+does not authenticate the participant who authored a snapshot or prove when it
+was created.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from .semantics import (
+    LexicalEntry,
+    Lexicon,
+    LexiconScope,
+    Provenance,
+    SemanticModelError,
+    Sense,
+)
+
+
+_DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
+_SCHEMA_VERSION = 1
+
+
+class LexiconHistoryError(ValueError):
+    """Invalid, missing, or inconsistent lexicon history."""
+
+
+def _canonical_json(value: Any) -> bytes:
+    return json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+
+
+def _sense_to_data(sense: Sense) -> dict[str, Any]:
+    return {
+        "id": sense.id,
+        "gloss": sense.gloss,
+        "concept_ref": sense.concept_ref,
+        "domain_tags": list(sense.domain_tags),
+        "provenance": {
+            "source": sense.provenance.source,
+            "recorded_by": sense.provenance.recorded_by,
+            "recorded_at": sense.provenance.recorded_at,
+            "note": sense.provenance.note,
+        },
+    }
+
+
+def _sense_from_data(data: dict[str, Any]) -> Sense:
+    provenance = data["provenance"]
+    return Sense(
+        id=data["id"],
+        gloss=data["gloss"],
+        provenance=Provenance(
+            source=provenance["source"],
+            recorded_by=provenance["recorded_by"],
+            recorded_at=provenance.get("recorded_at"),
+            note=provenance.get("note"),
+        ),
+        concept_ref=data.get("concept_ref"),
+        domain_tags=tuple(data.get("domain_tags", ())),
+    )
+
+
+def _lexicon_to_data(lexicon: Lexicon) -> dict[str, Any]:
+    return {
+        "id": lexicon.id,
+        "owner_id": lexicon.owner_id,
+        "scope": lexicon.scope.value,
+        "revision": lexicon.revision,
+        "parent_revision": lexicon.parent_revision,
+        "forked_from_lexicon_id": lexicon.forked_from_lexicon_id,
+        "forked_from_revision": lexicon.forked_from_revision,
+        "entries": [
+            {
+                "id": entry.id,
+                "lemma": entry.lemma,
+                "language": entry.language,
+                "senses": [_sense_to_data(sense) for sense in entry.senses],
+            }
+            for entry in lexicon.entries
+        ],
+    }
+
+
+def _lexicon_from_data(data: dict[str, Any], revision_id: str) -> Lexicon:
+    try:
+        entries = tuple(
+            LexicalEntry(
+                id=entry["id"],
+                lemma=entry["lemma"],
+                language=entry["language"],
+                senses=tuple(_sense_from_data(sense) for sense in entry["senses"]),
+            )
+            for entry in data["entries"]
+        )
+        return Lexicon(
+            id=data["id"],
+            owner_id=data["owner_id"],
+            scope=LexiconScope(data["scope"]),
+            revision=data["revision"],
+            entries=entries,
+            parent_revision=data.get("parent_revision"),
+            forked_from_lexicon_id=data.get("forked_from_lexicon_id"),
+            forked_from_revision=data.get("forked_from_revision"),
+            revision_id=revision_id,
+        )
+    except (KeyError, TypeError, ValueError, SemanticModelError) as exc:
+        raise LexiconHistoryError(f"invalid lexicon snapshot: {exc}") from exc
+
+
+class LexiconRevisionStore:
+    """Store immutable lexicon snapshots addressed by their SHA-256 digest.
+
+    Each record references already-stored parent revision IDs. Writes use a
+    temporary file followed by atomic replacement; a repeated identical write
+    is idempotent. There is intentionally no update or delete method.
+    """
+
+    def __init__(self, directory: str | os.PathLike[str]) -> None:
+        self.directory = Path(directory)
+
+    @staticmethod
+    def _validate_revision_id(revision_id: str) -> None:
+        if not _DIGEST_RE.fullmatch(revision_id):
+            raise LexiconHistoryError("revision ID must be a lowercase SHA-256 digest")
+
+    def _path(self, revision_id: str) -> Path:
+        self._validate_revision_id(revision_id)
+        return self.directory / f"{revision_id}.json"
+
+    def save(
+        self,
+        lexicon: Lexicon,
+        *,
+        parent_revision_ids: tuple[str, ...] = (),
+    ) -> str:
+        """Persist a snapshot and return its deterministic content revision ID."""
+        if len(set(parent_revision_ids)) != len(parent_revision_ids):
+            raise LexiconHistoryError("parent revision IDs must be unique")
+
+        parents = [self.load(parent_id) for parent_id in parent_revision_ids]
+
+        if lexicon.parent_revision is not None:
+            matching = [
+                parent for parent in parents
+                if parent.id == lexicon.id
+                and parent.revision == lexicon.parent_revision
+            ]
+            if len(matching) != 1:
+                raise LexiconHistoryError(
+                    "same-lexicon parent snapshot is missing or does not match parent_revision"
+                )
+
+        if lexicon.forked_from_lexicon_id is not None:
+            matching = [
+                parent for parent in parents
+                if parent.id == lexicon.forked_from_lexicon_id
+                and parent.revision == lexicon.forked_from_revision
+            ]
+            if len(matching) != 1:
+                raise LexiconHistoryError(
+                    "fork source snapshot is missing or does not match fork ancestry"
+                )
+
+        payload = {
+            "schema_version": _SCHEMA_VERSION,
+            "lexicon": _lexicon_to_data(lexicon),
+            "parent_revision_ids": list(parent_revision_ids),
+        }
+        revision_id = hashlib.sha256(_canonical_json(payload)).hexdigest()
+        if lexicon.revision_id is not None and lexicon.revision_id != revision_id:
+            raise LexiconHistoryError(
+                "provided revision_id does not match the snapshot content"
+            )
+
+        record = {"revision_id": revision_id, "payload": payload}
+        encoded = _canonical_json(record) + b"\\n"
+        self.directory.mkdir(parents=True, exist_ok=True)
+        destination = self._path(revision_id)
+
+        if destination.exists():
+            if destination.read_bytes() != encoded:
+                raise LexiconHistoryError(
+                    "existing revision path contains different content"
+                )
+            return revision_id
+
+        fd, temporary_name = tempfile.mkstemp(
+            prefix=".noema-revision-", suffix=".tmp", dir=self.directory
+        )
+        try:
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(encoded)
+                stream.flush()
+                os.fsync(stream.fileno())
+            if destination.exists():
+                if destination.read_bytes() != encoded:
+                    raise LexiconHistoryError(
+                        "concurrent writer stored different content at this revision ID"
+                    )
+                os.unlink(temporary_name)
+            else:
+                os.replace(temporary_name, destination)
+        finally:
+            if os.path.exists(temporary_name):
+                os.unlink(temporary_name)
+
+        return revision_id
+
+    def load(self, revision_id: str) -> Lexicon:
+        """Load and verify one snapshot's content digest and parent references."""
+        path = self._path(revision_id)
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except FileNotFoundError as exc:
+            raise LexiconHistoryError(f"unknown revision: {revision_id}") from exc
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise LexiconHistoryError(f"corrupt revision record: {revision_id}") from exc
+
+        if record.get("revision_id") != revision_id:
+            raise LexiconHistoryError("record revision ID does not match its filename")
+        payload = record.get("payload")
+        if not isinstance(payload, dict):
+            raise LexiconHistoryError("revision payload must be an object")
+        actual = hashlib.sha256(_canonical_json(payload)).hexdigest()
+        if actual != revision_id:
+            raise LexiconHistoryError("revision content digest verification failed")
+        if payload.get("schema_version") != _SCHEMA_VERSION:
+            raise LexiconHistoryError("unsupported revision schema version")
+
+        parent_ids = payload.get("parent_revision_ids", [])
+        if not isinstance(parent_ids, list) or len(set(parent_ids)) != len(parent_ids):
+            raise LexiconHistoryError("invalid parent revision list")
+        for parent_id in parent_ids:
+            self._validate_revision_id(parent_id)
+            if not self._path(parent_id).is_file():
+                raise LexiconHistoryError(f"missing parent revision: {parent_id}")
+
+        return _lexicon_from_data(payload["lexicon"], revision_id)
+
+    def parents(self, revision_id: str) -> tuple[str, ...]:
+        """Return the ordered parent IDs after verifying the revision record."""
+        lexicon = self.load(revision_id)
+        del lexicon  # load performs digest and structural verification
+        record = json.loads(self._path(revision_id).read_text(encoding="utf-8"))
+        return tuple(record["payload"]["parent_revision_ids"])
+
+    def verify_history(self, revision_id: str) -> tuple[str, ...]:
+        """Verify all reachable ancestors; return IDs in parent-first order."""
+        visited: set[str] = set()
+        ordered: list[str] = []
+
+        def visit(current: str) -> None:
+            if current in visited:
+                return
+            lexicon = self.load(current)
+            del lexicon
+            visited.add(current)
+            for parent_id in self.parents(current):
+                visit(parent_id)
+            ordered.append(current)
+
+        visit(revision_id)
+        return tuple(ordered)
