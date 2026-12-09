@@ -242,6 +242,15 @@ class LexicalEventStoreTests(unittest.TestCase):
         with self.assertRaises(LexicalEventError):
             self.store.load(event_id)
 
+    def test_symlinked_event_record_is_rejected(self):
+        event_id = self.proposal()
+        path = Path(self.temporary.name) / f"{event_id}.json"
+        outside = Path(self.temporary.name) / "outside-event.json"
+        path.replace(outside)
+        path.symlink_to(outside)
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
+
     def test_idempotent_record_bounds_reads_of_existing_records(self):
         event_id = self.proposal()
         path = Path(self.temporary.name) / f"{event_id}.json"
