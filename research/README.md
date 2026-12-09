@@ -36,6 +36,10 @@ Do not claim novelty before comparing the proposal with established work. Do not
 - [Lexical models and prior art](LEXICAL_MODEL_REVIEW.md)
 - [Research question register](QUESTIONS.md)
 
+## Active experimental direction
+
+- `SELF_DIALOGUE_AND_LEXICAL_EVOLUTION.md` — structured self-dialogue across bounded operation windows, productive lexical innovation, plural adoption, provenance, and evaluation experiments. This is a research proposal, not an implemented capability.
+
 ## Research register
 
 A structured register will track each question's status, evidence, and next action. Avoid creating artificial certainty by assigning numerical confidence without a defensible method.
