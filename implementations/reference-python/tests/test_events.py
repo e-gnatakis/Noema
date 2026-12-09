@@ -159,7 +159,6 @@ class LexicalEventStoreTests(unittest.TestCase):
                 parent_event_ids=(proposal, proposal),
             )
 
-
     def test_author_can_retract_own_event_without_erasing_responses(self):
         proposal = self.proposal()
         adoption = self.store.record(
@@ -221,7 +220,6 @@ class LexicalEventStoreTests(unittest.TestCase):
                 parent_event_ids=(withdrawal,),
             )
 
-
     def test_oversized_event_is_rejected_before_write(self):
         with self.assertRaises(LexicalEventError):
             self.store.record(
@@ -243,7 +241,6 @@ class LexicalEventStoreTests(unittest.TestCase):
         path.write_bytes(path.read_bytes() + b" " * 1_000_001)
         with self.assertRaises(LexicalEventError):
             self.store.load(event_id)
-
 
     def test_idempotent_record_bounds_reads_of_existing_records(self):
         event_id = self.proposal()
@@ -299,7 +296,6 @@ class LexicalEventStoreTests(unittest.TestCase):
         self.assertEqual(history[0], proposal)
         self.assertEqual(history[-1], previous)
 
-
     def test_parent_reference_limit_is_enforced(self):
         with self.assertRaises(LexicalEventError):
             self.store.record(
@@ -315,7 +311,6 @@ class LexicalEventStoreTests(unittest.TestCase):
                 },
                 parent_event_ids=(str(index) for index in range(1_025)),
             )
-
 
     def test_unhashable_event_type_in_valid_digest_record_is_rejected(self):
         payload = {
