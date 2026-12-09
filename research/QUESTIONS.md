@@ -1,0 +1,52 @@
+# NOEMA Research Question Register
+
+**Status:** Initial questions; not yet a literature review or set of validated hypotheses.
+
+Questions are grouped to keep the research programme explicit. Each should eventually have an owner, operational definitions, related work, method, and status.
+
+## Entity and identity
+- What minimal properties define an entity in the NOEMA model?
+- Which identity properties are immutable, mutable, or delegated?
+- How should identity continuity behave across migration, backup, fork, merge, or restoration?
+- How can identity claims be authenticated without assuming that a self-description is proof?
+
+## Agency and autonomy
+- What formal model distinguishes capability, authority, intention, action, and outcome?
+- How can an entity's scope of authority be represented and enforced?
+- How should revocation interact with ongoing tasks and irreversible actions?
+- What testable properties distinguish voluntary cooperation from compelled execution?
+
+## Language and meaning
+- How should individual lexicons interoperate without requiring a universal vocabulary?
+- How can meaning changes be versioned and translated diachronically?
+- When should ambiguity be preserved, and when should the system require clarification?
+- What formal tools can represent context, pragmatics, and disagreement?
+
+## Memory and continuity
+- How should event records, retained memory, interpretation, and personal significance be represented separately?
+- How can correction and deletion coexist with provenance, audit requirements, and privacy?
+- What is the correct model for conflicting memories or source records?
+- What guarantees can a system make about continuity after interruption or migration?
+
+## Cognition and consciousness
+- Which cognitive capabilities can be operationalised and tested independently?
+- What are the limitations of behavioural and self-report measures?
+- Which theories of consciousness make discriminating predictions for artificial systems?
+- What evidence would be required to support stronger claims, and what alternative explanations must be ruled out?
+
+## Runtime and computation
+- What execution model supports isolation, portability, persistence, and inspectability?
+- Which properties should be enforced by the runtime rather than trusted to an AI model?
+- How should resource budgets and interruption be represented?
+- Which parts of the system require formal verification?
+
+## Security and privacy
+- What are the threat models for identity, memory, communication, and tool use?
+- How can entities be isolated while still supporting explicit cooperation?
+- How should secrets and sensitive memory be protected across model providers?
+- What are the failure modes of revocation, delegation, and recovery?
+
+## Research quality
+- Which existing languages, agent systems, distributed protocols, and cognitive architectures already solve parts of these problems?
+- What would count as a meaningful improvement over existing approaches?
+- Which proposed features are genuinely novel, and which are integrations of known techniques?
