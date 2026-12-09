@@ -237,6 +237,8 @@ class LexicalEventStore:
     def load(self, event_id: str) -> dict[str, Any]:
         """Load and verify one event record, including its digest and parents."""
         path = self._path(event_id)
+        if path.is_symlink():
+            raise LexicalEventError("symbolic-link records are not accepted")
         try:
             with path.open("rb") as stream:
                 encoded = stream.read(_MAX_RECORD_BYTES + 1)
