@@ -102,7 +102,8 @@
     "ecosystem_decision": "architecture/decisions/0002-language-first-ecosystem.md",
     "governance": "GOVERNANCE.md",
     "audit_status": "docs/PROJECT_AUDIT.md",
-    "current_audit_pr": 6
+    "current_audit_pr": 6,
+    "security_analysis_workflow": ".github/workflows/codeql.yml"
   },
   "implementation": {
     "reference_language": "Python",
