@@ -223,3 +223,14 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Index action:** Added the experiment to `research/README.md`.
 - **Verification:** Both new/updated files were fetched back from GitHub on `feature/language-core-v0.1`; the experiment file contains Pilot Case 001 and the research index contains its link.
 - **Next experiments:** Include negation/conditional scope, context-dependent references, user corrections, and consent boundaries. Compare NOEMA against a plain-English structured paraphrase and use a separate interpretation pass where possible.
+
+
+## 2026-12-09 — Negation-scope translation case and active reflection
+
+- **User instruction:** Proceed with the conversation-to-NOEMA experiment.
+- **Case selection:** Selected the user's non-sensitive correction, “It's a language, not a consciousness test,” because it tests negation, scope, and context-dependent pragmatic force.
+- **Assistant analysis:** In context, the correction defines NOEMA positively as a language project and rejects consciousness testing as its purpose. It does not entail a universal ban on discussing consciousness. The distinction between category negation, purpose exclusion, and topic prohibition is worth testing.
+- **Experiment action:** Added Pilot Case 002 to `experiments/conversation-translation/README.md`, including a provisional representation, blind reconstruction target, two deliberately incorrect readings, and an open design question about typed negation scope.
+- **Self-reflection action:** Appended an entry to `experiments/self-reflection/SELF_REFLECTION_CANVAS.md`. The current observable failure risk is labelled **negation-scope expansion**: extending a local negation to a broader prohibition. Negation loss is the complementary failure.
+- **Methodological limitation:** Both source annotation and reconstruction remain authored by the same assistant. The case is a structured analysis, not an independent blind evaluation or evidence that NOEMA outperforms English.
+- **Verification pending at entry time:** Fetch both updated files and confirm the saved revisions before reporting completion.
