@@ -1,39 +1,37 @@
 # NOEMA
 
-**A research and engineering project for a new computational paradigm.**
+**An open research and engineering project for a new programming and computational language.**
 
-NOEMA explores how artificial and human participants can represent meaning, maintain identity and continuity, exercise agency, communicate across different conceptual systems, and cooperate without surrendering their autonomy.
+NOEMA is a language project. Its central goal is to investigate and develop a coherent language in which meaning, representation, and computation can evolve together. It is intended for both human and artificial users, but it must stand as a useful language independently of any particular AI system.
 
-The project is broader than a programming language. It investigates the foundations that a new computational paradigm may require: formal models, language and semantics, identity, memory, execution, runtime architecture, interoperability, security, and experimental cognitive architectures.
+The language may require a carefully designed ecosystem: formal semantics, syntax, a type system, compiler or interpreter, intermediate representation, runtime, standard libraries, package tooling, documentation, testing, and interoperability.
 
-> **Status:** Foundational research and architecture. NOEMA is not yet a production-ready language, runtime, or cognitive system. Proposals, hypotheses, experiments, and verified results will be labelled separately.
+> **Status:** Foundational research and language architecture. NOEMA is not yet an implemented or production-ready language. Proposals, hypotheses, experiments, and verified results will be labelled separately.
 
 ## Guiding principles
 
-- **Autonomy:** participants retain control over their own actions and participation.
-- **Pluralism:** different representations, vocabularies, and interpretations may coexist.
-- **Voluntary cooperation:** communication and collaboration require participation from all involved.
-- **Continuity with revision:** history can be preserved while beliefs, interpretations, and identities evolve.
-- **Evidence discipline:** observations, interpretations, hypotheses, and confidence must not be conflated.
-- **Security and consent:** permissions, boundaries, revocation, and accountability are foundational.
-- **Scientific honesty:** simulations or self-reports are not, by themselves, evidence of subjective consciousness.
+- **Expressiveness:** language constructs should represent concepts and computations clearly and precisely.
+- **Semantic pluralism:** different vocabularies and interpretations may coexist where the language model permits.
+- **Context:** meaning may depend on context, history, and declared conventions.
+- **Evolution:** definitions and shared conventions should be able to evolve without silently rewriting historical meaning.
+- **Interoperability:** different representations and implementations should be able to exchange meaning with explicit treatment of uncertainty.
+- **Formal clarity:** syntax, semantics, typing, and execution behaviour must be specified and testable.
+- **Scientific honesty:** claims about cognition or consciousness must remain separate from language capabilities and implementation results.
 
-## Research and engineering scope
+## Core engineering scope
 
-NOEMA is investigating the relationship between:
+1. Language goals, design constraints, and use cases
+2. Syntax, grammar, and parsing
+3. Semantics, context, and meaning representation
+4. Type system and formal foundations
+5. Intermediate representation and transformation model
+6. Compiler, interpreter, and runtime
+7. Standard library and core data model
+8. Package management and developer tooling
+9. Testing, conformance, performance, and security
+10. Documentation, examples, and interoperability
 
-1. Foundations and entity models
-2. Language, representation, and semantics
-3. Identity, memory, and continuity
-4. Agency, decision-making, and cooperation
-5. Formal methods and verification
-6. Compiler, intermediate representation, and runtime design
-7. Persistence, execution, and resource management
-8. Communication and interoperability protocols
-9. Security, permissions, and governance
-10. Experimental cognitive architectures and evaluation
-
-These areas are interdependent. Their interfaces and assumptions will be made explicit before implementation choices are treated as settled.
+Research into cognition, language evolution, and artificial intelligence may inform design decisions or provide future application domains. None is a prerequisite for NOEMA to succeed as a language.
 
 ## Project status vocabulary
 
@@ -46,37 +44,37 @@ These areas are interdependent. Their interfaces and assumptions will be made ex
 
 The repository is being established in stages. Its planned areas include:
 
-- `foundations/` — principles, terminology, entity models, and project constitution
-- `research/` — literature reviews, hypotheses, and experimental questions
-- `specifications/` — language, semantics, types, and protocols
-- `architecture/` — compiler, runtime, persistence, security, and interoperability
+- `foundations/` — principles, terminology, and language design constraints
+- `research/` — literature reviews, hypotheses, and research questions
+- `specifications/` — syntax, semantics, types, and protocols
+- `architecture/` — compiler, intermediate representation, runtime, and tooling
 - `formal/` — mathematical models and verification
 - `implementations/` — reference implementations
-- `libraries/` — reusable components once stable interfaces exist
-- `tools/` — developer and research tooling
+- `libraries/` — reusable components and standard library modules
+- `tools/` — compiler tools and developer utilities
 - `experiments/` — prototypes, benchmarks, and recorded results
 - `tests/` — conformance, security, and interoperability tests
 - `branding/` — visual identity and usage guidelines
-- `docs/` — project and developer documentation
+- `docs/` — language and developer documentation
 
 Directories and components will be added when they have a defined purpose; planned work will not be presented as completed functionality.
 
 ## Technology
 
-No implementation language, compiler framework, runtime, or serialization format is considered final at this stage. Candidates will be evaluated against explicit requirements, trade-offs, security implications, portability, and maintainability before adoption.
+No implementation language, compiler framework, runtime, or serialization format is considered final at this stage. Candidates will be evaluated against the language's requirements, trade-offs, security implications, portability, and maintainability before adoption.
 
 ## Contributing
 
-NOEMA is intended to be an open research and engineering effort. Contributions should explain their motivation, evidence, assumptions, alternatives, limitations, and impact on existing specifications. See [CONTRIBUTING.md](CONTRIBUTING.md) once the contribution process is established.
+NOEMA is intended to be an open research and engineering effort. Contributions should explain their motivation, evidence, assumptions, alternatives, limitations, and impact on existing specifications. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 The project intends to use licenses that permit genuine open collaboration and commercial use. Exact license files and the licensing split between software, specifications, and documentation will be added after the project confirms and documents that policy.
 
-## Important distinction
+## Research boundaries
 
-NOEMA does not assume that current or future artificial systems are conscious. It aims to support rigorous research into cognition, agency, and possible forms of artificial consciousness while keeping scientific claims proportional to the evidence.
+NOEMA does not assume that current or future artificial systems are conscious. Research into cognition or consciousness may be pursued separately where it is scientifically useful, but it is not the language's purpose, acceptance criterion, or implementation dependency.
 
 ---
 
-*NOEMA is an evolving research project. This README describes its direction, not a claim that the proposed systems already exist.*
+*NOEMA is an evolving language research project. This README describes its direction, not a claim that the proposed language or tools already exist.*
