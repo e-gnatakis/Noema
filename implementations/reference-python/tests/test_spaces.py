@@ -36,10 +36,15 @@ class ParticipantSpaceTests(unittest.TestCase):
         )
 
     def test_space_types_are_exported_from_package(self):
+        from noema import MessageVisibility as PublicMessageVisibility
         from noema import Participant as PublicParticipant
+        from noema import SpaceMessage as PublicSpaceMessage
         from noema import SpaceRegistry as PublicSpaceRegistry
+        from noema.spaces import SpaceMessage
         self.assertIs(PublicParticipant, Participant)
         self.assertIs(PublicSpaceRegistry, SpaceRegistry)
+        self.assertIs(PublicMessageVisibility, MessageVisibility)
+        self.assertIs(PublicSpaceMessage, SpaceMessage)
 
     def test_all_participant_kinds_can_create_spaces(self):
         cases = (
