@@ -51,7 +51,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [ ] Add a minimal standard library.
 - [x] Add an initial deterministic unit-test suite.
 - [ ] Publish a language tutorial and runnable examples.
-- [ ] Run tests in continuous integration.
+- [x] Run tests in continuous integration (Python 3.10, 3.11, and 3.12; passing on the draft PR).
 
 **Exit criteria:** users can write, validate, and execute a small set of useful programs reproducibly. The implementation is labelled experimental.
 
