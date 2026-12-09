@@ -15,6 +15,12 @@ class SemanticModelError(ValueError):
     """Invalid semantic-model data or resolution request."""
 
 
+def _require_text(value: object, field: str) -> None:
+    """Reject missing or non-text identifiers before string operations occur."""
+    if not isinstance(value, str) or not value.strip():
+        raise SemanticModelError(f"{field} must be non-empty text")
+
+
 class LexiconScope(str, Enum):
     """Descriptive visibility label; not an access-control mechanism."""
 
@@ -33,8 +39,8 @@ class Provenance:
     note: str | None = None
 
     def __post_init__(self) -> None:
-        if not self.source.strip() or not self.recorded_by.strip():
-            raise SemanticModelError("provenance source and recorded_by are required")
+        _require_text(self.source, "provenance source")
+        _require_text(self.recorded_by, "provenance recorded_by")
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,8 +54,10 @@ class Sense:
     domain_tags: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        if not self.id.strip() or not self.gloss.strip():
-            raise SemanticModelError("sense id and gloss are required")
+        _require_text(self.id, "sense id")
+        _require_text(self.gloss, "sense gloss")
+        if not isinstance(self.provenance, Provenance):
+            raise SemanticModelError("sense provenance must be a Provenance value")
         if len(set(self.domain_tags)) != len(self.domain_tags):
             raise SemanticModelError("domain_tags must not contain duplicates")
 
@@ -64,8 +72,11 @@ class LexicalEntry:
     senses: tuple[Sense, ...]
 
     def __post_init__(self) -> None:
-        if not self.id.strip() or not self.lemma.strip() or not self.language.strip():
-            raise SemanticModelError("entry id, lemma, and language are required")
+        _require_text(self.id, "entry id")
+        _require_text(self.lemma, "entry lemma")
+        _require_text(self.language, "entry language")
+        if not isinstance(self.senses, tuple) or not all(isinstance(sense, Sense) for sense in self.senses):
+            raise SemanticModelError("entry senses must be a tuple of Sense values")
         if not self.senses:
             raise SemanticModelError("a lexical entry must contain at least one sense")
         ids = [sense.id for sense in self.senses]
@@ -88,8 +99,10 @@ class Lexicon:
     revision_id: str | None = None
 
     def __post_init__(self) -> None:
-        if not self.id.strip() or not self.owner_id.strip():
-            raise SemanticModelError("lexicon id and owner_id are required")
+        _require_text(self.id, "lexicon id")
+        _require_text(self.owner_id, "lexicon owner_id")
+        if not isinstance(self.entries, tuple) or not all(isinstance(entry, LexicalEntry) for entry in self.entries):
+            raise SemanticModelError("lexicon entries must be a tuple of LexicalEntry values")
         if not isinstance(self.scope, LexiconScope):
             raise SemanticModelError("scope must be a LexiconScope value")
         if isinstance(self.revision, bool) or not isinstance(self.revision, int) or self.revision < 1:
@@ -110,14 +123,16 @@ class Lexicon:
                 "forked_from_lexicon_id and forked_from_revision must be supplied together"
             )
         if self.forked_from_lexicon_id is not None:
-            if not self.forked_from_lexicon_id.strip():
-                raise SemanticModelError("forked_from_lexicon_id must not be empty")
+            _require_text(self.forked_from_lexicon_id, "forked_from_lexicon_id")
             if self.forked_from_lexicon_id == self.id:
                 raise SemanticModelError("a lexicon cannot fork from itself")
-            if self.forked_from_revision is None or self.forked_from_revision < 1:
-                raise SemanticModelError("forked_from_revision must be positive")
+            if (isinstance(self.forked_from_revision, bool)
+                    or not isinstance(self.forked_from_revision, int)
+                    or self.forked_from_revision < 1):
+                raise SemanticModelError("forked_from_revision must be a positive integer")
         if self.revision_id is not None and (
-            len(self.revision_id) != 64
+            not isinstance(self.revision_id, str)
+            or len(self.revision_id) != 64
             or any(char not in "0123456789abcdef" for char in self.revision_id)
         ):
             raise SemanticModelError("revision_id must be a lowercase SHA-256 digest")
@@ -140,8 +155,12 @@ class SemanticContext:
     domain_tags: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        if not self.id.strip() or not self.participant_id.strip():
-            raise SemanticModelError("context id and participant_id are required")
+        _require_text(self.id, "context id")
+        _require_text(self.participant_id, "context participant_id")
+        if not isinstance(self.visible_lexicon_ids, tuple) or not all(
+            isinstance(value, str) and value.strip() for value in self.visible_lexicon_ids
+        ):
+            raise SemanticModelError("visible_lexicon_ids must be a tuple of non-empty strings")
         if len(set(self.visible_lexicon_ids)) != len(self.visible_lexicon_ids):
             raise SemanticModelError("visible lexicon ids must be unique")
 
