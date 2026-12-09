@@ -4,7 +4,7 @@
 
 ## 1. Scope
 
-This document defines the observable behaviour of the small executable subset in `GRAMMAR.md`. It does not define the complete meaning model or the proposed lexicon/context system.
+This document defines the observable behaviour of the small executable subset in \`GRAMMAR.md\`. It does not define the complete meaning model or the proposed lexicon/context system.
 
 ## 2. Values
 
@@ -18,12 +18,13 @@ There is no implicit conversion between booleans, numbers, and strings.
 
 ## 3. Bindings
 
-A `let name = expression` statement evaluates the expression and binds its value to `name`.
+A \`let name = expression\` statement evaluates the expression and binds its value to \`name\`.
 
 - Bindings are immutable.
 - A name may be defined only once in the current program scope.
 - A name must be defined before it is read.
 - Names are case-sensitive.
+- Reserved words \`let\`, \`print\`, \`true\`, and \`false\` cannot be binding names.
 - There is one flat scope in this kernel; nested scopes are not yet specified.
 
 ## 4. Evaluation order
@@ -31,6 +32,7 @@ A `let name = expression` statement evaluates the expression and binds its value
 - Statements execute in source order.
 - Binary expressions evaluate the left operand before the right operand.
 - Parentheses override operator precedence.
+- LF and CRLF line endings are accepted by the reference interpreter.
 - Arithmetic is deterministic for the same implementation, input, and runtime numeric model.
 - The reference interpreter uses the host language's integer and IEEE-style floating-point behaviour. A future normative numeric model must specify overflow, precision, rounding, and cross-platform reproducibility.
 
@@ -38,19 +40,19 @@ A `let name = expression` statement evaluates the expression and binds its value
 
 | Operator | Supported operands | Behaviour |
 |---|---|---|
-| `+` | two numbers | numeric addition |
-| `+` | two strings | concatenation |
-| `-` | two numbers | subtraction |
-| `*` | two numbers | multiplication |
-| `/` | two numbers, nonzero divisor | division |
-| unary `+` | number | identity |
-| unary `-` | number | arithmetic negation |
+| \`+\` | two numbers | numeric addition |
+| \`+\` | two strings | concatenation |
+| \`-\` | two numbers | subtraction |
+| \`*\` | two numbers | multiplication |
+| \`/\` | two numbers, nonzero divisor | division |
+| unary \`+\` | number | identity |
+| unary \`-\` | number | arithmetic negation |
 
 Booleans are not treated as numbers. Mixed-type operations are errors. Division by zero is an evaluation error.
 
 ## 6. Output
 
-`print expression` evaluates the expression and appends its textual representation to the program output. Boolean output is lowercase (`true` or `false`).
+\`print expression\` evaluates the expression and appends its textual representation to the program output. Boolean output is lowercase (\`true\` or \`false\`).
 
 The current output mechanism is a test harness convenience, not a final I/O or effects model.
 
@@ -76,4 +78,4 @@ Error message wording is not yet a stable compatibility contract. Error categori
 
 ## 9. Conformance
 
-A conforming implementation of this draft must agree on valid program structure, binding rules, operator precedence, operand compatibility, statement order, and observable output for the published test cases. Floating-point edge cases are excluded until the numeric model is formalised.
+A conforming implementation of this draft must agree on valid program structure, binding rules, reserved words, operator precedence, operand compatibility, statement order, and observable output for the published test cases. Floating-point edge cases are excluded until the numeric model is formalised.
