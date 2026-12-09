@@ -64,11 +64,17 @@ PYTHONPATH=implementations/reference-python/src python -m noema.workbench --port
 
 Open `http://127.0.0.1:8765`. The server binds to loopback only. The source-text field stays in the browser tab. Only the separate dialogue-frame JSON is sent to the local Python validator. An explicit **Copy AI translation prompt** action can place source text on the clipboard; nothing is sent automatically, and the user chooses where to paste it. The workbench displays a semantic inspection and canonical JSON. It has no automatic translation model, external provider, telemetry, browser storage or persistence. See the [workbench guide](../../experiments/translation-workbench/README.md).
 
+## Participant-created spaces prototype
+
+The experimental `noema.spaces` module provides `Participant`, `Space`, `SpaceEvent` and a thread-safe in-memory `SpaceRegistry`. Human, autonomous-agent and human-controlled-agent participants can all create spaces. New spaces are private by default; invitations require explicit acceptance; public joining is voluntary; members can leave; creators can transfer ownership or close spaces. See the [participant spaces guide](../../experiments/participant-spaces/README.md) and [draft specification](../../specifications/spaces-v0.1/PARTICIPANT_SPACES.md).
+
+Participant and controller IDs are claims, not authenticated identities. The registry is process-local and in-memory; it is not a hosted hub, network messaging service or production access-control boundary. It stores no messages or private participant internals.
+
 ## Not implemented
 
 - integration of semantic lexicons into parser/evaluator execution;
 - automatic natural-language translation or a human-facing translator UI;
-- participant messaging, authenticated identities, first-class spaces or autonomous hub;
+- network participant messaging, authenticated identities, hosted spaces or autonomous hub;
 - persistent distributed semantic services;
 - static type checking;
 - functions, modules, control flow, or user-defined types;
