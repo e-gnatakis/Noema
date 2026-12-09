@@ -214,6 +214,18 @@ class LexicalEventStore:
             self._validate_id(parent_id)
             if not self._path(parent_id).is_file():
                 raise LexicalEventError(f"missing parent event: {parent_id}")
+        proposal_ref = data.get("proposal_event_id")
+        if event_type == "proposal":
+            if parents:
+                raise LexicalEventError("a proposal cannot depend on a later response")
+        else:
+            if proposal_ref not in parents:
+                raise LexicalEventError(
+                    "a lexical response must list its proposal event as a parent"
+                )
+            proposal_record = self.load(proposal_ref)
+            if proposal_record["event_type"] != "proposal":
+                raise LexicalEventError("proposal_event_id must reference a proposal event")
         return record
 
     def verify_history(self, event_id: str) -> tuple[str, ...]:
