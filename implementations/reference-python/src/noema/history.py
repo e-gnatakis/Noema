@@ -245,8 +245,8 @@ class LexiconRevisionStore:
 
         return revision_id
 
-    def load(self, revision_id: str) -> Lexicon:
-        """Load and verify one snapshot's digest, schema and parent references."""
+    def _load_record(self, revision_id: str) -> dict[str, Any]:
+        """Read one record once and verify its envelope, digest and parent references."""
         path = self._path(revision_id)
         try:
             if path.stat().st_size > _MAX_RECORD_BYTES:
@@ -256,6 +256,8 @@ class LexiconRevisionStore:
             raise LexiconHistoryError(f"unknown revision: {revision_id}") from exc
         except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
             raise LexiconHistoryError(f"corrupt revision record: {revision_id}") from exc
+        except OSError as exc:
+            raise LexiconHistoryError(f"cannot read revision record: {revision_id}") from exc
 
         if not isinstance(record, dict):
             raise LexiconHistoryError("revision record must be a JSON object")
@@ -286,15 +288,18 @@ class LexiconRevisionStore:
             if not self._path(parent_id).is_file():
                 raise LexiconHistoryError(f"missing parent revision: {parent_id}")
 
-        if "lexicon" not in payload or not isinstance(payload["lexicon"], dict):
+        if not isinstance(payload.get("lexicon"), dict):
             raise LexiconHistoryError("revision payload must contain a lexicon object")
-        return _lexicon_from_data(payload["lexicon"], revision_id)
+        return record
+
+    def load(self, revision_id: str) -> Lexicon:
+        """Load a verified snapshot and restore its exact content revision ID."""
+        record = self._load_record(revision_id)
+        return _lexicon_from_data(record["payload"]["lexicon"], revision_id)
 
     def parents(self, revision_id: str) -> tuple[str, ...]:
-        """Return the ordered parent IDs after verifying the revision record."""
-        lexicon = self.load(revision_id)
-        del lexicon  # load performs digest and structural verification
-        record = json.loads(self._path(revision_id).read_text(encoding="utf-8"))
+        """Return verified parent IDs from the same record whose digest was checked."""
+        record = self._load_record(revision_id)
         return tuple(record["payload"]["parent_revision_ids"])
 
     def verify_history(self, revision_id: str) -> tuple[str, ...]:
