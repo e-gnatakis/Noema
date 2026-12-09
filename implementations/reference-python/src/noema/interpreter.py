@@ -72,7 +72,7 @@ def _decode_string_literal(raw: str) -> str:
     decoded: list[str] = []
     index = 0
     simple_escapes = {
-        "\\\\": "\\\\",
+        "\\": "\\",
         '"': '"',
         "'": "'",
         "n": "\\n",
@@ -83,7 +83,7 @@ def _decode_string_literal(raw: str) -> str:
 
     while index < len(body):
         character = body[index]
-        if character != "\\\\":
+        if character != "\\":
             decoded.append(character)
             index += 1
             continue
@@ -104,7 +104,7 @@ def _decode_string_literal(raw: str) -> str:
             if len(digits) != width or any(
                 digit not in "0123456789abcdefABCDEF" for digit in digits
             ):
-                raise ValueError(f"\\\\{escape} escape requires {width} hexadecimal digits")
+                raise ValueError(f"\\{escape} escape requires {width} hexadecimal digits")
             codepoint = int(digits, 16)
             if codepoint > 0x10FFFF or 0xD800 <= codepoint <= 0xDFFF:
                 raise ValueError("Unicode escape is not a valid scalar value")
@@ -112,7 +112,7 @@ def _decode_string_literal(raw: str) -> str:
             index += width + 1
             continue
 
-        raise ValueError(f"unsupported escape sequence: \\\\{escape}")
+        raise ValueError(f"unsupported escape sequence: \\{escape}")
 
     return "".join(decoded)
 
