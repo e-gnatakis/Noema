@@ -45,6 +45,7 @@ def _canonical_json(value: Any) -> bytes:
     except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
         raise LexiconHistoryError(f"snapshot is not canonical JSON: {exc}") from exc
 
+
 def _assert_existing_record(path: Path, expected: bytes) -> None:
     """Compare an existing snapshot without ever reading beyond the record cap."""
     try:
@@ -56,7 +57,6 @@ def _assert_existing_record(path: Path, expected: bytes) -> None:
         raise LexiconHistoryError("existing snapshot exceeds the configured size limit")
     if existing != expected:
         raise LexiconHistoryError("existing revision path contains different content")
-
 
 
 def _sense_to_data(sense: Sense) -> dict[str, Any]:
