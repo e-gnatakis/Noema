@@ -103,6 +103,7 @@ class SemanticContext:
 @dataclass(frozen=True, slots=True)
 class InterpretationCandidate:
     lexicon_id: str
+    lexicon_revision: int
     entry_id: str
     sense: Sense
 
@@ -177,7 +178,9 @@ def interpret(
         for entry in lexicon.entries:
             if entry.lemma == term:
                 candidates.extend(
-                    InterpretationCandidate(lexicon.id, entry.id, sense)
+                    InterpretationCandidate(
+                        lexicon.id, lexicon.revision, entry.id, sense
+                    )
                     for sense in entry.senses
                 )
     return Interpretation(term, context.id, tuple(candidates))
