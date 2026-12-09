@@ -59,6 +59,7 @@ A responsive, dependency-free documentation site is being developed in [`docs/in
 | Run or inspect the experimental implementation | [Python reference kernel](implementations/reference-python/README.md) |
 | Understand the semantic/lexicon direction | [Lexicon model](specifications/semantic-layer-v0.1/LEXICON_MODEL.md) |
 | Explore the research programme | [Research index](research/README.md) · [Open questions](research/QUESTIONS.md) |
+| Inspect semantic translation evaluation | [Benchmark protocol and pilot fixtures](experiments/semantic-translation-benchmark/README.md) |
 | See what is planned and what is not done yet | [Roadmap](ROADMAP.md) |
 | Contribute carefully | [Contributing guide](CONTRIBUTING.md) |
 
