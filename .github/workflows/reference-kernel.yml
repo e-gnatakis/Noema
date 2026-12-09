@@ -1,4 +1,4 @@
-name: Reference kernel tests
+name: Reference kernel and experiment tests
 
 on:
   push:
@@ -22,3 +22,5 @@ jobs:
         env:
           PYTHONPATH: implementations/reference-python/src
         run: python -m unittest discover -s implementations/reference-python/tests -v
+      - name: Run provisional representation experiment tests
+        run: python experiments/provisional-representation/test_prototype.py -v
