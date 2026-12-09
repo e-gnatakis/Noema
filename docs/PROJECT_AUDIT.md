@@ -236,3 +236,13 @@ The first CodeQL runs are in progress on the follow-up audit head. Results must 
 - **CodeQL workflow:** [48379269183](https://github.com/e-gnatakis/Noema/actions/runs/48379269183) completed successfully on that exact head; SARIF results were uploaded and processing completed. The available integration exposes job success and upload status but not the alert inventory here, so this report does not claim zero findings. Findings must be triaged in GitHub's code-scanning interface.
 - **PR #6:** remains draft, open, unmerged and mergeable; it is stacked on PR #5.
 - **Limitations:** a successful static scan does not prove security. The Pages workflow was upgraded and pinned but has not been deployed or verified on main. Independent review, coverage-guided fuzzing, filesystem/concurrency testing, and production security/privacy controls remain open.
+
+
+## 17. Final second-stage audit head and regression record
+
+- **Exact PR #6 head:** 07f7da001c1ca53ba39e877f7d3d04ed7e91572a.
+- **Reference CI:** run [48380450675](https://github.com/e-gnatakis/Noema/actions/runs/48380450675) completed successfully on that exact head. Python 3.10, 3.11 and 3.12 all passed; each job ran 110 reference-kernel tests plus the configured experiment, benchmark, packaging, compilation and documentation checks.
+- **CodeQL:** run [48380466496](https://github.com/e-gnatakis/Noema/actions/runs/48380466496) completed successfully on that exact head and uploaded/processed SARIF. The code-scanning alert inventory is not exposed through the connected integration; do not claim zero findings.
+- **Additional tests:** 500 generated valid arithmetic expressions are checked against an independent test oracle; 1,000 deterministic malformed-source cases check that host exceptions do not leak. Persistence tests now cover symlinked records and bounded idempotency checks in addition to oversized records, parent generators, deeply nested JSON and histories deeper than the usual recursion limit.
+- **Regression caught during audit:** run [48380412185](https://github.com/e-gnatakis/Noema/actions/runs/48380412185) failed because the event loader did not yet reject a symlink at the record path. The missing check was added; the exact-head run above passed the symlink regression test on all three Python versions.
+- **Status:** PR #6 is draft/open/unmerged and mergeable. The audit remains incomplete pending external review, code-scanning alert triage, broader fuzzing, filesystem/concurrency stress and production security/privacy assessment.
