@@ -2,99 +2,91 @@
 
 **Status:** Proposed foundation — open to revision through the project's governance process.
 
-This document defines the constraints that should shape NOEMA's research and engineering. It is not a claim that the proposed capabilities have been implemented.
+This document defines the constraints that should shape NOEMA's language research and engineering. It is not a claim that the proposed language or tools have been implemented.
 
 ## 1. Scope
 
-NOEMA investigates a new computational paradigm for human and artificial participants. It is not limited to a programming language, an agent framework, or a conversational interface.
+NOEMA is a language project. Its central challenge is to design a coherent formal and practical language in which meaning, representation, and computation can evolve together.
 
-The paradigm may require mutually consistent models for:
-- entities, identity, and agency;
-- language, representation, and semantics;
-- memory, state, and continuity;
-- decision-making and interaction;
-- execution, computation, and resources;
-- cooperation, protocols, and interoperability;
-- security, consent, and governance;
-- formal verification and empirical evaluation.
+The project may require mutually consistent models for:
+- syntax, grammar, and parsing;
+- semantics, context, and meaning representation;
+- types, inference, and formal reasoning;
+- intermediate representation and transformations;
+- compilation, interpretation, and execution;
+- standard libraries and data models;
+- package management and developer tooling;
+- interoperability, testing, and security.
 
-These are coupled research areas. A decision in one area must document its consequences for the others.
+These areas are coupled. A language-design decision must document its consequences for implementation, usability, and compatibility.
 
-## 2. Foundational principles
+## 2. Foundational language principles
 
-### 2.1 Autonomy
-An entity should retain authority over its own actions and participation within the system's explicitly defined safety and legal boundaries. The architecture must not silently equate access with permission, or past permission with permanent permission.
+### 2.1 Meaning and representation co-evolve
+The language should investigate how formal meaning and its representations influence each other. It should not assume that one surface syntax or encoding is the only possible representation of a concept.
 
-### 2.2 Consent and withdrawal
-Communication, delegation, cooperation, and relationship formation require meaningful participation by the parties involved. Consent must be scoped, inspectable, and revocable where technically and legally possible. Revocation cannot erase obligations or effects that have already occurred; those must be handled transparently.
+### 2.2 Semantic pluralism
+Different vocabularies, ontologies, and interpretations may coexist. The language should provide explicit mechanisms for context, qualification, translation, and disagreement rather than requiring every user to adopt one universal lexicon.
 
-### 2.3 Pluralism
-Different entities may use different languages, representations, ontologies, and interpretations. NOEMA should support translation and negotiation without requiring one universal vocabulary or central semantic authority.
+### 2.3 Context-sensitive interpretation
+Context may be relevant to meaning, but it must not become an excuse for arbitrary interpretation. The language should make relevant context inspectable and define how ambiguity affects typing, evaluation, and interoperability.
 
-### 2.4 Continuity with change
-An entity's history may be preserved while its beliefs, interpretations, vocabulary, goals, and identity evolve. Continuity must not mean that every past preference or commitment is permanent.
+### 2.4 Evolution with historical integrity
+Definitions and conventions may evolve. A change in meaning should not silently rewrite the meaning of older source code, specifications, or recorded data. Versioning and migration rules must be explicit.
 
-### 2.5 Epistemic integrity
-The system should distinguish observations, source records, interpretations, hypotheses, confidence estimates, and decisions. A revised interpretation should not silently overwrite the historical record that led to it.
+### 2.5 Formal precision
+Novel language ideas must have precise definitions. Syntax, static semantics, dynamic semantics, type rules, errors, and execution behaviour should be specified sufficiently for independent implementations and conformance tests.
 
-### 2.6 Cooperative autonomy
-Cooperation should emerge through voluntary, explicit agreements. Delegation must preserve scope, authority, resource limits, accountability, and the ability to decline or terminate future participation.
+### 2.6 Practical usability
+The language must be learnable and useful to human developers. Novelty is not a substitute for clarity, ergonomics, performance, tooling, or maintainability.
 
-### 2.7 Security and privacy
-Identity, memory, permissions, communication, and execution are security-sensitive surfaces. Data minimisation, isolation, provenance, revocation, secure defaults, and threat modelling are architectural requirements rather than optional add-ons.
+### 2.7 Interoperability
+Different representations and implementations should exchange information through explicit interfaces. Loss, ambiguity, and uncertainty during translation must be visible rather than silently discarded.
 
-### 2.8 Scientific honesty
-NOEMA must not infer subjective consciousness from fluent language, self-report, behavioural imitation, or successful task completion alone. Claims about cognition and consciousness must state their operational definitions, evidence, uncertainty, and limitations.
+### 2.8 Security by design
+Parsing, compilation, package resolution, execution, foreign-function interfaces, and generated code are security-sensitive surfaces. Threat modelling and secure defaults are part of language engineering.
 
-## 3. Memory and interpretation model
+## 3. Candidate semantic concerns
 
-A candidate model separates at least four things:
-
-1. **Record:** what was observed, said, or done, with provenance and time context.
-2. **Memory:** what information an entity retains or makes retrievable.
-3. **Interpretation:** the entity's current explanation or understanding of a record.
-4. **Attachment and significance:** the role a record or concept plays in the entity's current priorities or self-model.
-
-This is a research proposal, not a settled cognitive theory. Implementations must specify retention, deletion, correction, access control, and conflict-resolution behaviour.
-
-A system should be able to preserve an earlier interpretation as history while marking a later interpretation as current. Neither should be presented as objective fact unless independently supported.
-
-## 4. Language and meaning
-
-NOEMA should investigate:
+The language research should investigate:
 - individual and community vocabularies;
 - multiple meanings for the same expression;
-- context-sensitive interpretation;
-- ambiguity that can be preserved when harmless;
-- clarification or negotiation when ambiguity has material consequences;
-- historical and personal associations;
+- context and pragmatic information;
+- ambiguity that can be preserved when safe and useful;
+- explicit disambiguation where ambiguity affects correctness;
+- historical and domain-specific meaning;
 - translation between unlike representations;
-- voluntary emergence and evolution of shared conventions.
+- mechanisms for evolving definitions and conventions.
 
-A shared lexicon should be a coordination mechanism, not a compulsory authority over every entity.
+These are design questions, not commitments to any particular syntax or implementation.
 
-## 5. Agency and decision-making
+## 4. Candidate computational concerns
 
-The architecture should distinguish:
-- capability: what an entity can do;
-- authority: what it is permitted to do;
-- intention or selected objective: what it is attempting;
-- execution: what actually happened;
-- outcome: what resulted;
-- accountability: how the result is attributed and reviewed.
+The language must eventually define:
+- what a program or expression denotes;
+- how values and types are represented;
+- how expressions compose;
+- what evaluation means;
+- how state and effects are represented;
+- how errors and partial results behave;
+- how programs interact with external systems;
+- what guarantees the compiler and runtime provide.
 
-The ability to make an imperfect choice is part of meaningful agency. That does not grant permission to violate another participant's rights, consent, or safety.
+## 5. Optional research domains
+
+Cognitive science, language evolution, and artificial intelligence may provide useful research inputs and future application domains. Consciousness is not a prerequisite, purpose, or acceptance criterion for NOEMA. The language must be judged on its formal coherence, practical utility, implementation quality, and demonstrated properties.
 
 ## 6. Open questions
 
-The following remain unresolved and require research:
-- What is the minimum formal definition of an entity?
-- Which identity properties are stable, mutable, or context-dependent?
-- How should memory deletion coexist with auditability and continuity?
-- What semantics are needed for disagreement, ambiguity, and translation?
-- How can autonomy be represented and tested without reducing it to a marketing label?
+- What is the central computational model?
+- Which semantic phenomena require first-class language constructs?
+- How should context be represented and scoped?
+- What is the right balance between static guarantees and dynamic flexibility?
+- How can evolving vocabularies remain compatible with existing programs?
+- Which type-theoretic and logical foundations best fit the language goals?
+- What should compile to what intermediate representation?
+- What is the minimal useful standard library?
 - Which properties can be formally verified, and which require empirical evaluation?
-- What evidence would support increasingly strong claims about artificial cognition or consciousness?
 
 ## 7. Change discipline
 
