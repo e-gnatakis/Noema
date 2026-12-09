@@ -50,6 +50,8 @@ Do not claim novelty before comparing the proposal with established work. Do not
 - [Provisional representation experiment](../experiments/provisional-representation/README.md) — a small data-model prototype for participant-supplied distinctions and representations that do not yet have stable lexical labels.
 - [Representation comparison experiment](../experiments/representation-comparison/README.md) — a deterministic round-trip benchmark across sequential, graph, cyclic, and mathematical encodings. It does not measure cognitive performance.
 
+- [Semantic translation benchmark](../experiments/semantic-translation-benchmark/README.md) — six synthetic cases, three representation conditions, a machine-readable candidate frame, and a dependency-free scoring harness. Experimental and not independently adjudicated.
+
 ## Research register
 
 A structured register will track each question's status, evidence, and next action. Avoid creating artificial certainty by assigning numerical confidence without a defensible method.
