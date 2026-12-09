@@ -2,7 +2,9 @@
 
 **Status:** Architecture workstream — no implementation stack has been selected.
 
-The architecture must connect the paradigm's conceptual foundations to implementable, testable system boundaries.
+The architecture must connect NOEMA's language foundations to implementable, testable system boundaries. The language remains central; the surrounding ecosystem provides real contexts in which participants can use, translate, test, and evolve it.
+
+See [the proposed ecosystem model](ECOSYSTEM_MODEL.md). It records approved direction for equal participation, human translation, participant-created spaces, language/strategy games, an open community-defined economy, privacy, and future federation. These are requirements and proposals, not implemented services.
 
 ## Candidate subsystems
 
