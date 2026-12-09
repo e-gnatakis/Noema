@@ -41,7 +41,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Publish the self-dialogue and lexical-evolution research proposal.
 - [x] Prototype a provisional representation record that permits unnamed and tentative participant-supplied material.
 - [ ] Research productive morphology and concept formation across natural and formal languages.
-- [ ] Define a minimal, versioned NOEMA dialogue-entry model.
+- [x] Define and implement an experimental, versioned NOEMA dialogue-frame interchange model; it is not the final surface syntax.
 - [x] Prototype independent participant-owned lexicon forks with explicit source revision and separate identity.
 - [x] Prototype immutable proposal, adoption, adaptation, and contestation records.
 - [x] Prototype local content-addressed lexicon snapshots with deterministic IDs and parent-history verification.
@@ -74,6 +74,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Implement an experimental lexer and parser for the draft 0.1 subset.
 - [x] Implement an experimental evaluator for the draft 0.1 subset.
 - [x] Implement an isolated experimental semantic data model.
+- [x] Implement an experimental typed dialogue interchange model with strict canonical JSON and privacy-minimising schema validation.
 - [ ] Integrate semantic references into language expressions only after the semantics are specified.
 - [ ] Implement a type checker or validation system.
 - [ ] Define and implement an intermediate representation where justified.
