@@ -427,3 +427,6 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 **Native library direction (user asked and approved continuation):** NOEMA may develop its own parser, semantic engine, type system, standard library, collections, representation tools, serialization and developer tooling where there is a concrete benefit. Do not reinvent cryptography or mature security-sensitive foundations without a strong technical reason. External dependencies should remain replaceable and be inventoried/licence-reviewed.
 
 **Documentation corrections:** Root README, noema.project.json, docs/llms.txt, and Python package metadata were updated after CI run 48344559046; rerun CI after these metadata changes before claiming the latest head passes.
+
+
+**Follow-up CI verification:** After updating the README, Python package metadata, roadmap, contributor guide, machine-readable metadata, and AI-readable documentation, GitHub Actions run 48364591595 completed successfully on head df00493b60ad87644b1cde461fa63ee41a03bd70. All three Python matrix jobs passed all eight configured steps. The CI workflow now also runs on pull requests targeting feature branches, allowing PR #2 to remain a clean stacked PR against PR #1. PR #2 is mergeable according to GitHub at this check, but remains draft and unmerged.
