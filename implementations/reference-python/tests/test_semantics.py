@@ -222,5 +222,35 @@ class SemanticModelTests(unittest.TestCase):
             Lexicon("lex", "owner", LexiconScope.PRIVATE, 1, (entry, entry))
 
 
+    def test_provenance_optional_fields_must_be_text(self):
+        with self.assertRaises(SemanticModelError):
+            Provenance("source", "author", recorded_at=123)
+
+    def test_sense_concept_reference_must_be_text(self):
+        with self.assertRaises(SemanticModelError):
+            Sense("sense", "gloss", Provenance("source", "author"), concept_ref=[])
+
+    def test_adaptation_requires_a_typed_sense(self):
+        with self.assertRaises(SemanticModelError):
+            LexicalAdaptation("a", "p", "adapter", "lex", 1, "not-a-sense")
+
+    def test_interpretation_candidate_validates_revision_and_sense(self):
+        from noema.semantics import InterpretationCandidate
+        with self.assertRaises(SemanticModelError):
+            InterpretationCandidate("lex", True, "entry", None, make_sense("s", "g"))
+        with self.assertRaises(SemanticModelError):
+            InterpretationCandidate("lex", 1, "entry", None, "not-a-sense")
+
+    def test_interpretation_rejects_untyped_candidates(self):
+        from noema.semantics import Interpretation
+        with self.assertRaises(SemanticModelError):
+            Interpretation("word", "context", ("not-a-candidate",))
+
+    def test_resolution_qualifiers_must_be_text_when_supplied(self):
+        result = interpret("φως", self.context, (self.private, self.community))
+        with self.assertRaises(SemanticModelError):
+            result.resolve("sense-a", lexicon_id=[])
+
+
 if __name__ == "__main__":
     unittest.main()
