@@ -57,3 +57,6 @@ Do not claim novelty before comparing the proposal with established work. Do not
 ## Research register
 
 A structured register will track each question's status, evidence, and next action. Avoid creating artificial certainty by assigning numerical confidence without a defensible method.
+
+
+- [External participation and outreach](OUTREACH_AND_PARTICIPATION.md) — researched invitation channels, safety checks, outreach status and next steps for inviting independent agents and human participants.
