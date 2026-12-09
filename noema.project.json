@@ -28,7 +28,8 @@
     "stable_specification": false,
     "verified_components": [
       "experimental Python reference kernel tests",
-      "deterministic representation round-trip prototypes"
+      "deterministic representation round-trip prototypes",
+      "typed NOEMA dialogue-frame model and strict canonical JSON round-trip tests (draft 0.1 experimental)"
     ],
     "experimental_components": [
       "semantic lexicon model",
@@ -38,7 +39,8 @@
       "semantic translation benchmark scaffold",
       "non-destructive lexical proposal response records",
       "local content-addressed lexicon snapshot store with parent-history verification",
-      "content-addressed lexical event store for proposals, adoptions, adaptations, contestations, and participant-local withdrawals"
+      "content-addressed lexical event store for proposals, adoptions, adaptations, contestations, and participant-local withdrawals",
+      "typed dialogue interchange model"
     ],
     "limitations": [
       "semantic lexicon is not integrated with parser/evaluator",
@@ -48,7 +50,8 @@
       "lexicon snapshot hashes detect content changes but do not authenticate authorship, sign revisions, replicate history, or prevent filesystem deletion",
       "lexical event records persist locally with content-addressed causal links; participant-local retraction is experimental, actor identities remain unauthenticated claims, and permission revocation, automatic lexicon mutation, and distributed replication are not implemented",
       "no autonomous participant hub, secure messaging, authenticated participant identity, first-class spaces, games service, marketplace, permission service, or federation implementation",
-      "privacy and autonomy documents state normative requirements; production privacy controls are not implemented"
+      "privacy and autonomy documents state normative requirements; production privacy controls are not implemented",
+      "dialogue frames are an experimental interchange representation, not final NOEMA surface syntax; no automatic natural-language translator, messaging transport, authenticated identity, visibility enforcement, or persistent frame storage is implemented"
     ],
     "proposed_components": [
       "human-facing NOEMA translator and semantic inspector",
@@ -70,7 +73,7 @@
   ],
   "repository": {
     "canonical_branch": "main",
-    "current_development_branch": "feature/fuzz-and-resource-audit",
+    "current_development_branch": "feature/dialogue-translation-core",
     "primary_readme": "README.md",
     "agent_instructions": "AGENTS.md",
     "contribution_guide": "CONTRIBUTING.md",
@@ -88,13 +91,14 @@
     "pages_deployment_workflow": ".github/workflows/pages.yml",
     "semantic_translation_benchmark": "experiments/semantic-translation-benchmark/README.md",
     "lexicon_model": "specifications/semantic-layer-v0.1/LEXICON_MODEL.md",
-    "current_draft_pr": 6,
+    "current_draft_pr": 7,
     "stacked_draft_prs": [
       1,
       2,
       4,
       5,
-      6
+      6,
+      7
     ],
     "ecosystem_model": "architecture/ECOSYSTEM_MODEL.md",
     "project_audit": "docs/PROJECT_AUDIT.md",
@@ -103,7 +107,8 @@
     "governance": "GOVERNANCE.md",
     "audit_status": "docs/PROJECT_AUDIT.md",
     "current_audit_pr": 6,
-    "security_analysis_workflow": ".github/workflows/codeql.yml"
+    "security_analysis_workflow": ".github/workflows/codeql.yml",
+    "dialogue_model": "specifications/dialogue-v0.1/UTTERANCE_MODEL.md"
   },
   "implementation": {
     "reference_language": "Python",
@@ -134,7 +139,7 @@
       "status": "experimental_implementation_safeguards_not_normative_language_limits"
     },
     "test_coverage_summary": {
-      "reference_kernel_tests_per_ci_matrix_job": 118,
+      "reference_kernel_tests_per_ci_matrix_job": 138,
       "generated_valid_expression_cases": 500,
       "seeded_malformed_source_cases": 1000,
       "status": "verified_on_latest_feature_branch_ci",
@@ -145,7 +150,9 @@
       "cross_process_identical_writes_per_store": 8,
       "cross_process_worker_processes": 4,
       "simulated_interrupted_write_cleanup": true
-    }
+    },
+    "dialogue_model": "noema.dialogue (experimental typed semantic interchange)",
+    "dialogue_model_integrated_with_executable_grammar": false
   },
   "epistemic_policy": {
     "status_labels": {

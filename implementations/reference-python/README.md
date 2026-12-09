@@ -45,11 +45,20 @@ You can also try \`examples/greek-identifiers.noema\`.
 - integers, decimals, strings, booleans;
 - arithmetic, unary operators, parentheses;
 - Unicode identifiers, including Greek letters;
-- explicit syntax, name, type, and evaluation errors.
+- explicit syntax, name, type, and evaluation errors;
+- typed dialogue frames in `noema.dialogue`, with strict canonical JSON interchange, versioned lexical sense candidates, attribution, condition operators, references and uncertainty.
+
+## Dialogue interchange model
+
+The experimental `noema.dialogue` module provides immutable `DialogueFrame`, `Proposition`, `ConceptRef`, `SenseReference`, `SemanticArgument`, `Attribution`, `Condition`, `Reference` and `Uncertainty` values. Frames preserve speech-act type, speaker/attribution distinctions, polarity, modality, epistemic status, conditional operators, unresolved references, competing senses and uncertainty. Use `DialogueFrame.to_json()` and `DialogueFrame.from_json()` for deterministic, bounded interchange. See the [draft dialogue model specification](../../specifications/dialogue-v0.1/UTTERANCE_MODEL.md).
+
+The frame schema intentionally excludes raw source text, private reasoning, hidden prompts, internal state and private memory. Participant IDs are claims, not authenticated identities. JSON is an interchange representation, not the final NOEMA language syntax.
 
 ## Not implemented
 
 - integration of semantic lexicons into parser/evaluator execution;
+- automatic natural-language translation or a human-facing translator UI;
+- participant messaging, authenticated identities, first-class spaces or autonomous hub;
 - persistent distributed semantic services;
 - static type checking;
 - functions, modules, control flow, or user-defined types;

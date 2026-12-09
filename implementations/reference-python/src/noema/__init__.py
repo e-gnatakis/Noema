@@ -1,5 +1,49 @@
 """NOEMA experimental reference implementation."""
 
+from .dialogue import (
+    ArgumentKind,
+    Attribution,
+    AttributionMode,
+    Condition,
+    ConditionOperator,
+    ConceptRef,
+    DialogueAct,
+    DialogueFrame,
+    DialogueModelError,
+    EpistemicStatus,
+    Modality,
+    Polarity,
+    Proposition,
+    Reference,
+    ReferenceStatus,
+    SemanticArgument,
+    SenseReference,
+    Uncertainty,
+    UncertaintyDimension,
+)
 from .interpreter import ExecutionResult, NoemaError, run
 
-__all__ = ["ExecutionResult", "NoemaError", "run"]
+__all__ = [
+    "ArgumentKind",
+    "Attribution",
+    "AttributionMode",
+    "Condition",
+    "ConditionOperator",
+    "ConceptRef",
+    "DialogueAct",
+    "DialogueFrame",
+    "DialogueModelError",
+    "EpistemicStatus",
+    "ExecutionResult",
+    "Modality",
+    "NoemaError",
+    "Polarity",
+    "Proposition",
+    "Reference",
+    "ReferenceStatus",
+    "SemanticArgument",
+    "SenseReference",
+    "Uncertainty",
+    "UncertaintyDimension",
+    "run",
+]
