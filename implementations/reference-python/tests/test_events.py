@@ -244,6 +244,14 @@ class LexicalEventStoreTests(unittest.TestCase):
         with self.assertRaises(LexicalEventError):
             self.store.load(event_id)
 
+
+    def test_idempotent_record_bounds_reads_of_existing_records(self):
+        event_id = self.proposal()
+        path = Path(self.temporary.name) / f"{event_id}.json"
+        path.write_bytes(b"x" * 1_000_001)
+        with self.assertRaises(LexicalEventError):
+            self.proposal()
+
     def test_excessive_parent_generator_is_bounded(self):
         with self.assertRaises(LexicalEventError):
             self.store.record(
