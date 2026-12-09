@@ -43,3 +43,12 @@ Do not add a dependency merely because it is convenient. Avoid unnecessary runti
 ## Scope and limitations
 
 Apache-2.0 applies to original NOEMA contributions. Third-party components retain their own licences. The project name and branding are not automatically licensed as trademarks by the software licence. This policy is engineering guidance, not legal advice; unusual licence combinations or substantial third-party imports require review.
+
+
+## GitHub Actions supply-chain policy
+
+- Pin third-party and first-party Actions to a full commit SHA in workflow files; include the upstream release tag in a trailing comment for human readability.
+- Review upstream repository, exact commit, release notes, permissions, runtime requirements and transitive action dependencies before upgrades.
+- Use the narrowest workflow/job permissions and explicit timeouts.
+- Dependabot may propose updates, but a version update is not accepted without reviewing the resulting commit and workflow diff.
+- Full-SHA pinning makes the referenced action revision immutable from the workflow's perspective; it does not prove the upstream code is safe or remove the need for review.
