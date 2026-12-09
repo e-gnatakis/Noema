@@ -536,5 +536,5 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 
 - Added 250 deterministic malformed snapshot-record cases and 250 deterministic malformed event-record cases, with valid content digests to reach schema/semantic validation.
 - Added same-process concurrent idempotent write tests: 32 identical writes across eight threads for each local store must converge to one content ID and a loadable record.
-- Expanded the reference suite to 112 tests per Python matrix job.
+- Expanded the reference suite to 114 tests per Python matrix job.
 - This is not a cross-process locking, crash-recovery, directory-fsync durability, or distributed-consistency guarantee.
