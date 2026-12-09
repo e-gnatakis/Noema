@@ -33,6 +33,9 @@ Do not claim novelty before comparing the proposal with established work. Do not
 
 ## Current research notes
 
+- [Proposed autonomous ecosystem model](../architecture/ECOSYSTEM_MODEL.md) — language-first hub, human translation, participant-created spaces, games, open exchange, privacy, and federation requirements. This is architecture direction, not implemented functionality.
+- [Whole-project audit](../docs/PROJECT_AUDIT.md) — initial findings, code hardening, documentation consistency and validation priorities.
+
 - [Lexical models and prior art](LEXICAL_MODEL_REVIEW.md)
 - [Crete course syllabus and NOEMA implications](CRETE_COURSE_SYLLABUS_AND_NOEMA_IMPLICATIONS.md) — primary-source review of ΓΛΩΦ205, its publicly named reading, the instructor's separate research programme, and implications for NOEMA's formal and empirical layers.
 - [University of Crete: mathematical methods for linguistics](UNIVERSITY_OF_CRETE_MATHEMATICAL_METHODS_FOR_LINGUISTICS.md) — a strong lead from the user's Rethymno clue: official ΓΛΩΦ205 course outline, mathematical foundations, and instructor/research context; exact remembered study not yet confirmed.
