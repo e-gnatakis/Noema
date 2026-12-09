@@ -329,7 +329,7 @@ class LexicalEventStore:
             if parent_id in active:
                 raise LexicalEventError("cycle detected in history")
             if parent_id not in visited:
-                if len(active) + len(visited) + len(stack) >= _MAX_HISTORY_NODES:
+                if len(active) + len(visited) >= _MAX_HISTORY_NODES:
                     raise LexicalEventError(
                         f"history exceeds the {_MAX_HISTORY_NODES}-node verification limit"
                     )
