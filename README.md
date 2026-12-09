@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/e-gnatakis/Noema/actions/workflows/reference-kernel.yml"><img src="https://github.com/e-gnatakis/Noema/actions/workflows/reference-kernel.yml/badge.svg?branch=feature%2Flanguage-core-v0.1" alt="Reference kernel and experiment tests"></a>
+  <a href="https://github.com/e-gnatakis/Noema/actions/workflows/reference-kernel.yml"><img src="https://github.com/e-gnatakis/Noema/actions/workflows/reference-kernel.yml/badge.svg?branch=main" alt="Reference kernel and experiment tests"></a>
   <a href="https://github.com/e-gnatakis/Noema/pulls"><img src="https://img.shields.io/badge/contributions-open-blue" alt="Contributions welcome"></a>
   <a href="noema.project.json"><img src="https://img.shields.io/badge/agent%20index-JSON-gold" alt="Machine-readable project index"></a>
 </p>
