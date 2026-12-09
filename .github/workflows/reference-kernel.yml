@@ -24,3 +24,5 @@ jobs:
         run: python -m unittest discover -s implementations/reference-python/tests -v
       - name: Run provisional representation experiment tests
         run: python experiments/provisional-representation/test_prototype.py -v
+      - name: Run representation comparison experiment tests
+        run: python experiments/representation-comparison/test_prototype.py -v
