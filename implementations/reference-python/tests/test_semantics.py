@@ -36,6 +36,26 @@ class SemanticModelTests(unittest.TestCase):
         self.assertEqual(result.resolve("sense-b").sense.gloss,
                          "understanding or insight")
 
+    def test_duplicate_local_sense_ids_require_qualified_resolution(self):
+        other = Lexicon(
+            "lex-c", "participant-c", LexiconScope.PUBLIC, 1,
+            (LexicalEntry("entry-c", "φως", "el",
+                          (make_sense("sense-a", "a different local sense"),)),),
+        )
+        context = SemanticContext(
+            "ctx-duplicate-local-id", "participant-a", ("lex-a", "lex-c")
+        )
+        result = interpret("φως", context, (self.private, other))
+
+        with self.assertRaises(SemanticModelError):
+            result.resolve("sense-a")
+
+        selected = result.resolve(
+            "sense-a", lexicon_id="lex-a", entry_id="entry-a"
+        )
+        self.assertEqual(selected.sense.gloss, "visible radiation")
+        self.assertEqual(selected.lexicon_id, "lex-a")
+
     def test_unavailable_sense_cannot_be_resolved(self):
         result = interpret("φως", self.context, (self.private, self.community))
         with self.assertRaises(SemanticModelError):
