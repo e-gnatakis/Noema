@@ -41,6 +41,19 @@ def _canonical_json(value: Any) -> bytes:
     except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
         raise LexicalEventError(f"event data is not canonical JSON: {exc}") from exc
 
+def _assert_existing_record(path: Path, expected: bytes) -> None:
+    """Compare an existing event without ever reading beyond the record cap."""
+    try:
+        with path.open("rb") as stream:
+            existing = stream.read(_MAX_RECORD_BYTES + 1)
+    except OSError as exc:
+        raise LexicalEventError(f"cannot inspect existing event: {path.name}") from exc
+    if len(existing) > _MAX_RECORD_BYTES:
+        raise LexicalEventError("existing event exceeds the configured size limit")
+    if existing != expected:
+        raise LexicalEventError("existing event path contains different content")
+
+
 
 def _require_text(data: dict[str, Any], key: str) -> str:
     """Return one required non-empty text field or raise a domain error."""
@@ -196,8 +209,7 @@ class LexicalEventStore:
         self.directory.mkdir(parents=True, exist_ok=True)
         destination = self._path(event_id)
         if destination.exists():
-            if destination.read_bytes() != encoded:
-                raise LexicalEventError("existing event path contains different content")
+            _assert_existing_record(destination, encoded)
             return event_id
 
         fd, temporary_name = tempfile.mkstemp(
@@ -211,10 +223,7 @@ class LexicalEventStore:
                 stream.flush()
                 os.fsync(stream.fileno())
             if destination.exists():
-                if destination.read_bytes() != encoded:
-                    raise LexicalEventError(
-                        "concurrent writer stored different content at this event ID"
-                    )
+                _assert_existing_record(destination, encoded)
                 os.unlink(temporary_name)
             else:
                 os.replace(temporary_name, destination)
