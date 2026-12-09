@@ -1,0 +1,71 @@
+import unittest
+
+from noema.semantics import (
+    LexicalEntry, Lexicon, LexiconScope, Provenance, SemanticContext,
+    SemanticModelError, Sense, interpret,
+)
+
+
+def make_sense(identifier, gloss):
+    return Sense(identifier, gloss, Provenance("test-fixture", "test-suite"))
+
+
+class SemanticModelTests(unittest.TestCase):
+    def setUp(self):
+        self.private = Lexicon(
+            "lex-a", "participant-a", LexiconScope.PRIVATE, 1,
+            (LexicalEntry("entry-a", "φως", "el",
+                          (make_sense("sense-a", "visible radiation"),)),),
+        )
+        self.community = Lexicon(
+            "lex-b", "community-b", LexiconScope.COMMUNITY, 1,
+            (LexicalEntry("entry-b", "φως", "el",
+                          (make_sense("sense-b", "understanding or insight"),)),),
+        )
+        self.context = SemanticContext("ctx-1", "participant-a", ("lex-a", "lex-b"))
+
+    def test_multiple_meanings_coexist_without_silent_selection(self):
+        result = interpret("φως", self.context, (self.private, self.community))
+        self.assertTrue(result.is_ambiguous)
+        self.assertTrue(result.is_unresolved)
+        self.assertEqual({c.sense.id for c in result.candidates},
+                         {"sense-a", "sense-b"})
+
+    def test_explicit_resolution_selects_requested_candidate(self):
+        result = interpret("φως", self.context, (self.private, self.community))
+        self.assertEqual(result.resolve("sense-b").sense.gloss,
+                         "understanding or insight")
+
+    def test_unavailable_sense_cannot_be_resolved(self):
+        result = interpret("φως", self.context, (self.private, self.community))
+        with self.assertRaises(SemanticModelError):
+            result.resolve("sense-not-visible")
+
+    def test_context_controls_which_lexicons_are_considered(self):
+        context = SemanticContext("ctx-2", "participant-a", ("lex-b",))
+        result = interpret("φως", context, (self.private, self.community))
+        self.assertEqual([c.sense.id for c in result.candidates], ["sense-b"])
+
+    def test_unknown_term_returns_no_candidates(self):
+        result = interpret("άγνωστο", self.context, (self.private, self.community))
+        self.assertEqual(result.candidates, ())
+        self.assertTrue(result.is_unresolved)
+
+    def test_duplicate_sense_ids_in_entry_are_rejected(self):
+        with self.assertRaises(SemanticModelError):
+            LexicalEntry("entry", "word", "en",
+                         (make_sense("same", "one"), make_sense("same", "two")))
+
+    def test_revision_must_be_positive(self):
+        with self.assertRaises(SemanticModelError):
+            Lexicon("bad", "owner", LexiconScope.PRIVATE, 0, ())
+
+    def test_duplicate_entry_ids_in_lexicon_are_rejected(self):
+        entry = LexicalEntry("same", "word", "en",
+                             (make_sense("sense", "meaning"),))
+        with self.assertRaises(SemanticModelError):
+            Lexicon("lex", "owner", LexiconScope.PRIVATE, 1, (entry, entry))
+
+
+if __name__ == "__main__":
+    unittest.main()
