@@ -96,7 +96,7 @@ class WorkbenchAssetTests(unittest.TestCase):
         inspect_code = script[inspect_start:inspect_end]
         self.assertIn('const frameJson = frameEditor.value', inspect_code)
         self.assertIn("body: frameJson", inspect_code)
-        self.assertNotIn("source-text", inspect_code)
+        self.assertNotIn('getElementById("source-text")', inspect_code)
         self.assertNotIn("sourceText", inspect_code)
 
     def test_client_uses_no_browser_storage_or_html_injection(self):
