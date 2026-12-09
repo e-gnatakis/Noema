@@ -22,6 +22,16 @@ Questions are grouped to keep the research programme explicit. Each should event
 - When should ambiguity be preserved, and when should the system require clarification?
 - What formal tools can represent context, pragmatics, and disagreement?
 
+## Productive language evolution and self-dialogue
+- When should an entity coin a new expression rather than adapt an existing one?
+- How can a new expression record its construction, intended meaning, scope, provenance, and uncertainty?
+- How can entities independently adopt, adapt, contest, or reject expressions without a central authority?
+- What minimal NOEMA structure supports self-dialogue across separate operation windows?
+- How should a later operation challenge earlier claims while preserving historical interpretations?
+- Which records are private to an entity, and what explicit authorization is needed before sharing them?
+- Which capabilities belong to the language specification, and which belong to a persistent runtime?
+- How can we measure whether NOEMA records improve continuity, critique, and conceptual precision compared with plain-text notes?
+
 ## Memory and continuity
 - How should event records, retained memory, interpretation, and personal significance be represented separately?
 - How can correction and deletion coexist with provenance, audit requirements, and privacy?
