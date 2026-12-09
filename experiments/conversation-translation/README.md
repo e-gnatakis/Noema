@@ -598,3 +598,204 @@ Across cases 003–005, several semantic dimensions recur:
 7. **Context and provenance:** which parts come directly from the utterance, and which depend on prior turns or interpreter inference?
 
 **Current assessment:** the provisional frame is becoming more expressive, but this is not yet a formal grammar. More fields can preserve more distinctions while also making annotation slower and encouraging false precision. The next step is not to add every field to the language. It is to test a smaller core against more examples, measure annotator agreement, and identify which distinctions cannot be safely derived from context.
+
+
+## Pilot case 006 — Context-dependent reference and belief revision
+
+### Privacy-screened conversational basis
+
+In an earlier philosophical discussion about consciousness, sleep, and degrees of freedom, the user challenged the assistant's framing with the question:
+
+> “Isn't sleeping the exact opposite of conscious?”
+
+The surrounding exchange matters: the discussion was not simply asking for a dictionary definition of sleep. It was challenging a proposed account that treated consciousness as a layer or degree of cognitive processing. The assistant then revised its explanation, distinguishing wakeful awareness, mathematical/cognitive ability, and freedom of choice rather than treating them as one variable.
+
+This case uses the minimal question and a paraphrase of the surrounding context; it does not reproduce unrelated conversation.
+
+### Source-side annotation
+
+- **Speech act:** challenge / request for conceptual clarification.
+- **Explicit content:** asks whether sleeping is the exact opposite of being conscious.
+- **Contextual target:** a prior assistant model that had described consciousness in terms of added cognitive layers or degrees of freedom.
+- **Pragmatic force:** challenges whether the prior model adequately distinguishes sleep from wakeful consciousness.
+- **Not entailed:** the user has asserted a settled scientific theory of sleep, or that all sleep stages lack consciousness.
+- **Revision event:** the assistant's subsequent response revised its earlier framing and separated several dimensions that had been conflated.
+- **Epistemic status:** a question and challenge, not a proposition to be stored as the user's established belief.
+
+### Provisional representation
+
+```text
+utterance U006
+  participants:
+    speaker: participant_A
+    addressee: participant_B
+
+  act:
+    type: challenge + clarification_request
+
+  content:
+    proposition_under_question:
+      subject: sleeping
+      relation: opposite_of
+      object: conscious_state
+    interrogative:
+      asks_for: evaluation_of_proposition
+      asserted_as_fact: false
+
+  context:
+    antecedent:
+      type: prior_assistant_model
+      topic: consciousness_as_cognitive_layer_or_degree
+      required: true
+    target:
+      type: conceptual_claim
+      reference: prior_assistant_model
+    pragmatic_relation:
+      type: challenges_adequacy_of
+
+  response_revision:
+    actor: participant_B
+    event: revise_prior_explanation
+    preserve_history: true
+    current_dimensions:
+      - wakeful_awareness
+      - cognitive_or_mathematical_ability
+      - freedom_or_voluntary_control
+
+  epistemic_status:
+    user_utterance: question_not_assertion
+    assistant_revision: revised_explanation_not_final_scientific_consensus
+
+  unresolved:
+    - which_sleep_stages_are_under_discussion
+    - operational_definition_of_consciousness
+    - whether_opposite_means_logical_negation_or_contrast
+```
+
+### Reconstruction target
+
+The user is challenging a previous explanatory model by asking whether sleep is the opposite of consciousness. The question should not be converted into a settled claim that all sleep is unconscious. The assistant's later distinction among awareness, cognitive ability, and voluntary control is a revision to its own earlier explanation, not something the user necessarily asserted.
+
+### Diagnostic notes
+
+This case tests four distinctions:
+
+1. **Interrogative versus assertion:** asking whether P is true does not assert P.
+2. **Contextual reference:** the question targets a prior explanatory model, not an isolated dictionary entry.
+3. **Historical revision:** the assistant's earlier explanation should remain in the record as an earlier version, while the revised explanation is represented as current.
+4. **Attribution:** an assistant-generated refinement must not be retroactively attributed to the user.
+
+A context-free translation can preserve the literal question but lose what it challenges. A context-heavy translation can overfit and attribute the assistant's later distinctions to the user. Both are failures.
+
+### Result and limits
+
+The candidate frame can represent a question, its contextual target, and a later revision event, but the current notation does not yet define reference resolution or versioned claims formally. This remains a same-assistant reconstruction based on a privacy-screened summary, not an independent test.
+
+No new lexical coinage is justified.
+
+## Pilot case 007 — Conditional direction and exception scope
+
+### Purpose
+
+This is a controlled linguistic contrast set, not a quotation from the user's conversations. It tests whether one representation can preserve the direction of conditional dependence and the difference between a condition and an exception.
+
+### Shared provisional frame
+
+```text
+conditional_statement C007-x
+  act:
+    type: assertion
+
+  relation:
+    operator: <if | only_if | unless>
+    condition: A
+    consequent: B
+    direction: <explicit implication direction>
+    polarity: <positive | negative>
+    exception_or_default: <none | specified>
+
+  epistemic_status:
+    status: example_for_semantic_test
+```
+
+### Item A — “If A, then B.”
+
+```text
+conditional_statement C007-A
+  relation:
+    operator: if
+    condition: A
+    consequent: B
+    direction: A_implies_B
+    polarity: positive
+    exception_or_default: none
+```
+
+**Reconstruction target:** A is sufficient for B under the stated conditional. The sentence does not establish that B implies A.
+
+### Item B — “B only if A.”
+
+```text
+conditional_statement C007-B
+  relation:
+    operator: only_if
+    condition: A
+    consequent: B
+    direction: B_implies_A
+    polarity: positive
+    exception_or_default: none
+```
+
+**Reconstruction target:** A is necessary for B. If B occurs, A must hold under the statement. The sentence does not establish that A is sufficient for B.
+
+### Item C — “Unless A, B.”
+
+```text
+conditional_statement C007-C
+  relation:
+    operator: unless
+    condition: A
+    consequent: B
+    direction: not_A_implies_B
+    polarity: negative_on_condition
+    exception_or_default: A_is_exception_to_B_default
+```
+
+**Reconstruction target:** If A does not occur, B is expected or follows in the stated reading. A is presented as an exception to the B-default. The statement does not by itself establish that A implies not-B.
+
+For ordinary truth-functional reading, “unless A, B” is commonly represented as not-A implies B. In natural language it can also carry a defeasible/default flavour (“B normally happens, except when A”). The representation must not silently decide between strict implication and a defeasible exception if the context does not settle it.
+
+### Contrast-set comparison
+
+| Item | Formal direction | What cannot be inferred |
+|---|---|---|
+| A: If A, then B | A → B | B → A |
+| B: B only if A | B → A | A → B |
+| C: Unless A, B | ¬A → B (common core) | A → ¬B, unless context adds it |
+
+### Diagnostic notes
+
+A representation that stores only the words “A”, “B”, and “conditional” loses the direction of implication. “If” and “only if” reverse the relevant direction. “Unless” adds a negative condition and may introduce a defeasible exception reading.
+
+The current candidate frame can preserve these differences, but it does not yet formalise the distinction between material implication and default/defeasible conditionals. That is a genuine open design issue, not a reason to pretend natural language has only one reading.
+
+### Result and limits
+
+The contrast set establishes a minimal requirement for conditional representation: encode antecedent, consequent, implication direction, polarity, and any defeasible/exception status. Do not infer the converse unless explicitly stated.
+
+This is a hand-authored logic contrast set, not an empirical evaluation of NOEMA syntax or comprehension.
+
+## Cross-case addition — Versioned claims and correction
+
+Pilot 006 suggests that a language for evolving meanings may need to represent a claim together with its revision history:
+
+- **claim version:** the content asserted or proposed at a particular point;
+- **source:** who introduced it;
+- **status:** proposed, questioned, supported, rejected, or superseded;
+- **revision relation:** which later claim revises or qualifies it;
+- **reason/evidence:** what prompted the revision;
+- **retention:** whether the earlier version remains historically accessible.
+
+This is not equivalent to overwriting a definition. A participant can change their view without making the earlier record disappear, and a later assistant interpretation must not be attributed to the original speaker.
+
+The design must also distinguish a participant's own belief revision from an interpreter's correction of its account of that participant. These are different events with different provenance.
