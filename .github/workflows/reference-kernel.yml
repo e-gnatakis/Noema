@@ -17,7 +17,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: \${{ matrix.python-version }}
       - name: Run reference kernel tests
         env:
           PYTHONPATH: implementations/reference-python/src
@@ -26,5 +26,9 @@ jobs:
         run: python experiments/provisional-representation/test_prototype.py -v
       - name: Run representation comparison experiment tests
         run: python experiments/representation-comparison/test_prototype.py -v
+      - name: Validate semantic translation benchmark
+        run: |
+          python experiments/semantic-translation-benchmark/evaluate.py
+          python -m unittest discover -s experiments/semantic-translation-benchmark -p "test_*.py" -v
       - name: Run documentation site smoke tests
         run: python docs/test_site.py
