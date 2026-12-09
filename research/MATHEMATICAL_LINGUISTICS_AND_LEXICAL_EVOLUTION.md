@@ -120,3 +120,8 @@ Test whether new expressions can participate in larger expressions with predicta
 ## 9. Research discipline
 
 The next stage should inspect the primary texts and, where possible, the full thesis or review articles rather than relying only on abstracts. The current synthesis is preliminary. No language architecture should be frozen from this note alone.
+
+
+## Historical distinction added 2026-12-09
+
+A separate historical lead has been identified: John Grote's posthumous “On Glossology” papers (1872, 1874), which distinguish *phone* (word as sounded) from *noem* (word as thought). This should not be conflated with mathematical linguistics or with the 2012 NTUA thesis on category theory and categorial grammars. The exact phrase “mathematical glossology” remains unresolved. See [Historical Glossology and Noematism](HISTORICAL_GLOSSOLOGY_AND_NOEMATISM.md) for the preliminary investigation and attribution caveat.
