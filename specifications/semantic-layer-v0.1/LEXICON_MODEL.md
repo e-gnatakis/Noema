@@ -1,0 +1,85 @@
+# NOEMA Semantic Layer — Lexicon Model Draft 0.1
+
+**Status:** Experimental design and data-model proposal. Not a stable language specification.
+
+## 1. Purpose
+
+This model is the first concrete step toward representing multiple vocabularies and meanings without forcing them into one universal dictionary. It separates a lexical form (the term used) from the senses associated with that form, and from the context in which a participant encounters it.
+
+The model is deliberately conservative: it records candidate meanings and their provenance but does not guess which one a participant intended.
+
+## 2. Core entities
+
+- **Lexicon:** a versioned collection of lexical entries, owned by a participant or community and assigned a visibility scope.
+- **Lexical entry:** a language-tagged lemma with one or more senses.
+- **Sense:** a separately identified interpretation of an entry, with a gloss, optional concept reference, domain tags, and provenance.
+- **Semantic context:** a participant's declared view of lexicons relevant to a particular act of interpretation.
+- **Interpretation:** the candidate senses found for a term in the declared context.
+- **Provenance:** the source and recorder associated with a sense assertion.
+
+A term is not itself a concept, and a sense is not assumed to be a universally accepted truth.
+
+## 3. Plural meanings
+
+The same written lemma may have multiple senses in one lexicon or across several lexicons. These senses retain separate identifiers and provenance.
+
+The initial lookup operation is intentionally simple:
+1. Take a term and an explicit semantic context.
+2. Consider only lexicons listed in that context's visible-lexicon set.
+3. Find exact lemma matches.
+4. Return every associated sense as a candidate.
+5. Do not rank, vote, merge, or silently discard candidates.
+
+An empty candidate set means the term was not found in the supplied view. Multiple candidates mean the interpretation is ambiguous. A single candidate is unambiguous within that view, but this is not a claim that the view is complete.
+
+## 4. Explicit resolution
+
+A downstream operation that requires one interpretation must identify the selected sense explicitly. The selection must be one of the candidates returned for that term and context.
+
+This is not yet a negotiation protocol. The model does not decide who has authority to resolve a disagreement, nor does it imply that a participant must accept another participant's interpretation.
+
+## 5. Lexicon scope and access-control boundary
+
+The prototype defines private, community, and public scope labels. These are descriptive metadata, not an access-control system. The caller supplies an already-authorized list of lexicon identifiers in the context. A future implementation must enforce access independently and must not treat a self-declared scope label as proof of permission.
+
+Community membership, consent, revocation, publication, and sharing protocols remain unspecified.
+
+## 6. Evolution and history
+
+Lexicons carry a revision number and may point to a parent revision. The intended direction is append-preserving evolution: a changed definition should be represented as a new revision or sense assertion rather than silently rewriting the historical record.
+
+The current prototype does not implement storage, branching, merge conflict resolution, deletion, or cryptographic provenance. Those are open design problems.
+
+## 7. Context and domain
+
+Contexts carry a participant identifier, a set of visible lexicons, and optional domain tags. Domain tags are metadata only in draft 0.1. No automatic context ranking or domain-based filtering is performed.
+
+Later research must distinguish linguistic context, discourse context, social context, task context, and execution context. They should not be collapsed into one unstructured context string.
+
+## 8. Invariants in the prototype
+
+- Identifiers and required text fields cannot be empty.
+- A lexical entry has at least one sense.
+- Sense identifiers are unique within an entry.
+- Entry identifiers are unique within a lexicon.
+- Lexicon revisions are positive.
+- A parent revision, if supplied, is older than the current revision.
+- Interpretation returns every exact-match candidate in the supplied context.
+- Explicit resolution fails if the requested sense is absent or not unique.
+
+## 9. Known limitations
+
+- Exact string matching only; Unicode normalization and confusable handling are not specified.
+- No morphology, inflection, derivation, or compound decomposition.
+- No syntactic category or grammatical features yet.
+- No relation graph between concepts or senses.
+- No automatic disambiguation.
+- No persistence, replication, or interoperability serialization.
+- No integration with executable expressions or the draft 0.1 parser.
+- No access-control enforcement.
+
+## 10. Design principle
+
+**Preserve alternatives as data; make consequential selection explicit.**
+
+This principle must be tested against real tasks. It is not a claim that all ambiguity is useful or that every interaction should expose every possible sense.
