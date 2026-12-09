@@ -16,7 +16,8 @@ from typing import Any, Iterable
 
 
 _EVENT_SCHEMA_VERSION = 1
-_EVENT_TYPES = {"proposal", "adoption", "adaptation", "contestation"}
+_LEXICAL_EVENT_TYPES = {"proposal", "adoption", "adaptation", "contestation"}
+_EVENT_TYPES = _LEXICAL_EVENT_TYPES | {"withdrawal"}
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -79,6 +80,15 @@ def _validate_payload(event_type: str, actor_id: str, data: dict[str, Any]) -> N
             raise LexicalEventError("contestation actor must match challenger_id")
         return
 
+    if event_type == "withdrawal":
+        for key in ("withdrawal_id", "target_event_id", "withdrawer_id", "reason"):
+            _require_text(data, key)
+        if _require_text(data, "withdrawer_id") != actor_id:
+            raise LexicalEventError("withdrawal actor must match withdrawer_id")
+        if not _DIGEST_RE.fullmatch(data["target_event_id"]):
+            raise LexicalEventError("target_event_id must be a SHA-256 event ID")
+        return
+
     raise LexicalEventError(f"unsupported event type: {event_type!r}")
 
 
@@ -125,7 +135,16 @@ class LexicalEventStore:
 
         _validate_payload(event_type, actor_id, data)
         proposal_ref = data.get("proposal_event_id")
-        if event_type == "proposal":
+        if event_type == "withdrawal":
+            target_id = data["target_event_id"]
+            if parents != (target_id,):
+                raise LexicalEventError("a withdrawal must have exactly its target event as parent")
+            target = parent_records[0]
+            if target["event_type"] not in _LEXICAL_EVENT_TYPES:
+                raise LexicalEventError("only an original lexical event can be withdrawn")
+            if target["actor_id"] != actor_id:
+                raise LexicalEventError("a participant may retract only their own event")
+        elif event_type == "proposal":
             if parents:
                 raise LexicalEventError("a proposal cannot depend on a later response")
         else:
@@ -215,7 +234,16 @@ class LexicalEventStore:
             if not self._path(parent_id).is_file():
                 raise LexicalEventError(f"missing parent event: {parent_id}")
         proposal_ref = data.get("proposal_event_id")
-        if event_type == "proposal":
+        if event_type == "withdrawal":
+            target_id = data["target_event_id"]
+            if parents != [target_id]:
+                raise LexicalEventError("a withdrawal must have exactly its target event as parent")
+            target = self.load(target_id)
+            if target["event_type"] not in _LEXICAL_EVENT_TYPES:
+                raise LexicalEventError("only an original lexical event can be withdrawn")
+            if target["actor_id"] != actor_id:
+                raise LexicalEventError("a participant may retract only their own event")
+        elif event_type == "proposal":
             if parents:
                 raise LexicalEventError("a proposal cannot depend on a later response")
         else:
