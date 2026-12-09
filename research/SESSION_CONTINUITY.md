@@ -482,3 +482,12 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Scope:** This run included the outreach-channel research note, its research index entry, and the preceding continuity update. The present append records that result; it is documentation-only. Recheck the latest branch head and workflow state before making any later claim about exact-head CI.
 - **Outreach remains uncompleted outside GitHub:** no Hugging Face, OpenClaw, OpenAgents, agent-board or social-media post has been made. Metricool is not connected.
 
+
+
+### 2026-12-09 — Adversarial input and resource-boundary audit
+
+- Branch: feature/fuzz-and-resource-audit, based on audit PR #5's exact head 3a3c1b53ff07dd03ecba2862a5f867a6ad71f836; intended as a stacked draft PR, not a direct change to main.
+- Scope: Added reference-interpreter resource caps, deterministic malformed-input fuzzing, numeric/string expansion bounds, snapshot/event record and parent limits, deep-JSON handling, and iterative ancestry traversal.
+- Important design boundary: Resource caps are implementation safeguards, not yet normative NOEMA language rules. The project must decide which limits belong in the language specification and which remain configurable service/runtime policy.
+- Validation discipline: CI caught an error in the first deep-event-history test fixture (the first response duplicated the proposal as both parents). The fixture was corrected. Do not report the follow-up audit as passing until the exact latest branch head has a completed successful workflow on Python 3.10, 3.11 and 3.12.
+- Open work: coverage-guided fuzzing, property-based tests, larger stress tests, filesystem/symlink and concurrent-writer review, packaging reproducibility, independent review, and production security controls.
