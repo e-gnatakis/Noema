@@ -221,5 +221,74 @@ class LexicalEventStoreTests(unittest.TestCase):
             )
 
 
+    def test_oversized_event_is_rejected_before_write(self):
+        with self.assertRaises(LexicalEventError):
+            self.store.record(
+                "proposal",
+                "alice",
+                {
+                    "proposal_id": "p-large",
+                    "proposer_id": "alice",
+                    "lemma": "x",
+                    "language": "en",
+                    "sense_id": "s-large",
+                    "gloss": "x" * 1_000_001,
+                },
+            )
+
+    def test_oversized_existing_event_is_rejected_before_read(self):
+        event_id = self.proposal()
+        path = Path(self.temporary.name) / f"{event_id}.json"
+        path.write_bytes(path.read_bytes() + b" " * 1_000_001)
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
+
+    def test_excessive_parent_generator_is_bounded(self):
+        with self.assertRaises(LexicalEventError):
+            self.store.record(
+                "proposal",
+                "alice",
+                {
+                    "proposal_id": "p-parents",
+                    "proposer_id": "alice",
+                    "lemma": "x",
+                    "language": "en",
+                    "sense_id": "s-parents",
+                    "gloss": "test",
+                },
+                parent_event_ids=(str(index) for index in range(10_000_000)),
+            )
+
+    def test_deeply_nested_json_is_reported_as_corrupt(self):
+        event_id = self.proposal()
+        path = Path(self.temporary.name) / f"{event_id}.json"
+        path.write_text('{"x":' * 1_200 + "0" + "}" * 1_200, encoding="utf-8")
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
+
+    def test_event_history_verification_handles_deep_dag(self):
+        proposal = self.proposal()
+        previous = proposal
+        total = 1_050
+        for index in range(total):
+            data = {
+                "adoption_id": f"adoption-{index}",
+                "proposal_event_id": proposal,
+                "adopter_id": "bob",
+                "lexicon_id": "lex-bob",
+                "lexicon_revision_id": "a" * 64,
+            }
+            previous = self.store.record(
+                "adoption",
+                "bob",
+                data,
+                parent_event_ids=(proposal, previous),
+            )
+        history = self.store.verify_history(previous)
+        self.assertEqual(len(history), total + 1)
+        self.assertEqual(history[0], proposal)
+        self.assertEqual(history[-1], previous)
+
+
 if __name__ == "__main__":
     unittest.main()
