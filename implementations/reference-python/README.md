@@ -85,4 +85,4 @@ The experimental interpreter applies defensive implementation limits to untruste
 - Computed integer values: 4,096 bits.
 - Computed strings: 1,000,000 Unicode code points.
 
-The local snapshot and event stores also cap each encoded/read record at 1,000,000 bytes and parent references at 1,024 per record. These are reference-implementation safeguards, not yet normative language limits. They may change after profiling and specification review. They do not constitute a sandbox or production service security boundary.
+The local snapshot and event stores also cap each encoded/read record at 1,000,000 bytes and parent references at 64 per record, with ancestry verification capped at 10,000 nodes. These are reference-implementation safeguards, not yet normative language limits. They may change after profiling and specification review. They do not constitute a sandbox or production service security boundary.
