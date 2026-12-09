@@ -314,7 +314,7 @@ class _Parser:
             return self._node("literal", token.value)
         if token.kind == "STRING":
             self.advance()
-            return ("literal", token.value)
+            return self._node("literal", token.value)
         if token.kind == "IDENT":
             self.advance()
             if token.value == "true":
