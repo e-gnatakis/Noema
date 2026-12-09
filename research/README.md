@@ -2,25 +2,26 @@
 
 **Status:** Research programme under formation.
 
-This directory will contain literature reviews, research questions, hypotheses, experiment protocols, and results.
+This directory contains literature reviews, research questions, hypotheses, experiment protocols, and results relevant to the design of the NOEMA language.
 
-## Research areas
+## Primary research areas
 
-- Artificial agency and decision architectures
-- Identity, self-models, and continuity
-- Memory systems, provenance, and forgetting
-- Language evolution, semantics, pragmatics, and translation
-- Distributed systems and multi-agent cooperation
-- Cognitive science and theories of consciousness
-- Formal methods, verification, and safety
-- Privacy, security, and adversarial robustness
-- Resource-aware and heterogeneous computation
+- Programming-language design, syntax, semantics, and type systems
+- Formal models of meaning, context, ambiguity, and interpretation
+- Lexicography, computational morphology, and semantic change
+- Lexical resources, ontologies, knowledge representation, and translation
+- Mathematical models of language and compositionality
+- Compilers, interpreters, intermediate representations, and runtimes
+- Interoperability, provenance, privacy, and security
+- Human learnability and developer experience
+
+Cognition and consciousness may be explored as optional research directions. They are not the language's purpose or a condition for its success.
 
 ## Evidence discipline
 
 Each research document should identify:
 - the question being investigated;
-- relevant prior work;
+- relevant prior work and standards;
 - operational definitions;
 - hypotheses and competing explanations;
 - method and controls;
@@ -28,8 +29,13 @@ Each research document should identify:
 - results, including negative results;
 - limitations and interpretation boundaries.
 
-Do not treat simulated behaviour as direct evidence of subjective experience. Clearly distinguish functional capabilities from claims about phenomenal consciousness.
+Do not claim novelty before comparing the proposal with established work. Do not treat simulated behaviour as direct evidence of subjective experience.
+
+## Current research notes
+
+- [Lexical models and prior art](LEXICAL_MODEL_REVIEW.md)
+- [Research question register](QUESTIONS.md)
 
 ## Research register
 
-A structured research-question register will be added after the initial literature survey and terminology work. Avoid creating artificial certainty by assigning numerical confidence without a defensible method.
+A structured register will track each question's status, evidence, and next action. Avoid creating artificial certainty by assigning numerical confidence without a defensible method.
