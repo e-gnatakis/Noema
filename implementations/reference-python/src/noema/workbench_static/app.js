@@ -115,7 +115,7 @@
       "Source language: " + JSON.stringify(sourceLanguage),
       "Speaker identifier (a caller-supplied claim, not verified identity): " + JSON.stringify(speakerId),
       "Source text as a JSON-encoded string: " + JSON.stringify(sourceText)
-    ].join("\\n");
+    ].join("\n");
 
     try {
       await navigator.clipboard.writeText(prompt);
