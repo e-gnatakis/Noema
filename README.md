@@ -127,4 +127,4 @@ NOEMA is intended for humans and artificial entities as equal participants. Part
 
 ## Automated security analysis
 
-A pinned GitHub CodeQL workflow is being added for the Python reference implementation. It runs on pushes and pull requests to main and feature branches, with a weekly scheduled scan. Static analysis is one review layer only; it does not replace tests, fuzzing, independent review, or a production security assessment.
+A pinned GitHub CodeQL workflow runs static analysis for the Python reference implementation. It runs on pushes and pull requests to main and feature branches, with a weekly scheduled scan. Static analysis is one review layer only; it does not replace tests, fuzzing, independent review, or a production security assessment.
