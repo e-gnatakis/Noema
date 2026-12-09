@@ -26,6 +26,7 @@ class LexicalEventError(ValueError):
 
 
 def _canonical_json(value: Any) -> bytes:
+    """Encode an event payload deterministically as strict UTF-8 JSON."""
     try:
         return json.dumps(
             value,
@@ -34,11 +35,12 @@ def _canonical_json(value: Any) -> bytes:
             separators=(",", ":"),
             allow_nan=False,
         ).encode("utf-8")
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, UnicodeError) as exc:
         raise LexicalEventError(f"event data is not canonical JSON: {exc}") from exc
 
 
 def _require_text(data: dict[str, Any], key: str) -> str:
+    """Return one required non-empty text field or raise a domain error."""
     value = data.get(key)
     if not isinstance(value, str) or not value.strip():
         raise LexicalEventError(f"event field {key!r} must be non-empty text")
@@ -112,6 +114,7 @@ class LexicalEventStore:
             raise LexicalEventError("event ID must be a lowercase SHA-256 digest")
 
     def _path(self, event_id: str) -> Path:
+        """Map a validated content ID to its local record path."""
         self._validate_id(event_id)
         return self.directory / f"{event_id}.json"
 
@@ -207,6 +210,7 @@ class LexicalEventStore:
         return event_id
 
     def load(self, event_id: str) -> dict[str, Any]:
+        """Load one record and validate its digest, schema, actor and parents."""
         """Load and verify an event record, its digest, schema and parents."""
         path = self._path(event_id)
         try:
