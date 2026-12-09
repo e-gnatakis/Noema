@@ -41,10 +41,11 @@ These dimensions must connect without being confused. An expression may preserve
 
 - **Executable kernel:** a provisional grammar, semantics and Python reference interpreter.
 - **Semantic model:** an experimental participant-owned lexicon model with independent forks, non-destructive proposal responses, and a local content-addressed snapshot store with parent-history verification. It remains separate from the parser and evaluator.
+- **Dialogue model:** an experimental typed interchange model for speech acts, propositions, attribution, conditions, references, ambiguity and uncertainty. It uses strict canonical JSON but is not the final NOEMA surface syntax or a translator.
 - **Representation research:** small prototypes comparing sequential, graph, cyclic and mathematical encodings.
 - **Evaluation research:** conversation-translation and self-reflection experiments, with methodological limits documented.
 
-The kernel currently supports immutable bindings, integer and decimal numbers, strings, booleans, arithmetic, parentheses, Unicode identifiers and output. The semantic lexicon is not yet integrated into execution.
+The kernel currently supports immutable bindings, integer and decimal numbers, strings, booleans, arithmetic, parentheses, Unicode identifiers and output. The semantic lexicon is not yet integrated into execution. The dialogue interchange model is also separate from the executable grammar and does not yet provide automatic translation or message transport.
 
 ## Ecosystem direction
 
@@ -62,6 +63,7 @@ A responsive, dependency-free documentation site is being developed in [`docs/in
 | Read the current draft grammar and semantics | [Grammar](specifications/language-v0.1/GRAMMAR.md) · [Semantics](specifications/language-v0.1/SEMANTICS.md) |
 | Run or inspect the experimental implementation | [Python reference kernel](implementations/reference-python/README.md) |
 | Understand the semantic/lexicon direction | [Lexicon model](specifications/semantic-layer-v0.1/LEXICON_MODEL.md) |
+| Understand the communicative dialogue representation | [Dialogue interchange model](specifications/dialogue-v0.1/UTTERANCE_MODEL.md) |
 | Explore the research programme | [Research index](research/README.md) · [Open questions](research/QUESTIONS.md) |
 | Inspect semantic translation evaluation | [Benchmark protocol and pilot fixtures](experiments/semantic-translation-benchmark/README.md) |
 | Understand the proposed autonomous ecosystem and participant spaces | [Ecosystem model](architecture/ECOSYSTEM_MODEL.md) |
