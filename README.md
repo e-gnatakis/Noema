@@ -6,27 +6,31 @@ NOEMA investigates how language can express, interpret, transform, and execute i
 
 The design has two connected concerns: a communicative and semantic layer (terms, concepts, context, lexicons, ambiguity, and translation) and an executable computational layer (expressions, types, evaluation, and runtime). Their relationship is a central design problem, not an assumption already solved.
 
-> **Status:** Early language design plus an experimental reference kernel. NOEMA is not a stable language, production compiler, or production runtime.
+> **Status:** Early language design plus experimental reference components. NOEMA is not a stable language, production compiler, or production runtime.
 
 ## First executable kernel
 
-A provisional draft 0.1 grammar and semantics, plus a small Python reference interpreter, now exist:
+A provisional draft 0.1 grammar and semantics, plus a small Python reference interpreter, exist:
 - [Language design brief](language/README.md)
 - [Core grammar](specifications/language-v0.1/GRAMMAR.md)
 - [Core semantics](specifications/language-v0.1/SEMANTICS.md)
 - [Python reference kernel](implementations/reference-python/README.md)
 
-Example:
+The kernel supports immutable bindings, integers, decimal numbers, strings, booleans, arithmetic, parentheses, Unicode identifiers, and output.
 
-\`\`\`noema
-let answer = 6 * 7
-print answer
+## First semantic-layer experiment
 
-let νόημα = "meaning"
-print νόημα
-\`\`\`
+A separate experimental data model now represents:
+- participant- or community-owned lexicons with visibility labels;
+- lexical entries and separately identified senses;
+- basic provenance metadata and lexicon revisions;
+- participant-declared context views;
+- all matching interpretations without silent ranking;
+- explicit selection when a downstream operation requires one sense.
 
-The kernel currently supports immutable bindings, integers, decimal numbers, strings, booleans, arithmetic, parentheses, Unicode identifiers, and output. It does **not** yet implement NOEMA's proposed local/community lexicons, context model, or semantic pluralism.
+See the [lexicon model draft](specifications/semantic-layer-v0.1/LEXICON_MODEL.md) and [prior-art review](research/LEXICAL_MODEL_REVIEW.md).
+
+This semantic model is **not yet integrated with the executable parser or evaluator**. Its visibility labels are not access control, its provenance is only a placeholder, and its exact-string lookup does not implement morphology or automatic contextual interpretation.
 
 ## Guiding principles
 
@@ -62,7 +66,7 @@ Research into cognition and artificial intelligence may inform design decisions 
 
 ## Technology
 
-Python is currently used only for the experimental reference kernel. No production implementation language, compiler framework, runtime, or serialization format has been selected.
+Python is currently used only for experimental reference components. No production implementation language, compiler framework, runtime, or serialization format has been selected.
 
 ## License
 
@@ -70,4 +74,4 @@ The project intends to use licenses that permit genuine open collaboration and c
 
 ---
 
-*This repository describes an evolving language project. The existence of a prototype does not imply a complete or production-ready language.*
+*This repository describes an evolving language project. Experimental components do not imply a complete or production-ready language.*
