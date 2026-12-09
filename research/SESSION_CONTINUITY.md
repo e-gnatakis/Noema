@@ -411,3 +411,19 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 **Limits:** actor IDs are unauthenticated claims; these checks do not provide identity or authorization. Retraction is distinct from permission revocation and data deletion. The event store does not yet compute authoritative current status or define all future use/retention consequences.
 
 **Validation status:** Tests were added for own-event retraction, third-party retraction rejection, and preventing retraction-of-retraction. CI must be checked on the new branch before claiming these changes pass.
+
+## 2026-12-09 — Licensing metadata, continuity correction, and verified retraction CI
+
+**Verified live PR state:** PR #2 is open, draft, unmerged, and targets main: https://github.com/e-gnatakis/Noema/pull/2. Development branch: feature/lexical-withdrawal-license. Latest verified head before this ledger update: f44b8739a5d3ccf74616355dd70703e8856b9bd2. PR #1 remains the earlier draft language-kernel foundation. Do not merge either PR without review.
+
+**CI:** GitHub Actions run 48344559046 completed successfully for PR #2. All three matrix jobs (Python 3.10, 3.11, 3.12) passed all eight workflow steps, including reference-kernel tests, provisional representation tests, representation comparison tests, semantic translation benchmark checks, and documentation smoke tests. Run URL: https://github.com/e-gnatakis/Noema/actions/runs/48344559046. This verifies the tested commit, not later changes.
+
+**Licensing:** Added Apache-2.0 LICENSE, NOTICE, and DEPENDENCIES.md; corrected the root README, machine-readable project index, and AI-readable documentation to state the active project licence. Python package metadata now declares Apache-2.0. Original NOEMA material is covered unless a file/directory says otherwise; third-party components keep their own licences. This is a repository licensing choice, not legal advice or a substitute for checking ownership and third-party notices.
+
+**Dependency review:** implementations/reference-python/pyproject.toml declares an empty runtime dependency list. setuptools>=68 is the build backend requirement. A full inventory of GitHub Actions, transitive build tools, and future dependencies remains open.
+
+**Retraction prototype:** Added append-only withdrawal events. A withdrawal references exactly one original lexical event and must match its claimed actor ID. It cannot target another withdrawal, erase the original, or cascade to independent participant responses. Tests cover own-event retraction, rejection of a third party's retraction, and rejection of retraction-of-retraction. Actor IDs remain unauthenticated claims; this is not secure authorization. Permission revocation, deletion, current-status projection, and retention policy remain separate open mechanisms.
+
+**Native library direction (user asked and approved continuation):** NOEMA may develop its own parser, semantic engine, type system, standard library, collections, representation tools, serialization and developer tooling where there is a concrete benefit. Do not reinvent cryptography or mature security-sensitive foundations without a strong technical reason. External dependencies should remain replaceable and be inventoried/licence-reviewed.
+
+**Documentation corrections:** Root README, noema.project.json, docs/llms.txt, and Python package metadata were updated after CI run 48344559046; rerun CI after these metadata changes before claiming the latest head passes.
