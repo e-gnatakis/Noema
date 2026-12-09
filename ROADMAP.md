@@ -31,14 +31,16 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 
 **Exit criteria:** the language has testable requirements, defined terminology, and documented comparisons with existing languages and language systems.
 
-## Research workstream — Evolving language and self-dialogue
+## Research workstream — Evolving language and representation
 
 - [x] Record lexical self-extension as a proposed foundational principle.
 - [x] Publish the self-dialogue and lexical-evolution research proposal.
+- [x] Prototype a provisional representation record that permits unnamed and tentative participant-supplied material.
 - [ ] Research productive morphology and concept formation across natural and formal languages.
 - [ ] Define a minimal, versioned NOEMA dialogue-entry model.
 - [ ] Specify scoped proposal, adoption, adaptation, contestation, and deprecation semantics.
 - [ ] Separate language-level records from runtime persistence, scheduling, permissions, and resource controls.
+- [ ] Compare sequential, graph, cyclic, and mathematical representations using controlled reconstruction tasks.
 - [ ] Run cross-window continuity, lexical innovation, independent critique, and plural-adoption experiments.
 
 **Exit criteria:** a reviewed specification and reproducible experiments demonstrate what NOEMA adds beyond ordinary notes or a conventional shared dictionary.
