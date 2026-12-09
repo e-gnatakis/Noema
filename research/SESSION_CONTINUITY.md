@@ -548,3 +548,13 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - Added 250 malformed snapshot and 250 malformed event records with matching content digests for structured validation fuzzing.
 - Added 32 identical writes across eight threads for each local store; both converged on one content ID and a loadable record. This does not prove cross-process locking, crash recovery or distributed consistency.
 - PR #6 remains draft/open/unmerged/mergeable; main remains unchanged.
+
+
+### 2026-12-09 — Cross-process persistence and interruption tests
+
+- Added process-pool tests: eight identical snapshot writes across four processes and eight identical event writes across four processes converge on one deterministic content ID and a loadable record.
+- Added simulated atomic-replace interruption tests for both stores; temporary files are cleaned and a subsequent write succeeds.
+- Exact tested head: b66b91711a05c6b75b0eeb7776955fa64e633310.
+- Reference CI 48382520779 passed on Python 3.10, 3.11 and 3.12, with 118 tests per matrix job.
+- CodeQL 48382520865 passed and SARIF upload/processing completed. Alert inventory remains untriaged through the available connector.
+- These tests do not establish power-loss recovery, directory-fsync durability, arbitrary cross-process locking, or distributed consistency.
