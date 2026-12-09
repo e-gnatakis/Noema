@@ -65,7 +65,10 @@
     "semantics": "specifications/language-v0.1/SEMANTICS.md",
     "reference_implementation": "implementations/reference-python/README.md",
     "research_index": "research/README.md",
-    "open_questions": "research/QUESTIONS.md"
+    "open_questions": "research/QUESTIONS.md",
+    "documentation_site_source": "docs/index.html",
+    "ai_documentation_index": "docs/llms.txt",
+    "documentation_site_status": "static_source_created_not_published"
   },
   "implementation": {
     "reference_language": "Python",
