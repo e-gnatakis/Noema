@@ -75,10 +75,10 @@ def _decode_string_literal(raw: str) -> str:
         "\\": "\\",
         '"': '"',
         "'": "'",
-        "n": "\\n",
-        "r": "\\r",
-        "t": "\\t",
-        "0": "\\0",
+        "n": "\n",
+        "r": "\r",
+        "t": "\t",
+        "0": "\0",
     }
 
     while index < len(body):
