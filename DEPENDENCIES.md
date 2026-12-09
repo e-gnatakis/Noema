@@ -52,3 +52,8 @@ Apache-2.0 applies to original NOEMA contributions. Third-party components retai
 - Use the narrowest workflow/job permissions and explicit timeouts.
 - Dependabot may propose updates, but a version update is not accepted without reviewing the resulting commit and workflow diff.
 - Full-SHA pinning makes the referenced action revision immutable from the workflow's perspective; it does not prove the upstream code is safe or remove the need for review.
+
+
+## Static security analysis
+
+The repository includes a GitHub CodeQL workflow for the Python reference implementation. The workflow and CodeQL action are pinned to immutable upstream commit SHAs. Findings must be triaged and fixed or documented; a clean scan is not proof of security.
