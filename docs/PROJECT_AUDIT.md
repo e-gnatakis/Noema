@@ -265,3 +265,13 @@ The latest reference test suite has 114 tests per Python matrix job.
 - **Persistence fuzz:** 250 malformed snapshot records and 250 malformed event records were generated with matching content digests to exercise validation beyond hash checking.
 - **Concurrency:** each store passed 32 identical writes across eight threads, converging on one content ID and a loadable record. This is a same-process test, not a cross-process locking or distributed consistency guarantee.
 - **Current PR:** #6 remains draft, open, unmerged and mergeable. No PR was merged and main was not modified.
+
+
+## 20. Cross-process writes and interrupted-write cleanup
+
+The local snapshot and event stores now have tests using separate worker processes, not just threads. Eight concurrent identical writes across four processes converge on the same content ID and leave a loadable record for each store. Simulated failures at the atomic replace step also verify that temporary files are cleaned and a subsequent write succeeds.
+
+- **Reference CI:** run [48382520779](https://github.com/e-gnatakis/Noema/actions/runs/48382520779) passed on exact head b66b91711a05c6b75b0eeb7776955fa64e633310; Python 3.10, 3.11 and 3.12 each ran 118 reference-kernel tests and passed all configured checks.
+- **CodeQL:** run [48382520865](https://github.com/e-gnatakis/Noema/actions/runs/48382520865) passed on that exact head and SARIF upload/processing completed. Alert inventory still requires triage in GitHub; no zero-finding claim is made.
+
+These tests cover concurrent identical immutable writes and a simulated replace failure. They do not establish safe concurrent mutation, cross-process locking for arbitrary operations, abrupt power-loss recovery, directory-fsync durability, or distributed consistency.
