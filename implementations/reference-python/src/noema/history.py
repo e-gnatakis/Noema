@@ -39,11 +39,12 @@ def _canonical_json(value: Any) -> bytes:
             value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
             allow_nan=False,
         ).encode("utf-8")
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, UnicodeError) as exc:
         raise LexiconHistoryError(f"snapshot is not canonical JSON: {exc}") from exc
 
 
 def _sense_to_data(sense: Sense) -> dict[str, Any]:
+    """Convert one validated sense into the versioned JSON snapshot shape."""
     return {
         "id": sense.id,
         "gloss": sense.gloss,
@@ -59,6 +60,7 @@ def _sense_to_data(sense: Sense) -> dict[str, Any]:
 
 
 def _sense_from_data(data: dict[str, Any]) -> Sense:
+    """Rebuild a sense and its provenance from a decoded snapshot object."""
     provenance = data["provenance"]
     return Sense(
         id=data["id"],
@@ -75,6 +77,7 @@ def _sense_from_data(data: dict[str, Any]) -> Sense:
 
 
 def _lexicon_to_data(lexicon: Lexicon) -> dict[str, Any]:
+    """Serialize a lexicon without its derived content-addressed revision ID."""
     return {
         "id": lexicon.id,
         "owner_id": lexicon.owner_id,
@@ -96,6 +99,7 @@ def _lexicon_to_data(lexicon: Lexicon) -> dict[str, Any]:
 
 
 def _lexicon_from_data(data: dict[str, Any], revision_id: str) -> Lexicon:
+    """Validate decoded snapshot fields and restore the exact stored revision ID."""
     try:
         entries = tuple(
             LexicalEntry(
@@ -139,6 +143,7 @@ class LexiconRevisionStore:
             raise LexiconHistoryError("revision ID must be a lowercase SHA-256 digest")
 
     def _path(self, revision_id: str) -> Path:
+        """Build a safe filename after validating the digest-only identifier."""
         self._validate_revision_id(revision_id)
         return self.directory / f"{revision_id}.json"
 
@@ -228,6 +233,7 @@ class LexiconRevisionStore:
         return revision_id
 
     def load(self, revision_id: str) -> Lexicon:
+        """Load a snapshot, verify its digest/schema, and check parent presence."""
         """Load and verify one snapshot's content digest and parent references."""
         path = self._path(revision_id)
         try:
