@@ -520,3 +520,13 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - CodeQL run 48379269183 passed on the exact head and uploaded SARIF successfully. The connector does not expose the code-scanning alert inventory; do not describe the scan as having zero findings. Triage the alert inventory in GitHub.
 - PR #6 remains draft/open/unmerged and mergeable; no merge was performed.
 - Pages deployment remains unverified because the workflow is configured for main and Pages has not been enabled/deployed in this audit.
+
+
+### 2026-12-09 — Final second-stage audit regression and validation
+
+- Exact PR #6 head: 07f7da001c1ca53ba39e877f7d3d04ed7e91572a.
+- Reference CI run 48380450675 passed on exact head; Python 3.10, 3.11 and 3.12 each ran 110 reference-kernel tests and passed all other configured checks.
+- CodeQL run 48380466496 passed on exact head and SARIF upload/processing completed. Alert count was not accessible through the connector; no zero-finding claim is made.
+- The symlink regression test initially failed because event loading checked symlinked parents but not the current event path. The loader was corrected and the exact-head matrix passed.
+- Added 500 deterministic generated valid arithmetic expressions checked against a separate test oracle, in addition to 1,000 malformed-input fuzz cases.
+- PR #6 remains draft/open/unmerged/mergeable. External review and wider production-oriented security work remain outstanding.
