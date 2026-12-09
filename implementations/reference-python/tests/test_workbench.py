@@ -80,6 +80,40 @@ class WorkbenchInspectionTests(unittest.TestCase):
         self.assertNotIn("chain_of_thought", encoded)
 
 
+class WorkbenchAssetTests(unittest.TestCase):
+    def setUp(self):
+        self.assets = Path(__file__).parents[1] / "src" / "noema" / "workbench_static"
+
+    def test_workbench_static_assets_exist(self):
+        for name in ("index.html", "app.js", "styles.css"):
+            with self.subTest(asset=name):
+                self.assertTrue((self.assets / name).is_file())
+
+    def test_source_text_is_not_read_or_sent_by_client_script(self):
+        script = (self.assets / "app.js").read_text(encoding="utf-8")
+        inspect_start = script.index("async function inspectFrame()")
+        inspect_end = script.index("async function copyCanonicalFrame()")
+        inspect_code = script[inspect_start:inspect_end]
+        self.assertIn('const frameJson = frameEditor.value', inspect_code)
+        self.assertIn("body: frameJson", inspect_code)
+        self.assertNotIn("source-text", inspect_code)
+        self.assertNotIn("sourceText", inspect_code)
+
+    def test_client_uses_no_browser_storage_or_html_injection(self):
+        script = (self.assets / "app.js").read_text(encoding="utf-8")
+        for forbidden in ("localStorage", "sessionStorage", "document.cookie",
+                          "innerHTML", "insertAdjacentHTML", "eval("):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, script)
+
+    def test_workbench_has_no_external_asset_or_api_dependencies(self):
+        for name in ("index.html", "app.js", "styles.css"):
+            content = (self.assets / name).read_text(encoding="utf-8")
+            with self.subTest(asset=name):
+                self.assertNotIn("https://", content)
+                self.assertNotIn("http://", content)
+
+
 class WorkbenchHTTPTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
