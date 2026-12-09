@@ -251,3 +251,16 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Self-reflection action:** Appended an entry to `experiments/self-reflection/SELF_REFLECTION_CANVAS.md` identifying a provisional risk of topic capture by recent salience. This is an observation about case selection, not a claim about hidden motivation or subjective curiosity.
 - **Next actions:** Add cases for ambiguous reference, conditional/modality scope, and correction/revision of a prior belief. Seek a genuinely independent interpretation pass before claiming reconstruction performance. Keep the corpus selected by semantic coverage, not by topic popularity.
 - **Verification:** Repository writes succeeded on `feature/language-core-v0.1`; fetch the three updated files again to verify exact saved contents and blob revisions. CI was not run for these documentation-only changes.
+
+
+## 2026-12-09 — Reference resolution, conditional direction, and claim revision
+
+- **Context retrieval:** Retrieved prior project-relevant conversation summaries. Selected the user's earlier challenge, “Isn't sleeping the exact opposite of conscious?”, because its meaning depends on a preceding assistant model and it triggered a later assistant correction. Excluded unrelated and sensitive personal material.
+- **Experiment action:** Added Pilot Case 006 to `experiments/conversation-translation/README.md`. It distinguishes an interrogative challenge from an assertion, records the prior assistant explanation as the contextual target, and represents the assistant's later conceptual revision as a separate attributed event.
+- **Attribution finding:** A user's question must not be stored as an asserted belief. A later assistant-generated distinction must not be retroactively attributed to the user. Historical claims and revisions should retain provenance and version relationships.
+- **Experiment action:** Added Pilot Case 007, a controlled conditional contrast set (not a user quotation): “if A then B,” “B only if A,” and “unless A, B.” It records A → B, B → A, and the common ¬A → B reading respectively.
+- **Conditional finding:** The converse cannot be inferred without additional premises. “Unless” can have a defeasible/default flavour; the representation must not silently collapse that into strict material implication or infer A → ¬B.
+- **Self-reflection action:** Appended an entry to `experiments/self-reflection/SELF_REFLECTION_CANVAS.md` covering question-to-assertion conversion, attribution drift, conditional-direction collapse, and exception overreach.
+- **Candidate semantic requirements:** speech-act force, context-dependent reference, speaker/source attribution, versioned claim history, conditional direction, polarity, and explicit uncertainty around defeasible readings. These are candidate dimensions, not a final primitive inventory.
+- **Methodological limitation:** The same assistant authored the source summaries, representations, and reconstruction targets. No independent blind interpreter was used. No code or CI tests were run; this was documentation and experiment design.
+- **Next step:** Compare English, plain-English structured annotations, and the NOEMA candidate representation with an independent interpreter. Evaluate proposition recovery, speech-act recovery, attribution, conditional direction, and unsupported additions.
