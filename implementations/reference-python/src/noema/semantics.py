@@ -147,12 +147,18 @@ def interpret(
     """
     if not term.strip():
         raise SemanticModelError("term must not be empty")
-    by_id = {lexicon.id: lexicon for lexicon in lexicons}
+    supplied = tuple(lexicons)
+    by_id = {lexicon.id: lexicon for lexicon in supplied}
+    if len(by_id) != len(supplied):
+        raise SemanticModelError("supplied lexicon ids must be unique")
+    missing = set(context.visible_lexicon_ids) - set(by_id)
+    if missing:
+        raise SemanticModelError(
+            f"context references unavailable lexicons: {', '.join(sorted(missing))}"
+        )
     candidates: list[InterpretationCandidate] = []
     for lexicon_id in context.visible_lexicon_ids:
-        lexicon = by_id.get(lexicon_id)
-        if lexicon is None:
-            continue
+        lexicon = by_id[lexicon_id]
         for entry in lexicon.entries:
             if entry.lemma == term:
                 candidates.extend(
