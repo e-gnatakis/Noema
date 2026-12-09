@@ -49,10 +49,21 @@ You can also try \`examples/greek-identifiers.noema\`.
 
 ## Not implemented
 
-- semantic lexicons, contexts, or multiple interpretations;
+- integration of semantic lexicons into parser/evaluator execution;
+- persistent distributed semantic services;
 - static type checking;
 - functions, modules, control flow, or user-defined types;
 - compiler, bytecode, or virtual machine;
 - sandboxing or production security boundaries.
 
 The implementation is deliberately small so that the language design can change without preserving accidental complexity.
+
+## Experimental semantic history store
+
+The separate semantic model now includes a local content-addressed snapshot store:
+
+`noema.history.LexiconRevisionStore`
+
+It writes canonical JSON snapshots under SHA-256 content IDs, checks declared parent revisions, reloads exact lexicon snapshots, and verifies reachable ancestry. Loaded lexicons carry their content revision ID into interpretation candidates.
+
+This is local filesystem persistence and content-integrity checking only. It does not authenticate authors, sign revisions, provide distributed replication, guarantee protection against filesystem deletion, or implement merges. See [the semantic lexicon model](../../specifications/semantic-layer-v0.1/LEXICON_MODEL.md).
