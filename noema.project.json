@@ -34,13 +34,15 @@
       "semantic lexicon model",
       "provisional representation model",
       "conversation translation studies",
-      "self-reflection canvas"
+      "self-reflection canvas",
+      "semantic translation benchmark scaffold"
     ],
     "limitations": [
       "semantic lexicon is not integrated with parser/evaluator",
       "no production compiler or runtime",
       "no stable type system or package format",
-      "licensing files remain to be confirmed"
+      "licensing files remain to be confirmed",
+      "semantic translation benchmark uses unadjudicated synthetic labels and candidate frames that are not executable NOEMA syntax"
     ]
   },
   "design_principles": [
@@ -69,7 +71,8 @@
     "documentation_site_source": "docs/index.html",
     "ai_documentation_index": "docs/llms.txt",
     "documentation_site_status": "static_source_and_deployment_workflow_created_not_published",
-    "pages_deployment_workflow": ".github/workflows/pages.yml"
+    "pages_deployment_workflow": ".github/workflows/pages.yml",
+    "semantic_translation_benchmark": "experiments/semantic-translation-benchmark/README.md"
   },
   "implementation": {
     "reference_language": "Python",
