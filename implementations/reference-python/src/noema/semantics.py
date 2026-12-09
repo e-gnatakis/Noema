@@ -1,0 +1,162 @@
+"""Experimental data model for NOEMA's semantic and lexicon layer.
+
+This module models terms and interpretations. It deliberately does not infer a
+single intended meaning: callers must inspect candidates and explicitly resolve
+an interpretation when a downstream operation requires one.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import Enum
+from typing import Iterable
+
+
+class SemanticModelError(ValueError):
+    """Invalid semantic-model data or resolution request."""
+
+
+class LexiconScope(str, Enum):
+    PRIVATE = "private"
+    COMMUNITY = "community"
+    PUBLIC = "public"
+
+
+@dataclass(frozen=True, slots=True)
+class Provenance:
+    source: str
+    recorded_by: str
+    recorded_at: str | None = None
+    note: str | None = None
+
+    def __post_init__(self) -> None:
+        if not self.source.strip() or not self.recorded_by.strip():
+            raise SemanticModelError("provenance source and recorded_by are required")
+
+
+@dataclass(frozen=True, slots=True)
+class Sense:
+    id: str
+    gloss: str
+    provenance: Provenance
+    concept_ref: str | None = None
+    domain_tags: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.id.strip() or not self.gloss.strip():
+            raise SemanticModelError("sense id and gloss are required")
+        if len(set(self.domain_tags)) != len(self.domain_tags):
+            raise SemanticModelError("domain_tags must not contain duplicates")
+
+
+@dataclass(frozen=True, slots=True)
+class LexicalEntry:
+    id: str
+    lemma: str
+    language: str
+    senses: tuple[Sense, ...]
+
+    def __post_init__(self) -> None:
+        if not self.id.strip() or not self.lemma.strip() or not self.language.strip():
+            raise SemanticModelError("entry id, lemma, and language are required")
+        if not self.senses:
+            raise SemanticModelError("a lexical entry must contain at least one sense")
+        ids = [sense.id for sense in self.senses]
+        if len(ids) != len(set(ids)):
+            raise SemanticModelError("sense ids must be unique within an entry")
+
+
+@dataclass(frozen=True, slots=True)
+class Lexicon:
+    id: str
+    owner_id: str
+    scope: LexiconScope
+    revision: int
+    entries: tuple[LexicalEntry, ...]
+    parent_revision: int | None = None
+
+    def __post_init__(self) -> None:
+        if not self.id.strip() or not self.owner_id.strip():
+            raise SemanticModelError("lexicon id and owner_id are required")
+        if self.revision < 1:
+            raise SemanticModelError("revision must be >= 1")
+        if self.parent_revision is not None and self.parent_revision >= self.revision:
+            raise SemanticModelError("parent_revision must be older than revision")
+        ids = [entry.id for entry in self.entries]
+        if len(ids) != len(set(ids)):
+            raise SemanticModelError("entry ids must be unique within a lexicon")
+
+
+@dataclass(frozen=True, slots=True)
+class SemanticContext:
+    id: str
+    participant_id: str
+    visible_lexicon_ids: tuple[str, ...]
+    domain_tags: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.id.strip() or not self.participant_id.strip():
+            raise SemanticModelError("context id and participant_id are required")
+        if len(set(self.visible_lexicon_ids)) != len(self.visible_lexicon_ids):
+            raise SemanticModelError("visible lexicon ids must be unique")
+
+
+@dataclass(frozen=True, slots=True)
+class InterpretationCandidate:
+    lexicon_id: str
+    entry_id: str
+    sense: Sense
+
+
+@dataclass(frozen=True, slots=True)
+class Interpretation:
+    term: str
+    context_id: str
+    candidates: tuple[InterpretationCandidate, ...]
+
+    @property
+    def is_ambiguous(self) -> bool:
+        return len(self.candidates) > 1
+
+    @property
+    def is_unresolved(self) -> bool:
+        return len(self.candidates) != 1
+
+    def resolve(self, sense_id: str) -> InterpretationCandidate:
+        matches = [
+            candidate for candidate in self.candidates
+            if candidate.sense.id == sense_id
+        ]
+        if len(matches) != 1:
+            raise SemanticModelError(
+                f"sense {sense_id!r} is not a unique candidate for term {self.term!r}"
+            )
+        return matches[0]
+
+
+def interpret(
+    term: str,
+    context: SemanticContext,
+    lexicons: Iterable[Lexicon],
+) -> Interpretation:
+    """Return all exact-lemma senses visible in the supplied context.
+
+    No ranking, majority vote, or silent disambiguation is performed. The
+    context's visible_lexicon_ids are treated as an already-authorized view;
+    this function does not implement access control. Domain tags are retained
+    but are not yet used to filter candidates.
+    """
+    if not term.strip():
+        raise SemanticModelError("term must not be empty")
+    by_id = {lexicon.id: lexicon for lexicon in lexicons}
+    candidates: list[InterpretationCandidate] = []
+    for lexicon_id in context.visible_lexicon_ids:
+        lexicon = by_id.get(lexicon_id)
+        if lexicon is None:
+            continue
+        for entry in lexicon.entries:
+            if entry.lemma == term:
+                candidates.extend(
+                    InterpretationCandidate(lexicon.id, entry.id, sense)
+                    for sense in entry.senses
+                )
+    return Interpretation(term, context.id, tuple(candidates))
