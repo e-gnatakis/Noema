@@ -164,3 +164,14 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Assistant correction:** The first mathematical decoder draft split relation pairs incorrectly. This was identified during code inspection and corrected before CI validation. The next CI run is the required independent execution check.
 - **Next actions:** Add the experiment to CI; run all three Python versions; inspect failures and fix them. Then expand the fixture family and define controlled participant tasks before making claims about representational advantages.
 - **Repository state warning:** The earlier status snapshot above is historical. The current branch and CI status must always be rechecked rather than inferred from that snapshot.
+
+
+### 2026-12-09 — Historical glossology research lead
+
+- **Verified bibliographic lead:** John Grote (1813–1866), philosopher and younger brother of historian George Grote, authored the posthumous “On Glossology” papers in the *Journal of Philology* (1872 and 1874). The *Dictionary of National Biography* explicitly attributes the papers to John Grote and notes that their conclusion was not published.
+- **Historical concept:** Grote distinguished *phone* (word as sounded) from *noem* (word as thought), and used *phonism* and *noematism* for related dimensions. A 2011 historiographical study cites Grote's 1872 text for this distinction.
+- **Attribution correction:** Allen Walker Read's 1948 history of the word “semantics” appears to attribute the manuscript to George Grote. This conflicts with the DNB biography and the scholarly bibliographic citation to John Grote. Do not repeat Read's author attribution without noting the conflict.
+- **Important distinction:** John Grote's glossology is not the same as modern mathematical linguistics. The 2012 NTUA thesis on category theory and categorial grammars is a separate mathematical-linguistics path with an application to Greek.
+- **Assistant analysis:** Grote's phone/noem distinction and his notion of an incomplete “dictionary of ideas” may be relevant historical precedents for NOEMA's separation of expression, meaning, and participant-specific conceptual structure. This is a research lead, not a basis for copying his ontology or claiming he anticipated modern AI.
+- **Research artifact:** Added `research/HISTORICAL_GLOSSOLOGY_AND_NOEMATISM.md` with bibliographic leads, provisional interpretation, caveats, and next verification steps.
+- **Open question:** Does this historical work match the user's remembered “mathematical glossology,” or is it adjacent rather than identical?
