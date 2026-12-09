@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -306,6 +307,52 @@ class LexicalEventStoreTests(unittest.TestCase):
                 },
                 parent_event_ids=(str(index) for index in range(1_025)),
             )
+
+
+    def test_unhashable_event_type_in_valid_digest_record_is_rejected(self):
+        payload = {
+            "schema_version": 1,
+            "event_type": [],
+            "actor_id": "alice",
+            "data": {},
+            "parent_event_ids": [],
+        }
+        canonical = json.dumps(
+            payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        event_id = hashlib.sha256(canonical).hexdigest()
+        record = {"event_id": event_id, **payload}
+        (Path(self.temporary.name) / f"{event_id}.json").write_text(
+            json.dumps(record), encoding="utf-8"
+        )
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
+
+    def test_boolean_schema_version_is_rejected_even_though_true_equals_one(self):
+        payload = {
+            "schema_version": True,
+            "event_type": "proposal",
+            "actor_id": "alice",
+            "data": {
+                "proposal_id": "p-schema",
+                "proposer_id": "alice",
+                "lemma": "x",
+                "language": "en",
+                "sense_id": "s-schema",
+                "gloss": "test",
+            },
+            "parent_event_ids": [],
+        }
+        canonical = json.dumps(
+            payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        event_id = hashlib.sha256(canonical).hexdigest()
+        record = {"event_id": event_id, **payload}
+        (Path(self.temporary.name) / f"{event_id}.json").write_text(
+            json.dumps(record), encoding="utf-8"
+        )
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
 
 
 if __name__ == "__main__":
