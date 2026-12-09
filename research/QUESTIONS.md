@@ -21,6 +21,11 @@ Questions are grouped to keep the research programme explicit. Each should event
 - How can meaning changes be versioned and translated diachronically?
 - When should ambiguity be preserved, and when should the system require clarification?
 - What formal tools can represent context, pragmatics, and disagreement?
+- Can a language's representational structures make some relations easier to express, inspect, or reason about than others?
+- How can NOEMA represent a participant-supplied distinction before it has a stable lexical label?
+- How can articulation both preserve and transform the distinction being expressed?
+- What information is lost or introduced when the same situation is represented sequentially, graphically, cyclically, or mathematically?
+- How can experiments distinguish a genuine improvement in task performance from mere familiarity with a notation?
 
 ## Productive language evolution and self-dialogue
 - What distinction should NOEMA make between a new expression, a new sense, a new concept, and a new representation?
