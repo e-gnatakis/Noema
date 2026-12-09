@@ -5,6 +5,7 @@ import unittest
 from noema.interpreter import (
     MAX_EXPRESSION_NODES,
     MAX_INTEGER_DIGITS,
+    MAX_STRING_CHARS,
     MAX_PARSE_NESTING,
     MAX_SOURCE_CHARS,
     MAX_TOKENS,
@@ -50,6 +51,31 @@ class InterpreterResourceBoundaryTests(unittest.TestCase):
         terms = MAX_EXPRESSION_NODES + 1
         with self.assertRaises(NoemaSyntaxError):
             run("print " + " + ".join("1" for _ in range(terms)))
+
+
+    def test_computed_string_growth_is_bounded(self):
+        statements = ['let s0 = "x"']
+        doublings = (MAX_STRING_CHARS.bit_length())
+        for index in range(1, doublings + 1):
+            statements.append(f"let s{index} = s{index - 1} + s{index - 1}")
+        statements.append(f"print s{doublings}")
+        with self.assertRaises(NoemaError):
+            run("\n".join(statements))
+
+    def test_computed_integer_growth_is_bounded(self):
+        number = "9" * MAX_INTEGER_DIGITS
+        with self.assertRaises(NoemaError):
+            run(f"print {number} * {number}")
+
+    def test_float_arithmetic_overflow_is_a_language_error(self):
+        number = "9" * 308 + ".0"
+        with self.assertRaises(NoemaError):
+            run(f"print {number} * {number}")
+
+    def test_large_integer_division_overflow_is_a_language_error(self):
+        number = "9" * MAX_INTEGER_DIGITS
+        with self.assertRaises(NoemaError):
+            run(f"print {number} / 1")
 
 
 class DeterministicMalformedInputFuzzTests(unittest.TestCase):
