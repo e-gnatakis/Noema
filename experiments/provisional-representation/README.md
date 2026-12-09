@@ -20,16 +20,12 @@ The prototype models a `ProvisionalRepresentation` with:
 
 An unnamed record may contain a distinction, a diagram-like string, or relations without having a lexical label. A later revision can add or change a label while retaining a link to an earlier revision.
 
-## Hypothesis
-
-A representation system that permits unnamed and tentative records can preserve useful distinctions that a label-first model would reject, without forcing the system to pretend it knows what the participant meant.
-
 ## Reproduce
 
 From the repository root:
 
 ```sh
-PYTHONPATH=experiments/provisional-representation python -m unittest discover -s experiments/provisional-representation -p 'test_*.py' -v
+python experiments/provisional-representation/test_prototype.py -v
 ```
 
 The tests cover unnamed records, non-text modality tags, cyclic relations, revision ancestry, and invalid states.
