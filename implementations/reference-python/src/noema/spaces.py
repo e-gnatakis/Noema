@@ -455,8 +455,22 @@ class SpaceRegistry:
 
     def events(self, space_id: str, participant_id: str) -> tuple[SpaceEvent, ...]:
         with self._lock:
-            self.get_space(space_id, participant_id)
-            return tuple(self._events[space_id])
+            self._require_participant(participant_id)
+            space = self._require_space(space_id)
+            is_member = participant_id in space.member_ids
+            if space.closed or space.visibility is not SpaceVisibility.PUBLIC:
+                if not is_member:
+                    raise SpaceError("space event history is visible only to members")
+                return tuple(self._events[space_id])
+            if is_member:
+                return tuple(self._events[space_id])
+            # Public non-members see only explicitly public message events.
+            # Membership and members-only activity metadata stays private.
+            return tuple(
+                event for event in self._events[space_id]
+                if event.kind is SpaceEventKind.MESSAGE_POSTED
+                and event.detail == MessageVisibility.PUBLIC.value
+            )
 
 
     def post_message(
