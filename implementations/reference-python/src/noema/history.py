@@ -27,7 +27,7 @@ from .semantics import (
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 _SCHEMA_VERSION = 1
 _MAX_RECORD_BYTES = 1_000_000
-_MAX_PARENT_REFERENCES = 1_024
+_MAX_PARENT_REFERENCES = 64
 _MAX_HISTORY_NODES = 10_000
 
 
@@ -157,6 +157,8 @@ class LexiconRevisionStore:
         parent_revision_ids: tuple[str, ...] = (),
     ) -> str:
         """Persist a snapshot and return its deterministic content revision ID."""
+        if not isinstance(lexicon, Lexicon):
+            raise LexiconHistoryError("lexicon must be a Lexicon value")
         parents_list: list[str] = []
         try:
             for parent_id in parent_revision_ids:
@@ -250,9 +252,11 @@ class LexiconRevisionStore:
         """Read one record once and verify its envelope, digest and parent references."""
         path = self._path(revision_id)
         try:
-            if path.stat().st_size > _MAX_RECORD_BYTES:
+            with path.open("rb") as stream:
+                encoded = stream.read(_MAX_RECORD_BYTES + 1)
+            if len(encoded) > _MAX_RECORD_BYTES:
                 raise LexiconHistoryError("snapshot record exceeds the configured size limit")
-            record = json.loads(path.read_text(encoding="utf-8"))
+            record = json.loads(encoded)
         except FileNotFoundError as exc:
             raise LexiconHistoryError(f"unknown revision: {revision_id}") from exc
         except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
@@ -272,7 +276,8 @@ class LexiconRevisionStore:
         actual = hashlib.sha256(_canonical_json(payload)).hexdigest()
         if actual != revision_id:
             raise LexiconHistoryError("revision content digest verification failed")
-        if payload.get("schema_version") != _SCHEMA_VERSION:
+        schema_version = payload.get("schema_version")
+        if type(schema_version) is not int or schema_version != _SCHEMA_VERSION:
             raise LexiconHistoryError("unsupported revision schema version")
         if set(payload) != {"schema_version", "lexicon", "parent_revision_ids"}:
             raise LexiconHistoryError("revision payload contains missing or unsupported fields")
