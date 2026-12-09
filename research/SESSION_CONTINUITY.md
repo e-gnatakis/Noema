@@ -278,3 +278,13 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Roadmap:** Marked creation of the documentation site source and AI-readable index complete; publishing and live verification remain open.
 - **Validation state:** The source files were fetched back from GitHub and inspected; project metadata parsed successfully. The new documentation smoke test has been added but its CI result must be checked after the push. No live browser rendering test has yet been performed.
 - **Working branch:** All changes remain on `feature/language-core-v0.1`; PR #1 remains draft and unmerged.
+
+
+## 2026-12-09 — Static documentation publishing path
+
+- **Deployment preparation:** Added `.github/workflows/pages.yml`, which packages `docs/` and deploys it through GitHub Pages on documentation changes to `main` or manual dispatch.
+- **Required owner action:** GitHub Pages must be enabled once in repository Settings → Pages → Build and deployment → Source → GitHub Actions. The GitHub connection used here has not changed that repository setting.
+- **Preview assets:** Added a dedicated 1200×630 SVG social-preview image and verified it exists at the path referenced by the page metadata.
+- **Validation:** The documentation smoke-test workflow passed on Python 3.10, 3.11 and 3.12, including local link/asset resolution, fragment targets, JSON-LD parsing, responsive/accessibility markers, and no remote script/font dependencies.
+- **Limitations:** No live browser rendering or deployed URL has been verified. The website remains unpublished until PR review/merge, Pages enablement and successful deployment.
+- **Current state:** Work remains on `feature/language-core-v0.1`; PR #1 is draft and unmerged.
