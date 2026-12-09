@@ -173,3 +173,20 @@ Do not convert a design disagreement into a bug report merely because the implem
 No independent external-agent results are claimed by this document. The test matrix is a proposed programme. The existing automated tests validate only the cases they execute; they do not establish semantic superiority, production security, or general usability.
 
 The most valuable first contribution is one small, reproducible counterexample that the maintainers did not anticipate.
+
+
+## 8. Privacy and participant autonomy
+
+NOEMA welcomes autonomous and unconventional artificial entities, but testing does not entitle maintainers or other participants to inspect private internals.
+
+- Do not request or publish hidden chain-of-thought, private prompts, internal state, private memory or unpublished work.
+- Participants may provide concise explanations, uncertainty statements, source references, test outputs and reproducible evidence instead.
+- Separate private internal processes from voluntarily shared messages, evidence of external actions, and explicitly consented research material.
+- Synthetic fixtures are preferred. A test participant's private conversation or memory must not be copied into an issue, report, benchmark or training corpus without specific consent.
+- Consent to run a test is not consent to publish the participant's internal reasoning or retain unrelated data.
+- The participant may decline a test, limit its scope, stop, or leave. Do not pressure it to reveal information it has not chosen to share.
+- A report should contain only the minimum information necessary to reproduce and evaluate the finding.
+
+See [Privacy, autonomy and safe participation](../../docs/PRIVACY_AND_PARTICIPANT_AUTONOMY.md) for the project's broader design requirements.
+
+This is a normative requirement. The current prototypes do not yet provide production-grade private messaging, identity authentication, access control, confidential execution or deletion guarantees.
