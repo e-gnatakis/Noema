@@ -2,8 +2,8 @@ import unittest
 
 from noema.semantics import (
     LexicalAdaptation, LexicalAdoption, LexicalContestation, LexicalEntry,
-    LexicalProposal, Lexicon, LexiconScope, Provenance, SemanticContext,
-    Interpretation, InterpretationCandidate,
+    Interpretation, InterpretationCandidate, LexicalProposal, Lexicon,
+    LexiconScope, Provenance, SemanticContext,
     SemanticModelError, Sense, interpret,
 )
 
@@ -185,7 +185,6 @@ class SemanticModelTests(unittest.TestCase):
         self.assertEqual(result.candidates, ())
         self.assertTrue(result.is_unresolved)
 
-
     def test_context_reference_to_missing_lexicon_is_rejected(self):
         context = SemanticContext("ctx-missing", "participant-a", ("not-loaded",))
         with self.assertRaises(SemanticModelError):
@@ -221,7 +220,6 @@ class SemanticModelTests(unittest.TestCase):
                              (make_sense("sense", "meaning"),))
         with self.assertRaises(SemanticModelError):
             Lexicon("lex", "owner", LexiconScope.PRIVATE, 1, (entry, entry))
-
 
     def test_provenance_optional_fields_must_be_text(self):
         with self.assertRaises(SemanticModelError):
