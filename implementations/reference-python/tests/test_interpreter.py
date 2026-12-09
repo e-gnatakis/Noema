@@ -74,5 +74,10 @@ print answer""")
             run(r'print "\uD800"')
 
 
+    def test_backslash_and_quote_escapes_are_decoded(self):
+        result = run(r'print "a\\b"; print "say \"hi\""')
+        self.assertEqual(result.output, ("a\\b", 'say "hi"'))
+
+
 if __name__ == "__main__":
     unittest.main()
