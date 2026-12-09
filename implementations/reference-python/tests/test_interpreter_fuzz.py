@@ -52,10 +52,9 @@ class InterpreterResourceBoundaryTests(unittest.TestCase):
         with self.assertRaises(NoemaSyntaxError):
             run("print " + " + ".join("1" for _ in range(terms)))
 
-
     def test_computed_string_growth_is_bounded(self):
         statements = ['let s0 = "x"']
-        doublings = (MAX_STRING_CHARS.bit_length())
+        doublings = MAX_STRING_CHARS.bit_length()
         for index in range(1, doublings + 1):
             statements.append(f"let s{index} = s{index - 1} + s{index - 1}")
         statements.append(f"print s{doublings}")
@@ -85,7 +84,7 @@ class DeterministicMalformedInputFuzzTests(unittest.TestCase):
             "abcdefghijklmnopqrstuvwxyz"
             "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
             "0123456789"
-            "_+-*/()=;#'\"" 
+            "_+-*/()=;#'\""
             " \t\r\n"
             "αβγ漢字🙂"
         )
