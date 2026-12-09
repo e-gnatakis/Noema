@@ -36,6 +36,8 @@ Questions are grouped to keep the research programme explicit. Each should event
 - How can NOEMA distinguish coinage, local use, adoption, adaptation, diffusion, and conventionalization?
 - Which category-theoretic or categorial-grammar ideas are useful for formal composition, and which semantic problems do they leave open?
 - What exact historical work or research programme does the user's phrase “mathematical glossology” refer to?
+- Does John Grote's posthumous “On Glossology” (1872, 1874) correspond to the user's remembered reference, or is it a separate but relevant precursor?
+- How did Grote define phone, noem, phonism, noematism, and the proposed noematicon, and what limitations did his model acknowledge?
 - When should an entity coin a new expression rather than adapt an existing one?
 - How can a new expression record its construction, intended meaning, scope, provenance, and uncertainty?
 - How can entities independently adopt, adapt, contest, or reject expressions without a central authority?
