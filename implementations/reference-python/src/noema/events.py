@@ -44,6 +44,8 @@ def _canonical_json(value: Any) -> bytes:
 
 def _assert_existing_record(path: Path, expected: bytes) -> None:
     """Compare an existing event without ever reading beyond the record cap."""
+    if path.is_symlink():
+        raise LexicalEventError("symbolic-link records are not accepted")
     try:
         with path.open("rb") as stream:
             existing = stream.read(_MAX_RECORD_BYTES + 1)
@@ -281,8 +283,9 @@ class LexicalEventStore:
         _validate_payload(event_type, actor_id, data)
         for parent_id in parents:
             self._validate_id(parent_id)
-            if not self._path(parent_id).is_file():
-                raise LexicalEventError(f"missing parent event: {parent_id}")
+            parent_path = self._path(parent_id)
+            if parent_path.is_symlink() or not parent_path.is_file():
+                raise LexicalEventError(f"missing or unsafe parent event: {parent_id}")
         proposal_ref = data.get("proposal_event_id")
         if event_type == "withdrawal":
             target_id = data["target_event_id"]
