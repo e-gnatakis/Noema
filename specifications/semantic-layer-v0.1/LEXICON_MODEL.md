@@ -38,6 +38,19 @@ Every interpretation candidate records the lexicon revision from which it was re
 
 This is not yet a negotiation protocol. The model does not decide who has authority to resolve a disagreement, nor does it imply that a participant must accept another participant's interpretation.
 
+## 5. Proposals and participant responses
+
+The experimental model distinguishes a lexical proposal from the responses it receives:
+
+- **Proposal:** a participant-authored candidate lemma, language and sense. Creating a proposal does not modify any lexicon.
+- **Adoption:** an explicit participant response accepting a proposal, recorded against a named lexicon revision. It is an acceptance record, not proof that the sense has already been inserted into that lexicon.
+- **Adaptation:** a participant-authored variant linked to the proposal and recorded against a named lexicon revision. The adapted sense has its own identity and provenance; the original proposal remains intact.
+- **Contestation:** a participant-authored challenge with a reason. It records disagreement but does not delete the proposal, revoke another participant's adoption, or establish that the challenge is correct.
+
+These records are independent and may coexist. A proposal may be adopted by one participant, adapted by another, and contested by a third. The model has no global accepted/rejected status and does not infer consensus from counts.
+
+The current records are in-memory immutable values. They do not authenticate participants, verify that referenced proposals or lexicon revisions exist, enforce permissions, append a sense to a lexicon, or implement withdrawal/revocation. Those require a persistent event/history layer and explicit authorization rules.
+
 ## 5. Lexicon scope and access-control boundary
 
 The prototype defines private, community, and public scope labels. These are descriptive metadata, not an access-control system. The caller supplies an already-authorized list of lexicon identifiers in the context. A future implementation must enforce access independently and must not treat a self-declared scope label as proof of permission.
@@ -80,6 +93,7 @@ Later research must distinguish linguistic context, discourse context, social co
 - No relation graph between concepts or senses.
 - No automatic disambiguation.
 - Fork ancestry is recorded but not yet checked against a persistent revision store.
+- Proposal, adoption, adaptation, and contestation records are not persisted or authorization-checked.
 - No persistence, replication, or interoperability serialization.
 - No integration with executable expressions or the draft 0.1 parser.
 - No access-control enforcement.
