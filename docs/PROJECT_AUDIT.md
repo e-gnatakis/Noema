@@ -196,3 +196,13 @@ Persistence review found two additional edge cases:
 Record reads now use a bounded read of at most the configured size plus one byte, rather than relying on a separate stat followed by an unbounded read. Snapshot parent inspection now uses the same verified record read as snapshot loading.
 
 Parent-reference limits are now 64 per record; ancestry verification is capped at 10,000 distinct nodes and uses iterative traversal. These limits are implementation safeguards and need profiling before any production use.
+
+
+## 13. Exact-head validation of the second-stage audit
+
+- **Follow-up PR:** [#6 — Harden NOEMA against malformed inputs and resource exhaustion](https://github.com/e-gnatakis/Noema/pull/6), draft, open and unmerged; stacked on PR #5.
+- **Exact head:** aa2e7d2d5ca9de18bc60afc5f76c794e6884dc82.
+- **CI run:** [48378214738](https://github.com/e-gnatakis/Noema/actions/runs/48378214738) completed successfully on that exact head.
+- **Matrix:** Python 3.10, 3.11 and 3.12 all passed package installation, installed CLI smoke test, 104 reference-kernel tests, provisional representation tests, representation comparison tests, semantic translation benchmark tests, Python compilation and documentation smoke tests.
+- **Fuzz scope:** 1,000 deterministic seeded malformed-source cases plus targeted resource-boundary and malformed persistence tests. This is not coverage-guided fuzzing, a Hypothesis property-based suite, or an exhaustive security test.
+- **Remaining:** independent review, coverage-guided/property-based fuzzing, filesystem symlink and concurrent-writer testing, performance profiling, full dependency inventory/SBOM, branch protection, and production security/privacy controls.
