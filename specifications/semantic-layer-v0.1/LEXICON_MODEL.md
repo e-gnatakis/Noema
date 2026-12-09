@@ -34,7 +34,7 @@ An empty candidate set means the term was not found in the supplied view. Multip
 
 ## 4. Explicit resolution
 
-A downstream operation that requires one interpretation must identify the selected sense explicitly. The selection must be one of the candidates returned for that term and context.
+A downstream operation that requires one interpretation must identify the selected candidate explicitly. A sense identifier is only required to be unique within its lexical entry; it is not assumed to be globally unique across participant-owned lexicons. Therefore, resolution must use the candidate's full identity (lexicon ID, entry ID, and sense ID) whenever a shorter identifier is ambiguous. A convenience lookup by sense ID may be used only when it matches exactly one visible candidate.
 
 This is not yet a negotiation protocol. The model does not decide who has authority to resolve a disagreement, nor does it imply that a participant must accept another participant's interpretation.
 
