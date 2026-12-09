@@ -5,7 +5,7 @@ from noema import NoemaError, run
 
 class InterpreterTests(unittest.TestCase):
     def test_precedence_and_variables(self):
-        result = run("let answer = 2 + 3 * 4\\nprint answer")
+        result = run("let answer = 2 + 3 * 4\nprint answer")
         self.assertEqual(result.output, ("14",))
         self.assertEqual(result.variables["answer"], 14)
 
@@ -15,15 +15,15 @@ class InterpreterTests(unittest.TestCase):
 
     def test_strings_and_booleans(self):
         result = run(
-            'let greeting = "noe" + "ma"\\n'
-            'let ready = true\\n'
-            'print greeting\\n'
+            'let greeting = "noe" + "ma"\n'
+            'let ready = true\n'
+            'print greeting\n'
             'print ready'
         )
         self.assertEqual(result.output, ("noema", "true"))
 
     def test_unicode_identifiers_are_supported(self):
-        result = run("let νόημα = 42\\nprint νόημα")
+        result = run("let νόημα = 42\nprint νόημα")
         self.assertEqual(result.output, ("42",))
 
     def test_unknown_name_is_rejected(self):
@@ -32,7 +32,7 @@ class InterpreterTests(unittest.TestCase):
 
     def test_duplicate_binding_is_rejected(self):
         with self.assertRaises(NoemaError):
-            run("let x = 1\\nlet x = 2")
+            run("let x = 1\nlet x = 2")
 
     def test_division_by_zero_is_rejected(self):
         with self.assertRaises(NoemaError):
