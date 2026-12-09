@@ -56,6 +56,20 @@ class SemanticModelTests(unittest.TestCase):
         self.assertEqual(selected.sense.gloss, "visible radiation")
         self.assertEqual(selected.lexicon_id, "lex-a")
 
+    def test_candidate_records_exact_lexicon_revision(self):
+        revised = Lexicon(
+            "lex-a", "participant-a", LexiconScope.PRIVATE, 3,
+            (LexicalEntry("entry-a", "φως", "el",
+                          (make_sense("sense-a", "visible radiation, revised"),)),),
+            parent_revision=2,
+        )
+        context = SemanticContext("ctx-revision", "participant-a", ("lex-a",))
+        result = interpret("φως", context, (revised,))
+        candidate = result.resolve("sense-a")
+        self.assertEqual(candidate.lexicon_id, "lex-a")
+        self.assertEqual(candidate.lexicon_revision, 3)
+        self.assertEqual(candidate.sense.gloss, "visible radiation, revised")
+
     def test_unavailable_sense_cannot_be_resolved(self):
         result = interpret("φως", self.context, (self.private, self.community))
         with self.assertRaises(SemanticModelError):
