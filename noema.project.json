@@ -132,6 +132,12 @@
       "parent_references_per_record": 64,
       "history_verification_nodes": 10000,
       "status": "experimental_implementation_safeguards_not_normative_language_limits"
+    },
+    "test_coverage_summary": {
+      "reference_kernel_tests_per_ci_matrix_job": 110,
+      "generated_valid_expression_cases": 500,
+      "seeded_malformed_source_cases": 1000,
+      "status": "verified_on_python_3_10_3_11_3_12_at_commit_07f7da001c1ca53ba39e877f7d3d04ed7e91572a"
     }
   },
   "epistemic_policy": {
