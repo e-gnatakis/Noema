@@ -601,7 +601,7 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 **Implementation**
 - Added `noema.workbench`, a Python standard-library HTTP service that binds only to `127.0.0.1`.
 - Added a browser interface with separate source-text and NOEMA-frame fields, semantic inspection, and canonical JSON copy.
-- The browser reads only the frame JSON for the inspection request. The source-text field is not read, transmitted, logged, included in canonical output or stored in browser storage.
+- The browser reads only the frame JSON for the inspection request. A separate, explicit Copy AI translation prompt action reads the source text and places it on the clipboard; it does not transmit it. The source text is not included in the inspection request, server logs, canonical frame JSON or frame-copy action.
 - The local validator uses the authoritative `DialogueFrame.from_json` implementation. It reports speech act, speaker/attribution, proposition or condition, lexical candidates, references and uncertainty.
 - The service disables request logging, applies the 1 MB frame limit, rejects unknown API routes, and sets no-store, nosniff and restrictive content security headers.
 - Added package-data configuration for the static HTML/JS/CSS assets and a CI smoke test that instantiates the installed package's loopback server.
@@ -610,7 +610,7 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 **Explicit limitations**
 - This is a manual/assisted semantic inspector, not an automatic natural-language translator.
 - No AI provider, model API, network service, analytics, telemetry, browser storage, user account, private messaging, authentication, persistent source storage or federation is used.
-- Source text remains in browser page memory until cleared or the page closes. Browser/OS memory and session-restore behaviour are outside the application's control.
+- Source text remains in browser page memory until cleared or the page closes. An explicit prompt-copy action places it on the clipboard; the user chooses any later paste or disclosure. Browser/OS memory, clipboard-manager and session-restore behaviour are outside the application's control.
 - The local service is a development tool, not a production multi-user server or sandbox.
 
 **Verification**
