@@ -1,7 +1,9 @@
 import hashlib
 import json
+import random
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from noema.history import LexiconHistoryError, LexiconRevisionStore
@@ -220,6 +222,37 @@ class LexiconRevisionStoreTests(unittest.TestCase):
     def test_save_rejects_non_lexicon_values(self):
         with self.assertRaises(LexiconHistoryError):
             self.store.save("not-a-lexicon")
+
+    def test_concurrent_identical_snapshot_writes_are_idempotent(self):
+        lexicon = make_lexicon()
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            revision_ids = list(executor.map(lambda _: self.store.save(lexicon), range(32)))
+        self.assertEqual(len(set(revision_ids)), 1)
+        loaded = self.store.load(revision_ids[0])
+        self.assertEqual((loaded.id, loaded.revision), (lexicon.id, lexicon.revision))
+
+    def test_seeded_malformed_snapshot_records_never_leak_host_exceptions(self):
+        generator = random.Random(20261211)
+        values = [None, [], {}, 0, 1, True, "text", {"id": []}, {"entries": [None]}]
+        for index in range(250):
+            payload = {
+                "schema_version": generator.choice([1, True, 0, "1"]),
+                "lexicon": generator.choice(values),
+                "parent_revision_ids": generator.choice([[], ["bad"], [None], [[], "x"]]),
+            }
+            canonical = json.dumps(
+                payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")
+            revision_id = hashlib.sha256(canonical).hexdigest()
+            record = {"revision_id": revision_id, "payload": payload}
+            path = Path(self.temporary.name) / f"{revision_id}.json"
+            path.write_text(json.dumps(record), encoding="utf-8")
+            try:
+                self.store.load(revision_id)
+            except LexiconHistoryError:
+                continue
+            except Exception as exc:
+                self.fail(f"snapshot fuzz case {index} leaked {type(exc).__name__}: {exc}")
 
     def test_boolean_schema_version_is_rejected_even_though_true_equals_one(self):
         payload = {
