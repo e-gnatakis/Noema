@@ -358,3 +358,15 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Roadmap:** Marked the independent-fork prototype complete; persistent ancestry verification, immutable snapshots, full history, and merge semantics remain open.
 - **Limitations:** Fork ancestry is recorded but not checked against a revision store. No persistent history, content hashes, recursive lineage reconstruction, merge operation, authorization, or automatic propagation exists.
 - **CI:** Pending for the current commits.
+
+## 2026-12-09 — Non-destructive lexical proposal responses
+
+- **Design decision:** Separate a lexical proposal from participant responses. A proposal does not mutate a lexicon; adoption is an explicit acceptance record; adaptation creates a separately attributed variant linked to the proposal; contestation records a reasoned challenge without deleting or invalidating the proposal.
+- **Implementation:** Added immutable in-memory records LexicalProposal, LexicalAdoption, LexicalAdaptation, and LexicalContestation to the semantic reference module. Adoption/adaptation identify the participant's lexicon and the revision against which the response was recorded. Adaptation carries its own Sense value.
+- **Plurality rule:** Adoption, adaptation, and contestation records may coexist. No global accepted/rejected state or majority-vote consensus is inferred.
+- **Validation:** Required identifiers and proposal references are nonempty; adoption/adaptation recorded-against revisions must be positive; contestation requires a reason.
+- **Tests:** Added a synthetic case in which one proposal is adopted, adapted, and contested by different participants. Verified that the original proposal remains unchanged. Added invalid adoption-revision and empty-contestation-reason tests.
+- **Specification:** Documented the four records and clarified that they are not yet persistence, authorization, lexicon mutation, authentication, or revocation mechanisms.
+- **Roadmap:** Marked the immutable response-record prototype complete. Persistent event history, consent/withdrawal, revocation, and deprecation semantics remain open.
+- **Limitations:** Proposal references are not yet resolved against a store; no event IDs are persisted or deduplicated; no cryptographic identity, access control, automatic insertion, or response lifecycle is implemented.
+- **CI:** Pending for the latest branch commits.
