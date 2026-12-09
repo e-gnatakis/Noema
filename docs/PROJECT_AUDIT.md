@@ -54,8 +54,9 @@ This is an evidence-led audit record. It distinguishes confirmed findings, chang
 - Decide whether host Python floating-point behaviour is acceptable for the draft or whether the language needs a normative numeric model.
 - Bound source size, token count, nesting depth, integer size, event payload size, and history traversal for untrusted or service-hosted inputs.
 - Review filesystem trust assumptions, symlink behaviour, directory permissions, crash durability, concurrent writers, and disk exhaustion before any shared service uses the local stores.
-- Add property-based/fuzz tests for lexer/parser inputs and malformed snapshot/event records.
+- Add property-based and coverage-guided fuzz tests for lexer/parser inputs and malformed snapshot/event records. A deterministic 1,000-case malformed-source corpus and targeted boundary tests now exist on the follow-up audit branch.
 - Review serialization schemas for forward compatibility and explicit migration behaviour.
+- The current local stores have explicit per-record and parent-count caps; these are prototype safeguards, not service-grade quotas or a replacement for authenticated storage.
 
 ## 3. Semantic and event model boundaries
 
@@ -182,3 +183,16 @@ Changes on the follow-up audit branch:
 These safeguards are implementation-level controls, not a production sandbox. Filesystem ownership, symlink policy, cross-process locking, crash durability, and deployment isolation remain open.
 
 The initial fuzz/property-based work is **partially complete**: deterministic malformed-input fuzzing and targeted boundary tests have been added. Coverage-guided fuzzing, Hypothesis/property-based generators, sustained stress testing, and independent review remain outstanding. Exact-head CI must be checked and recorded after the branch's final commit.
+
+
+## 12. Semantic value validation and strict persistence schema follow-up
+
+The follow-up review also found incomplete validation in public semantic value constructors: optional provenance/concept fields were not checked when supplied, adaptation records could carry a non-Sense value, and callers could directly construct malformed interpretation candidates/results. These constructors now reject invalid values with SemanticModelError, with regression tests.
+
+Persistence review found two additional edge cases:
+- JSON booleans compare equal to integers in Python, so schema_version=true could pass a simple equality check against version 1. Snapshot and event loaders now require an actual integer schema version.
+- An unhashable event_type in a correctly content-addressed record could raise TypeError during set membership. Event loading now checks the value's string type before membership.
+
+Record reads now use a bounded read of at most the configured size plus one byte, rather than relying on a separate stat followed by an unbounded read. Snapshot parent inspection now uses the same verified record read as snapshot loading.
+
+Parent-reference limits are now 64 per record; ancestry verification is capped at 10,000 distinct nodes and uses iterative traversal. These limits are implementation safeguards and need profiling before any production use.
