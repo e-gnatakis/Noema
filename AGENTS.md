@@ -50,3 +50,11 @@ NOEMA is a language project. Consciousness is not its purpose, acceptance criter
 - Fetch the latest file revision before editing through GitHub APIs.
 - Never overwrite concurrent changes; re-fetch and reconcile if a write conflicts.
 - Do not merge a draft pull request without explicit review/readiness.
+
+## Documentation site
+
+- The documentation site source lives in `docs/` and is plain HTML/CSS with no build step or runtime dependencies.
+- Keep pages responsive, semantic, keyboard accessible, and usable with reduced motion.
+- Do not add analytics, external font requests, tracking, or client-side scripts without a documented need and review.
+- When canonical documentation paths or project status change, update `docs/llms.txt` and `noema.project.json` as appropriate.
+- The site is not live until publishing is configured and the deployed URL is verified.
