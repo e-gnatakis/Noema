@@ -396,3 +396,18 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Documentation:** Updated the semantic-layer specification, Python implementation README, roadmap, AI-readable docs index, and machine-readable project metadata.
 - **Open work:** Consent, withdrawal/revocation, deprecation, signed authorship, authorization, event compaction, semantic merge resolution, and distributed replication remain unimplemented.
 - **CI:** New event-store tests are included automatically by the existing unittest discovery job. Exact-head result must be checked before reporting validation.
+
+
+## 2026-12-09 — Apache licensing, dependency policy, and participant-local retraction
+
+**User decision:** Proceed with the proposed open-source licensing and dependency approach; asked whether NOEMA can create its own libraries later. Yes: the project should build native libraries where they deliver defined language capabilities, while retaining mature external components where reinvention would add risk or maintenance burden.
+
+**Verified repository action:** Created branch `feature/lexical-withdrawal-license` from PR #1 head `435c97103d17c62ed9ec4a355205581af4aae9e5`. Added Apache License 2.0 as the licence for original NOEMA project material, plus `NOTICE` and `DEPENDENCIES.md`. Updated the root README to link these files. Third-party components retain their own licences; the policy requires review and attribution before adding dependencies.
+
+**Dependency audit (current reference Python package):** `implementations/reference-python/pyproject.toml` declares no runtime dependencies. Its build-system requirement is `setuptools>=68`; this is a build-time dependency, not a runtime library. The reference implementation otherwise uses the Python standard library. This is a manifest-level inspection, not a complete transitive SBOM or a scan of every workflow/tooling action.
+
+**Experimental implementation:** Added a `withdrawal` lexical event. It can target an original proposal, adoption, adaptation, or contestation only when the target's claimed actor ID matches the withdrawing actor ID. The withdrawal must have exactly the target event as its causal parent. It is append-only, does not erase the target, and does not cascade to other participants' responses. A withdrawal cannot target another withdrawal.
+
+**Limits:** actor IDs are unauthenticated claims; these checks do not provide identity or authorization. Retraction is distinct from permission revocation and data deletion. The event store does not yet compute authoritative current status or define all future use/retention consequences.
+
+**Validation status:** Tests were added for own-event retraction, third-party retraction rejection, and preventing retraction-of-retraction. CI must be checked on the new branch before claiming these changes pass.
