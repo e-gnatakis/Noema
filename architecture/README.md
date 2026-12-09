@@ -28,3 +28,8 @@ See [the proposed ecosystem model](ECOSYSTEM_MODEL.md). It records approved dire
 - Minimise dependencies and document trust assumptions.
 
 Architecture decisions will be recorded as numbered ADRs. A subsystem is not considered implemented merely because its directory or design document exists.
+
+## Architecture decisions
+
+- [ADR 0001 — Project scope](decisions/0001-project-scope.md)
+- [ADR 0002 — Language-first autonomous ecosystem and participant-created spaces](decisions/0002-language-first-ecosystem.md)
