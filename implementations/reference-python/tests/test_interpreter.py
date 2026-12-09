@@ -26,6 +26,14 @@ class InterpreterTests(unittest.TestCase):
         result = run("let νόημα = 42\nprint νόημα")
         self.assertEqual(result.output, ("42",))
 
+    def test_reserved_words_cannot_be_binding_names(self):
+        with self.assertRaises(NoemaError):
+            run("let true = 1")
+
+    def test_crlf_line_endings_are_supported(self):
+        result = run("let answer = 42\r\nprint answer\r\n")
+        self.assertEqual(result.output, ("42",))
+
     def test_unknown_name_is_rejected(self):
         with self.assertRaises(NoemaError):
             run("print missing")
