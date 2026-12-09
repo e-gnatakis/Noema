@@ -56,6 +56,69 @@ class SemanticModelTests(unittest.TestCase):
         self.assertEqual(selected.sense.gloss, "visible radiation")
         self.assertEqual(selected.lexicon_id, "lex-a")
 
+    def test_independent_forks_preserve_both_lexical_evolutions(self):
+        base = Lexicon(
+            "lex-origin", "participant-origin", LexiconScope.PUBLIC, 4,
+            (LexicalEntry("entry-light", "φως", "el",
+                          (make_sense("sense-light", "light"),)),),
+            parent_revision=3,
+        )
+        branch_a = Lexicon(
+            "lex-participant-a", "participant-a", LexiconScope.PRIVATE, 1,
+            (LexicalEntry("entry-light-a", "φως", "el",
+                          (make_sense("sense-light-a", "visible electromagnetic radiation"),)),),
+            forked_from_lexicon_id="lex-origin",
+            forked_from_revision=4,
+        )
+        branch_b = Lexicon(
+            "lex-participant-b", "participant-b", LexiconScope.PRIVATE, 1,
+            (LexicalEntry("entry-light-b", "φως", "el",
+                          (make_sense("sense-light-b", "a moment of insight"),)),),
+            forked_from_lexicon_id="lex-origin",
+            forked_from_revision=4,
+        )
+        context = SemanticContext(
+            "ctx-two-forks", "observer", ("lex-participant-a", "lex-participant-b")
+        )
+
+        result = interpret("φως", context, (branch_a, branch_b))
+        self.assertEqual(
+            {candidate.sense.gloss for candidate in result.candidates},
+            {"visible electromagnetic radiation", "a moment of insight"},
+        )
+        self.assertEqual(
+            {candidate.lexicon_id for candidate in result.candidates},
+            {"lex-participant-a", "lex-participant-b"},
+        )
+        self.assertEqual(
+            {candidate.lexicon_revision for candidate in result.candidates}, {1}
+        )
+        self.assertEqual(
+            result.resolve("sense-light-a", lexicon_id="lex-participant-a").sense.gloss,
+            "visible electromagnetic radiation",
+        )
+        self.assertEqual(
+            result.resolve("sense-light-b", lexicon_id="lex-participant-b").sense.gloss,
+            "a moment of insight",
+        )
+        self.assertEqual(branch_a.forked_from_lexicon_id, base.id)
+        self.assertEqual(branch_b.forked_from_revision, base.revision)
+
+    def test_fork_origin_fields_must_be_supplied_together(self):
+        with self.assertRaises(SemanticModelError):
+            Lexicon(
+                "lex-bad", "participant", LexiconScope.PRIVATE, 1, (),
+                forked_from_lexicon_id="lex-origin",
+            )
+
+    def test_lexicon_cannot_fork_from_itself(self):
+        with self.assertRaises(SemanticModelError):
+            Lexicon(
+                "lex-self", "participant", LexiconScope.PRIVATE, 1, (),
+                forked_from_lexicon_id="lex-self",
+                forked_from_revision=1,
+            )
+
     def test_candidate_records_exact_lexicon_revision(self):
         revised = Lexicon(
             "lex-a", "participant-a", LexiconScope.PRIVATE, 3,
