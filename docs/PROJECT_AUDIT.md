@@ -39,8 +39,8 @@ This is an evidence-led audit record. It distinguishes confirmed findings, chang
 
 | Finding | Risk | Audit action |
 |---|---|---|
-| Malformed quoted string escapes could leak a raw Python `SyntaxError` or `ValueError` rather than a NOEMA source error. The CLI catches NOEMA errors, so this could expose an uncaught traceback. | Medium | Converted malformed string decoding into `NoemaSyntaxError`; added a regression test. |
-| The parser accepted newlines inside parenthesised expressions, but the grammar did not describe this behaviour. | Low | Updated the grammar and added a regression test. |
+| Malformed quoted string escapes could leak raw Python exceptions; the CLI would not catch them. The original implementation also inherited host-Python string escape semantics. | Medium | Replaced `ast.literal_eval` with an explicit NOEMA escape decoder, mapped malformed escapes to `NoemaSyntaxError`, and added interpreter and CLI regression tests. |
+| The parser accepted newlines inside parenthesised expressions, but the grammar did not describe this behaviour. Separately, the string-token regex admitted literal newlines even though the grammar excludes multiline strings; the lexer did not account for line-count changes inside a string. | Medium | Updated the grammar for parenthesised newlines, excluded CR/LF from string tokens, and added a regression test rejecting literal newlines inside strings. |
 | Snapshot records allowed extra top-level metadata that was not covered by the payload digest. | Medium | Require the exact version-1 record envelope and payload keys; added a regression test. |
 | Snapshot parent IDs and event parent IDs could fail with raw Python `TypeError` for malformed non-string/unhashable inputs. | Medium | Validate iterable and string shape before set/digest operations; added negative tests. |
 | Lexicon construction did not enforce the declared scope enum or consistently validate typed model values, allowing invalid values to fail later in storage code. | Medium | Added explicit validation for scope, revisions, entries, senses, context IDs and required text fields; added regression tests. |
@@ -149,3 +149,11 @@ Required maintenance:
 - **External agent language evaluation:** no verified external test result at audit start.
 
 This report should be updated as findings are fixed, rejected, or deferred. It must not be changed to claim completion merely because documentation or a prototype was added.
+
+
+## 10. Follow-up findings and validation
+
+- **String-literal correction:** A follow-up review found that the original string-token pattern could include literal newlines even though the grammar did not support multiline strings. It also exposed an unnecessary dependency on Python's string-literal escape rules. The lexer now rejects literal newlines in string tokens, and the reference decoder implements a small explicit NOEMA escape set: backslash, quotes, newline, carriage return, tab, NUL, and Unicode scalar escapes. Invalid escapes and invalid Unicode scalar values become NOEMA syntax errors.
+- **CI failure retained:** Run [48373643196](https://github.com/e-gnatakis/Noema/actions/runs/48373643196) failed on all three Python versions because the first explicit escape decoder returned the literal characters backslash-plus-n instead of a newline. The failing regression test exposed the issue. The decoder mapping was corrected; the failure is retained as audit evidence rather than omitted.
+- **Exact-head validation:** GitHub Actions run [48373790061](https://github.com/e-gnatakis/Noema/actions/runs/48373790061) completed successfully on exact head `fd60c259803491dfc6934aa61c752f4b15a11fe8`. Python 3.10, 3.11 and 3.12 all passed the reference-kernel tests, experiment tests, semantic benchmark, Python compilation and documentation smoke tests.
+- **Remaining gaps:** No independent code review, fuzz/property-based testing, packaging/install verification, static type checking, coverage baseline, full dependency SBOM, production security assessment, or production privacy control verification has been completed.
