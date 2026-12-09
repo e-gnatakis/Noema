@@ -133,6 +133,19 @@ class DialogueModelTests(unittest.TestCase):
         with self.assertRaises(FrozenInstanceError):
             frame.speaker_id = "other"
 
+
+    def test_dialogue_types_are_exported_from_the_package(self):
+        from noema import DialogueFrame as PublicDialogueFrame
+        self.assertIs(PublicDialogueFrame, DialogueFrame)
+
+    def test_duplicate_json_keys_are_rejected(self):
+        with self.assertRaises(DialogueModelError):
+            DialogueFrame.from_json('{"id":"one","id":"two"}')
+
+    def test_non_standard_json_constants_are_rejected(self):
+        with self.assertRaises(DialogueModelError):
+            DialogueFrame.from_json('{"value":NaN}')
+
     def test_unknown_top_level_fields_are_rejected(self):
         value = make_frame().to_dict()
         value["private_reasoning"] = "must not be accepted"
