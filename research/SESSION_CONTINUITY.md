@@ -324,3 +324,14 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Field definitions:** Added a field guide clarifying that modality, epistemic status, conditional antecedent, temporal scope and reference are distinct annotation dimensions. Null is used where a dimension is not expressed rather than inventing a value.
 - **Latest verified CI before this ledger update:** PR workflow run 48270536574 passed on commit bd80eab97f2b2e1e52ff9ca85ffec66a229d7356. All three Python versions passed reference-kernel tests, both representation experiments, semantic benchmark validation/tests, and documentation smoke tests.
 - **Latest verified PR snapshot before this ledger update:** PR #1 remained open, draft, unmerged and mergeable, with 53 changed files. The benchmark remains experimental and its gold labels still require independent adjudication.
+
+
+## 2026-12-09 — Participant-local sense identity and explicit resolution
+
+- **Code review finding:** The lexicon model guarantees sense-ID uniqueness only within an entry, but Interpretation.resolve originally accepted only sense_id. If two visible participant-owned lexicons used the same local ID, the interpreter could detect ambiguity but could not select one candidate.
+- **Implementation correction:** Extended resolve to accept optional lexicon_id and entry_id qualifiers while preserving the convenient sense-ID-only form when it is unique. Ambiguous local identifiers now require qualified selection.
+- **Regression test:** Added a test in which two lexicons intentionally reuse the same sense ID. Unqualified resolution must fail; full lexicon/entry/sense qualification must select the intended participant-local candidate.
+- **Specification update:** Clarified that lexical sense identity is local, not globally unique, and that consequential resolution uses the full candidate identity when required.
+- **Verified CI:** PR workflow run 48270794000 completed successfully on commit de48a1b8f35925ea794551655dd47d8f051976a9. Python 3.10, 3.11 and 3.12 all passed the full configured matrix, including the semantic benchmark and documentation checks.
+- **Design significance:** Participant-owned vocabularies must not be forced into globally unique local labels. Resolution should preserve the origin of a meaning, not merely its local identifier.
+- **Remaining boundary:** This is an in-memory prototype correction. It does not add persistence, cryptographic identity, authorization, semantic negotiation or parser integration.
