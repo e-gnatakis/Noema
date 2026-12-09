@@ -68,7 +68,8 @@
     "open_questions": "research/QUESTIONS.md",
     "documentation_site_source": "docs/index.html",
     "ai_documentation_index": "docs/llms.txt",
-    "documentation_site_status": "static_source_created_not_published"
+    "documentation_site_status": "static_source_and_deployment_workflow_created_not_published",
+    "pages_deployment_workflow": ".github/workflows/pages.yml"
   },
   "implementation": {
     "reference_language": "Python",
