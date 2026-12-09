@@ -16,6 +16,8 @@ class SemanticModelError(ValueError):
 
 
 class LexiconScope(str, Enum):
+    """Descriptive visibility label; not an access-control mechanism."""
+
     PRIVATE = "private"
     COMMUNITY = "community"
     PUBLIC = "public"
@@ -23,6 +25,8 @@ class LexiconScope(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class Provenance:
+    """Source metadata for a lexical assertion; fields are not authenticated."""
+
     source: str
     recorded_by: str
     recorded_at: str | None = None
@@ -35,6 +39,8 @@ class Provenance:
 
 @dataclass(frozen=True, slots=True)
 class Sense:
+    """One participant-defined interpretation of a lexical entry."""
+
     id: str
     gloss: str
     provenance: Provenance
@@ -50,6 +56,8 @@ class Sense:
 
 @dataclass(frozen=True, slots=True)
 class LexicalEntry:
+    """A language-tagged lemma with locally identified senses."""
+
     id: str
     lemma: str
     language: str
@@ -67,6 +75,8 @@ class LexicalEntry:
 
 @dataclass(frozen=True, slots=True)
 class Lexicon:
+    """A participant-owned, versioned collection of lexical entries."""
+
     id: str
     owner_id: str
     scope: LexiconScope
@@ -80,10 +90,15 @@ class Lexicon:
     def __post_init__(self) -> None:
         if not self.id.strip() or not self.owner_id.strip():
             raise SemanticModelError("lexicon id and owner_id are required")
-        if self.revision < 1:
+        if not isinstance(self.scope, LexiconScope):
+            raise SemanticModelError("scope must be a LexiconScope value")
+        if isinstance(self.revision, bool) or not isinstance(self.revision, int) or self.revision < 1:
             raise SemanticModelError("revision must be >= 1")
         if self.parent_revision is not None and (
-            self.parent_revision < 1 or self.parent_revision >= self.revision
+            isinstance(self.parent_revision, bool)
+            or not isinstance(self.parent_revision, int)
+            or self.parent_revision < 1
+            or self.parent_revision >= self.revision
         ):
             raise SemanticModelError(
                 "parent_revision must be a positive earlier revision of this lexicon"
@@ -113,6 +128,12 @@ class Lexicon:
 
 @dataclass(frozen=True, slots=True)
 class SemanticContext:
+    """Caller-supplied view of lexicons considered during interpretation.
+
+    ``visible_lexicon_ids`` is assumed to have been authorised upstream; it is
+    not a permission check and must never be treated as one.
+    """
+
     id: str
     participant_id: str
     visible_lexicon_ids: tuple[str, ...]
@@ -203,6 +224,8 @@ class LexicalContestation:
 
 @dataclass(frozen=True, slots=True)
 class InterpretationCandidate:
+    """One possible sense together with the exact lexicon revision it came from."""
+
     lexicon_id: str
     lexicon_revision: int
     entry_id: str
@@ -212,16 +235,20 @@ class InterpretationCandidate:
 
 @dataclass(frozen=True, slots=True)
 class Interpretation:
+    """All candidate senses found for a term in one declared context."""
+
     term: str
     context_id: str
     candidates: tuple[InterpretationCandidate, ...]
 
     @property
     def is_ambiguous(self) -> bool:
+        """Whether more than one candidate is present (zero is unresolved, not ambiguous)."""
         return len(self.candidates) > 1
 
     @property
     def is_unresolved(self) -> bool:
+        """Whether the caller still needs to select exactly one candidate."""
         return len(self.candidates) != 1
 
     def resolve(
