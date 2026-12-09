@@ -383,3 +383,5 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 
 - **Validation follow-up:** The first CI attempt exposed a serialization bug: the record terminator had been emitted as the two literal characters backslash+n rather than a newline, causing JSON parsing failures. This was corrected, and malformed-record validation was hardened. The final exact-head run 48274463389 passed on Python 3.10, 3.11 and 3.12. This failure and repair are retained here rather than treating the first run as successful.
 - **Verified PR state:** PR #1 remains open, draft, unmerged; latest head `04aaaa4a6052e30a1a29c2bd0ea6cce3555e4cbf`. The PR description now accurately reflects local snapshot persistence and its limits.
+
+- **Final verification refresh (2026-12-09):** Subsequent documentation/metadata commits produced exact PR head `05c43f77ed7e594da5db568ca5cfdf230c8fde44`. Pull-request CI run 48274602787 completed successfully on that exact head; Python 3.10, 3.11 and 3.12 jobs all succeeded. PR #1 remains open, draft, unmerged. The earlier CI failure and repair remain recorded above.
