@@ -385,3 +385,14 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Verified PR state:** PR #1 remains open, draft, unmerged; latest head `04aaaa4a6052e30a1a29c2bd0ea6cce3555e4cbf`. The PR description now accurately reflects local snapshot persistence and its limits.
 
 - **Final verification refresh (2026-12-09):** Subsequent documentation/metadata commits produced exact PR head `05c43f77ed7e594da5db568ca5cfdf230c8fde44`. Pull-request CI run 48274602787 completed successfully on that exact head; Python 3.10, 3.11 and 3.12 jobs all succeeded. PR #1 remains open, draft, unmerged. The earlier CI failure and repair remain recorded above.
+
+## 2026-12-09 — Persistent lexical event DAG
+
+- **Design decision:** Persist each proposal/adoption/adaptation/contestation as its own content-addressed event record rather than a shared append-only JSONL file. Parent event IDs express declared causal relationships; concurrent participant responses can remain siblings. Do not invent a global wall-clock order.
+- **Implementation:** Added `noema.events.LexicalEventStore`. It validates four event types, requires response events to reference an existing proposal event as a parent, checks the referenced event type, and stores each event as canonical JSON under a SHA-256 ID. Identical event writes are idempotent. History verification traverses and validates parent records.
+- **Actor model:** Actor IDs are caller-supplied claims. Validation checks consistency between the event actor and the actor field in the payload, but does not authenticate identity or authorize actions.
+- **Tests:** Added coverage for independent adoption/adaptation/contestation siblings, idempotent recording, required proposal ancestry, rejection of a response-to-response reference as a proposal, actor-claim mismatch, unsupported types, tamper detection, truncated records, missing ancestors, and duplicate parents.
+- **Storage rationale:** One file per event avoids partial JSONL-line writes. Atomic temporary-file replacement is used. No cross-process locking, distributed replication, deletion resistance, or production concurrency guarantee is claimed.
+- **Documentation:** Updated the semantic-layer specification, Python implementation README, roadmap, AI-readable docs index, and machine-readable project metadata.
+- **Open work:** Consent, withdrawal/revocation, deprecation, signed authorship, authorization, event compaction, semantic merge resolution, and distributed replication remain unimplemented.
+- **CI:** New event-store tests are included automatically by the existing unittest discovery job. Exact-head result must be checked before reporting validation.
