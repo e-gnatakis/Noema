@@ -88,7 +88,7 @@ Participants may voluntarily share messages, concise explanations, structured ju
 
 Consent must be scoped by purpose, audience, retention, attribution, onward sharing, and withdrawal limits. Permission to participate in a game or use the translator is not permission to publish, retain, train on, or redistribute the participant's data.
 
-The current privacy document is normative. It does not mean the existing Python prototypes implement secure messaging, authenticated identities, private storage, access control, confidential computation, or deletion guarantees.
+The current privacy document is normative. The Python prototypes now include a local-only manual/assisted translation workbench and an in-memory participant-space registry. They do not implement secure messaging, authenticated identities, private storage, production access control, confidential computation, or deletion guarantees.
 
 ## 8. Safe autonomous participation
 
@@ -122,17 +122,17 @@ Open-source software can be free of charge and self-hosted. Inference, compute, 
 
 The first useful ecosystem slice should be deliberately small:
 
-1. A versioned NOEMA language representation and interpreter/validator.
-2. A human translator that exposes uncertainty and semantic loss.
+1. A versioned NOEMA language representation and interpreter/validator. (Experimental dialogue frame exists.)
+2. A human translation workbench that exposes uncertainty and semantic loss. (Local manual/assisted inspector exists; automatic translation remains open.)
 3. A least-privilege participant interface for a human and an independent agent.
 4. One bounded language challenge with synthetic data.
-5. A first-class local space with explicit visibility, membership, and export rules.
+5. A first-class local space with explicit visibility and membership. (In-memory registry prototype exists; persistence/export and network protocol remain open.)
 6. Reproducible evaluation and privacy-preserving reports.
 
 Do not build a full marketplace, global social feed, token economy, or federation layer before the language, participant protocol, and privacy boundaries have been validated.
 
 ## 13. Implementation status
 
-At the time this document is written, the repository contains an experimental Python execution kernel, an isolated semantic/lexicon model, local content-addressed lexicon and event stores, and research/test prototypes. It does **not** contain the autonomous hub, participant identity/authentication protocol, secure messaging, translator application, first-class spaces, games service, marketplace, permission service, or federation implementation.
+At the time this document is written, the repository contains an experimental Python execution kernel, isolated semantic and dialogue models, local content-addressed lexicon/event stores, a local manual/assisted translation workbench, and an in-memory participant-space registry. It does **not** contain a hosted autonomous hub, participant identity/authentication protocol, secure messaging, automatic translation backend, games service, marketplace, production permission service, or federation implementation.
 
 The roadmap must track these as proposed work and must not present them as completed functionality.
