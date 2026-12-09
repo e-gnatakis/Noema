@@ -79,7 +79,9 @@ class LexicalEntry:
         _require_text(self.id, "entry id")
         _require_text(self.lemma, "entry lemma")
         _require_text(self.language, "entry language")
-        if not isinstance(self.senses, tuple) or not all(isinstance(sense, Sense) for sense in self.senses):
+        if not isinstance(self.senses, tuple) or not all(
+            isinstance(sense, Sense) for sense in self.senses
+        ):
             raise SemanticModelError("entry senses must be a tuple of Sense values")
         if not self.senses:
             raise SemanticModelError("a lexical entry must contain at least one sense")
@@ -105,11 +107,17 @@ class Lexicon:
     def __post_init__(self) -> None:
         _require_text(self.id, "lexicon id")
         _require_text(self.owner_id, "lexicon owner_id")
-        if not isinstance(self.entries, tuple) or not all(isinstance(entry, LexicalEntry) for entry in self.entries):
+        if not isinstance(self.entries, tuple) or not all(
+            isinstance(entry, LexicalEntry) for entry in self.entries
+        ):
             raise SemanticModelError("lexicon entries must be a tuple of LexicalEntry values")
         if not isinstance(self.scope, LexiconScope):
             raise SemanticModelError("scope must be a LexiconScope value")
-        if isinstance(self.revision, bool) or not isinstance(self.revision, int) or self.revision < 1:
+        if (
+            isinstance(self.revision, bool)
+            or not isinstance(self.revision, int)
+            or self.revision < 1
+        ):
             raise SemanticModelError("revision must be >= 1")
         if self.parent_revision is not None and (
             isinstance(self.parent_revision, bool)
@@ -130,9 +138,11 @@ class Lexicon:
             _require_text(self.forked_from_lexicon_id, "forked_from_lexicon_id")
             if self.forked_from_lexicon_id == self.id:
                 raise SemanticModelError("a lexicon cannot fork from itself")
-            if (isinstance(self.forked_from_revision, bool)
-                    or not isinstance(self.forked_from_revision, int)
-                    or self.forked_from_revision < 1):
+            if (
+                isinstance(self.forked_from_revision, bool)
+                or not isinstance(self.forked_from_revision, int)
+                or self.forked_from_revision < 1
+            ):
                 raise SemanticModelError("forked_from_revision must be a positive integer")
         if self.revision_id is not None and (
             not isinstance(self.revision_id, str)
@@ -164,11 +174,15 @@ class SemanticContext:
         if not isinstance(self.visible_lexicon_ids, tuple) or not all(
             isinstance(value, str) and value.strip() for value in self.visible_lexicon_ids
         ):
-            raise SemanticModelError("visible_lexicon_ids must be a tuple of non-empty strings")
+            raise SemanticModelError(
+                "visible_lexicon_ids must be a tuple of non-empty strings"
+            )
         if not isinstance(self.domain_tags, tuple) or not all(
             isinstance(tag, str) and tag.strip() for tag in self.domain_tags
         ):
-            raise SemanticModelError("context domain_tags must be a tuple of non-empty strings")
+            raise SemanticModelError(
+                "context domain_tags must be a tuple of non-empty strings"
+            )
         if len(set(self.visible_lexicon_ids)) != len(self.visible_lexicon_ids):
             raise SemanticModelError("visible lexicon ids must be unique")
 
@@ -184,10 +198,12 @@ class LexicalProposal:
     proposed_sense: Sense
 
     def __post_init__(self) -> None:
-        for field, value in ((
-            ("proposal id", self.id), ("proposer_id", self.proposer_id),
-            ("lemma", self.lemma), ("language", self.language),
-        )):
+        for field, value in (
+            ("proposal id", self.id),
+            ("proposer_id", self.proposer_id),
+            ("lemma", self.lemma),
+            ("language", self.language),
+        ):
             _require_text(value, field)
         if not isinstance(self.proposed_sense, Sense):
             raise SemanticModelError("proposal proposed_sense must be a Sense value")
@@ -204,14 +220,18 @@ class LexicalAdoption:
     recorded_against_revision: int
 
     def __post_init__(self) -> None:
-        for field, value in ((
-            ("adoption id", self.id), ("proposal_id", self.proposal_id),
-            ("adopter_id", self.adopter_id), ("lexicon_id", self.lexicon_id),
-        )):
+        for field, value in (
+            ("adoption id", self.id),
+            ("proposal_id", self.proposal_id),
+            ("adopter_id", self.adopter_id),
+            ("lexicon_id", self.lexicon_id),
+        ):
             _require_text(value, field)
-        if (isinstance(self.recorded_against_revision, bool)
-                or not isinstance(self.recorded_against_revision, int)
-                or self.recorded_against_revision < 1):
+        if (
+            isinstance(self.recorded_against_revision, bool)
+            or not isinstance(self.recorded_against_revision, int)
+            or self.recorded_against_revision < 1
+        ):
             raise SemanticModelError("adoption revision must be positive")
 
 
@@ -227,10 +247,12 @@ class LexicalAdaptation:
     adapted_sense: Sense
 
     def __post_init__(self) -> None:
-        for field, value in ((
-            ("adaptation id", self.id), ("proposal_id", self.proposal_id),
-            ("adapter_id", self.adapter_id), ("lexicon_id", self.lexicon_id),
-        )):
+        for field, value in (
+            ("adaptation id", self.id),
+            ("proposal_id", self.proposal_id),
+            ("adapter_id", self.adapter_id),
+            ("lexicon_id", self.lexicon_id),
+        ):
             _require_text(value, field)
         if (isinstance(self.recorded_against_revision, bool)
                 or not isinstance(self.recorded_against_revision, int)
@@ -248,10 +270,12 @@ class LexicalContestation:
     reason: str
 
     def __post_init__(self) -> None:
-        for field, value in ((
-            ("contestation id", self.id), ("proposal_id", self.proposal_id),
-            ("challenger_id", self.challenger_id), ("reason", self.reason),
-        )):
+        for field, value in (
+            ("contestation id", self.id),
+            ("proposal_id", self.proposal_id),
+            ("challenger_id", self.challenger_id),
+            ("reason", self.reason),
+        ):
             _require_text(value, field)
 
 
@@ -276,7 +300,7 @@ class Interpretation:
 
     @property
     def is_ambiguous(self) -> bool:
-        """Whether more than one candidate is present (zero is unresolved, not ambiguous)."""
+        """Whether multiple candidates exist; zero candidates is unresolved, not ambiguous."""
         return len(self.candidates) > 1
 
     @property
