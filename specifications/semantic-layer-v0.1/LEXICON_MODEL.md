@@ -10,7 +10,7 @@ The model is deliberately conservative: it records candidate meanings and their 
 
 ## 2. Core entities
 
-- **Lexicon:** a versioned collection of lexical entries, owned by a participant or community and assigned a visibility scope.
+- **Lexicon:** a versioned collection of lexical entries, owned by a participant or community and assigned a visibility scope. A fork receives its own lexicon ID and records the exact source lexicon ID and revision.
 - **Lexical entry:** a language-tagged lemma with one or more senses.
 - **Sense:** a separately identified interpretation of an entry, with a gloss, optional concept reference, domain tags, and provenance.
 - **Semantic context:** a participant's declared view of lexicons relevant to a particular act of interpretation.
@@ -46,9 +46,11 @@ Community membership, consent, revocation, publication, and sharing protocols re
 
 ## 6. Evolution and history
 
-Lexicons carry a revision number and may point to a parent revision. The intended direction is append-preserving evolution: a changed definition should be represented as a new revision or sense assertion rather than silently rewriting the historical record.
+Lexicons carry a revision number and may point to an earlier revision of the same lexicon. An independent fork is a separate lexicon identity: it records `forked_from_lexicon_id` and `forked_from_revision`, then evolves under its own owner and revision sequence. Two participants can therefore fork the same source revision, change the same inherited term differently, and retain both interpretations without sharing a mutable revision counter.
 
-The current prototype does not implement storage, branching, merge conflict resolution, deletion, or cryptographic provenance. Those are open design problems.
+A fork is a snapshot, not a live link. Its entries are supplied as the fork's own content; later edits to the source do not silently propagate into it. If both source and fork are visible in one context, both contribute candidates. Resolution still requires explicit candidate identity.
+
+The current prototype records direct fork ancestry only. It does not yet verify that the referenced source revision exists, store immutable snapshots, compute content hashes, recursively reconstruct full ancestry, or implement merge conflict resolution. A merge must be a new explicit operation that records both parents; it must never overwrite either branch. Deletion and cryptographic provenance also remain open design problems.
 
 ## 7. Context and domain
 
@@ -66,6 +68,8 @@ Later research must distinguish linguistic context, discourse context, social co
 - A parent revision, if supplied, is older than the current revision.
 - Interpretation returns every exact-match candidate in the supplied context.
 - Every interpretation candidate records its source lexicon ID and revision.
+- A fork records both source lexicon ID and source revision, or neither.
+- A lexicon cannot fork from itself.
 - Explicit resolution fails if the requested sense is absent or not unique.
 
 ## 9. Known limitations
@@ -75,6 +79,7 @@ Later research must distinguish linguistic context, discourse context, social co
 - No syntactic category or grammatical features yet.
 - No relation graph between concepts or senses.
 - No automatic disambiguation.
+- Fork ancestry is recorded but not yet checked against a persistent revision store.
 - No persistence, replication, or interoperability serialization.
 - No integration with executable expressions or the draft 0.1 parser.
 - No access-control enforcement.
