@@ -3,10 +3,15 @@ import json
 import random
 import tempfile
 import unittest
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from unittest.mock import patch
 from pathlib import Path
 
 from noema.events import LexicalEventError, LexicalEventStore
+
+
+def _record_event_in_process(directory, data):
+    return LexicalEventStore(directory).record("proposal", "alice", data)
 
 
 class LexicalEventStoreTests(unittest.TestCase):
@@ -384,6 +389,40 @@ class LexicalEventStoreTests(unittest.TestCase):
             ))
         self.assertEqual(len(set(event_ids)), 1)
         self.assertEqual(self.store.load(event_ids[0])["event_type"], "proposal")
+
+    def test_cross_process_identical_event_writes_converge(self):
+        data = {
+            "proposal_id": "p-process",
+            "proposer_id": "alice",
+            "lemma": "term",
+            "language": "en",
+            "sense_id": "s-process",
+            "gloss": "cross-process test definition",
+        }
+        with ProcessPoolExecutor(max_workers=4) as executor:
+            event_ids = list(executor.map(
+                _record_event_in_process,
+                [self.temporary.name] * 8,
+                [data] * 8,
+            ))
+        self.assertEqual(len(set(event_ids)), 1)
+        self.assertEqual(self.store.load(event_ids[0])["event_type"], "proposal")
+
+    def test_interrupted_event_write_cleans_temporary_file(self):
+        data = {
+            "proposal_id": "p-interrupted",
+            "proposer_id": "alice",
+            "lemma": "term",
+            "language": "en",
+            "sense_id": "s-interrupted",
+            "gloss": "interrupted write test",
+        }
+        with patch("noema.events.os.replace", side_effect=OSError("simulated interruption")):
+            with self.assertRaises(OSError):
+                self.store.record("proposal", "alice", data)
+        self.assertFalse(list(Path(self.temporary.name).glob(".noema-event-*.tmp")))
+        event_id = self.store.record("proposal", "alice", data)
+        self.assertEqual(self.store.load(event_id)["event_type"], "proposal")
 
     def test_seeded_malformed_event_records_never_leak_host_exceptions(self):
         generator = random.Random(20261212)
