@@ -162,3 +162,23 @@ This report should be updated as findings are fixed, rejected, or deferred. It m
 - **Latest code-and-documentation CI before this report refresh:** run [48374240450](https://github.com/e-gnatakis/Noema/actions/runs/48374240450) completed successfully on exact head `a76505e52f828cc113afef56764fe9985ec76d60`. Python 3.10, 3.11 and 3.12 passed, including the added explicit escape, literal-newline rejection, and CLI diagnostic tests. The audit remains in progress for the independent, fuzz, packaging, security, and branch-protection work listed above.
 
 - **Packaging validation:** Adding an installation smoke test initially exposed two workflow/configuration problems: the install step ran from the repository root rather than the package directory, and the package declared a legacy license classifier superseded by its SPDX license expression. Both were corrected. GitHub Actions run [48374753958](https://github.com/e-gnatakis/Noema/actions/runs/48374753958) completed successfully on exact head `e06d4e0f3a8075f6f5973b0c330f6dd587267cfd`; all three Python versions passed package installation, installed CLI smoke test, tests, compilation, experiments, benchmark and documentation checks.
+
+
+## 11. Adversarial-input and resource-boundary follow-up
+
+A second audit pass identified a class of robustness risks not covered by the original unit tests: recursive parser/evaluator structures, unbounded source/token and expression growth, large integer/string computations, unbounded parent iterables, oversized persistence records, deeply nested JSON, and recursive history traversal.
+
+Changes on the follow-up audit branch:
+
+- Added explicit interpreter limits for source length, token count, integer literal digits, parser nesting, expression nodes, computed integer bit length, and computed string length.
+- Rejected non-finite decimal literals and arithmetic results; converted integer division overflow into a NOEMA evaluation error.
+- Added a deterministic 1,000-case malformed-source fuzz test using a fixed seed. The contract is that malformed input either succeeds as a valid program or raises a NOEMA-domain error, never a raw host exception.
+- Added snapshot/event record-size and parent-reference limits. Parent iterables are consumed incrementally so an unbounded generator cannot be materialised before the limit is applied.
+- Added handling for deeply nested JSON parser recursion errors and filesystem read errors.
+- Replaced recursive history traversal with iterative depth-first traversal and explicit cycle detection.
+- Changed snapshot loading and parent inspection to share a single verified record-reading path, avoiding a second unchecked read after digest verification.
+- Removed redundant duplicate docstrings from persistence loaders.
+
+These safeguards are implementation-level controls, not a production sandbox. Filesystem ownership, symlink policy, cross-process locking, crash durability, and deployment isolation remain open.
+
+The initial fuzz/property-based work is **partially complete**: deterministic malformed-input fuzzing and targeted boundary tests have been added. Coverage-guided fuzzing, Hypothesis/property-based generators, sustained stress testing, and independent review remain outstanding. Exact-head CI must be checked and recorded after the branch's final commit.
