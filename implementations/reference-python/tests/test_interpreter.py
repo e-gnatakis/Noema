@@ -61,6 +61,18 @@ class InterpreterTests(unittest.TestCase):
 print answer""")
         self.assertEqual(result.output, ("5",))
 
+    def test_noema_string_escapes_are_decoded(self):
+        result = run(r'print "line\nnext"; print "\u03B1"')
+        self.assertEqual(result.output, ("line\nnext", "α"))
+
+    def test_literal_newline_inside_string_is_rejected(self):
+        with self.assertRaises(NoemaError):
+            run('print "first\nsecond"')
+
+    def test_invalid_unicode_scalar_escape_is_rejected(self):
+        with self.assertRaises(NoemaError):
+            run(r'print "\uD800"')
+
 
 if __name__ == "__main__":
     unittest.main()
