@@ -34,6 +34,7 @@ Do not claim novelty before comparing the proposal with established work. Do not
 ## Current research notes
 
 - [Lexical models and prior art](LEXICAL_MODEL_REVIEW.md)
+- [Historical glossology and noematism](HISTORICAL_GLOSSOLOGY_AND_NOEMATISM.md) — a preliminary historical investigation of John Grote's posthumous “On Glossology” papers and the distinction between phone (word as sounded) and noem (word as thought). This is not yet confirmed as the user's remembered “mathematical glossology.”
 - [Research question register](QUESTIONS.md)
 
 ## Preliminary literature syntheses
