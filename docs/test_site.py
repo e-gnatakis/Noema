@@ -111,7 +111,7 @@ class DocumentationSiteTests(unittest.TestCase):
             ROOT / "research" / "README.md",
             DOCS / "README.md",
         )
-        link_pattern = re.compile(r"!??\\[[^\\]]*\\]\\(([^)]+)\\)")
+        link_pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
         for document in documents:
             markdown = document.read_text(encoding="utf-8")
             for target in link_pattern.findall(markdown):
