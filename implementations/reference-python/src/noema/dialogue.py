@@ -273,21 +273,21 @@ class Condition:
     """An explicitly directed conditional relation; no converse is implied."""
 
     operator: ConditionOperator
-    antecedent: Proposition
-    consequent: Proposition
+    left: Proposition
+    right: Proposition
 
     def __post_init__(self) -> None:
         _require_enum(self.operator, ConditionOperator, "condition operator")
-        if not isinstance(self.antecedent, Proposition):
-            raise DialogueModelError("condition antecedent must be a Proposition")
-        if not isinstance(self.consequent, Proposition):
-            raise DialogueModelError("condition consequent must be a Proposition")
+        if not isinstance(self.left, Proposition):
+            raise DialogueModelError("condition left operand must be a Proposition")
+        if not isinstance(self.right, Proposition):
+            raise DialogueModelError("condition right operand must be a Proposition")
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "operator": self.operator.value,
-            "antecedent": self.antecedent.to_dict(),
-            "consequent": self.consequent.to_dict(),
+            "left": self.left.to_dict(),
+            "right": self.right.to_dict(),
         }
 
 
@@ -564,12 +564,12 @@ def _parse_attribution(value: object) -> Attribution:
 
 def _parse_condition(value: object) -> Condition:
     data = _expect_keys(
-        value, {"operator", "antecedent", "consequent"}, "condition"
+        value, {"operator", "left", "right"}, "condition"
     )
     return Condition(
         operator=_parse_enum(data["operator"], ConditionOperator, "condition operator"),
-        antecedent=_parse_proposition(data["antecedent"]),
-        consequent=_parse_proposition(data["consequent"]),
+        left=_parse_proposition(data["left"]),
+        right=_parse_proposition(data["right"]),
     )
 
 
