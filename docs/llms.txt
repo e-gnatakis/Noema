@@ -22,7 +22,7 @@
 9. experiments/semantic-translation-benchmark/README.md — experimental translation benchmark protocol, fixtures and evaluator.
 10. architecture/ECOSYSTEM_MODEL.md — proposed language-first autonomous ecosystem, participant spaces, translation, games, open exchange and federation.
 11. docs/PRIVACY_AND_PARTICIPANT_AUTONOMY.md — privacy and safe participation requirements.
-12. docs/PROJECT_AUDIT.md — current audit findings and priorities.
+12. docs/PROJECT_AUDIT.md — current audit findings and priorities, including deterministic fuzz and resource-boundary work.
 13. CONTRIBUTING.md — contribution process.
 14. SECURITY.md — security reporting and policy.
 
