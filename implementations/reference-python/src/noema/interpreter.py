@@ -137,6 +137,10 @@ class _Parser:
         if token.kind == "IDENT" and token.value == "let":
             self.advance()
             name = self.expect("IDENT")
+            if name.value in {"let", "print", "true", "false"}:
+                raise NoemaSyntaxError(
+                    f"Reserved keyword cannot be used as a name: {name.value}"
+                )
             self.expect("OP", "=")
             return ("let", name.value, self.expression())
         if token.kind == "IDENT" and token.value == "print":
@@ -242,6 +246,7 @@ def _evaluate(node: tuple, environment: dict[str, Any]) -> Any:
 
 def run(source: str) -> ExecutionResult:
     """Parse and execute a NOEMA core-draft program."""
+    source = source.replace("\r\n", "\n").replace("\r", "\n")
     statements = _Parser(_lex(source)).parse()
     environment: dict[str, Any] = {}
     output: list[str] = []
