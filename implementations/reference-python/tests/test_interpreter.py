@@ -52,7 +52,7 @@ class InterpreterTests(unittest.TestCase):
 
     def test_malformed_string_escape_is_reported_as_language_error(self):
         with self.assertRaises(NoemaError):
-            run(r'print "\\x"')
+            run(r'print "\x"')
 
     def test_parenthesized_expression_may_span_lines(self):
         result = run("""let answer = (
