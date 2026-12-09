@@ -304,3 +304,16 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Privacy:** The new fixtures are synthetic and contain no raw private conversation excerpts.
 - **Next actions:** Verify the latest CI run on the updated workflow; fetch all new files and inspect their saved revisions; independently review the gold labels and schema; only then run a blind three-condition interpretation comparison.
 - **PR status at last refresh before these commits:** PR #1 remained open, draft and unmerged on feature/language-core-v0.1. Refresh head and checks before relying on that snapshot.
+
+
+## 2026-12-09 — Benchmark evaluator corrections and CI verification
+
+- **CI defect found and corrected:** The first workflow edit accidentally escaped the GitHub Actions Python matrix expression, producing a literal backslash before the interpolation. CI exposed this before any test execution. The workflow was corrected and the matrix expression was fetched back and checked.
+- **Test defect found and corrected:** The first evaluator version treated an omitted list-valued prediction field as an empty list. This could incorrectly reward missing information when the gold list was empty. A CI test exposed the defect. Missing list fields now receive an explicit sentinel and are scored as incorrect.
+- **Annotation review:** Refined the pilot labels to keep modality distinct from epistemic status and temporal scope: a question about reported speech has no modality label merely because its answer is unknown; “no longer authorize” is represented as not_authorized with prospective temporal scope, not as a conditional antecedent; actuality is not used as a modal value.
+- **Documentation:** Added a label field guide defining modality, condition, scope, attribution, epistemic status, reference, quantification, constraints and unsupported claims.
+- **Verified CI:** Workflow run 48270378665 completed successfully on commit cb3884cc05daad287bde92f47fa6a434161fd037. Python 3.10, 3.11 and 3.12 all passed the reference-kernel tests, provisional-representation tests, representation-comparison tests, semantic benchmark validation/tests, and documentation smoke tests.
+- **Verified repository fetch:** Fetched the benchmark dataset, evaluator, tests, workflow, root README, machine-readable metadata, AI docs index and continuity ledger. The six cases parse as JSON; each gold object contains the full twelve-field schema; benchmark links are present in human- and machine-readable project entry points.
+- **Verified PR state:** PR #1 remains open, draft, unmerged and mergeable. Head branch: feature/language-core-v0.1. Head SHA at this check: cb3884cc05daad287bde92f47fa6a434161fd037. Changed files: 53. No changes were merged into main.
+- **Remaining limitations:** The benchmark fixtures and gold labels are assistant-authored and unadjudicated. No independent interpreter has reconstructed them. The candidate frames are not executable NOEMA syntax. CI validates the evaluator and fixture schema, not semantic fidelity.
+- **Next step:** Arrange independent review of the gold labels and run a genuinely blind three-condition comparison before drawing conclusions or extending the semantic grammar.
