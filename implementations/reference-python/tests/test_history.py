@@ -153,5 +153,46 @@ class LexiconRevisionStoreTests(unittest.TestCase):
             self.store.load(revision_id)
 
 
+    def test_oversized_snapshot_is_rejected_before_write(self):
+        with self.assertRaises(LexiconHistoryError):
+            self.store.save(make_lexicon(gloss="x" * 1_000_001))
+
+    def test_oversized_existing_record_is_rejected_before_read(self):
+        revision_id = self.store.save(make_lexicon())
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        path.write_bytes(path.read_bytes() + b" " * 1_000_001)
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
+
+    def test_excessive_parent_generator_is_bounded(self):
+        with self.assertRaises(LexiconHistoryError):
+            self.store.save(
+                make_lexicon(),
+                parent_revision_ids=(str(index) for index in range(10_000_000)),
+            )
+
+    def test_deeply_nested_json_is_reported_as_corrupt(self):
+        revision_id = self.store.save(make_lexicon())
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        path.write_text('{"x":' * 1_200 + "0" + "}" * 1_200, encoding="utf-8")
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
+
+    def test_history_verification_handles_more_than_recursion_limit(self):
+        parent_id = None
+        total = 1_050
+        for revision in range(1, total + 1):
+            lexicon = make_lexicon(
+                revision=revision,
+                parent_revision=revision - 1 if revision > 1 else None,
+            )
+            parent_ids = (parent_id,) if parent_id is not None else ()
+            parent_id = self.store.save(lexicon, parent_revision_ids=parent_ids)
+        history = self.store.verify_history(parent_id)
+        self.assertEqual(len(history), total)
+        self.assertEqual(history[0], self.store.parents(history[1])[0])
+        self.assertEqual(history[-1], parent_id)
+
+
 if __name__ == "__main__":
     unittest.main()
