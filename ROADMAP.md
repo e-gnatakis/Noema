@@ -8,6 +8,8 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 
 - [x] Create the public repository.
 - [x] Publish the project overview and initial foundations.
+- [x] Create a responsive, dependency-free documentation site source and AI-readable documentation index.
+- [ ] Configure static hosting and verify the published documentation site.
 - [ ] Confirm governance and contribution process.
 - [ ] Confirm software, specification, and documentation licensing.
 - [x] Publish initial brand guidelines and tokens.
