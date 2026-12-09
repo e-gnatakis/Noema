@@ -49,7 +49,9 @@ The experimental model distinguishes a lexical proposal from the responses it re
 
 These records are independent and may coexist. A proposal may be adopted by one participant, adapted by another, and contested by a third. The model has no global accepted/rejected status and does not infer consensus from counts.
 
-The current records are in-memory immutable values. They do not authenticate participants, verify that referenced proposals or lexicon revisions exist, enforce permissions, append a sense to a lexicon, or implement withdrawal/revocation. Those require a persistent event/history layer and explicit authorization rules.
+The typed proposal/adoption/adaptation/contestation dataclasses remain in-memory immutable values. A separate experimental `LexicalEventStore` now persists corresponding event records as individual content-addressed JSON files. A response event must reference its proposal event as a causal parent; the proposal is verified to exist and to have the correct event type. Different participants' responses can remain independent sibling events, so no global acceptance vote or wall-clock ordering is implied. Each event's digest covers its schema version, type, claimed actor, payload, and ordered parent IDs. The store verifies event content and reachable ancestry.
+
+This event layer does not authenticate participants, prove authorship or time, enforce permissions, automatically mutate a lexicon, or implement withdrawal/revocation. Actor IDs are caller-supplied claims. Event files are locally persisted and content-addressed, not protected against filesystem deletion or distributed replication. The store uses one file per event rather than an append-only JSONL stream, avoiding partial-line writes; it does not claim cross-process locking or production-grade concurrent-write guarantees. Consent, withdrawal, revocation, deprecation, and authorization still require explicit models.
 
 ## 5. Lexicon scope and access-control boundary
 
