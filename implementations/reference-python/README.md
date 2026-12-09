@@ -11,38 +11,41 @@ Python is used only to make the first reference model quick to inspect and test.
 ## Requirements
 
 - Python 3.10 or newer
-- No third-party dependencies
+- No third-party runtime dependencies
 
 ## Run the tests
 
-From this directory's repository root:
+From the repository root:
 
-```sh
-python -m unittest discover -s tests -v
-```
+\`\`\`sh
+PYTHONPATH=implementations/reference-python/src python -m unittest discover -s implementations/reference-python/tests -v
+\`\`\`
 
-## Try the interpreter
+## Run a NOEMA program
 
-With the source directory on the Python import path:
+From the repository root:
 
-```sh
-PYTHONPATH=implementations/reference-python/src python -c 'from noema import run; print(run("let answer = 6 * 7\\nprint answer").output)'
-```
+\`\`\`sh
+PYTHONPATH=implementations/reference-python/src python -m noema examples/hello.noema
+\`\`\`
 
 Expected output:
 
-```text
-('42',)
-```
+\`\`\`text
+42
+\`\`\`
+
+You can also try \`examples/greek-identifiers.noema\`.
 
 ## Implemented
 
 - lexer and recursive-descent parser;
-- `let` bindings and `print` statements;
+- command-line runner (\`python -m noema file.noema\`);
+- \`let\` bindings and \`print\` statements;
 - integers, decimals, strings, booleans;
 - arithmetic, unary operators, parentheses;
 - Unicode identifiers, including Greek letters;
-- explicit syntax, name, type, and evaluation exceptions.
+- explicit syntax, name, type, and evaluation errors.
 
 ## Not implemented
 
