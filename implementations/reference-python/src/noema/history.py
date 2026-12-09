@@ -48,6 +48,8 @@ def _canonical_json(value: Any) -> bytes:
 
 def _assert_existing_record(path: Path, expected: bytes) -> None:
     """Compare an existing snapshot without ever reading beyond the record cap."""
+    if path.is_symlink():
+        raise LexiconHistoryError("symbolic-link records are not accepted")
     try:
         with path.open("rb") as stream:
             existing = stream.read(_MAX_RECORD_BYTES + 1)
@@ -258,6 +260,8 @@ class LexiconRevisionStore:
     def _load_record(self, revision_id: str) -> dict[str, Any]:
         """Read one record once and verify its envelope, digest and parent references."""
         path = self._path(revision_id)
+        if path.is_symlink():
+            raise LexiconHistoryError("symbolic-link records are not accepted")
         try:
             with path.open("rb") as stream:
                 encoded = stream.read(_MAX_RECORD_BYTES + 1)
@@ -298,8 +302,9 @@ class LexiconRevisionStore:
             raise LexiconHistoryError("parent revision IDs must be unique")
         for parent_id in parent_ids:
             self._validate_revision_id(parent_id)
-            if not self._path(parent_id).is_file():
-                raise LexiconHistoryError(f"missing parent revision: {parent_id}")
+            parent_path = self._path(parent_id)
+            if parent_path.is_symlink() or not parent_path.is_file():
+                raise LexiconHistoryError(f"missing or unsafe parent revision: {parent_id}")
 
         if not isinstance(payload.get("lexicon"), dict):
             raise LexiconHistoryError("revision payload must contain a lexicon object")
