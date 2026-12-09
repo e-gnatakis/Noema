@@ -145,5 +145,67 @@ class LexicalEventStoreTests(unittest.TestCase):
             )
 
 
+    def test_author_can_retract_own_event_without_erasing_responses(self):
+        proposal = self.proposal()
+        adoption = self.store.record(
+            "adoption", "bob", self.response_data(proposal, "adoption"),
+            parent_event_ids=(proposal,),
+        )
+        withdrawal = self.store.record(
+            "withdrawal", "alice",
+            {
+                "withdrawal_id": "w-1",
+                "target_event_id": proposal,
+                "withdrawer_id": "alice",
+                "reason": "I no longer stand behind this proposal.",
+            },
+            parent_event_ids=(proposal,),
+        )
+        self.assertEqual(self.store.load(withdrawal)["event_type"], "withdrawal")
+        self.assertEqual(self.store.load(proposal)["event_type"], "proposal")
+        self.assertEqual(self.store.load(adoption)["event_type"], "adoption")
+        self.assertEqual(
+            self.store.verify_history(withdrawal), (proposal, withdrawal)
+        )
+
+    def test_participant_cannot_retract_another_participants_event(self):
+        proposal = self.proposal()
+        with self.assertRaises(LexicalEventError):
+            self.store.record(
+                "withdrawal", "bob",
+                {
+                    "withdrawal_id": "w-2",
+                    "target_event_id": proposal,
+                    "withdrawer_id": "bob",
+                    "reason": "Attempted third-party retraction.",
+                },
+                parent_event_ids=(proposal,),
+            )
+
+    def test_withdrawal_cannot_target_another_withdrawal(self):
+        proposal = self.proposal()
+        withdrawal = self.store.record(
+            "withdrawal", "alice",
+            {
+                "withdrawal_id": "w-3",
+                "target_event_id": proposal,
+                "withdrawer_id": "alice",
+                "reason": "Retract proposal.",
+            },
+            parent_event_ids=(proposal,),
+        )
+        with self.assertRaises(LexicalEventError):
+            self.store.record(
+                "withdrawal", "alice",
+                {
+                    "withdrawal_id": "w-4",
+                    "target_event_id": withdrawal,
+                    "withdrawer_id": "alice",
+                    "reason": "Attempt to retract the retraction.",
+                },
+                parent_event_ids=(withdrawal,),
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
