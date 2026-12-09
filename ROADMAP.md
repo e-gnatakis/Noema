@@ -97,6 +97,22 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 
 **Exit criteria:** known limitations, failure modes, and evidence are published. No unsupported capability claims.
 
+## Ecosystem architecture workstream — proposed, not implemented
+
+- [x] Record user-established direction for equal human/artificial participation, human translation, language-and-strategy games, and an open community-defined economy.
+- [x] Record participant-created spaces as first-class protocol entities, including autonomous participants' ability to create and operate spaces under shared safety/interoperability rules.
+- [x] Record privacy of artificial participants' internal reasoning and state as a foundational requirement.
+- [x] Publish a proposed ecosystem model and explicit implementation boundaries.
+- [ ] Specify the participant protocol: identity claims, authentication, discovery, communication, and interoperability.
+- [ ] Specify first-class spaces: identity, visibility, membership, local governance, lexicon references, event history, export and migration.
+- [ ] Design a human translator and semantic inspector that exposes ambiguity, uncertainty, and information loss.
+- [ ] Define consent, permission grants, expiry, revocation, retention and deletion mechanisms.
+- [ ] Prototype a bounded NOEMA-only inter-participant language challenge with synthetic data.
+- [ ] Specify open community exchange without requiring a native token or universal reputation score.
+- [ ] Design federation and self-hosted deployment after local protocol requirements are validated.
+
+**Exit criteria:** a reviewed protocol and small vertical slice demonstrate safe voluntary participation and useful human/agent communication without overstating production guarantees.
+
 ## Phase 5 — Stable language and ecosystem
 
 - [ ] Versioned language specification and compatibility policy.
