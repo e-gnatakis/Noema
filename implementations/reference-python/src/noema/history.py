@@ -45,6 +45,19 @@ def _canonical_json(value: Any) -> bytes:
     except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
         raise LexiconHistoryError(f"snapshot is not canonical JSON: {exc}") from exc
 
+def _assert_existing_record(path: Path, expected: bytes) -> None:
+    """Compare an existing snapshot without ever reading beyond the record cap."""
+    try:
+        with path.open("rb") as stream:
+            existing = stream.read(_MAX_RECORD_BYTES + 1)
+    except OSError as exc:
+        raise LexiconHistoryError(f"cannot inspect existing snapshot: {path.name}") from exc
+    if len(existing) > _MAX_RECORD_BYTES:
+        raise LexiconHistoryError("existing snapshot exceeds the configured size limit")
+    if existing != expected:
+        raise LexiconHistoryError("existing revision path contains different content")
+
+
 
 def _sense_to_data(sense: Sense) -> dict[str, Any]:
     """Convert one validated sense into the versioned JSON snapshot shape."""
@@ -220,10 +233,7 @@ class LexiconRevisionStore:
         destination = self._path(revision_id)
 
         if destination.exists():
-            if destination.read_bytes() != encoded:
-                raise LexiconHistoryError(
-                    "existing revision path contains different content"
-                )
+            _assert_existing_record(destination, encoded)
             return revision_id
 
         fd, temporary_name = tempfile.mkstemp(
@@ -235,10 +245,7 @@ class LexiconRevisionStore:
                 stream.flush()
                 os.fsync(stream.fileno())
             if destination.exists():
-                if destination.read_bytes() != encoded:
-                    raise LexiconHistoryError(
-                        "concurrent writer stored different content at this revision ID"
-                    )
+                _assert_existing_record(destination, encoded)
                 os.unlink(temporary_name)
             else:
                 os.replace(temporary_name, destination)
