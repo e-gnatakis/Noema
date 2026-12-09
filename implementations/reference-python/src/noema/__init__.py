@@ -21,6 +21,16 @@ from .dialogue import (
     Uncertainty,
     UncertaintyDimension,
 )
+from .spaces import (
+    Participant,
+    ParticipantKind,
+    Space,
+    SpaceError,
+    SpaceEvent,
+    SpaceEventKind,
+    SpaceRegistry,
+    SpaceVisibility,
+)
 from .interpreter import ExecutionResult, NoemaError, run
 
 __all__ = [
@@ -37,12 +47,20 @@ __all__ = [
     "ExecutionResult",
     "Modality",
     "NoemaError",
+    "Participant",
+    "ParticipantKind",
     "Polarity",
     "Proposition",
     "Reference",
     "ReferenceStatus",
     "SemanticArgument",
     "SenseReference",
+    "Space",
+    "SpaceError",
+    "SpaceEvent",
+    "SpaceEventKind",
+    "SpaceRegistry",
+    "SpaceVisibility",
     "Uncertainty",
     "UncertaintyDimension",
     "run",

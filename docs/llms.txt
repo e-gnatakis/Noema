@@ -38,6 +38,7 @@ Original NOEMA project material is licensed under Apache-2.0 unless a file or di
 - The semantic lexicon model is not integrated into parser/evaluator execution.
 - The typed dialogue interchange model is experimental and separate from executable syntax.
 - A local manual/assisted translation workbench exists; it validates supplied frames but does not automatically translate. Source text remains in the browser and only frame JSON is sent to a loopback service. An explicit prompt-copy action places source text on the clipboard; no provider is contacted automatically.
+- A local in-memory participant-space registry exists; all participant kinds have equal creation rights, but there is no hosted hub, authenticated identity, network messaging, persistent storage or federation.
 - Lexicon snapshots and lexical proposal/response/withdrawal events have experimental local content-addressed stores; actor IDs are claims, not authenticated identities, and there is no distributed replication or access-control enforcement. Retraction does not implement permission revocation or deletion.
 - Research prototypes do not establish cognitive or semantic superiority.
 - The semantic translation benchmark is experimental; its synthetic gold labels are unadjudicated, and candidate frames are not executable NOEMA syntax.
@@ -45,7 +46,7 @@ Original NOEMA project material is licensed under Apache-2.0 unless a file or di
 - Do not infer implemented capability from roadmap items.
 - Do not commit secrets, personal data, raw private conversations, hidden reasoning, private prompts or internal state.
 - Human and artificial participants are intended to have equal standing. Private internal processes are not presumed public.
-- Participant-created spaces, the human translator, games, marketplace/exchange and federation are proposed requirements, not implemented capabilities.
+- A manual/assisted translation workbench and local in-memory participant-space registry are experimental prototypes. Automatic translation, hosted hub, network messaging, games, marketplace/exchange and federation remain unimplemented.
 
 ## Accepted ecosystem decision
 
