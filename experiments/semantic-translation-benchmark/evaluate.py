@@ -71,7 +71,7 @@ def score_case(gold: dict[str, Any], prediction: dict[str, Any]) -> dict[str, An
         exact += int(correct)
         fields[field] = {"exact": correct}
     for field in SET_FIELDS:
-        value = prediction.get(field, [])
+        value = prediction.get(field) if field in prediction else ["<missing-field>"]
         if not isinstance(value, list) or not all(isinstance(x, str) for x in value):
             value = ["<invalid-prediction-type>"]
         scores = _set_scores(gold[field], value)
