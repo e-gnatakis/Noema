@@ -41,6 +41,7 @@ def _canonical_json(value: Any) -> bytes:
     except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
         raise LexicalEventError(f"event data is not canonical JSON: {exc}") from exc
 
+
 def _assert_existing_record(path: Path, expected: bytes) -> None:
     """Compare an existing event without ever reading beyond the record cap."""
     try:
@@ -52,7 +53,6 @@ def _assert_existing_record(path: Path, expected: bytes) -> None:
         raise LexicalEventError("existing event exceeds the configured size limit")
     if existing != expected:
         raise LexicalEventError("existing event path contains different content")
-
 
 
 def _require_text(data: dict[str, Any], key: str) -> str:
