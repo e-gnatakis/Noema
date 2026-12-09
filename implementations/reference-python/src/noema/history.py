@@ -26,6 +26,8 @@ from .semantics import (
 
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 _SCHEMA_VERSION = 1
+_MAX_RECORD_BYTES = 1_000_000
+_MAX_PARENT_REFERENCES = 1_024
 
 
 class LexiconHistoryError(ValueError):
@@ -39,7 +41,7 @@ def _canonical_json(value: Any) -> bytes:
             value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
             allow_nan=False,
         ).encode("utf-8")
-    except (TypeError, ValueError, UnicodeError) as exc:
+    except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
         raise LexiconHistoryError(f"snapshot is not canonical JSON: {exc}") from exc
 
 
@@ -154,12 +156,19 @@ class LexiconRevisionStore:
         parent_revision_ids: tuple[str, ...] = (),
     ) -> str:
         """Persist a snapshot and return its deterministic content revision ID."""
+        parents_list: list[str] = []
         try:
-            parent_revision_ids = tuple(parent_revision_ids)
+            for parent_id in parent_revision_ids:
+                if len(parents_list) >= _MAX_PARENT_REFERENCES:
+                    raise LexiconHistoryError(
+                        f"snapshot exceeds {_MAX_PARENT_REFERENCES} parent references"
+                    )
+                if not isinstance(parent_id, str):
+                    raise LexiconHistoryError("parent revision IDs must be strings")
+                parents_list.append(parent_id)
         except TypeError as exc:
             raise LexiconHistoryError("parent revision IDs must be iterable") from exc
-        if not all(isinstance(parent_id, str) for parent_id in parent_revision_ids):
-            raise LexiconHistoryError("parent revision IDs must be strings")
+        parent_revision_ids = tuple(parents_list)
         if len(set(parent_revision_ids)) != len(parent_revision_ids):
             raise LexiconHistoryError("parent revision IDs must be unique")
 
@@ -200,6 +209,10 @@ class LexiconRevisionStore:
 
         record = {"revision_id": revision_id, "payload": payload}
         encoded = _canonical_json(record) + b"\n"
+        if len(encoded) > _MAX_RECORD_BYTES:
+            raise LexiconHistoryError(
+                f"snapshot exceeds the {_MAX_RECORD_BYTES}-byte record limit"
+            )
         self.directory.mkdir(parents=True, exist_ok=True)
         destination = self._path(revision_id)
 
@@ -233,14 +246,15 @@ class LexiconRevisionStore:
         return revision_id
 
     def load(self, revision_id: str) -> Lexicon:
-        """Load a snapshot, verify its digest/schema, and check parent presence."""
-        """Load and verify one snapshot's content digest and parent references."""
+        """Load and verify one snapshot's digest, schema and parent references."""
         path = self._path(revision_id)
         try:
+            if path.stat().st_size > _MAX_RECORD_BYTES:
+                raise LexiconHistoryError("snapshot record exceeds the configured size limit")
             record = json.loads(path.read_text(encoding="utf-8"))
         except FileNotFoundError as exc:
             raise LexiconHistoryError(f"unknown revision: {revision_id}") from exc
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
             raise LexiconHistoryError(f"corrupt revision record: {revision_id}") from exc
 
         if not isinstance(record, dict):
@@ -261,9 +275,9 @@ class LexiconRevisionStore:
             raise LexiconHistoryError("revision payload contains missing or unsupported fields")
 
         parent_ids = payload.get("parent_revision_ids", [])
-        if not isinstance(parent_ids, list) or not all(
-            isinstance(parent_id, str) for parent_id in parent_ids
-        ):
+        if (not isinstance(parent_ids, list)
+                or len(parent_ids) > _MAX_PARENT_REFERENCES
+                or not all(isinstance(parent_id, str) for parent_id in parent_ids)):
             raise LexiconHistoryError("invalid parent revision list")
         if len(set(parent_ids)) != len(parent_ids):
             raise LexiconHistoryError("parent revision IDs must be unique")
@@ -284,19 +298,29 @@ class LexiconRevisionStore:
         return tuple(record["payload"]["parent_revision_ids"])
 
     def verify_history(self, revision_id: str) -> tuple[str, ...]:
-        """Verify all reachable ancestors; return IDs in parent-first order."""
+        """Verify ancestry iteratively to avoid Python recursion on long histories."""
         visited: set[str] = set()
+        active: set[str] = set()
         ordered: list[str] = []
+        stack: list[tuple[str, bool]] = [(revision_id, False)]
 
-        def visit(current: str) -> None:
+        while stack:
+            current, expanded = stack.pop()
+            if expanded:
+                active.remove(current)
+                visited.add(current)
+                ordered.append(current)
+                continue
             if current in visited:
-                return
-            lexicon = self.load(current)
-            del lexicon
-            visited.add(current)
-            for parent_id in self.parents(current):
-                visit(parent_id)
-            ordered.append(current)
-
-        visit(revision_id)
+                continue
+            if current in active:
+                raise LexiconHistoryError("cycle detected in lexicon history")
+            parents = self.parents(current)
+            active.add(current)
+            stack.append((current, True))
+            for parent_id in reversed(parents):
+                if parent_id in active:
+                    raise LexiconHistoryError("cycle detected in lexicon history")
+                if parent_id not in visited:
+                    stack.append((parent_id, False))
         return tuple(ordered)
