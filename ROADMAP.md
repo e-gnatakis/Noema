@@ -43,7 +43,8 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [ ] Research productive morphology and concept formation across natural and formal languages.
 - [ ] Define a minimal, versioned NOEMA dialogue-entry model.
 - [x] Prototype independent participant-owned lexicon forks with explicit source revision and separate identity.
-- [ ] Specify scoped proposal, adoption, adaptation, contestation, and deprecation semantics.
+- [x] Prototype immutable proposal, adoption, adaptation, and contestation records.
+- [ ] Specify scoped consent, withdrawal/revocation, deprecation, and persistent event-history semantics.
 - [ ] Separate language-level records from runtime persistence, scheduling, permissions, and resource controls.
 - [x] Implement a deterministic round-trip prototype for sequential, graph, cyclic, and mathematical representations. (Experimental; one synthetic fixture only.)
 - [ ] Compare these representations with human/agent reconstruction and query tasks under controlled training.
