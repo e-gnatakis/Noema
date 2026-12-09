@@ -45,6 +45,8 @@ Do not claim novelty before comparing the proposal with established work. Do not
 
 ## Active experimental directions
 
+- [Adversarial agent testing kit](../experiments/adversarial-agent-testing/README.md) — a bounded, reproducible challenge programme for independent, autonomous and unconventional agents, including blind interpretation and code/specification red-team tasks.
+
 - [Self-dialogue and lexical evolution](SELF_DIALOGUE_AND_LEXICAL_EVOLUTION.md) — structured self-dialogue across bounded operation windows, productive lexical innovation, plural adoption, provenance, and evaluation experiments. This is a research proposal, not an implemented capability.
 - [Conversation-to-NOEMA translation](../experiments/conversation-translation/README.md) — privacy-minimised conversational test cases for comparing source intent with independently reconstructed NOEMA interpretations; includes the first provisional pilot.
 - [Provisional representation experiment](../experiments/provisional-representation/README.md) — a small data-model prototype for participant-supplied distinctions and representations that do not yet have stable lexical labels.
