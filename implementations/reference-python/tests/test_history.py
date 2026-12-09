@@ -1,0 +1,144 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from noema.history import LexiconHistoryError, LexiconRevisionStore
+from noema.semantics import (
+    LexicalEntry, Lexicon, LexiconScope, Provenance, SemanticContext, Sense,
+    interpret,
+)
+
+
+def make_lexicon(
+    lexicon_id="lex-a",
+    owner_id="participant-a",
+    revision=1,
+    gloss="visible radiation",
+    *,
+    parent_revision=None,
+    forked_from_lexicon_id=None,
+    forked_from_revision=None,
+):
+    sense = Sense(
+        "sense-a", gloss, Provenance("test-fixture", owner_id)
+    )
+    entry = LexicalEntry("entry-a", "φως", "el", (sense,))
+    return Lexicon(
+        lexicon_id,
+        owner_id,
+        LexiconScope.PRIVATE,
+        revision,
+        (entry,),
+        parent_revision=parent_revision,
+        forked_from_lexicon_id=forked_from_lexicon_id,
+        forked_from_revision=forked_from_revision,
+    )
+
+
+class LexiconRevisionStoreTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.store = LexiconRevisionStore(self.temporary.name)
+
+    def test_save_is_deterministic_and_load_restores_exact_snapshot(self):
+        original = make_lexicon()
+        revision_id = self.store.save(original)
+        self.assertEqual(self.store.save(original), revision_id)
+
+        restored = self.store.load(revision_id)
+        self.assertEqual(restored.id, original.id)
+        self.assertEqual(restored.owner_id, original.owner_id)
+        self.assertEqual(restored.revision, original.revision)
+        self.assertEqual(restored.entries, original.entries)
+        self.assertEqual(restored.revision_id, revision_id)
+
+    def test_interpretation_candidate_retains_content_revision_id(self):
+        revision_id = self.store.save(make_lexicon())
+        restored = self.store.load(revision_id)
+        context = SemanticContext("ctx-history", "observer", (restored.id,))
+        result = interpret("φως", context, (restored,))
+        candidate = result.resolve("sense-a")
+        self.assertEqual(candidate.revision_id, revision_id)
+        self.assertEqual(candidate.lexicon_revision, 1)
+
+    def test_same_local_revision_in_different_lexicons_has_distinct_identity(self):
+        first = self.store.save(make_lexicon("lex-a", "alice", 1, "radiation"))
+        second = self.store.save(make_lexicon("lex-b", "bob", 1, "insight"))
+        self.assertNotEqual(first, second)
+        self.assertEqual(self.store.load(first).revision, self.store.load(second).revision)
+
+    def test_same_lexicon_revision_requires_exact_stored_parent(self):
+        first = self.store.save(make_lexicon())
+        child = make_lexicon(revision=2, gloss="visible radiation and light", parent_revision=1)
+        child_id = self.store.save(child, parent_revision_ids=(first,))
+        self.assertEqual(self.store.parents(child_id), (first,))
+        self.assertEqual(self.store.verify_history(child_id), (first, child_id))
+
+    def test_fork_requires_exact_source_snapshot(self):
+        source = self.store.save(make_lexicon("lex-source", "source", 4, "light"))
+        fork = make_lexicon(
+            "lex-fork", "fork-owner", 1, "insight",
+            forked_from_lexicon_id="lex-source",
+            forked_from_revision=4,
+        )
+        fork_id = self.store.save(fork, parent_revision_ids=(source,))
+        self.assertEqual(self.store.parents(fork_id), (source,))
+        self.assertEqual(self.store.load(fork_id).forked_from_lexicon_id, "lex-source")
+
+    def test_fork_cannot_claim_a_missing_or_wrong_source_revision(self):
+        source = self.store.save(make_lexicon("lex-source", "source", 4, "light"))
+        fork = make_lexicon(
+            "lex-fork", "fork-owner", 1, "insight",
+            forked_from_lexicon_id="lex-source",
+            forked_from_revision=3,
+        )
+        with self.assertRaises(LexiconHistoryError):
+            self.store.save(fork, parent_revision_ids=(source,))
+
+    def test_missing_parent_is_rejected(self):
+        child = make_lexicon(revision=2, parent_revision=1)
+        with self.assertRaises(LexiconHistoryError):
+            self.store.save(child)
+
+    def test_modified_snapshot_is_detected(self):
+        revision_id = self.store.save(make_lexicon())
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["payload"]["lexicon"]["entries"][0]["lemma"] = "altered"
+        path.write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
+
+    def test_missing_parent_file_is_detected(self):
+        parent = self.store.save(make_lexicon())
+        child = make_lexicon(revision=2, parent_revision=1)
+        child_id = self.store.save(child, parent_revision_ids=(parent,))
+        (Path(self.temporary.name) / f"{parent}.json").unlink()
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(child_id)
+
+    def test_non_object_record_is_rejected_cleanly(self):
+        revision_id = self.store.save(make_lexicon())
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        path.write_text("[]", encoding="utf-8")
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
+
+    def test_non_string_parent_reference_is_rejected_cleanly(self):
+        revision_id = self.store.save(make_lexicon())
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["payload"]["parent_revision_ids"] = [[]]
+        path.write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
+
+    def test_invalid_revision_id_is_rejected(self):
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load("../../outside")
+
+
+if __name__ == "__main__":
+    unittest.main()

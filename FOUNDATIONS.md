@@ -46,6 +46,12 @@ Different representations and implementations should exchange information throug
 ### 2.8 Security by design
 Parsing, compilation, package resolution, execution, foreign-function interfaces, and generated code are security-sensitive surfaces. Threat modelling and secure defaults are part of language engineering.
 
+### 2.9 Productive lexical self-extension
+An entity may propose new expressions when its available vocabulary cannot adequately represent a concept, distinction, relation, observation, or question. A proposal should preserve its intended meaning, scope, provenance, construction where known, and revision history. Creation does not imply universal adoption: other entities may adopt, adapt, translate, contest, ignore, or reject it within their own scopes. NOEMA should investigate how this process can be represented and used without a central authority controlling all meanings.
+
+### 2.10 Self-dialogue and continuity across operation windows
+NOEMA should investigate structured self-dialogue records that allow an entity or later operation to inspect, question, revise, and continue earlier work. Historical entries must remain distinguishable from current interpretations; evidence must remain distinguishable from inference; and corrections should preserve provenance rather than silently rewrite history. This is a language and runtime research direction, not a claim that the current implementation operates autonomously or has subjective experience.
+
 ## 3. Candidate semantic concerns
 
 The language research should investigate:

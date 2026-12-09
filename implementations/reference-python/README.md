@@ -1,0 +1,73 @@
+# Python Reference Kernel
+
+**Status:** Experimental proof of concept — not a production compiler or stable implementation.
+
+This implementation provides an executable model of the small language subset in:
+- [Core grammar](../../specifications/language-v0.1/GRAMMAR.md)
+- [Core semantics](../../specifications/language-v0.1/SEMANTICS.md)
+
+Python is used only to make the first reference model quick to inspect and test. This is not a decision that Python will be used to implement a future production compiler or runtime.
+
+## Requirements
+
+- Python 3.10 or newer
+- No third-party runtime dependencies
+
+## Run the tests
+
+From the repository root:
+
+\`\`\`sh
+PYTHONPATH=implementations/reference-python/src python -m unittest discover -s implementations/reference-python/tests -v
+\`\`\`
+
+## Run a NOEMA program
+
+From the repository root:
+
+\`\`\`sh
+PYTHONPATH=implementations/reference-python/src python -m noema examples/hello.noema
+\`\`\`
+
+Expected output:
+
+\`\`\`text
+42
+\`\`\`
+
+You can also try \`examples/greek-identifiers.noema\`.
+
+## Implemented
+
+- lexer and recursive-descent parser;
+- command-line runner (\`python -m noema file.noema\`);
+- \`let\` bindings and \`print\` statements;
+- integers, decimals, strings, booleans;
+- arithmetic, unary operators, parentheses;
+- Unicode identifiers, including Greek letters;
+- explicit syntax, name, type, and evaluation errors.
+
+## Not implemented
+
+- integration of semantic lexicons into parser/evaluator execution;
+- persistent distributed semantic services;
+- static type checking;
+- functions, modules, control flow, or user-defined types;
+- compiler, bytecode, or virtual machine;
+- sandboxing or production security boundaries.
+
+The implementation is deliberately small so that the language design can change without preserving accidental complexity.
+
+## Experimental semantic history store
+
+The separate semantic model now includes a local content-addressed snapshot store:
+
+`noema.history.LexiconRevisionStore`
+
+It writes canonical JSON snapshots under SHA-256 content IDs, checks declared parent revisions, reloads exact lexicon snapshots, and verifies reachable ancestry. Loaded lexicons carry their content revision ID into interpretation candidates.
+
+This is local filesystem persistence and content-integrity checking only. It does not authenticate authors, sign revisions, provide distributed replication, guarantee protection against filesystem deletion, or implement semantic merges.
+
+The separate `noema.events.LexicalEventStore` persists proposals, adoptions, adaptations, and contestations as individual content-addressed JSON records. Parent links express explicit causal relationships; concurrent responses can remain siblings without inventing a global order. A response must reference a stored proposal event. Event records are immutable through the API and can be recursively verified. Actor identifiers are claimed metadata, not authenticated identities. Withdrawal, revocation, authorization, event compaction, and distributed replication are not implemented.
+
+See [the semantic lexicon model](../../specifications/semantic-layer-v0.1/LEXICON_MODEL.md).
