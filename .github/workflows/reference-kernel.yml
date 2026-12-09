@@ -26,6 +26,7 @@ jobs:
       - name: Compile maintained Python sources
         run: python -m compileall -q implementations/reference-python experiments docs
       - name: Install reference package without runtime dependencies
+        working-directory: implementations/reference-python
         run: python -m pip install --no-deps .
       - name: Smoke-test installed command line
         run: python -m noema examples/hello.noema
