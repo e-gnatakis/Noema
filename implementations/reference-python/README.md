@@ -62,7 +62,7 @@ Run the local manual/assisted workbench from the repository root:
 PYTHONPATH=implementations/reference-python/src python -m noema.workbench --port 8765
 ```
 
-Open `http://127.0.0.1:8765`. The server binds to loopback only. The source-text field stays in the browser tab; only the separate dialogue-frame JSON is sent to the local Python validator. The workbench displays a semantic inspection and canonical JSON. It has no automatic translation model, external provider, telemetry, browser storage or persistence. See the [workbench guide](../../experiments/translation-workbench/README.md).
+Open `http://127.0.0.1:8765`. The server binds to loopback only. The source-text field stays in the browser tab. Only the separate dialogue-frame JSON is sent to the local Python validator. An explicit **Copy AI translation prompt** action can place source text on the clipboard; nothing is sent automatically, and the user chooses where to paste it. The workbench displays a semantic inspection and canonical JSON. It has no automatic translation model, external provider, telemetry, browser storage or persistence. See the [workbench guide](../../experiments/translation-workbench/README.md).
 
 ## Not implemented
 
