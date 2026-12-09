@@ -139,6 +139,19 @@ class LexiconRevisionStoreTests(unittest.TestCase):
         with self.assertRaises(LexiconHistoryError):
             self.store.load("../../outside")
 
+    def test_non_string_parent_id_is_rejected_as_history_error(self):
+        with self.assertRaises(LexiconHistoryError):
+            self.store.save(make_lexicon(), parent_revision_ids=([],))
+
+    def test_unhashed_record_metadata_is_rejected(self):
+        revision_id = self.store.save(make_lexicon())
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["unhashed_metadata"] = "not covered by the digest"
+        path.write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
+
 
 if __name__ == "__main__":
     unittest.main()
