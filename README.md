@@ -105,7 +105,7 @@ Status labels are deliberate:
 - **Hypothesis** — a claim requiring investigation.
 - **Experimental** — implemented or tested, but not validated for production use.
 
-The project intends to use true open-source licensing that permits commercial use. **The exact license files and licensing split have not yet been confirmed.** Do not assume a license is in force until the repository contains the applicable license text.
+Original NOEMA project material is licensed under the [Apache License 2.0](LICENSE), unless a file or directory states otherwise. Third-party components retain their own licences. See [DEPENDENCIES.md](DEPENDENCIES.md) for the dependency policy and [NOTICE](NOTICE) for attribution information.
 
 ---
 
