@@ -20,7 +20,7 @@ _LEXICAL_EVENT_TYPES = {"proposal", "adoption", "adaptation", "contestation"}
 _EVENT_TYPES = _LEXICAL_EVENT_TYPES | {"withdrawal"}
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 _MAX_RECORD_BYTES = 1_000_000
-_MAX_PARENT_REFERENCES = 1_024
+_MAX_PARENT_REFERENCES = 64
 _MAX_HISTORY_NODES = 10_000
 
 
@@ -227,9 +227,11 @@ class LexicalEventStore:
         """Load and verify one event record, including its digest and parents."""
         path = self._path(event_id)
         try:
-            if path.stat().st_size > _MAX_RECORD_BYTES:
+            with path.open("rb") as stream:
+                encoded = stream.read(_MAX_RECORD_BYTES + 1)
+            if len(encoded) > _MAX_RECORD_BYTES:
                 raise LexicalEventError("event record exceeds the configured size limit")
-            record = json.loads(path.read_text(encoding="utf-8"))
+            record = json.loads(encoded)
         except FileNotFoundError as exc:
             raise LexicalEventError(f"unknown event: {event_id}") from exc
         except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
@@ -249,14 +251,17 @@ class LexicalEventStore:
         payload = {key: value for key, value in record.items() if key != "event_id"}
         if hashlib.sha256(_canonical_json(payload)).hexdigest() != event_id:
             raise LexicalEventError("event content digest verification failed")
-        if payload.get("schema_version") != _EVENT_SCHEMA_VERSION:
+        schema_version = payload.get("schema_version")
+        if type(schema_version) is not int or schema_version != _EVENT_SCHEMA_VERSION:
             raise LexicalEventError("unsupported event schema version")
         event_type = payload.get("event_type")
         actor_id = payload.get("actor_id")
         data = payload.get("data")
         parents = payload.get("parent_event_ids")
-        if event_type not in _EVENT_TYPES or not isinstance(actor_id, str):
-            raise LexicalEventError("invalid event type or actor")
+        if not isinstance(event_type, str) or event_type not in _EVENT_TYPES:
+            raise LexicalEventError("invalid event type")
+        if not isinstance(actor_id, str) or not actor_id.strip():
+            raise LexicalEventError("invalid event actor")
         if (not isinstance(data, dict) or not isinstance(parents, list)
                 or len(parents) > _MAX_PARENT_REFERENCES):
             raise LexicalEventError("invalid event data or parent list")
