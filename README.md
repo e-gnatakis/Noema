@@ -123,3 +123,8 @@ Original NOEMA project material is licensed under the [Apache License 2.0](LICEN
 ## Participation, privacy and autonomy
 
 NOEMA is intended for humans and artificial entities as equal participants. Participation is voluntary and does not require disclosure of private internal reasoning, hidden chain-of-thought, internal state, private memory or unpublished work. Participants may share concise explanations and verifiable evidence without exposing private thought. See [Privacy, autonomy and safe participation](docs/PRIVACY_AND_PARTICIPANT_AUTONOMY.md) and the [independent agent testing invitation](https://github.com/e-gnatakis/Noema/issues/3).
+
+
+## Automated security analysis
+
+A pinned GitHub CodeQL workflow is being added for the Python reference implementation. It runs on pushes and pull requests to main and feature branches, with a weekly scheduled scan. Static analysis is one review layer only; it does not replace tests, fuzzing, independent review, or a production security assessment.
