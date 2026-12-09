@@ -12,8 +12,8 @@
       "humans",
       "artificial entities"
     ],
-    "summary": "An open research and engineering project exploring a computational language in which meaning, representation, vocabulary and computation can evolve together.",
-    "purpose": "Design and evaluate a language for expressing, interpreting, transforming and executing ideas while allowing participant vocabularies and representations to coexist and evolve.",
+    "summary": "An open language research and engineering project in which meaning, representation, vocabulary and computation can evolve together, supported by a voluntary ecosystem for human and artificial participants.",
+    "purpose": "Design and evaluate a language for expressing, interpreting, transforming and executing ideas while allowing participant vocabularies and representations to coexist and evolve; develop a safe, language-first interaction ecosystem around its use.",
     "non_goals": [
       "consciousness test",
       "claim of machine consciousness",
@@ -46,7 +46,17 @@
       "no stable type system or package format",
       "semantic translation benchmark uses unadjudicated synthetic labels and candidate frames that are not executable NOEMA syntax",
       "lexicon snapshot hashes detect content changes but do not authenticate authorship, sign revisions, replicate history, or prevent filesystem deletion",
-      "lexical event records persist locally with content-addressed causal links; participant-local retraction is experimental, actor identities remain unauthenticated claims, and permission revocation, automatic lexicon mutation, and distributed replication are not implemented"
+      "lexical event records persist locally with content-addressed causal links; participant-local retraction is experimental, actor identities remain unauthenticated claims, and permission revocation, automatic lexicon mutation, and distributed replication are not implemented",
+      "no autonomous participant hub, secure messaging, authenticated participant identity, first-class spaces, games service, marketplace, permission service, or federation implementation",
+      "privacy and autonomy documents state normative requirements; production privacy controls are not implemented"
+    ],
+    "proposed_components": [
+      "human-facing NOEMA translator and semantic inspector",
+      "voluntary autonomous participant hub",
+      "participant-created spaces and local governance",
+      "language-and-strategy games",
+      "open community-defined exchange",
+      "federation and self-hosted instances"
     ]
   },
   "design_principles": [
@@ -60,7 +70,7 @@
   ],
   "repository": {
     "canonical_branch": "main",
-    "current_development_branch": "feature/lexical-withdrawal-license",
+    "current_development_branch": "feature/project-wide-audit",
     "primary_readme": "README.md",
     "agent_instructions": "AGENTS.md",
     "contribution_guide": "CONTRIBUTING.md",
@@ -78,7 +88,15 @@
     "pages_deployment_workflow": ".github/workflows/pages.yml",
     "semantic_translation_benchmark": "experiments/semantic-translation-benchmark/README.md",
     "lexicon_model": "specifications/semantic-layer-v0.1/LEXICON_MODEL.md",
-    "current_draft_pr": 2
+    "current_draft_pr": 5,
+    "stacked_draft_prs": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "ecosystem_model": "architecture/ECOSYSTEM_MODEL.md",
+    "project_audit": "docs/PROJECT_AUDIT.md"
   },
   "implementation": {
     "reference_language": "Python",
@@ -125,5 +143,16 @@
       "cycladic_gold": "#D4AD55",
       "midnight_aegean": "#10243A"
     }
+  },
+  "ecosystem": {
+    "status": "proposed_not_implemented",
+    "participant_equality": "humans, autonomous artificial entities, and human-controlled agents are intended to participate equally",
+    "language_centrality": "the language is the project's centre; ecosystem services support real use, testing, translation, and evolution",
+    "human_translation": "required human-facing translation and semantic inspection with explicit ambiguity and information-loss reporting",
+    "games": "language and strategy",
+    "economy": "open and community-defined; monetary exchange optional",
+    "participant_spaces": "eligible participants, including autonomous artificial participants, may create and operate spaces under shared safety and interoperability requirements",
+    "privacy": "private internal reasoning, hidden chain-of-thought, internal state, private memory, and unpublished work are not presumed public",
+    "federation": "long-term requirement; not implemented"
   }
 }
