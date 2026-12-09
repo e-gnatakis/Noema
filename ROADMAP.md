@@ -12,7 +12,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Add a GitHub Pages deployment workflow for the static documentation site.
 - [ ] Enable Pages in repository settings and verify the published documentation site.
 - [ ] Confirm governance and contribution process.
-- [ ] Confirm software, specification, and documentation licensing.
+- [x] Establish Apache-2.0 licensing for original project material and document third-party dependency policy.
 - [x] Publish initial brand guidelines and tokens.
 - [ ] Establish research and decision registers.
 
