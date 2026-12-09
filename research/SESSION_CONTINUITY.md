@@ -153,3 +153,14 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Assistant analysis:** A repository file can provide persistent external context when explicitly retrieved at the start of a session. It cannot guarantee the same model version or restore hidden internal state.
 - **Privacy decision:** Because the repository is public, this ledger is limited to project-relevant summaries, decisions, hypotheses, and technical status; raw private conversations and unrelated personal disclosures are excluded.
 - **Engineering action:** Created this ledger as the initial continuity protocol. Future sessions must retrieve and update it explicitly.
+
+
+### 2026-12-09 — Representation comparison prototype and repository re-verification
+
+- **Verified repository fact:** Rechecked PR #1. It remains open, draft, based on `main`, and unmerged. The current PR head before this session's new commits was `d6ce52444c3c4f980e758a4816348978e63834df`.
+- **Verified CI fact:** Workflow run `48262708024` completed successfully. Its Python 3.10, 3.11, and 3.12 jobs all concluded `success`.
+- **Assistant engineering action:** Added `experiments/representation-comparison/` with a prototype, tests, and experiment README. It encodes one synthetic directed relational structure as sequential assertions, an adjacency graph, a directed ring plus chords, and a mathematical vertex/relation set.
+- **Methodological boundary:** The current test checks exact serialization/reconstruction for one fixture. It does not measure learnability, comprehension, memory, reasoning, or cognitive effects. The cyclic representation is intentionally restricted to a specified ring plus chords and is not a general graph notation.
+- **Assistant correction:** The first mathematical decoder draft split relation pairs incorrectly. This was identified during code inspection and corrected before CI validation. The next CI run is the required independent execution check.
+- **Next actions:** Add the experiment to CI; run all three Python versions; inspect failures and fix them. Then expand the fixture family and define controlled participant tasks before making claims about representational advantages.
+- **Repository state warning:** The earlier status snapshot above is historical. The current branch and CI status must always be rechecked rather than inferred from that snapshot.
