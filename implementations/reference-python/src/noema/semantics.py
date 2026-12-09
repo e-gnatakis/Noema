@@ -120,6 +120,82 @@ class SemanticContext:
 
 
 @dataclass(frozen=True, slots=True)
+class LexicalProposal:
+    """A participant's proposal; creating it does not change any lexicon."""
+
+    id: str
+    proposer_id: str
+    lemma: str
+    language: str
+    proposed_sense: Sense
+
+    def __post_init__(self) -> None:
+        if not all(value.strip() for value in (
+            self.id, self.proposer_id, self.lemma, self.language
+        )):
+            raise SemanticModelError(
+                "proposal id, proposer_id, lemma, and language are required"
+            )
+
+
+@dataclass(frozen=True, slots=True)
+class LexicalAdoption:
+    """An explicit acceptance record, not an automatic lexicon mutation."""
+
+    id: str
+    proposal_id: str
+    adopter_id: str
+    lexicon_id: str
+    recorded_against_revision: int
+
+    def __post_init__(self) -> None:
+        if not all(value.strip() for value in (
+            self.id, self.proposal_id, self.adopter_id, self.lexicon_id
+        )):
+            raise SemanticModelError("adoption identity fields are required")
+        if self.recorded_against_revision < 1:
+            raise SemanticModelError("adoption revision must be positive")
+
+
+@dataclass(frozen=True, slots=True)
+class LexicalAdaptation:
+    """A participant's own variant of a proposal, preserving the source link."""
+
+    id: str
+    proposal_id: str
+    adapter_id: str
+    lexicon_id: str
+    recorded_against_revision: int
+    adapted_sense: Sense
+
+    def __post_init__(self) -> None:
+        if not all(value.strip() for value in (
+            self.id, self.proposal_id, self.adapter_id, self.lexicon_id
+        )):
+            raise SemanticModelError("adaptation identity fields are required")
+        if self.recorded_against_revision < 1:
+            raise SemanticModelError("adaptation revision must be positive")
+
+
+@dataclass(frozen=True, slots=True)
+class LexicalContestation:
+    """A challenge that records disagreement without deleting its target."""
+
+    id: str
+    proposal_id: str
+    challenger_id: str
+    reason: str
+
+    def __post_init__(self) -> None:
+        if not all(value.strip() for value in (
+            self.id, self.proposal_id, self.challenger_id, self.reason
+        )):
+            raise SemanticModelError(
+                "contestation identity fields and reason are required"
+            )
+
+
+@dataclass(frozen=True, slots=True)
 class InterpretationCandidate:
     lexicon_id: str
     lexicon_revision: int
