@@ -183,3 +183,14 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 
 - **Verified CI result:** Workflow run `48263560379` for PR #1 completed successfully on code-bearing commit `8f6aca96274e9bb4cfe58af9888040a98c73d078`. Python 3.10, 3.11, and 3.12 all passed, including the new representation-comparison tests. Subsequent commit `8f6aca96274e9bb4cfe58af9888040a98c73d078` is the code-bearing test target; the continuity-ledger update that follows is documentation-only.
 - **Verified PR state at this check:** PR #1 remains open, draft, and unmerged. The work remains on `feature/language-core-v0.1`; no changes were merged into `main`.
+
+
+### 2026-12-09 — University of Crete lead for mathematical linguistics
+
+- **User-provided clue:** The only remembered detail about the previously mentioned mathematical-glossology study is that it was conducted at the University of Crete in Rethymno.
+- **Verified research finding:** The University's official Department of Philology course outline identifies undergraduate course ΓΛΩΦ205, “Μαθηματικές Μέθοδοι για τη Γλωσσολογία” (Mathematical Methods for Linguistics). Its syllabus explicitly covers set theory, mathematical logic, elementary statistics and probability, calculus, and applications to syntax/semantics, psycholinguistics, computational linguistics, and sociolinguistics.
+- **Verified instructor lead:** The University's 2021–22 study guide lists Stergios Chatzikyriakidis as instructor for ΓΛΩΦ205. His University profile describes research spanning formal semantics/syntax, type-theoretical semantics, dialogue modelling, computational semantics, and logic/ML interaction.
+- **Verified institutional context:** The Department's computational linguistics laboratory describes itself as interdisciplinary across linguistics, information science, mathematics, cognitive science, and digital humanities.
+- **Assistant assessment:** This is a strong candidate for the user's remembered reference, but the official evidence identifies a course, not a particular research study. Exact identification remains open.
+- **Repository action:** Added `research/UNIVERSITY_OF_CRETE_MATHEMATICAL_METHODS_FOR_LINGUISTICS.md`, indexed it in `research/README.md`, and added a disambiguation question to `research/QUESTIONS.md`.
+- **Next action:** Locate the original course materials and determine whether the user remembers a course/lecture series or a separate research project/publication. Keep John Grote's Glossology and the NTUA categorial-grammar thesis as distinct leads.
