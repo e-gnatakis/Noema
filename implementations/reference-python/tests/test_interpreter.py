@@ -55,7 +55,10 @@ class InterpreterTests(unittest.TestCase):
             run(r'print "\\x"')
 
     def test_parenthesized_expression_may_span_lines(self):
-        result = run("let answer = (\\n 2 + 3\\n)\\nprint answer")
+        result = run("""let answer = (
+ 2 + 3
+)
+print answer""")
         self.assertEqual(result.output, ("5",))
 
 
