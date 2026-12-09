@@ -501,3 +501,13 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - Work added: deterministic 1,000-case malformed-source fuzzing; parser/evaluator and storage resource caps; bounded record reads; strict persistence schema types; semantic value validation; iterative ancestry verification; targeted regression tests.
 - Status: first and second audit passes have passing CI, but the project-wide audit remains in progress. No independent external reviewer result, production security assessment, or production privacy guarantee is claimed.
 - PR stack: #1 → #2 → #4 → #5 → #6. All remain draft/open/unmerged unless a later explicit status says otherwise. Do not merge out of order.
+
+
+### 2026-12-09 — CI supply-chain hardening and exact-head verification
+
+- Upgraded GitHub Actions from older major tags to current releases: checkout v7.0.1, setup-python v7.1.0, configure-pages v6.0.0, upload-pages-artifact v5.0.0 and deploy-pages v5.0.1.
+- Pinned each action to the exact upstream release commit SHA and documented the policy in DEPENDENCIES.md.
+- Exact branch head: 81247e171868821ad2dda3752d08922785fc0c5e.
+- Verified CI: run 48378755284 completed successfully on that exact head. Python 3.10, 3.11 and 3.12 passed all configured steps; each ran 104 reference-kernel tests. The previous Node.js deprecation warning was absent from the latest job log.
+- The Pages workflow was updated but not deployed or exercised by this feature-branch CI run; validate it after integration and Pages enablement.
+- PR #6 remains draft/open/unmerged and stacked on PR #5. The wider audit is still in progress.
