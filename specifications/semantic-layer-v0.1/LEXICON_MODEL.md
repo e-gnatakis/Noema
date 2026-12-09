@@ -108,3 +108,12 @@ Later research must distinguish linguistic context, discourse context, social co
 **Preserve alternatives as data; make consequential selection explicit.**
 
 This principle must be tested against real tasks. It is not a claim that all ambiguity is useful or that every interaction should expose every possible sense.
+
+
+## Participant-local retraction events (experimental)
+
+The local lexical event store supports a `withdrawal` event that retracts one original lexical event (proposal, adoption, adaptation, or contestation) authored by the same claimed actor. The withdrawal has exactly one causal parent: the event it targets. Its payload records a withdrawal ID, target event ID, withdrawer ID, and reason.
+
+Retraction is append-only: it does not erase or rewrite the target event. It does not cascade to independent adoptions, adaptations, or contestations, and a withdrawal cannot itself be withdrawn through this event type. A proposal author retracting a proposal therefore records their own changed position; this prototype does not decide whether other participants should continue using that proposal.
+
+**Important limits:** actor IDs are unauthenticated claims. The equality check between target actor and withdrawer prevents accidental or inconsistent records but is not an authorization or identity-security boundary. This event is not permission revocation, data deletion, erasure from replicas, or a legal privacy workflow. Those require separate policy and mechanisms. The store does not yet calculate a globally authoritative current status for an event.
