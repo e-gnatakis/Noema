@@ -121,14 +121,29 @@ class Interpretation:
     def is_unresolved(self) -> bool:
         return len(self.candidates) != 1
 
-    def resolve(self, sense_id: str) -> InterpretationCandidate:
+    def resolve(
+        self,
+        sense_id: str,
+        *,
+        lexicon_id: str | None = None,
+        entry_id: str | None = None,
+    ) -> InterpretationCandidate:
+        """Resolve a candidate, qualifying participant-local IDs when needed.
+
+        Sense IDs are only required to be unique within an entry. If the same
+        ID appears in multiple visible entries, callers must supply enough
+        of the (lexicon_id, entry_id, sense_id) identity to select one.
+        """
         matches = [
             candidate for candidate in self.candidates
             if candidate.sense.id == sense_id
+            and (lexicon_id is None or candidate.lexicon_id == lexicon_id)
+            and (entry_id is None or candidate.entry_id == entry_id)
         ]
         if len(matches) != 1:
             raise SemanticModelError(
-                f"sense {sense_id!r} is not a unique candidate for term {self.term!r}"
+                f"sense {sense_id!r} is not a unique candidate for term {self.term!r}; "
+                "qualify it with lexicon_id and entry_id"
             )
         return matches[0]
 
