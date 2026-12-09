@@ -153,7 +153,6 @@ class LexiconRevisionStoreTests(unittest.TestCase):
         with self.assertRaises(LexiconHistoryError):
             self.store.load(revision_id)
 
-
     def test_oversized_snapshot_is_rejected_before_write(self):
         with self.assertRaises(LexiconHistoryError):
             self.store.save(make_lexicon(gloss="x" * 1_000_001))
@@ -164,7 +163,6 @@ class LexiconRevisionStoreTests(unittest.TestCase):
         path.write_bytes(path.read_bytes() + b" " * 1_000_001)
         with self.assertRaises(LexiconHistoryError):
             self.store.load(revision_id)
-
 
     def test_idempotent_save_bounds_reads_of_existing_records(self):
         lexicon = make_lexicon()
@@ -203,14 +201,12 @@ class LexiconRevisionStoreTests(unittest.TestCase):
         self.assertEqual(history[0], self.store.parents(history[1])[0])
         self.assertEqual(history[-1], parent_id)
 
-
     def test_parent_reference_limit_is_enforced(self):
         with self.assertRaises(LexiconHistoryError):
             self.store.save(
                 make_lexicon(),
                 parent_revision_ids=(str(index) for index in range(1_025)),
             )
-
 
     def test_save_rejects_non_lexicon_values(self):
         with self.assertRaises(LexiconHistoryError):
