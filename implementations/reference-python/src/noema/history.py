@@ -182,7 +182,7 @@ class LexiconRevisionStore:
             )
 
         record = {"revision_id": revision_id, "payload": payload}
-        encoded = _canonical_json(record) + b"\\n"
+        encoded = _canonical_json(record) + b"\n"
         self.directory.mkdir(parents=True, exist_ok=True)
         destination = self._path(revision_id)
 
