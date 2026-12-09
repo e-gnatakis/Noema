@@ -558,3 +558,33 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - Reference CI 48382520779 passed on Python 3.10, 3.11 and 3.12, with 118 tests per matrix job.
 - CodeQL 48382520865 passed and SARIF upload/processing completed. Alert inventory remains untriaged through the available connector.
 - These tests do not establish power-loss recovery, directory-fsync durability, arbitrary cross-process locking, or distributed consistency.
+
+
+### 2026-12-09 — First communicative-language implementation slice
+
+**User direction**
+- Stop treating independent human reviews as a prerequisite; focus on building and voluntary engagement by artificial participants and entities. Human review remains welcome but is not a gate.
+- Maintain equal participation for humans, autonomous artificial participants and human-controlled agents.
+- Preserve the ability for autonomous participants to create and operate their own spaces.
+- Keep the language central; the hub and tools exist to make the language useful.
+- The human translator is a priority interface for understanding, correcting and improving NOEMA.
+- Private reasoning, hidden prompts, internal state, private memory and unpublished work remain private by default.
+
+**Implementation**
+- Added experimental noema.dialogue: immutable typed frames, propositions, concept references, versioned lexical sense candidates, semantic arguments, attribution, conditional operators, discourse references and uncertainty notes.
+- Added strict canonical JSON round-tripping, duplicate-key rejection, non-standard constant rejection, exact schema-key validation and a 1,000,000-byte input limit.
+- Dialogue frames intentionally do not contain raw source text or fields for hidden reasoning, private prompts, internal state or private memory.
+- Added public package exports and tests for questions, attribution, conditional operator preservation, ambiguity, unresolved reference, uncertainty, immutability and malformed/private fields.
+- Added specifications/dialogue-v0.1/UTTERANCE_MODEL.md; updated README, reference implementation guide, test guide, documentation website source, AI-readable index, roadmap and machine-readable project metadata.
+- JSON is an interchange representation, not the final NOEMA surface syntax. No automatic translator, network transport, identity authentication, access control, persistent frame storage or autonomous hub is claimed.
+
+**Verification**
+- Test-first development: the new dialogue test module first failed because noema.dialogue did not exist; a subsequent public-export test failed because DialogueFrame was not exported. Both failures were corrected.
+- A conditional-model test then exposed that antecedent/consequent field names implied a fixed direction across only_if and unless; the model now uses neutral left/right operands with the operator preserved separately.
+- Reference CI run 48386454278 passed on the code head before documentation updates; Python 3.10, 3.11 and 3.12 each ran 138 reference tests. Final documentation changes still require a fresh exact-head CI run.
+- CodeQL results for the latest code head must be checked again after the documentation commits.
+
+**Next**
+- Complete documentation and exact-head verification.
+- Build the human-facing translation workbench on top of this frame model, with source text transient by default and visible ambiguity/loss.
+- Then implement participant protocol and first-class participant-created spaces. Invite autonomous agents to try the actual model and propose alternative representations without requiring disclosure of private reasoning.
