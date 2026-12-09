@@ -72,3 +72,26 @@ There is also a warning: Grote's terminology was not widely adopted. The *Dictio
 - Examine Grote's account of word formation, abstraction, concepts, and cross-language comparison.
 - Compare his model with later semantics, semiotics, formal semantics, cognitive linguistics, lexical semantics, and computational knowledge representation.
 - Ask the user whether John Grote's *On Glossology* is the historical work they had in mind; do not assume the identification is certain.
+
+
+## 6. Additional terminology recovered from Grote's posthumous writings
+
+An editorial footnote in Grote's *A Treatise on the Moral Ideals* (published posthumously by J. B. Mayor) provides a compact explanation of several terms:
+- *noem* denotes the word as thought, in contrast with *phone*, the word as spoken;
+- *noematism* is used more generally as equivalent to “meaning”;
+- *dianoematism* expresses the original metaphor involved in abstract terms;
+- the process of forming a noem is called **unification**.
+
+This is especially relevant to NOEMA, but must be handled carefully: it is an editor's explanatory note referring readers to Grote's posthumous glossology papers, not a substitute for analysing those papers in full. It does, however, suggest that Grote was interested not only in assigning meanings to words but also in how abstract meaning is formed.
+
+A second passage, quoted in Read's 1948 historical survey from *Journal of Philology* 4, p. 49, describes a hypothetical *noematicon* or “dictionary of ideas.” Read reports Grote's argument that noematic variation is infinite, making a complete noematicon inconceivable, while a useful partial ideal might collect common percepts and meaningful relations. Because Read's author attribution elsewhere appears mistaken, this quotation should be checked against the original page before being treated as definitive.
+
+## 7. A more precise research hypothesis for NOEMA
+
+The historical lead suggests a potentially useful distinction:
+- **expression form:** how a participant externalises something (sound, text, sign, diagram, formal structure);
+- **noematic content:** the meaning or thought-content the participant associates with that expression;
+- **unification / concept formation:** a process by which relations or experiences are brought into a more stable conceptual unit;
+- **interpretation:** how another participant reconstructs that content in their own context.
+
+These are candidate distinctions for research, not a proposal to adopt Grote's terminology as NOEMA's formal ontology. The crucial question is whether meaning can be represented as a participant-specific, evolving structure without assuming that one expression maps to one fixed concept.
