@@ -33,7 +33,7 @@
       <span class="privacy-icon" aria-hidden="true">⌑</span>
       <div>
         <strong>Source text stays in this browser tab.</strong>
-        <p>Only the separate NOEMA frame JSON is sent to the local validator at 127.0.0.1. Nothing is uploaded, saved to browser storage or sent to an AI provider.</p>
+        <p>Only the separate NOEMA frame JSON is sent to the local validator at 127.0.0.1. If you choose to copy an AI translation prompt, the source text is placed on your clipboard; nothing is sent automatically. Paste it only into an AI service you trust.</p>
       </div>
     </section>
 
@@ -45,8 +45,16 @@
         </div>
         <label for="source-text">Utterance or passage</label>
         <textarea id="source-text" rows="10" spellcheck="true" placeholder="Paste or write the source-language text here. This field is never sent to the validator."></textarea>
-        <p class="field-help">Use this as your private comparison surface. It is not included in the exported frame.</p>
-        <button class="button button-quiet" id="clear-source" type="button">Clear source text</button>
+        <p class="field-help">Use this as your comparison surface. The text is not included in the exported frame or sent to the local validator.</p>
+        <div class="source-options">
+          <label for="source-language">Source language (optional)<input id="source-language" type="text" placeholder="e.g. el, en" autocomplete="off"></label>
+          <label for="speaker-id">Speaker identifier<input id="speaker-id" type="text" value="participant-unspecified" autocomplete="off"></label>
+        </div>
+        <p class="disclosure">Copying an AI prompt includes the source text on your clipboard. You choose where to paste it.</p>
+        <div class="actions">
+          <button class="button button-primary" id="copy-translation-prompt" type="button">Copy AI translation prompt</button>
+          <button class="button button-quiet" id="clear-source" type="button">Clear source text</button>
+        </div>
       </article>
 
       <article class="panel frame-panel">
