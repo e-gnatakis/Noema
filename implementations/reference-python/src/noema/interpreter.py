@@ -4,7 +4,6 @@ This is an experimental executable model, not a stable language implementation.
 """
 from __future__ import annotations
 from dataclasses import dataclass
-import ast
 import re
 from typing import Any
 
@@ -62,6 +61,62 @@ _TOKEN_RE = re.compile(
 )
 
 
+def _decode_string_literal(raw: str) -> str:
+    """Decode the small, host-language-independent NOEMA string escape set.
+
+    Supported escapes are backslash, either quote, newline, carriage return,
+    tab, NUL, and Unicode code points written as \\uXXXX or \\UXXXXXXXX.
+    Python's own string-literal grammar is deliberately not inherited.
+    """
+    body = raw[1:-1]
+    decoded: list[str] = []
+    index = 0
+    simple_escapes = {
+        "\\\\": "\\\\",
+        '"': '"',
+        "'": "'",
+        "n": "\\n",
+        "r": "\\r",
+        "t": "\\t",
+        "0": "\\0",
+    }
+
+    while index < len(body):
+        character = body[index]
+        if character != "\\\\":
+            decoded.append(character)
+            index += 1
+            continue
+
+        index += 1
+        if index >= len(body):
+            raise ValueError("trailing backslash in string literal")
+
+        escape = body[index]
+        if escape in simple_escapes:
+            decoded.append(simple_escapes[escape])
+            index += 1
+            continue
+
+        if escape in {"u", "U"}:
+            width = 4 if escape == "u" else 8
+            digits = body[index + 1:index + 1 + width]
+            if len(digits) != width or any(
+                digit not in "0123456789abcdefABCDEF" for digit in digits
+            ):
+                raise ValueError(f"\\\\{escape} escape requires {width} hexadecimal digits")
+            codepoint = int(digits, 16)
+            if codepoint > 0x10FFFF or 0xD800 <= codepoint <= 0xDFFF:
+                raise ValueError("Unicode escape is not a valid scalar value")
+            decoded.append(chr(codepoint))
+            index += width + 1
+            continue
+
+        raise ValueError(f"unsupported escape sequence: \\\\{escape}")
+
+    return "".join(decoded)
+
+
 def _lex(source: str) -> list[Token]:
     """Convert source text into tokens while retaining line and column data."""
     tokens: list[Token] = []
@@ -82,12 +137,11 @@ def _lex(source: str) -> list[Token]:
                 if kind == "NUMBER":
                     value = float(raw) if "." in raw else int(raw)
                 elif kind == "STRING":
-                    # literal_eval decodes quoted strings without executing code.
-                    # Convert malformed escape sequences into a language error so
-                    # callers never receive a raw Python SyntaxError/ValueError.
+                    # Decode only NOEMA-defined escapes, rather than inheriting
+                    # Python string-literal behaviour from the host implementation.
                     try:
-                        value = ast.literal_eval(raw)
-                    except (SyntaxError, ValueError) as exc:
+                        value = _decode_string_literal(raw)
+                    except ValueError as exc:
                         raise NoemaSyntaxError(
                             f"Invalid string literal at {line}:{column}: {exc}"
                         ) from exc
