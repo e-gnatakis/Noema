@@ -54,7 +54,7 @@ class InterpreterResourceBoundaryTests(unittest.TestCase):
 
 
     def test_string_literals_count_toward_expression_node_limit(self):
-        terms = (MAX_EXPRESSION_NODES + 1) // 2
+        terms = MAX_EXPRESSION_NODES // 2 + 1
         expression = " + ".join('"x"' for _ in range(terms))
         with self.assertRaises(NoemaSyntaxError):
             run("print " + expression)
