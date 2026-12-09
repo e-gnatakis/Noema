@@ -35,6 +35,7 @@ Questions are grouped to keep the research programme explicit. Each should event
 - How can morphological productivity be constrained without reducing word formation to a fixed list of affix substitutions?
 - How can NOEMA distinguish coinage, local use, adoption, adaptation, diffusion, and conventionalization?
 - Which category-theoretic or categorial-grammar ideas are useful for formal composition, and which semantic problems do they leave open?
+- Does the University of Crete course ΓΛΩΦ205, “Mathematical Methods for Linguistics,” correspond to the user's remembered study, or was the remembered work a separate research project/publication?
 - What exact historical work or research programme does the user's phrase “mathematical glossology” refer to?
 - Does John Grote's posthumous “On Glossology” (1872, 1874) correspond to the user's remembered reference, or is it a separate but relevant precursor?
 - How did Grote define phone, noem, phonism, noematism, and the proposed noematicon, and what limitations did his model acknowledge?
