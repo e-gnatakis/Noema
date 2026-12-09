@@ -234,3 +234,20 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Self-reflection action:** Appended an entry to `experiments/self-reflection/SELF_REFLECTION_CANVAS.md`. The current observable failure risk is labelled **negation-scope expansion**: extending a local negation to a broader prohibition. Negation loss is the complementary failure.
 - **Methodological limitation:** Both source annotation and reconstruction remain authored by the same assistant. The case is a structured analysis, not an independent blind evaluation or evidence that NOEMA outperforms English.
 - **Verification pending at entry time:** Fetch both updated files and confirm the saved revisions before reporting completion.
+
+
+## 2026-12-09 — Philosophical and scientific conversation corpus expanded
+
+- **User instruction:** The user observed that recent discussion appeared overly centred on consciousness and explicitly authorised using earlier philosophical and scientific conversations as NOEMA test material, while omitting sensitive personal information.
+- **Context retrieval:** Retrieved relevant prior discussion summaries on (a) conscious/subconscious interaction as a working hypothesis, (b) freedom versus decision quality, (c) meaning/representation/language co-evolution, and (d) productive Greek word formation with voluntary adoption by others. Excluded personal disclosures and unrelated material.
+- **Assistant analysis:** Consciousness is a legitimate optional research topic, but should not dominate the corpus merely because it was recently salient. Case selection should be driven by semantic coverage and linguistic phenomena.
+- **Experiment action:** Expanded `experiments/conversation-translation/README.md` with:
+  - Pilot Case 003: a four-item contrast set distinguishing category negation, topic prohibition, goal exclusion with discussion permission, and experimental-method exclusion.
+  - Pilot Case 004: a privacy-screened working hypothesis about reciprocal conscious/subconscious influence, including the distinction between voluntariness and decision quality and the epistemic status of a thought experiment.
+  - Pilot Case 005: reciprocal co-evolution of meaning, representation, and language, plus participant-originated lexical proposals and voluntary adoption.
+- **Design observation:** A typed negation target and explicit scope are more informative than a bare negative boolean. Speech-act force, epistemic status, modality, provenance, and participant plurality also recur across examples. These remain candidate semantic dimensions, not a final grammar.
+- **Methodological limitation:** The same assistant authored source summaries, representations, and reconstruction targets. The cases are structured analyses, not blind independent translation results, evidence of superiority over English, or a validated formal semantics.
+- **Privacy:** Used paraphrased, non-sensitive philosophical/scientific material; did not copy raw private conversation logs or personal disclosures into the public repository.
+- **Self-reflection action:** Appended an entry to `experiments/self-reflection/SELF_REFLECTION_CANVAS.md` identifying a provisional risk of topic capture by recent salience. This is an observation about case selection, not a claim about hidden motivation or subjective curiosity.
+- **Next actions:** Add cases for ambiguous reference, conditional/modality scope, and correction/revision of a prior belief. Seek a genuinely independent interpretation pass before claiming reconstruction performance. Keep the corpus selected by semantic coverage, not by topic popularity.
+- **Verification:** Repository writes succeeded on `feature/language-core-v0.1`; fetch the three updated files again to verify exact saved contents and blob revisions. CI was not run for these documentation-only changes.
