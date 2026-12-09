@@ -75,6 +75,7 @@ class Lexicon:
     parent_revision: int | None = None
     forked_from_lexicon_id: str | None = None
     forked_from_revision: int | None = None
+    revision_id: str | None = None
 
     def __post_init__(self) -> None:
         if not self.id.strip() or not self.owner_id.strip():
@@ -100,6 +101,11 @@ class Lexicon:
                 raise SemanticModelError("a lexicon cannot fork from itself")
             if self.forked_from_revision is None or self.forked_from_revision < 1:
                 raise SemanticModelError("forked_from_revision must be positive")
+        if self.revision_id is not None and (
+            len(self.revision_id) != 64
+            or any(char not in "0123456789abcdef" for char in self.revision_id)
+        ):
+            raise SemanticModelError("revision_id must be a lowercase SHA-256 digest")
         ids = [entry.id for entry in self.entries]
         if len(ids) != len(set(ids)):
             raise SemanticModelError("entry ids must be unique within a lexicon")
@@ -200,6 +206,7 @@ class InterpretationCandidate:
     lexicon_id: str
     lexicon_revision: int
     entry_id: str
+    revision_id: str | None
     sense: Sense
 
 
@@ -274,7 +281,8 @@ def interpret(
             if entry.lemma == term:
                 candidates.extend(
                     InterpretationCandidate(
-                        lexicon.id, lexicon.revision, entry.id, sense
+                        lexicon.id, lexicon.revision, entry.id,
+                        lexicon.revision_id, sense
                     )
                     for sense in entry.senses
                 )
