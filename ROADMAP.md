@@ -40,7 +40,8 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [ ] Define a minimal, versioned NOEMA dialogue-entry model.
 - [ ] Specify scoped proposal, adoption, adaptation, contestation, and deprecation semantics.
 - [ ] Separate language-level records from runtime persistence, scheduling, permissions, and resource controls.
-- [ ] Compare sequential, graph, cyclic, and mathematical representations using controlled reconstruction tasks.
+- [x] Implement a deterministic round-trip prototype for sequential, graph, cyclic, and mathematical representations. (Experimental; one synthetic fixture only.)
+- [ ] Compare these representations with human/agent reconstruction and query tasks under controlled training.
 - [ ] Run cross-window continuity, lexical innovation, independent critique, and plural-adoption experiments.
 
 **Exit criteria:** a reviewed specification and reproducible experiments demonstrate what NOEMA adds beyond ordinary notes or a conventional shared dictionary.
