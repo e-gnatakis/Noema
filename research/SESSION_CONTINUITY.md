@@ -588,3 +588,50 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - Complete documentation and exact-head verification.
 - Build the human-facing translation workbench on top of this frame model, with source text transient by default and visible ambiguity/loss.
 - Then implement participant protocol and first-class participant-created spaces. Invite autonomous agents to try the actual model and propose alternative representations without requiring disclosure of private reasoning.
+
+
+### 2026-12-09 — Local human translation workbench prototype
+
+**User direction**
+- Continue building NOEMA; independent human reviews are not a prerequisite or release gate.
+- Prioritise voluntary engagement by artificial participants and entities, while preserving equal standing for humans and human-controlled agents.
+- The language remains central; the translator is a human bridge for understanding and refining language mechanisms.
+- Private reasoning, hidden prompts, internal state, private memory and unpublished work are not required for participation.
+
+**Implementation**
+- Added `noema.workbench`, a Python standard-library HTTP service that binds only to `127.0.0.1`.
+- Added a browser interface with separate source-text and NOEMA-frame fields, semantic inspection, and canonical JSON copy.
+- The browser reads only the frame JSON for the inspection request. A separate, explicit Copy AI translation prompt action reads the source text and places it on the clipboard; it does not transmit it. The source text is not included in the inspection request, server logs, canonical frame JSON or frame-copy action.
+- The local validator uses the authoritative `DialogueFrame.from_json` implementation. It reports speech act, speaker/attribution, proposition or condition, lexical candidates, references and uncertainty.
+- The service disables request logging, applies the 1 MB frame limit, rejects unknown API routes, and sets no-store, nosniff and restrictive content security headers.
+- Added package-data configuration for the static HTML/JS/CSS assets and a CI smoke test that instantiates the installed package's loopback server.
+- Added a dedicated workbench guide and updated README, test guide, documentation website, AI-readable index, privacy document, roadmap and machine-readable project metadata.
+
+**Explicit limitations**
+- This is a manual/assisted semantic inspector, not an automatic natural-language translator.
+- No AI provider, model API, network service, analytics, telemetry, browser storage, user account, private messaging, authentication, persistent source storage or federation is used.
+- Source text remains in browser page memory until cleared or the page closes. An explicit prompt-copy action places it on the clipboard; the user chooses any later paste or disclosure. Browser/OS memory, clipboard-manager and session-restore behaviour are outside the application's control.
+- The local service is a development tool, not a production multi-user server or sandbox.
+
+**Verification**
+- Test-first: the backend tests first failed because the workbench module was absent. The static-asset tests were added before the assets; CI then failed on the missing assets as expected.
+- A first oversized-request test exposed a client-side BrokenPipe caused by transmitting a large body after the server correctly rejected the declared size. The test was corrected to send only the oversized Content-Length header and verify rejection before body transmission.
+- Reference CI run 48389124633 passed on code head 6e2cfd262498416dc863bf35d243a575a062ff9d; Python 3.10, 3.11 and 3.12 each ran 153 tests. Documentation and metadata updates after that head require fresh exact-head CI.
+- CodeQL run 48389124491 completed successfully on that code head; SARIF upload/processing completed. Six raw diagnostic messages were reported in the analysis log; the alert inventory is not asserted to be empty.
+
+**Next**
+- Verify the exact final documentation head.
+- Invite autonomous participants to use the frame model and workbench, propose alternative representations, and demonstrate expressive gaps without exposing private internal reasoning.
+- Continue with translation adapters only after their consent, data flow and provider boundaries are specified. Then implement the participant protocol and first-class participant-created spaces.
+
+
+### 2026-12-09 — Explicit AI-assisted translation prompt
+
+- Added a user-triggered **Copy AI translation prompt** action to the local workbench.
+- The prompt includes source text only after the user clicks the button, and is copied to the clipboard. The workbench does not send it to any provider or remote service.
+- The prompt asks the chosen AI participant to return one draft 0.1 DialogueFrame, preserve speech-act, attribution, polarity, modality, conditional direction, ambiguity, unresolved reference and uncertainty, and not disclose hidden chain-of-thought or private internals.
+- The user chooses whether and where to paste the copied prompt. The frame inspection API continues to receive only frame JSON.
+- Added tests that check the explicit prompt-copy control, the source-text read boundary, clipboard action and absence of network calls in the prompt-generation path.
+- Reference CI run 48391059066 passed on code/documentation head 5561c38709c010a3839ec2d3ba7a6086a4f59112; Python 3.10, 3.11 and 3.12 each ran 155 tests.
+- CodeQL run 48391059256 completed on that same head; SARIF upload/processing completed. Six raw diagnostic messages were reported; no zero-alert claim is made.
+- The project documentation-site status text was subsequently updated to mention the opt-in prompt-copy action; the exact resulting branch head still requires its own CI run.
