@@ -14,23 +14,25 @@ class NoemaError(Exception):
 
 
 class NoemaSyntaxError(NoemaError):
-    pass
+    """Raised when source text does not match the draft grammar."""
 
 
 class NoemaNameError(NoemaError):
-    pass
+    """Raised for unknown names and duplicate immutable bindings."""
 
 
 class NoemaTypeError(NoemaError):
-    pass
+    """Raised when an operator receives unsupported value types."""
 
 
 class NoemaEvaluationError(NoemaError):
-    pass
+    """Raised when a valid expression cannot be evaluated."""
 
 
 @dataclass(frozen=True)
 class Token:
+    """One lexer token with a 1-based source location."""
+
     kind: str
     value: Any
     line: int
@@ -39,6 +41,12 @@ class Token:
 
 @dataclass(frozen=True)
 class ExecutionResult:
+    """Observable output and final bindings from one program execution.
+
+    The dataclass prevents field reassignment; ``variables`` is a copied
+    snapshot, not a deeply immutable mapping.
+    """
+
     output: tuple[str, ...]
     variables: dict[str, Any]
 
@@ -55,6 +63,7 @@ _TOKEN_RE = re.compile(
 
 
 def _lex(source: str) -> list[Token]:
+    """Convert source text into tokens while retaining line and column data."""
     tokens: list[Token] = []
     line, column, pos = 1, 1, 0
     while pos < len(source):
@@ -73,7 +82,15 @@ def _lex(source: str) -> list[Token]:
                 if kind == "NUMBER":
                     value = float(raw) if "." in raw else int(raw)
                 elif kind == "STRING":
-                    value = ast.literal_eval(raw)
+                    # literal_eval decodes quoted strings without executing code.
+                    # Convert malformed escape sequences into a language error so
+                    # callers never receive a raw Python SyntaxError/ValueError.
+                    try:
+                        value = ast.literal_eval(raw)
+                    except (SyntaxError, ValueError) as exc:
+                        raise NoemaSyntaxError(
+                            f"Invalid string literal at {line}:{column}: {exc}"
+                        ) from exc
                 tokens.append(Token(kind, value, line, column))
             column += len(raw)
         pos = match.end()
@@ -82,6 +99,15 @@ def _lex(source: str) -> list[Token]:
 
 
 class _Parser:
+    """Recursive-descent parser for the deliberately small draft 0.1 grammar.
+
+    Expressions are represented as tagged tuples: ``("literal", value)``,
+    ``("name", name)``, ``("unary", operator, operand)``, and
+    ``("binary", operator, left, right)``. Statements use ``let`` and
+    ``print`` tags. Keeping this intermediate form small makes evaluation
+    independent of tokenisation and parsing details.
+    """
+
     def __init__(self, tokens: list[Token]):
         self.tokens = tokens
         self.index = 0
@@ -115,6 +141,7 @@ class _Parser:
             pass
 
     def parse(self) -> list[tuple]:
+        """Parse a complete program and reject trailing unseparated tokens."""
         statements: list[tuple] = []
         self.separators()
         while self.current().kind != "EOF":
@@ -148,6 +175,7 @@ class _Parser:
         )
 
     def expression(self) -> tuple:
+        """Parse an expression at the lowest-precedence level."""
         return self.additive()
 
     def additive(self) -> tuple:
@@ -165,6 +193,7 @@ class _Parser:
         return node
 
     def unary(self) -> tuple:
+        """Parse recursive unary signs before a primary expression."""
         if self.current().kind == "OP" and self.current().value in {"+", "-"}:
             op = self.advance().value
             return ("unary", op, self.unary())
@@ -199,6 +228,7 @@ class _Parser:
 
 
 def _evaluate(node: tuple, environment: dict[str, Any]) -> Any:
+    """Evaluate one parsed expression against the current immutable scope."""
     kind = node[0]
     if kind == "literal":
         return node[1]
@@ -238,7 +268,11 @@ def _evaluate(node: tuple, environment: dict[str, Any]) -> Any:
 
 
 def run(source: str) -> ExecutionResult:
-    """Parse and execute a NOEMA core-draft program."""
+    """Parse and execute one draft 0.1 program.
+
+    Each call starts with an empty flat scope. Bindings cannot be reassigned;
+    output is captured in the returned result rather than written to stdout.
+    """
     source = source.replace("\r\n", "\n").replace("\r", "\n")
     statements = _Parser(_lex(source)).parse()
     environment: dict[str, Any] = {}
