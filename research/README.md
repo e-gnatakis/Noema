@@ -36,6 +36,10 @@ Do not claim novelty before comparing the proposal with established work. Do not
 - [Lexical models and prior art](LEXICAL_MODEL_REVIEW.md)
 - [Research question register](QUESTIONS.md)
 
+## Preliminary literature syntheses
+
+- `MATHEMATICAL_LINGUISTICS_AND_LEXICAL_EVOLUTION.md` — an initial synthesis covering mathematical linguistics and categorial grammars, Greek morphology, lexical productivity, and cultural evolution. The user's exact historical reference to “mathematical glossology” remains unresolved.
+
 ## Active experimental direction
 
 - `SELF_DIALOGUE_AND_LEXICAL_EVOLUTION.md` — structured self-dialogue across bounded operation windows, productive lexical innovation, plural adoption, provenance, and evaluation experiments. This is a research proposal, not an implemented capability.
