@@ -194,3 +194,12 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Assistant assessment:** This is a strong candidate for the user's remembered reference, but the official evidence identifies a course, not a particular research study. Exact identification remains open.
 - **Repository action:** Added `research/UNIVERSITY_OF_CRETE_MATHEMATICAL_METHODS_FOR_LINGUISTICS.md`, indexed it in `research/README.md`, and added a disambiguation question to `research/QUESTIONS.md`.
 - **Next action:** Locate the original course materials and determine whether the user remembers a course/lecture series or a separate research project/publication. Keep John Grote's Glossology and the NTUA categorial-grammar thesis as distinct leads.
+
+## 2026-12-09 — Verified ΓΛΩΦ205 syllabus and NOEMA implications
+
+- **Verified primary source:** Inspected the official University of Crete ΓΛΩΦ205 course outline. It identifies the course as *Mathematical Methods for Linguistics* and lists set theory, mathematical logic, elementary statistics/probability, calculus, and applications across syntax/semantics, psycholinguistics, computational linguistics and sociolinguistics.
+- **Verified public reading list:** The outline names Bodo Winter (2019), *Statistics for Linguists: An Introduction Using R*, and course material by Stergios Chatzikyriakidis hosted on the University eLearn platform. The publicly visible outline does not expose the full lecture notes or detailed bibliography.
+- **Important distinction:** Winter's book is principally statistical modelling and empirical evaluation for linguistic data. Chatzikyriakidis's wider research in type-theoretical semantics, dialogue modelling and computational semantics is relevant to NOEMA but must not be misrepresented as confirmed course content.
+- **Research action:** Added `research/CRETE_COURSE_SYLLABUS_AND_NOEMA_IMPLICATIONS.md` and indexed it in `research/README.md`.
+- **Design implication:** Keep mathematical methods modular: set/relational models for structure, logic/type theory for compositional constraints and interpretation, and probability/statistics for uncertainty and empirical evaluation. Do not conflate probabilistic confidence with logical entailment, nor participant-local meanings with a global lexicon.
+- **Unresolved:** The course is a strong candidate for the user's remembered Rethymno reference, but the exact lecture/project memory is not confirmed. Obtain actual eLearn material or another public course resource before making stronger claims.
