@@ -113,7 +113,7 @@ class WorkbenchAssetTests(unittest.TestCase):
         script = (self.assets / "app.js").read_text(encoding="utf-8")
         self.assertIn('id="copy-translation-prompt"', page)
         self.assertIn("Nothing is sent automatically", page)
-        self.assertIn("paste only into an AI service you trust", page)
+        self.assertIn("Paste it only into an AI service you trust", page)
         self.assertIn("async function copyTranslationPrompt()", script)
 
     def test_source_text_is_used_only_by_explicit_prompt_copy_not_inspection(self):
