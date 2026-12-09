@@ -264,3 +264,17 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Candidate semantic requirements:** speech-act force, context-dependent reference, speaker/source attribution, versioned claim history, conditional direction, polarity, and explicit uncertainty around defeasible readings. These are candidate dimensions, not a final primitive inventory.
 - **Methodological limitation:** The same assistant authored the source summaries, representations, and reconstruction targets. No independent blind interpreter was used. No code or CI tests were run; this was documentation and experiment design.
 - **Next step:** Compare English, plain-English structured annotations, and the NOEMA candidate representation with an independent interpreter. Evaluate proposition recovery, speech-act recovery, attribution, conditional direction, and unsupported additions.
+
+
+## 2026-12-09 — Human- and machine-readable project front door
+
+- **Repository presentation:** Reworked the root README with a custom NOEMA banner, clearer project explanation, two-layer model, current implementation boundaries, status vocabulary, and navigation for contributors and automated systems.
+- **Visual identity:** Added a custom Aegean-blue / island-white / Cycladic-gold geometric banner and a matching documentation-site mark. These are project visual assets, not a claim that the final logo system is approved.
+- **Agent onboarding:** Added `AGENTS.md` with repository reading order, evidence rules, design constraints, privacy/security boundaries and change workflow.
+- **Machine-readable metadata:** Added `noema.project.json` and verified that it parses as JSON. It records project purpose, maturity, implementation limitations, canonical files, and documentation-site source paths.
+- **Documentation website:** Added a responsive static site under `docs/` with semantic HTML, CSS, a small language example, status disclosures, resource navigation, metadata and `docs/llms.txt`. It has no client-side scripts, external font dependency, analytics or build framework.
+- **Publishing status:** The site is source-complete for an initial review but not deployed. GitHub Pages settings and a verified public URL remain outstanding. Do not describe it as live.
+- **Quality gate:** Added a dependency-free Python smoke test for local links/assets, fragment targets, metadata JSON, accessibility/responsive markers and absence of remote script/font dependencies; wired it into the existing Python CI matrix.
+- **Roadmap:** Marked creation of the documentation site source and AI-readable index complete; publishing and live verification remain open.
+- **Validation state:** The source files were fetched back from GitHub and inspected; project metadata parsed successfully. The new documentation smoke test has been added but its CI result must be checked after the push. No live browser rendering test has yet been performed.
+- **Working branch:** All changes remain on `feature/language-core-v0.1`; PR #1 remains draft and unmerged.
