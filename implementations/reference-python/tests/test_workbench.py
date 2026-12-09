@@ -1,4 +1,5 @@
 import json
+from http.client import HTTPConnection
 from pathlib import Path
 import threading
 import unittest
@@ -175,14 +176,18 @@ class WorkbenchHTTPTests(unittest.TestCase):
         payload = json.loads(caught.exception.read())
         self.assertIn("error", payload)
 
-    def test_oversized_request_is_rejected(self):
-        with self.assertRaises(HTTPError) as caught:
-            self.request(
-                "/api/inspect",
-                data=b" " * 1_000_001,
-                headers={"Content-Type": "application/json"},
-            )
-        self.assertEqual(caught.exception.code, 413)
+    def test_oversized_request_is_rejected_before_body_read(self):
+        connection = HTTPConnection(
+            "127.0.0.1", self.server.server_address[1], timeout=3
+        )
+        connection.putrequest("POST", "/api/inspect")
+        connection.putheader("Content-Type", "application/json")
+        connection.putheader("Content-Length", "1000001")
+        connection.endheaders()
+        response = connection.getresponse()
+        self.assertEqual(response.status, 413)
+        self.assertIn("1 MB", json.loads(response.read())["error"])
+        connection.close()
 
     def test_unknown_api_route_is_not_exposed(self):
         with self.assertRaises(HTTPError) as caught:
