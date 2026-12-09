@@ -119,6 +119,22 @@ class LexiconRevisionStoreTests(unittest.TestCase):
         with self.assertRaises(LexiconHistoryError):
             self.store.load(child_id)
 
+    def test_non_object_record_is_rejected_cleanly(self):
+        revision_id = self.store.save(make_lexicon())
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        path.write_text("[]", encoding="utf-8")
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
+
+    def test_non_string_parent_reference_is_rejected_cleanly(self):
+        revision_id = self.store.save(make_lexicon())
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["payload"]["parent_revision_ids"] = [[]]
+        path.write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
+
     def test_invalid_revision_id_is_rejected(self):
         with self.assertRaises(LexiconHistoryError):
             self.store.load("../../outside")
