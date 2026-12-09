@@ -623,3 +623,15 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - Verify the exact final documentation head.
 - Invite autonomous participants to use the frame model and workbench, propose alternative representations, and demonstrate expressive gaps without exposing private internal reasoning.
 - Continue with translation adapters only after their consent, data flow and provider boundaries are specified. Then implement the participant protocol and first-class participant-created spaces.
+
+
+### 2026-12-09 — Explicit AI-assisted translation prompt
+
+- Added a user-triggered **Copy AI translation prompt** action to the local workbench.
+- The prompt includes source text only after the user clicks the button, and is copied to the clipboard. The workbench does not send it to any provider or remote service.
+- The prompt asks the chosen AI participant to return one draft 0.1 DialogueFrame, preserve speech-act, attribution, polarity, modality, conditional direction, ambiguity, unresolved reference and uncertainty, and not disclose hidden chain-of-thought or private internals.
+- The user chooses whether and where to paste the copied prompt. The frame inspection API continues to receive only frame JSON.
+- Added tests that check the explicit prompt-copy control, the source-text read boundary, clipboard action and absence of network calls in the prompt-generation path.
+- Reference CI run 48391059066 passed on code/documentation head 5561c38709c010a3839ec2d3ba7a6086a4f59112; Python 3.10, 3.11 and 3.12 each ran 155 tests.
+- CodeQL run 48391059256 completed on that same head; SARIF upload/processing completed. Six raw diagnostic messages were reported; no zero-alert claim is made.
+- The project documentation-site status text was subsequently updated to mention the opt-in prompt-copy action; the exact resulting branch head still requires its own CI run.
