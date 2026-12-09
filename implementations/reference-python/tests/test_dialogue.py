@@ -76,12 +76,12 @@ class DialogueModelTests(unittest.TestCase):
             with self.subTest(operator=operator):
                 frame = make_frame(
                     proposition=None,
-                    condition=Condition(operator, antecedent, consequent),
+                    condition=Condition(operator, left=antecedent, right=consequent),
                 )
                 restored = DialogueFrame.from_json(frame.to_json())
                 self.assertEqual(restored.condition.operator, operator)
-                self.assertEqual(restored.condition.antecedent, antecedent)
-                self.assertEqual(restored.condition.consequent, consequent)
+                self.assertEqual(restored.condition.left, antecedent)
+                self.assertEqual(restored.condition.right, consequent)
 
     def test_ambiguous_senses_are_not_silently_selected(self):
         first = make_sense("sense-radiation")
