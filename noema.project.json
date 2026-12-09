@@ -134,10 +134,14 @@
       "status": "experimental_implementation_safeguards_not_normative_language_limits"
     },
     "test_coverage_summary": {
-      "reference_kernel_tests_per_ci_matrix_job": 110,
+      "reference_kernel_tests_per_ci_matrix_job": 112,
       "generated_valid_expression_cases": 500,
       "seeded_malformed_source_cases": 1000,
-      "status": "verified_on_python_3_10_3_11_3_12_at_commit_07f7da001c1ca53ba39e877f7d3d04ed7e91572a"
+      "status": "verified_on_latest_feature_branch_ci",
+      "malformed_snapshot_record_cases": 250,
+      "malformed_event_record_cases": 250,
+      "concurrent_identical_writes_per_store": 32,
+      "concurrent_worker_threads": 8
     }
   },
   "epistemic_policy": {
