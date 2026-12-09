@@ -3,6 +3,7 @@ import unittest
 from noema.semantics import (
     LexicalAdaptation, LexicalAdoption, LexicalContestation, LexicalEntry,
     LexicalProposal, Lexicon, LexiconScope, Provenance, SemanticContext,
+    Interpretation, InterpretationCandidate,
     SemanticModelError, Sense, interpret,
 )
 
@@ -235,14 +236,12 @@ class SemanticModelTests(unittest.TestCase):
             LexicalAdaptation("a", "p", "adapter", "lex", 1, "not-a-sense")
 
     def test_interpretation_candidate_validates_revision_and_sense(self):
-        from noema.semantics import InterpretationCandidate
         with self.assertRaises(SemanticModelError):
             InterpretationCandidate("lex", True, "entry", None, make_sense("s", "g"))
         with self.assertRaises(SemanticModelError):
             InterpretationCandidate("lex", 1, "entry", None, "not-a-sense")
 
     def test_interpretation_rejects_untyped_candidates(self):
-        from noema.semantics import Interpretation
         with self.assertRaises(SemanticModelError):
             Interpretation("word", "context", ("not-a-candidate",))
 
