@@ -297,5 +297,39 @@ class ParticipantSpaceTests(unittest.TestCase):
         self.assertFalse(hasattr(message, "private_reasoning"))
 
 
+    def test_invitee_cannot_read_private_event_history_before_joining(self):
+        self.registry.create_space("private", "agent-1", "Private")
+        self.registry.invite("private", "agent-1", "agent-2")
+        with self.assertRaises(SpaceError):
+            self.registry.events("private", "agent-2")
+
+    def test_public_non_member_does_not_see_members_only_message_events(self):
+        self.registry.create_space(
+            "public", "agent-1", "Public", visibility=SpaceVisibility.PUBLIC
+        )
+        self.registry.post_message("public", "agent-1", self.make_frame())
+        events = self.registry.events("public", "human-1")
+        self.assertFalse(any(
+            event.kind is SpaceEventKind.MESSAGE_POSTED
+            and event.detail == MessageVisibility.MEMBERS_ONLY.value
+            for event in events
+        ))
+
+    def test_public_non_member_can_see_public_message_event(self):
+        self.registry.create_space(
+            "public", "agent-1", "Public", visibility=SpaceVisibility.PUBLIC
+        )
+        self.registry.post_message(
+            "public", "agent-1", self.make_frame(),
+            visibility=MessageVisibility.PUBLIC,
+        )
+        events = self.registry.events("public", "human-1")
+        self.assertTrue(any(
+            event.kind is SpaceEventKind.MESSAGE_POSTED
+            and event.detail == MessageVisibility.PUBLIC.value
+            for event in events
+        ))
+
+
 if __name__ == "__main__":
     unittest.main()
