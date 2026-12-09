@@ -290,5 +290,22 @@ class LexicalEventStoreTests(unittest.TestCase):
         self.assertEqual(history[-1], previous)
 
 
+    def test_parent_reference_limit_is_enforced(self):
+        with self.assertRaises(LexicalEventError):
+            self.store.record(
+                "proposal",
+                "alice",
+                {
+                    "proposal_id": "p-parent-cap",
+                    "proposer_id": "alice",
+                    "lemma": "x",
+                    "language": "en",
+                    "sense_id": "s-parent-cap",
+                    "gloss": "test",
+                },
+                parent_event_ids=(str(index) for index in range(1_025)),
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
