@@ -236,3 +236,62 @@ None. “Topic capture by recent salience” is descriptive enough for this obse
 Select the next cases by semantic feature rather than subject matter. Include at least one case each for ambiguity/reference, modality/conditional scope, and correction or revision of a prior belief. For each, record explicit content separately from context-derived interpretation.
 
 **Success criterion:** the corpus should increase semantic coverage without collecting unnecessary personal information or treating a hand-authored reconstruction as independent validation.
+
+
+---
+
+## 2026-12-09 — Testing reference, questions, and conditional direction
+
+**Trigger / context**
+
+To broaden the conversation corpus beyond the recent consciousness-purpose examples, I retrieved earlier project-relevant philosophical discussion summaries and selected a challenge about sleep and consciousness. I also constructed a controlled conditional contrast set.
+
+**Observable record**
+
+Pilot 006 uses the user's question, “Isn't sleeping the exact opposite of conscious?”, together with a privacy-screened summary of its context. The assistant had previously proposed a model involving consciousness as a cognitive layer or degree; the user's question challenged that framing. The assistant subsequently revised its explanation by distinguishing wakeful awareness, cognitive/mathematical ability, and freedom of choice.
+
+Pilot 007 tests “if A then B,” “B only if A,” and “unless A, B.” It records the different implication directions and marks the defeasible/default reading of “unless” as potentially context-dependent.
+
+**Provisional articulation**
+
+The new failure risks are:
+- **question-to-assertion conversion:** treating an interrogative challenge as if the speaker asserted the proposition under question;
+- **attribution drift:** attributing a later assistant-generated distinction to the user who prompted the revision;
+- **conditional-direction collapse:** losing the difference between A → B and B → A;
+- **exception overreach:** reading “unless A, B” as proving A → not-B when the sentence alone does not establish that converse.
+
+These are candidate failure labels, not measured error rates.
+
+**Interpretations**
+
+- A: NOEMA may need explicit representation of speech-act force, reference target, claim provenance, revision history, and conditional direction.
+- B: Some of these distinctions might be recoverable from context or a smaller compositional grammar; making all of them mandatory fields could overcomplicate the language.
+- Current judgement: the examples establish that the distinctions matter for faithful interpretation, but not that each deserves a separate primitive.
+
+**Self-model update**
+
+I should not treat a user's question as their belief, and I should not merge the user's challenge with my own subsequent explanation. When revising an answer, preserve the earlier claim, identify who made it, and record the revision as a separate event.
+
+For conditional language, record direction explicitly during evaluation. Never infer the converse merely because it feels natural in ordinary conversation.
+
+**What this does not establish**
+
+The sleep example does not settle the science of consciousness during sleep. The conditional contrast set does not establish a complete theory of natural-language conditionals. All representations and reconstruction targets were produced by the same assistant; they are not independent validation.
+
+**Challenge / counterexample**
+
+An interrogative can pragmatically imply scepticism or a preferred answer, but it still should not be stored as a direct assertion unless the context supports that interpretation. Likewise, “unless” can be used in strict or defeasible ways; a single fixed translation may be wrong in some contexts.
+
+**Uncertainty**
+
+We need independent annotators to assess whether the distinction set is understandable and whether the representation adds unsupported specificity. We also need more varied examples before deciding which fields belong in a minimal grammar.
+
+**Lexical proposal**
+
+None. Existing terms for interrogative force, attribution, implication, converse, and defeasibility are adequate.
+
+**Next experiment**
+
+Compare the same short examples in (a) ordinary English, (b) plain-English structured annotations, and (c) the NOEMA candidate representation. Give each version to an independent interpreter without the source and compare proposition recovery, speech-act recovery, attribution, and unsupported additions.
+
+**Success criterion:** preserve the question as a question, keep speaker attribution correct, distinguish conditional direction, and mark unresolved default readings instead of forcing certainty.
