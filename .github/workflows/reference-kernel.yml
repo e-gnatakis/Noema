@@ -30,6 +30,9 @@ jobs:
         run: python -m pip install --no-deps .
       - name: Smoke-test installed command line
         run: python -m noema examples/hello.noema
+      - name: Smoke-test packaged local workbench assets
+        run: |
+          python -c "from noema.workbench import create_server; server = create_server(0); assert server.server_address[0] == '127.0.0.1'; server.server_close()"
       - name: Run reference kernel tests
         env:
           PYTHONPATH: implementations/reference-python/src
