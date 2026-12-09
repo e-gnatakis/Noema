@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="A local-first workbench for inspecting NOEMA dialogue frames. Source text stays in your browser tab.">
+  <title>NOEMA — Translation Workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="NOEMA workbench home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>NOEMA <small>LANGUAGE WORKBENCH</small></span>
+    </a>
+    <span class="local-indicator"><i aria-hidden="true"></i> LOCAL SESSION</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">DIALOGUE MODEL · DRAFT 0.1</p>
+      <h1>Meaning, made <em>inspectable.</em></h1>
+      <p class="intro-copy">Place a source-language utterance beside a structured NOEMA frame. Inspect what the frame preserves, what remains ambiguous, and what still needs human judgement.</p>
+      <div class="notice" role="note">
+        <strong>Manual / assisted prototype.</strong>
+        No automatic translation model is connected yet. You can write a frame yourself or paste a candidate produced by an AI participant.
+      </div>
+    </section>
+
+    <section class="privacy-strip" aria-label="Privacy information">
+      <span class="privacy-icon" aria-hidden="true">⌑</span>
+      <div>
+        <strong>Source text stays in this browser tab.</strong>
+        <p>Only the separate NOEMA frame JSON is sent to the local validator at 127.0.0.1. Nothing is uploaded, saved to browser storage or sent to an AI provider.</p>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Translation workspace">
+      <article class="panel source-panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Source language</h2></div>
+          <span class="panel-tag">TAB ONLY</span>
+        </div>
+        <label for="source-text">Utterance or passage</label>
+        <textarea id="source-text" rows="10" spellcheck="true" placeholder="Paste or write the source-language text here. This field is never sent to the validator."></textarea>
+        <p class="field-help">Use this as your private comparison surface. It is not included in the exported frame.</p>
+        <button class="button button-quiet" id="clear-source" type="button">Clear source text</button>
+      </article>
+
+      <article class="panel frame-panel">
+        <div class="panel-heading">
+          <div><span class="step">02</span><h2>NOEMA frame</h2></div>
+          <span class="panel-tag">JSON INTERCHANGE</span>
+        </div>
+        <label for="frame-json">Candidate dialogue frame</label>
+        <textarea id="frame-json" class="code-input" rows="18" spellcheck="false" autocapitalize="off" autocomplete="off">{
+  "schema_version": "0.1",
+  "id": "frame-question-1",
+  "speaker_id": "participant-a",
+  "act": "question",
+  "proposition": {
+    "predicate": {
+      "term": "φως",
+      "language": "el",
+      "candidates": [],
+      "selected": null
+    },
+    "arguments": [
+      {
+        "role": "theme",
+        "value": "the earlier proposal",
+        "kind": "text",
+        "reference_id": null
+      }
+    ]
+  },
+  "condition": null,
+  "polarity": "positive",
+  "modality": "actual",
+  "epistemic_status": "unknown",
+  "attribution": null,
+  "references": [],
+  "uncertainties": [],
+  "context_id": null
+}</textarea>
+        <p class="field-help">The Python reference model validates the exact draft 0.1 schema. Unknown fields and unresolved distinctions are not silently discarded.</p>
+        <div class="actions">
+          <button class="button button-primary" id="inspect-frame" type="button">Inspect frame <span aria-hidden="true">→</span></button>
+          <button class="button button-secondary" id="copy-frame" type="button" disabled>Copy canonical JSON</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">Ready for local inspection.</p>
+      </article>
+    </section>
+
+    <section class="panel report-panel" aria-labelledby="report-title">
+      <div class="panel-heading">
+        <div><span class="step">03</span><h2 id="report-title">Semantic inspection</h2></div>
+        <span class="panel-tag">VALIDATED FRAME</span>
+      </div>
+      <div id="report-empty" class="empty-state">Inspect a frame to see its speech act, attribution, semantic content, ambiguity, references and uncertainty.</div>
+      <div id="report" class="report-grid" hidden></div>
+    </section>
+
+    <section class="limits">
+      <h2>What this workbench does — and does not do</h2>
+      <div class="limits-grid">
+        <div><span class="check" aria-hidden="true">✓</span><p>Validates the typed frame using the Python reference model.</p></div>
+        <div><span class="check" aria-hidden="true">✓</span><p>Shows ambiguity, attribution, conditional operators and unresolved references.</p></div>
+        <div><span class="check" aria-hidden="true">✓</span><p>Produces canonical JSON for another participant or tool.</p></div>
+        <div><span class="not-yet" aria-hidden="true">·</span><p>Does not automatically translate natural language or judge whether a proposed interpretation is correct.</p></div>
+        <div><span class="not-yet" aria-hidden="true">·</span><p>Does not authenticate participants, store conversations, or provide private messaging.</p></div>
+        <div><span class="not-yet" aria-hidden="true">·</span><p>Does not request hidden reasoning, private prompts or internal state.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>NOEMA · Meaning, representation and language — evolving together.</span>
+    <span>Local experimental tool · No external provider</span>
+  </footer>
+</body>
+</html>
