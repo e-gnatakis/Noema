@@ -203,3 +203,12 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Research action:** Added `research/CRETE_COURSE_SYLLABUS_AND_NOEMA_IMPLICATIONS.md` and indexed it in `research/README.md`.
 - **Design implication:** Keep mathematical methods modular: set/relational models for structure, logic/type theory for compositional constraints and interpretation, and probability/statistics for uncertainty and empirical evaluation. Do not conflate probabilistic confidence with logical entailment, nor participant-local meanings with a global lexicon.
 - **Unresolved:** The course is a strong candidate for the user's remembered Rethymno reference, but the exact lecture/project memory is not confirmed. Obtain actual eLearn material or another public course resource before making stronger claims.
+
+## 2026-12-09 — Self-reflection canvas activated as an experiment
+
+- **User clarification:** The small text file is intended to be actively used by the AI participant as a NOEMA-based self-reflection canvas. It is not merely documentation for a future self-dialogue system. Its dual purpose is to help refine NOEMA and examine the participant's observable behaviour and working self-model.
+- **Action:** Added `experiments/self-reflection/SELF_REFLECTION_CANVAS.md` with an append-only entry method and an initial grounded reflection based on the user's correction.
+- **Method:** Observe → articulate → distinguish → challenge → revise → experiment. Lexical invention is optional and justified only by a real expressive gap.
+- **Epistemic boundary:** The experiment evaluates generated outputs, available evidence, consistency, limitations and self-descriptions. It does not expose private chain-of-thought or establish subjective experience/consciousness.
+- **Initial provisional observation:** The assistant may exhibit “abstraction drift” by turning a concrete experiment into architecture before practising it. One example is insufficient to establish a stable tendency; future operation windows should test it.
+- **Next step:** Use the canvas in subsequent NOEMA sessions rather than merely discussing it. Compare the usefulness and precision of structured reflection with ordinary prose; retain counterinterpretations and uncertainty.
