@@ -220,3 +220,10 @@ The audit found that the workflows used mutable major-version action tags, and t
 The reference-kernel workflow passed after the upgrade, and its latest logs no longer contain the previous Node.js deprecation warning. The Pages deployment workflow is configured for pushes to main and was not deployed or exercised by this feature-branch CI run; verify it after the PR stack is integrated and Pages is enabled.
 
 Exact tested head: 81247e171868821ad2dda3752d08922785fc0c5e. CI run 48378755284 completed successfully on that exact head across Python 3.10, 3.11 and 3.12.
+
+
+## 15. Static analysis automation
+
+Added .github/workflows/codeql.yml using the pinned GitHub CodeQL Action v4.39.6 commit and Python's security-extended query suite. The workflow is configured for pushes and pull requests to main and feature branches, a weekly schedule, and manual dispatch, with only the permissions needed to read source and upload security results.
+
+The first CodeQL runs are in progress on the follow-up audit head. Results must be inspected before recording a finding count or claiming the scan is clean. CodeQL is a static-analysis aid, not a proof of safety or a substitute for dynamic testing and independent review.
