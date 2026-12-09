@@ -63,7 +63,9 @@ Lexicons carry a revision number and may point to an earlier revision of the sam
 
 A fork is a snapshot, not a live link. Its entries are supplied as the fork's own content; later edits to the source do not silently propagate into it. If both source and fork are visible in one context, both contribute candidates. Resolution still requires explicit candidate identity.
 
-The current prototype records direct fork ancestry only. It does not yet verify that the referenced source revision exists, store immutable snapshots, compute content hashes, recursively reconstruct full ancestry, or implement merge conflict resolution. A merge must be a new explicit operation that records both parents; it must never overwrite either branch. Deletion and cryptographic provenance also remain open design problems.
+The reference implementation now includes an optional content-addressed snapshot store. It serializes a lexicon snapshot and its ordered parent revision IDs as canonical JSON, computes a SHA-256 content ID, and stores the record under that ID. A loaded snapshot carries the content revision ID into interpretation candidates. Saving a child requires its declared same-lexicon parent and/or fork source revision to be present and match the recorded local revision. The store can recursively verify reachable parent records.
+
+This provides deterministic snapshot identity and tamper detection for stored content; it does not authenticate the participant, prove authorship or time, prevent a filesystem administrator from deleting records, or provide distributed consensus. The storage API exposes no update/delete operation, but filesystem-level immutability is not guaranteed. A merge must be a new explicit snapshot with multiple parent IDs; the current Lexicon model and store do not yet define semantic merge resolution.
 
 ## 7. Context and domain
 
@@ -80,7 +82,7 @@ Later research must distinguish linguistic context, discourse context, social co
 - Lexicon revisions are positive.
 - A parent revision, if supplied, is older than the current revision.
 - Interpretation returns every exact-match candidate in the supplied context.
-- Every interpretation candidate records its source lexicon ID and revision.
+- Every interpretation candidate records its source lexicon ID and local revision; candidates loaded from the revision store also retain the exact content revision ID.
 - A fork records both source lexicon ID and source revision, or neither.
 - A lexicon cannot fork from itself.
 - Explicit resolution fails if the requested sense is absent or not unique.
@@ -92,9 +94,10 @@ Later research must distinguish linguistic context, discourse context, social co
 - No syntactic category or grammatical features yet.
 - No relation graph between concepts or senses.
 - No automatic disambiguation.
-- Fork ancestry is recorded but not yet checked against a persistent revision store.
+- Content-addressed snapshots can be stored and parent references verified, but no distributed replication or filesystem-level immutability is provided.
+- Hashes verify content integrity, not participant identity, authorship, or timestamp.
 - Proposal, adoption, adaptation, and contestation records are not persisted or authorization-checked.
-- No persistence, replication, or interoperability serialization.
+- The snapshot store is local filesystem storage; no replication or interoperability protocol is defined.
 - No integration with executable expressions or the draft 0.1 parser.
 - No access-control enforcement.
 
