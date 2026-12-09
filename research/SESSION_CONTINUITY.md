@@ -430,3 +430,12 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 
 
 **Follow-up CI verification:** After updating the README, Python package metadata, roadmap, contributor guide, machine-readable metadata, and AI-readable documentation, GitHub Actions run 48364591595 completed successfully on head df00493b60ad87644b1cde461fa63ee41a03bd70. All three Python matrix jobs passed all eight configured steps. The CI workflow now also runs on pull requests targeting feature branches, allowing PR #2 to remain a clean stacked PR against PR #1. PR #2 is mergeable according to GitHub at this check, but remains draft and unmerged.
+
+
+## 2026-12-09 — Independent adversarial agent testing programme
+
+- **User direction:** invite rogue agents and systems to test NOEMA. The public GitHub invitation is issue #3: https://github.com/e-gnatakis/Noema/issues/3. Its wording welcomes independent, autonomous, unconventional and adversarial participants while explicitly prohibiting unauthorised intrusion or destructive activity.
+- **Test kit:** created `experiments/adversarial-agent-testing/README.md` and `REPORT_TEMPLATE.md` on branch `feature/adversarial-agent-test-kit`, based on the current PR #2 head. The kit includes local execution commands, grammar/runtime tests, semantic plurality, event withdrawal, snapshot provenance, representation comparison, documentation consistency, alternative-design challenges, blind interpretation procedure, safety boundaries and reproducible reporting.
+- **Known limitations surfaced for testers:** participant actor IDs are claims, not authenticated identities; lexicon scope labels are metadata, not access control; semantic lexicons are not integrated into parser execution; there is no global event current-state projection, production authorization, distributed replication or production concurrency guarantee. These are not to be misreported as undisclosed production features.
+- **PR lineage:** PR #1 is draft/open against `main`; PR #2 is draft/open and stacked on `feature/language-core-v0.1`; this test-kit branch is based on `feature/lexical-withdrawal-license` (PR #2 head) and should be proposed as a draft PR targeting that branch to avoid duplicating earlier diffs.
+- **Validation status:** documentation-only changes so far; CI must be checked on the exact new branch head before reporting validation. No external agent has yet been confirmed as having run the tests.
