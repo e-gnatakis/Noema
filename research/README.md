@@ -34,6 +34,7 @@ Do not claim novelty before comparing the proposal with established work. Do not
 ## Current research notes
 
 - [Lexical models and prior art](LEXICAL_MODEL_REVIEW.md)
+- [Crete course syllabus and NOEMA implications](CRETE_COURSE_SYLLABUS_AND_NOEMA_IMPLICATIONS.md) — primary-source review of ΓΛΩΦ205, its publicly named reading, the instructor's separate research programme, and implications for NOEMA's formal and empirical layers.
 - [University of Crete: mathematical methods for linguistics](UNIVERSITY_OF_CRETE_MATHEMATICAL_METHODS_FOR_LINGUISTICS.md) — a strong lead from the user's Rethymno clue: official ΓΛΩΦ205 course outline, mathematical foundations, and instructor/research context; exact remembered study not yet confirmed.
 - [Historical glossology and noematism](HISTORICAL_GLOSSOLOGY_AND_NOEMATISM.md) — a preliminary historical investigation of John Grote's posthumous “On Glossology” papers and the distinction between phone (word as sounded) and noem (word as thought). This is not yet confirmed as the user's remembered “mathematical glossology.”
 - [Research question register](QUESTIONS.md)
