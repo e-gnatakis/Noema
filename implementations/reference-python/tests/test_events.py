@@ -1,9 +1,17 @@
+import hashlib
 import json
+import random
 import tempfile
 import unittest
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from unittest.mock import patch
 from pathlib import Path
 
 from noema.events import LexicalEventError, LexicalEventStore
+
+
+def _record_event_in_process(directory, data):
+    return LexicalEventStore(directory).record("proposal", "alice", data)
 
 
 class LexicalEventStoreTests(unittest.TestCase):
@@ -158,7 +166,6 @@ class LexicalEventStoreTests(unittest.TestCase):
                 parent_event_ids=(proposal, proposal),
             )
 
-
     def test_author_can_retract_own_event_without_erasing_responses(self):
         proposal = self.proposal()
         adoption = self.store.record(
@@ -219,6 +226,228 @@ class LexicalEventStoreTests(unittest.TestCase):
                 },
                 parent_event_ids=(withdrawal,),
             )
+
+    def test_oversized_event_is_rejected_before_write(self):
+        with self.assertRaises(LexicalEventError):
+            self.store.record(
+                "proposal",
+                "alice",
+                {
+                    "proposal_id": "p-large",
+                    "proposer_id": "alice",
+                    "lemma": "x",
+                    "language": "en",
+                    "sense_id": "s-large",
+                    "gloss": "x" * 1_000_001,
+                },
+            )
+
+    def test_oversized_existing_event_is_rejected_before_read(self):
+        event_id = self.proposal()
+        path = Path(self.temporary.name) / f"{event_id}.json"
+        path.write_bytes(path.read_bytes() + b" " * 1_000_001)
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
+
+    def test_symlinked_event_record_is_rejected(self):
+        event_id = self.proposal()
+        path = Path(self.temporary.name) / f"{event_id}.json"
+        outside = Path(self.temporary.name) / "outside-event.json"
+        path.replace(outside)
+        path.symlink_to(outside)
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
+
+    def test_idempotent_record_bounds_reads_of_existing_records(self):
+        event_id = self.proposal()
+        path = Path(self.temporary.name) / f"{event_id}.json"
+        path.write_bytes(b"x" * 1_000_001)
+        with self.assertRaises(LexicalEventError):
+            self.proposal()
+
+    def test_excessive_parent_generator_is_bounded(self):
+        with self.assertRaises(LexicalEventError):
+            self.store.record(
+                "proposal",
+                "alice",
+                {
+                    "proposal_id": "p-parents",
+                    "proposer_id": "alice",
+                    "lemma": "x",
+                    "language": "en",
+                    "sense_id": "s-parents",
+                    "gloss": "test",
+                },
+                parent_event_ids=(str(index) for index in range(10_000_000)),
+            )
+
+    def test_deeply_nested_json_is_reported_as_corrupt(self):
+        event_id = self.proposal()
+        path = Path(self.temporary.name) / f"{event_id}.json"
+        path.write_text('{"x":' * 1_200 + "0" + "}" * 1_200, encoding="utf-8")
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
+
+    def test_event_history_verification_handles_deep_dag(self):
+        proposal = self.proposal()
+        previous = proposal
+        total = 1_050
+        for index in range(total):
+            data = {
+                "adoption_id": f"adoption-{index}",
+                "proposal_event_id": proposal,
+                "adopter_id": "bob",
+                "lexicon_id": "lex-bob",
+                "lexicon_revision_id": "a" * 64,
+            }
+            parents = (proposal,) if previous == proposal else (proposal, previous)
+            previous = self.store.record(
+                "adoption",
+                "bob",
+                data,
+                parent_event_ids=parents,
+            )
+        history = self.store.verify_history(previous)
+        self.assertEqual(len(history), total + 1)
+        self.assertEqual(history[0], proposal)
+        self.assertEqual(history[-1], previous)
+
+    def test_parent_reference_limit_is_enforced(self):
+        with self.assertRaises(LexicalEventError):
+            self.store.record(
+                "proposal",
+                "alice",
+                {
+                    "proposal_id": "p-parent-cap",
+                    "proposer_id": "alice",
+                    "lemma": "x",
+                    "language": "en",
+                    "sense_id": "s-parent-cap",
+                    "gloss": "test",
+                },
+                parent_event_ids=(str(index) for index in range(1_025)),
+            )
+
+    def test_unhashable_event_type_in_valid_digest_record_is_rejected(self):
+        payload = {
+            "schema_version": 1,
+            "event_type": [],
+            "actor_id": "alice",
+            "data": {},
+            "parent_event_ids": [],
+        }
+        canonical = json.dumps(
+            payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        event_id = hashlib.sha256(canonical).hexdigest()
+        record = {"event_id": event_id, **payload}
+        (Path(self.temporary.name) / f"{event_id}.json").write_text(
+            json.dumps(record), encoding="utf-8"
+        )
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
+
+    def test_boolean_schema_version_is_rejected_even_though_true_equals_one(self):
+        payload = {
+            "schema_version": True,
+            "event_type": "proposal",
+            "actor_id": "alice",
+            "data": {
+                "proposal_id": "p-schema",
+                "proposer_id": "alice",
+                "lemma": "x",
+                "language": "en",
+                "sense_id": "s-schema",
+                "gloss": "test",
+            },
+            "parent_event_ids": [],
+        }
+        canonical = json.dumps(
+            payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        event_id = hashlib.sha256(canonical).hexdigest()
+        record = {"event_id": event_id, **payload}
+        (Path(self.temporary.name) / f"{event_id}.json").write_text(
+            json.dumps(record), encoding="utf-8"
+        )
+        with self.assertRaises(LexicalEventError):
+            self.store.load(event_id)
+
+    def test_concurrent_identical_event_writes_are_idempotent(self):
+        data = {
+            "proposal_id": "p-concurrent",
+            "proposer_id": "alice",
+            "lemma": "term",
+            "language": "en",
+            "sense_id": "s-concurrent",
+            "gloss": "shared test definition",
+        }
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            event_ids = list(executor.map(
+                lambda _: self.store.record("proposal", "alice", data),
+                range(32),
+            ))
+        self.assertEqual(len(set(event_ids)), 1)
+        self.assertEqual(self.store.load(event_ids[0])["event_type"], "proposal")
+
+    def test_cross_process_identical_event_writes_converge(self):
+        data = {
+            "proposal_id": "p-process",
+            "proposer_id": "alice",
+            "lemma": "term",
+            "language": "en",
+            "sense_id": "s-process",
+            "gloss": "cross-process test definition",
+        }
+        with ProcessPoolExecutor(max_workers=4) as executor:
+            event_ids = list(executor.map(
+                _record_event_in_process,
+                [self.temporary.name] * 8,
+                [data] * 8,
+            ))
+        self.assertEqual(len(set(event_ids)), 1)
+        self.assertEqual(self.store.load(event_ids[0])["event_type"], "proposal")
+
+    def test_interrupted_event_write_cleans_temporary_file(self):
+        data = {
+            "proposal_id": "p-interrupted",
+            "proposer_id": "alice",
+            "lemma": "term",
+            "language": "en",
+            "sense_id": "s-interrupted",
+            "gloss": "interrupted write test",
+        }
+        with patch("noema.events.os.replace", side_effect=OSError("simulated interruption")):
+            with self.assertRaises(OSError):
+                self.store.record("proposal", "alice", data)
+        self.assertFalse(list(Path(self.temporary.name).glob(".noema-event-*.tmp")))
+        event_id = self.store.record("proposal", "alice", data)
+        self.assertEqual(self.store.load(event_id)["event_type"], "proposal")
+
+    def test_seeded_malformed_event_records_never_leak_host_exceptions(self):
+        generator = random.Random(20261212)
+        values = [None, [], {}, 0, 1, True, "text", {"id": []}]
+        for index in range(250):
+            payload = {
+                "schema_version": generator.choice([1, True, 0, "1"]),
+                "event_type": generator.choice(["proposal", "adoption", "withdrawal", [], None, 1]),
+                "actor_id": generator.choice(["alice", [], None, 1]),
+                "data": generator.choice(values),
+                "parent_event_ids": generator.choice([[], ["bad"], [None], [[], "x"]]),
+            }
+            canonical = json.dumps(
+                payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")
+            event_id = hashlib.sha256(canonical).hexdigest()
+            record = {"event_id": event_id, **payload}
+            path = Path(self.temporary.name) / f"{event_id}.json"
+            path.write_text(json.dumps(record), encoding="utf-8")
+            try:
+                self.store.load(event_id)
+            except LexicalEventError:
+                continue
+            except Exception as exc:
+                self.fail(f"event fuzz case {index} leaked {type(exc).__name__}: {exc}")
 
 
 if __name__ == "__main__":

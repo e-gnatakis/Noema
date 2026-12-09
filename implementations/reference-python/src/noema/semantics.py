@@ -21,6 +21,12 @@ def _require_text(value: object, field: str) -> None:
         raise SemanticModelError(f"{field} must be non-empty text")
 
 
+def _require_optional_text(value: object, field: str) -> None:
+    """Validate optional text fields without treating None as an empty value."""
+    if value is not None:
+        _require_text(value, field)
+
+
 class LexiconScope(str, Enum):
     """Descriptive visibility label; not an access-control mechanism."""
 
@@ -41,6 +47,8 @@ class Provenance:
     def __post_init__(self) -> None:
         _require_text(self.source, "provenance source")
         _require_text(self.recorded_by, "provenance recorded_by")
+        _require_optional_text(self.recorded_at, "provenance recorded_at")
+        _require_optional_text(self.note, "provenance note")
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,6 +64,7 @@ class Sense:
     def __post_init__(self) -> None:
         _require_text(self.id, "sense id")
         _require_text(self.gloss, "sense gloss")
+        _require_optional_text(self.concept_ref, "sense concept_ref")
         if not isinstance(self.provenance, Provenance):
             raise SemanticModelError("sense provenance must be a Provenance value")
         if not isinstance(self.domain_tags, tuple) or not all(
@@ -183,6 +192,8 @@ class SemanticContext:
             raise SemanticModelError(
                 "context domain_tags must be a tuple of non-empty strings"
             )
+        if len(set(self.domain_tags)) != len(self.domain_tags):
+            raise SemanticModelError("context domain_tags must not contain duplicates")
         if len(set(self.visible_lexicon_ids)) != len(self.visible_lexicon_ids):
             raise SemanticModelError("visible lexicon ids must be unique")
 
@@ -258,6 +269,8 @@ class LexicalAdaptation:
                 or not isinstance(self.recorded_against_revision, int)
                 or self.recorded_against_revision < 1):
             raise SemanticModelError("adaptation revision must be positive")
+        if not isinstance(self.adapted_sense, Sense):
+            raise SemanticModelError("adaptation adapted_sense must be a Sense value")
 
 
 @dataclass(frozen=True, slots=True)
@@ -289,6 +302,22 @@ class InterpretationCandidate:
     revision_id: str | None
     sense: Sense
 
+    def __post_init__(self) -> None:
+        _require_text(self.lexicon_id, "candidate lexicon_id")
+        _require_text(self.entry_id, "candidate entry_id")
+        if (isinstance(self.lexicon_revision, bool)
+                or not isinstance(self.lexicon_revision, int)
+                or self.lexicon_revision < 1):
+            raise SemanticModelError("candidate lexicon_revision must be positive")
+        if self.revision_id is not None and (
+            not isinstance(self.revision_id, str)
+            or len(self.revision_id) != 64
+            or any(char not in "0123456789abcdef" for char in self.revision_id)
+        ):
+            raise SemanticModelError("candidate revision_id must be a lowercase SHA-256 digest")
+        if not isinstance(self.sense, Sense):
+            raise SemanticModelError("candidate sense must be a Sense value")
+
 
 @dataclass(frozen=True, slots=True)
 class Interpretation:
@@ -297,6 +326,16 @@ class Interpretation:
     term: str
     context_id: str
     candidates: tuple[InterpretationCandidate, ...]
+
+    def __post_init__(self) -> None:
+        _require_text(self.term, "interpretation term")
+        _require_text(self.context_id, "interpretation context_id")
+        if not isinstance(self.candidates, tuple) or not all(
+            isinstance(candidate, InterpretationCandidate) for candidate in self.candidates
+        ):
+            raise SemanticModelError(
+                "interpretation candidates must be a tuple of InterpretationCandidate values"
+            )
 
     @property
     def is_ambiguous(self) -> bool:
@@ -321,6 +360,9 @@ class Interpretation:
         ID appears in multiple visible entries, callers must supply enough
         of the (lexicon_id, entry_id, sense_id) identity to select one.
         """
+        _require_text(sense_id, "sense_id")
+        _require_optional_text(lexicon_id, "lexicon_id")
+        _require_optional_text(entry_id, "entry_id")
         matches = [
             candidate for candidate in self.candidates
             if candidate.sense.id == sense_id

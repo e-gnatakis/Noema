@@ -26,6 +26,9 @@ from .semantics import (
 
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 _SCHEMA_VERSION = 1
+_MAX_RECORD_BYTES = 1_000_000
+_MAX_PARENT_REFERENCES = 64
+_MAX_HISTORY_NODES = 10_000
 
 
 class LexiconHistoryError(ValueError):
@@ -39,8 +42,23 @@ def _canonical_json(value: Any) -> bytes:
             value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
             allow_nan=False,
         ).encode("utf-8")
-    except (TypeError, ValueError, UnicodeError) as exc:
+    except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
         raise LexiconHistoryError(f"snapshot is not canonical JSON: {exc}") from exc
+
+
+def _assert_existing_record(path: Path, expected: bytes) -> None:
+    """Compare an existing snapshot without ever reading beyond the record cap."""
+    if path.is_symlink():
+        raise LexiconHistoryError("symbolic-link records are not accepted")
+    try:
+        with path.open("rb") as stream:
+            existing = stream.read(_MAX_RECORD_BYTES + 1)
+    except OSError as exc:
+        raise LexiconHistoryError(f"cannot inspect existing snapshot: {path.name}") from exc
+    if len(existing) > _MAX_RECORD_BYTES:
+        raise LexiconHistoryError("existing snapshot exceeds the configured size limit")
+    if existing != expected:
+        raise LexiconHistoryError("existing revision path contains different content")
 
 
 def _sense_to_data(sense: Sense) -> dict[str, Any]:
@@ -154,12 +172,21 @@ class LexiconRevisionStore:
         parent_revision_ids: tuple[str, ...] = (),
     ) -> str:
         """Persist a snapshot and return its deterministic content revision ID."""
+        if not isinstance(lexicon, Lexicon):
+            raise LexiconHistoryError("lexicon must be a Lexicon value")
+        parents_list: list[str] = []
         try:
-            parent_revision_ids = tuple(parent_revision_ids)
+            for parent_id in parent_revision_ids:
+                if len(parents_list) >= _MAX_PARENT_REFERENCES:
+                    raise LexiconHistoryError(
+                        f"snapshot exceeds {_MAX_PARENT_REFERENCES} parent references"
+                    )
+                if not isinstance(parent_id, str):
+                    raise LexiconHistoryError("parent revision IDs must be strings")
+                parents_list.append(parent_id)
         except TypeError as exc:
             raise LexiconHistoryError("parent revision IDs must be iterable") from exc
-        if not all(isinstance(parent_id, str) for parent_id in parent_revision_ids):
-            raise LexiconHistoryError("parent revision IDs must be strings")
+        parent_revision_ids = tuple(parents_list)
         if len(set(parent_revision_ids)) != len(parent_revision_ids):
             raise LexiconHistoryError("parent revision IDs must be unique")
 
@@ -200,14 +227,15 @@ class LexiconRevisionStore:
 
         record = {"revision_id": revision_id, "payload": payload}
         encoded = _canonical_json(record) + b"\n"
+        if len(encoded) > _MAX_RECORD_BYTES:
+            raise LexiconHistoryError(
+                f"snapshot exceeds the {_MAX_RECORD_BYTES}-byte record limit"
+            )
         self.directory.mkdir(parents=True, exist_ok=True)
         destination = self._path(revision_id)
 
         if destination.exists():
-            if destination.read_bytes() != encoded:
-                raise LexiconHistoryError(
-                    "existing revision path contains different content"
-                )
+            _assert_existing_record(destination, encoded)
             return revision_id
 
         fd, temporary_name = tempfile.mkstemp(
@@ -219,10 +247,7 @@ class LexiconRevisionStore:
                 stream.flush()
                 os.fsync(stream.fileno())
             if destination.exists():
-                if destination.read_bytes() != encoded:
-                    raise LexiconHistoryError(
-                        "concurrent writer stored different content at this revision ID"
-                    )
+                _assert_existing_record(destination, encoded)
                 os.unlink(temporary_name)
             else:
                 os.replace(temporary_name, destination)
@@ -232,16 +257,23 @@ class LexiconRevisionStore:
 
         return revision_id
 
-    def load(self, revision_id: str) -> Lexicon:
-        """Load a snapshot, verify its digest/schema, and check parent presence."""
-        """Load and verify one snapshot's content digest and parent references."""
+    def _load_record(self, revision_id: str) -> dict[str, Any]:
+        """Read one record once and verify its envelope, digest and parent references."""
         path = self._path(revision_id)
+        if path.is_symlink():
+            raise LexiconHistoryError("symbolic-link records are not accepted")
         try:
-            record = json.loads(path.read_text(encoding="utf-8"))
+            with path.open("rb") as stream:
+                encoded = stream.read(_MAX_RECORD_BYTES + 1)
+            if len(encoded) > _MAX_RECORD_BYTES:
+                raise LexiconHistoryError("snapshot record exceeds the configured size limit")
+            record = json.loads(encoded)
         except FileNotFoundError as exc:
             raise LexiconHistoryError(f"unknown revision: {revision_id}") from exc
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
             raise LexiconHistoryError(f"corrupt revision record: {revision_id}") from exc
+        except OSError as exc:
+            raise LexiconHistoryError(f"cannot read revision record: {revision_id}") from exc
 
         if not isinstance(record, dict):
             raise LexiconHistoryError("revision record must be a JSON object")
@@ -255,48 +287,80 @@ class LexiconRevisionStore:
         actual = hashlib.sha256(_canonical_json(payload)).hexdigest()
         if actual != revision_id:
             raise LexiconHistoryError("revision content digest verification failed")
-        if payload.get("schema_version") != _SCHEMA_VERSION:
+        schema_version = payload.get("schema_version")
+        if type(schema_version) is not int or schema_version != _SCHEMA_VERSION:
             raise LexiconHistoryError("unsupported revision schema version")
         if set(payload) != {"schema_version", "lexicon", "parent_revision_ids"}:
             raise LexiconHistoryError("revision payload contains missing or unsupported fields")
 
         parent_ids = payload.get("parent_revision_ids", [])
-        if not isinstance(parent_ids, list) or not all(
-            isinstance(parent_id, str) for parent_id in parent_ids
-        ):
+        if (not isinstance(parent_ids, list)
+                or len(parent_ids) > _MAX_PARENT_REFERENCES
+                or not all(isinstance(parent_id, str) for parent_id in parent_ids)):
             raise LexiconHistoryError("invalid parent revision list")
         if len(set(parent_ids)) != len(parent_ids):
             raise LexiconHistoryError("parent revision IDs must be unique")
         for parent_id in parent_ids:
             self._validate_revision_id(parent_id)
-            if not self._path(parent_id).is_file():
-                raise LexiconHistoryError(f"missing parent revision: {parent_id}")
+            parent_path = self._path(parent_id)
+            if parent_path.is_symlink() or not parent_path.is_file():
+                raise LexiconHistoryError(f"missing or unsafe parent revision: {parent_id}")
 
-        if "lexicon" not in payload or not isinstance(payload["lexicon"], dict):
+        if not isinstance(payload.get("lexicon"), dict):
             raise LexiconHistoryError("revision payload must contain a lexicon object")
-        return _lexicon_from_data(payload["lexicon"], revision_id)
+        return record
+
+    def load(self, revision_id: str) -> Lexicon:
+        """Load a verified snapshot and restore its exact content revision ID."""
+        record = self._load_record(revision_id)
+        return _lexicon_from_data(record["payload"]["lexicon"], revision_id)
 
     def parents(self, revision_id: str) -> tuple[str, ...]:
-        """Return the ordered parent IDs after verifying the revision record."""
-        lexicon = self.load(revision_id)
-        del lexicon  # load performs digest and structural verification
-        record = json.loads(self._path(revision_id).read_text(encoding="utf-8"))
+        """Return verified parent IDs from the same record whose digest was checked."""
+        record = self._load_record(revision_id)
         return tuple(record["payload"]["parent_revision_ids"])
 
     def verify_history(self, revision_id: str) -> tuple[str, ...]:
-        """Verify all reachable ancestors; return IDs in parent-first order."""
+        """Verify ancestry iteratively with bounded memory and explicit cycle detection."""
         visited: set[str] = set()
+        active: set[str] = set()
         ordered: list[str] = []
+        # Each stack frame holds a node and its remaining parent iterator.
+        stack: list[tuple[str, Any]] = [( revision_id, None)]
 
-        def visit(current: str) -> None:
-            if current in visited:
-                return
-            lexicon = self.load(current)
-            del lexicon
-            visited.add(current)
-            for parent_id in self.parents(current):
-                visit(parent_id)
-            ordered.append(current)
+        while stack:
+            current, parent_iterator = stack[-1]
+            if parent_iterator is None:
+                if current in active:
+                    raise LexiconHistoryError("cycle detected in history")
+                if current in visited:
+                    stack.pop()
+                    continue
+                parents = self.parents(current)
+                active.add(current)
+                stack[-1] = (current, iter(parents))
+                if len(active) + len(visited) > _MAX_HISTORY_NODES:
+                    raise LexiconHistoryError(
+                        f"history exceeds the {_MAX_HISTORY_NODES}-node verification limit"
+                    )
+                continue
 
-        visit(revision_id)
+            try:
+                parent_id = next(parent_iterator)
+            except StopIteration:
+                active.remove(current)
+                visited.add(current)
+                ordered.append(current)
+                stack.pop()
+                continue
+
+            if parent_id in active:
+                raise LexiconHistoryError("cycle detected in history")
+            if parent_id not in visited:
+                if len(active) + len(visited) >= _MAX_HISTORY_NODES:
+                    raise LexiconHistoryError(
+                        f"history exceeds the {_MAX_HISTORY_NODES}-node verification limit"
+                    )
+                stack.append((parent_id, None))
+
         return tuple(ordered)

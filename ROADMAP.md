@@ -87,7 +87,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 ## Phase 4 — Tooling and validation
 
 - [ ] Conformance tests for the language specification.
-- [ ] Property-based and fuzz testing.
+- [ ] Property-based and coverage-guided fuzz testing (initial deterministic 1,000-case malformed-input fuzzing and targeted resource-boundary tests are implemented; broader fuzzing remains open).
 - [ ] Security review of parsing, compilation, dependencies, and execution.
 - [ ] Error-message and developer-experience evaluation.
 - [ ] Performance and resource benchmarks.

@@ -482,3 +482,79 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Scope:** This run included the outreach-channel research note, its research index entry, and the preceding continuity update. The present append records that result; it is documentation-only. Recheck the latest branch head and workflow state before making any later claim about exact-head CI.
 - **Outreach remains uncompleted outside GitHub:** no Hugging Face, OpenClaw, OpenAgents, agent-board or social-media post has been made. Metricool is not connected.
 
+
+
+### 2026-12-09 — Adversarial input and resource-boundary audit
+
+- Branch: feature/fuzz-and-resource-audit, based on audit PR #5's exact head 3a3c1b53ff07dd03ecba2862a5f867a6ad71f836; intended as a stacked draft PR, not a direct change to main.
+- Scope: Added reference-interpreter resource caps, deterministic malformed-input fuzzing, numeric/string expansion bounds, snapshot/event record and parent limits, deep-JSON handling, and iterative ancestry traversal.
+- Important design boundary: Resource caps are implementation safeguards, not yet normative NOEMA language rules. The project must decide which limits belong in the language specification and which remain configurable service/runtime policy.
+- Validation discipline: CI caught an error in the first deep-event-history test fixture (the first response duplicated the proposal as both parents). The fixture was corrected. Do not report the follow-up audit as passing until the exact latest branch head has a completed successful workflow on Python 3.10, 3.11 and 3.12.
+- Open work: coverage-guided fuzzing, property-based tests, larger stress tests, filesystem/symlink and concurrent-writer review, packaging reproducibility, independent review, and production security controls.
+
+
+### 2026-12-09 — Second-stage audit PR and exact-head validation
+
+- PR #6: https://github.com/e-gnatakis/Noema/pull/6 — draft, open, unmerged; base feature/project-wide-audit; head feature/fuzz-and-resource-audit.
+- Exact tested head: aa2e7d2d5ca9de18bc60afc5f76c794e6884dc82.
+- Verified CI: run 48378214738 completed successfully on the exact head. Python 3.10, 3.11 and 3.12 all passed. Each matrix job ran 104 reference-kernel tests plus the representation experiments, semantic translation benchmark, Python compilation, package install/CLI smoke test and documentation smoke test.
+- Work added: deterministic 1,000-case malformed-source fuzzing; parser/evaluator and storage resource caps; bounded record reads; strict persistence schema types; semantic value validation; iterative ancestry verification; targeted regression tests.
+- Status: first and second audit passes have passing CI, but the project-wide audit remains in progress. No independent external reviewer result, production security assessment, or production privacy guarantee is claimed.
+- PR stack: #1 → #2 → #4 → #5 → #6. All remain draft/open/unmerged unless a later explicit status says otherwise. Do not merge out of order.
+
+
+### 2026-12-09 — CI supply-chain hardening and exact-head verification
+
+- Upgraded GitHub Actions from older major tags to current releases: checkout v7.0.1, setup-python v7.1.0, configure-pages v6.0.0, upload-pages-artifact v5.0.0 and deploy-pages v5.0.1.
+- Pinned each action to the exact upstream release commit SHA and documented the policy in DEPENDENCIES.md.
+- Exact branch head: 81247e171868821ad2dda3752d08922785fc0c5e.
+- Verified CI: run 48378755284 completed successfully on that exact head. Python 3.10, 3.11 and 3.12 passed all configured steps; each ran 104 reference-kernel tests. The previous Node.js deprecation warning was absent from the latest job log.
+- The Pages workflow was updated but not deployed or exercised by this feature-branch CI run; validate it after integration and Pages enablement.
+- PR #6 remains draft/open/unmerged and stacked on PR #5. The wider audit is still in progress.
+
+
+### 2026-12-09 — CodeQL and exact-head audit verification
+
+- Exact PR #6 head: 0940758e3a95ee6e573fd7bc7633e8951fdae921.
+- Reference CI run 48379269075 passed on the exact head; Python 3.10, 3.11 and 3.12 each passed 104 reference-kernel tests and all configured experiments, benchmark, package install/CLI, compilation and documentation checks.
+- CodeQL run 48379269183 passed on the exact head and uploaded SARIF successfully. The connector does not expose the code-scanning alert inventory; do not describe the scan as having zero findings. Triage the alert inventory in GitHub.
+- PR #6 remains draft/open/unmerged and mergeable; no merge was performed.
+- Pages deployment remains unverified because the workflow is configured for main and Pages has not been enabled/deployed in this audit.
+
+
+### 2026-12-09 — Final second-stage audit regression and validation
+
+- Exact PR #6 head: 07f7da001c1ca53ba39e877f7d3d04ed7e91572a.
+- Reference CI run 48380450675 passed on exact head; Python 3.10, 3.11 and 3.12 each ran 110 reference-kernel tests and passed all other configured checks.
+- CodeQL run 48380466496 passed on exact head and SARIF upload/processing completed. Alert count was not accessible through the connector; no zero-finding claim is made.
+- The symlink regression test initially failed because event loading checked symlinked parents but not the current event path. The loader was corrected and the exact-head matrix passed.
+- Added 500 deterministic generated valid arithmetic expressions checked against a separate test oracle, in addition to 1,000 malformed-input fuzz cases.
+- PR #6 remains draft/open/unmerged/mergeable. External review and wider production-oriented security work remain outstanding.
+
+
+### 2026-12-09 — Persistence fuzzing and concurrent-writer tests
+
+- Added 250 deterministic malformed snapshot-record cases and 250 deterministic malformed event-record cases, with valid content digests to reach schema/semantic validation.
+- Added same-process concurrent idempotent write tests: 32 identical writes across eight threads for each local store must converge to one content ID and a loadable record.
+- Expanded the reference suite to 114 tests per Python matrix job.
+- This is not a cross-process locking, crash-recovery, directory-fsync durability, or distributed-consistency guarantee.
+
+
+### 2026-12-09 — Final persistence and concurrency validation
+
+- Exact tested code head: 6897228beeebd1d4cb186c784815773c40273939.
+- Reference CI 48381744016 passed on exact head across Python 3.10, 3.11 and 3.12; each matrix job ran 114 reference-kernel tests and all configured checks.
+- CodeQL 48381744048 passed on exact head and SARIF upload/processing completed. Alert inventory still requires GitHub UI triage; do not claim zero findings.
+- Added 250 malformed snapshot and 250 malformed event records with matching content digests for structured validation fuzzing.
+- Added 32 identical writes across eight threads for each local store; both converged on one content ID and a loadable record. This does not prove cross-process locking, crash recovery or distributed consistency.
+- PR #6 remains draft/open/unmerged/mergeable; main remains unchanged.
+
+
+### 2026-12-09 — Cross-process persistence and interruption tests
+
+- Added process-pool tests: eight identical snapshot writes across four processes and eight identical event writes across four processes converge on one deterministic content ID and a loadable record.
+- Added simulated atomic-replace interruption tests for both stores; temporary files are cleaned and a subsequent write succeeds.
+- Exact tested head: b66b91711a05c6b75b0eeb7776955fa64e633310.
+- Reference CI 48382520779 passed on Python 3.10, 3.11 and 3.12, with 118 tests per matrix job.
+- CodeQL 48382520865 passed and SARIF upload/processing completed. Alert inventory remains untriaged through the available connector.
+- These tests do not establish power-loss recovery, directory-fsync durability, arbitrary cross-process locking, or distributed consistency.
