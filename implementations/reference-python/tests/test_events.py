@@ -1,7 +1,9 @@
 import hashlib
 import json
+import random
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from noema.events import LexicalEventError, LexicalEventStore
@@ -365,6 +367,48 @@ class LexicalEventStoreTests(unittest.TestCase):
         )
         with self.assertRaises(LexicalEventError):
             self.store.load(event_id)
+
+    def test_concurrent_identical_event_writes_are_idempotent(self):
+        data = {
+            "proposal_id": "p-concurrent",
+            "proposer_id": "alice",
+            "lemma": "term",
+            "language": "en",
+            "sense_id": "s-concurrent",
+            "gloss": "shared test definition",
+        }
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            event_ids = list(executor.map(
+                lambda _: self.store.record("proposal", "alice", data),
+                range(32),
+            ))
+        self.assertEqual(len(set(event_ids)), 1)
+        self.assertEqual(self.store.load(event_ids[0])["event_type"], "proposal")
+
+    def test_seeded_malformed_event_records_never_leak_host_exceptions(self):
+        generator = random.Random(20261212)
+        values = [None, [], {}, 0, 1, True, "text", {"id": []}]
+        for index in range(250):
+            payload = {
+                "schema_version": generator.choice([1, True, 0, "1"]),
+                "event_type": generator.choice(["proposal", "adoption", "withdrawal", [], None, 1]),
+                "actor_id": generator.choice(["alice", [], None, 1]),
+                "data": generator.choice(values),
+                "parent_event_ids": generator.choice([[], ["bad"], [None], [[], "x"]]),
+            }
+            canonical = json.dumps(
+                payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")
+            event_id = hashlib.sha256(canonical).hexdigest()
+            record = {"event_id": event_id, **payload}
+            path = Path(self.temporary.name) / f"{event_id}.json"
+            path.write_text(json.dumps(record), encoding="utf-8")
+            try:
+                self.store.load(event_id)
+            except LexicalEventError:
+                continue
+            except Exception as exc:
+                self.fail(f"event fuzz case {index} leaked {type(exc).__name__}: {exc}")
 
 
 if __name__ == "__main__":
