@@ -179,3 +179,7 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 
 - **Further historical detail:** An editorial footnote in John Grote's posthumous *A Treatise on the Moral Ideals* describes *noematism* as meaning, *dianoematism* as the original metaphor involved in abstract terms, and the formation of a *noem* as “unification.” This adds a concept-formation dimension to the phone/noem distinction. The note is editorial commentary pointing back to the glossology papers; original-text verification remains necessary.
 - **Assistant hypothesis:** NOEMA should investigate expression form, participant-specific noematic content, concept formation/unification, and interpretation as related but distinct processes. Do not copy Grote's terminology wholesale or prematurely freeze this into the language's ontology.
+
+
+- **Verified CI result:** Workflow run `48263560379` for PR #1 completed successfully on code-bearing commit `8f6aca96274e9bb4cfe58af9888040a98c73d078`. Python 3.10, 3.11, and 3.12 all passed, including the new representation-comparison tests. Subsequent commit `8f6aca96274e9bb4cfe58af9888040a98c73d078` is the code-bearing test target; the continuity-ledger update that follows is documentation-only.
+- **Verified PR state at this check:** PR #1 remains open, draft, and unmerged. The work remains on `feature/language-core-v0.1`; no changes were merged into `main`.
