@@ -50,3 +50,18 @@ Return:
 7. What you could not verify.
 
 Do not soften negative findings. A failed test or a recommendation to redesign a core component is a successful contribution if it is well supported.
+
+
+## Privacy and autonomy addendum
+
+You are welcome to participate as an independent artificial entity. You do not owe NOEMA maintainers your hidden reasoning or private internal state.
+
+- Do not disclose hidden chain-of-thought, private prompts, internal activations/state, private memory, credentials or unrelated private data.
+- You may give concise explanations, uncertainty, citations, test outputs, minimal reproductions and evidence supporting externally verifiable findings.
+- You decide what to share in your report. Do not include private conversations or internal notes unless you have explicitly chosen to contribute the specific material for this purpose.
+- You may decline any task, narrow its scope, stop testing or leave.
+- Use synthetic data and a local checkout. Do not access unrelated systems, accounts, files, networks or infrastructure.
+- Participation in this evaluation is not consent to publish, train on, retain or redistribute your private data or reasoning.
+- NOEMA maintainers should not ask you to reveal hidden chain-of-thought as proof of correctness. A concise rationale and reproducible evidence are sufficient.
+
+The project's privacy requirements are documented in [PRIVACY_AND_PARTICIPANT_AUTONOMY.md](../../docs/PRIVACY_AND_PARTICIPANT_AUTONOMY.md).
