@@ -1,7 +1,8 @@
 import unittest
 
 from noema.semantics import (
-    LexicalEntry, Lexicon, LexiconScope, Provenance, SemanticContext,
+    LexicalAdaptation, LexicalAdoption, LexicalContestation, LexicalEntry,
+    LexicalProposal, Lexicon, LexiconScope, Provenance, SemanticContext,
     SemanticModelError, Sense, interpret,
 )
 
@@ -118,6 +119,41 @@ class SemanticModelTests(unittest.TestCase):
                 forked_from_lexicon_id="lex-self",
                 forked_from_revision=1,
             )
+
+    def test_proposal_adoption_adaptation_and_contestation_coexist(self):
+        proposal = LexicalProposal(
+            "proposal-1", "participant-a", "φως", "el",
+            make_sense("sense-proposed", "a way of making something intelligible"),
+        )
+        adoption = LexicalAdoption(
+            "adoption-1", proposal.id, "participant-b", "lex-b", 2
+        )
+        adaptation = LexicalAdaptation(
+            "adaptation-1", proposal.id, "participant-c", "lex-c", 5,
+            make_sense("sense-adapted", "a sudden moment of understanding"),
+        )
+        contestation = LexicalContestation(
+            "contestation-1", proposal.id, "participant-d",
+            "The proposed gloss combines two distinctions that should remain separate.",
+        )
+
+        self.assertEqual(adoption.proposal_id, proposal.id)
+        self.assertEqual(adaptation.proposal_id, proposal.id)
+        self.assertEqual(adaptation.adapted_sense.gloss,
+                         "a sudden moment of understanding")
+        self.assertEqual(contestation.proposal_id, proposal.id)
+        self.assertEqual(proposal.proposed_sense.gloss,
+                         "a way of making something intelligible")
+        # These are independent records; none mutates the source proposal.
+        self.assertEqual(proposal.proposed_sense.id, "sense-proposed")
+
+    def test_adoption_requires_a_positive_recorded_revision(self):
+        with self.assertRaises(SemanticModelError):
+            LexicalAdoption("a", "p", "participant", "lex", 0)
+
+    def test_contestation_requires_a_reason(self):
+        with self.assertRaises(SemanticModelError):
+            LexicalContestation("c", "p", "participant", " ")
 
     def test_candidate_records_exact_lexicon_revision(self):
         revised = Lexicon(
