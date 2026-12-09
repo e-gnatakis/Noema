@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -200,6 +201,28 @@ class LexiconRevisionStoreTests(unittest.TestCase):
                 make_lexicon(),
                 parent_revision_ids=(str(index) for index in range(1_025)),
             )
+
+
+    def test_save_rejects_non_lexicon_values(self):
+        with self.assertRaises(LexiconHistoryError):
+            self.store.save("not-a-lexicon")
+
+    def test_boolean_schema_version_is_rejected_even_though_true_equals_one(self):
+        payload = {
+            "schema_version": True,
+            "lexicon": {},
+            "parent_revision_ids": [],
+        }
+        canonical = json.dumps(
+            payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        revision_id = hashlib.sha256(canonical).hexdigest()
+        record = {"revision_id": revision_id, "payload": payload}
+        (Path(self.temporary.name) / f"{revision_id}.json").write_text(
+            json.dumps(record), encoding="utf-8"
+        )
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
 
 
 if __name__ == "__main__":
