@@ -34,5 +34,13 @@ class CommandLineTests(unittest.TestCase):
         self.assertIn("Unknown name: missing", result.stderr)
 
 
+    def test_reports_malformed_string_without_python_traceback(self):
+        result = self.run_file(r'print "\x"' + "\n")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Invalid string literal", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
