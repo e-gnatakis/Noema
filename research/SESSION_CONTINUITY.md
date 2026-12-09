@@ -530,3 +530,11 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - The symlink regression test initially failed because event loading checked symlinked parents but not the current event path. The loader was corrected and the exact-head matrix passed.
 - Added 500 deterministic generated valid arithmetic expressions checked against a separate test oracle, in addition to 1,000 malformed-input fuzz cases.
 - PR #6 remains draft/open/unmerged/mergeable. External review and wider production-oriented security work remain outstanding.
+
+
+### 2026-12-09 — Persistence fuzzing and concurrent-writer tests
+
+- Added 250 deterministic malformed snapshot-record cases and 250 deterministic malformed event-record cases, with valid content digests to reach schema/semantic validation.
+- Added same-process concurrent idempotent write tests: 32 identical writes across eight threads for each local store must converge to one content ID and a loadable record.
+- Expanded the reference suite to 112 tests per Python matrix job.
+- This is not a cross-process locking, crash-recovery, directory-fsync durability, or distributed-consistency guarantee.
