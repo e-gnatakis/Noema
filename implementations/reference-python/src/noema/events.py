@@ -233,6 +233,8 @@ class LexicalEventStore:
             raise LexicalEventError(f"unknown event: {event_id}") from exc
         except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
             raise LexicalEventError(f"corrupt event record: {event_id}") from exc
+        except OSError as exc:
+            raise LexicalEventError(f"cannot read event record: {event_id}") from exc
 
         if not isinstance(record, dict):
             raise LexicalEventError("event record must be a JSON object")
