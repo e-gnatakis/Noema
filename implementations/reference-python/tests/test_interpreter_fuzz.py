@@ -52,6 +52,13 @@ class InterpreterResourceBoundaryTests(unittest.TestCase):
         with self.assertRaises(NoemaSyntaxError):
             run("print " + " + ".join("1" for _ in range(terms)))
 
+
+    def test_string_literals_count_toward_expression_node_limit(self):
+        terms = (MAX_EXPRESSION_NODES + 1) // 2
+        expression = " + ".join('"x"' for _ in range(terms))
+        with self.assertRaises(NoemaSyntaxError):
+            run("print " + expression)
+
     def test_computed_string_growth_is_bounded(self):
         statements = ['let s0 = "x"']
         doublings = MAX_STRING_CHARS.bit_length()
