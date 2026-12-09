@@ -346,3 +346,15 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Roadmap:** Marked exact source-revision provenance complete; persistent versioned history, branching and reproducible snapshots remain open.
 - **Boundary:** This change preserves the revision number in an in-memory interpretation. It does not implement storage, immutable revision hashes, branch ancestry validation, or replay.
 - **CI:** Validation pending for the latest branch commits; do not treat this change as verified until the full matrix completes.
+
+## 2026-12-09 — Independent lexical forks
+
+- **Design decision:** Model independent lexical evolution as separate lexicon identities, not competing writes to one shared revision sequence. Each fork records its source lexicon ID and exact source revision.
+- **Implementation:** Added optional paired fields forked_from_lexicon_id and forked_from_revision to Lexicon. Same-lexicon revisions continue to use parent_revision; fork origin is separate and remains stable across later revisions of the fork.
+- **Snapshot semantics:** A fork is an independently supplied snapshot. Source edits do not automatically propagate. If both source and fork are visible, both produce candidates. The prototype does not merge or synchronise branches.
+- **Validation:** Fork origin fields must be supplied together, source ID must be nonempty, source revision must be positive, and a lexicon cannot fork from itself.
+- **Tests:** Added a synthetic example in which two participants fork the same source revision and independently define φως as electromagnetic radiation and as insight. Both candidates survive and can be explicitly resolved by their branch lexicon IDs. Added invalid-fork tests.
+- **Specification:** Updated the lexicon model to define direct ancestry, independent identity, snapshot semantics, and the requirement that future merges be explicit and non-destructive.
+- **Roadmap:** Marked the independent-fork prototype complete; persistent ancestry verification, immutable snapshots, full history, and merge semantics remain open.
+- **Limitations:** Fork ancestry is recorded but not checked against a revision store. No persistent history, content hashes, recursive lineage reconstruction, merge operation, authorization, or automatic propagation exists.
+- **CI:** Pending for the current commits.
