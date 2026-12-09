@@ -26,6 +26,8 @@ Questions are grouped to keep the research programme explicit. Each should event
 - How can articulation both preserve and transform the distinction being expressed?
 - What information is lost or introduced when the same situation is represented sequentially, graphically, cyclically, or mathematically?
 - How can experiments distinguish a genuine improvement in task performance from mere familiarity with a notation?
+- Which graph families expose the limits of a ring-plus-chords notation compared with general directed-graph encodings?
+- Which translation operations preserve node identity, edge direction, multiplicity, ordering, and uncertainty, and which require explicit loss reports?
 
 ## Productive language evolution and self-dialogue
 - What distinction should NOEMA make between a new expression, a new sense, a new concept, and a new representation?
