@@ -143,7 +143,7 @@
       "status": "experimental_implementation_safeguards_not_normative_language_limits"
     },
     "test_coverage_summary": {
-      "reference_kernel_tests_per_ci_matrix_job": 153,
+      "reference_kernel_tests_per_ci_matrix_job": 155,
       "generated_valid_expression_cases": 500,
       "seeded_malformed_source_cases": 1000,
       "status": "verified_on_latest_feature_branch_ci",
@@ -160,11 +160,12 @@
     "local_translation_workbench": {
       "module": "noema.workbench",
       "server_binding": "127.0.0.1 only",
-      "client_source_text": "browser tab only; not read or transmitted by inspection request",
+      "client_source_text": "browser tab memory; read only on explicit copy-prompt action or clear; never sent automatically",
       "validator_input": "dialogue-frame JSON only",
       "automatic_translation": false,
       "external_model_provider": false,
-      "runtime_dependencies": []
+      "runtime_dependencies": [],
+      "prompt_copy": "user-initiated clipboard action; includes source text; user chooses subsequent disclosure"
     }
   },
   "epistemic_policy": {
