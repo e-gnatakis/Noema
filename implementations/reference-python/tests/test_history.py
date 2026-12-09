@@ -164,6 +164,15 @@ class LexiconRevisionStoreTests(unittest.TestCase):
         with self.assertRaises(LexiconHistoryError):
             self.store.load(revision_id)
 
+    def test_symlinked_snapshot_record_is_rejected(self):
+        revision_id = self.store.save(make_lexicon())
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        outside = Path(self.temporary.name) / "outside-record.json"
+        path.replace(outside)
+        path.symlink_to(outside)
+        with self.assertRaises(LexiconHistoryError):
+            self.store.load(revision_id)
+
     def test_idempotent_save_bounds_reads_of_existing_records(self):
         lexicon = make_lexicon()
         revision_id = self.store.save(lexicon)
