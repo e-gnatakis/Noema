@@ -491,3 +491,13 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - Important design boundary: Resource caps are implementation safeguards, not yet normative NOEMA language rules. The project must decide which limits belong in the language specification and which remain configurable service/runtime policy.
 - Validation discipline: CI caught an error in the first deep-event-history test fixture (the first response duplicated the proposal as both parents). The fixture was corrected. Do not report the follow-up audit as passing until the exact latest branch head has a completed successful workflow on Python 3.10, 3.11 and 3.12.
 - Open work: coverage-guided fuzzing, property-based tests, larger stress tests, filesystem/symlink and concurrent-writer review, packaging reproducibility, independent review, and production security controls.
+
+
+### 2026-12-09 — Second-stage audit PR and exact-head validation
+
+- PR #6: https://github.com/e-gnatakis/Noema/pull/6 — draft, open, unmerged; base feature/project-wide-audit; head feature/fuzz-and-resource-audit.
+- Exact tested head: aa2e7d2d5ca9de18bc60afc5f76c794e6884dc82.
+- Verified CI: run 48378214738 completed successfully on the exact head. Python 3.10, 3.11 and 3.12 all passed. Each matrix job ran 104 reference-kernel tests plus the representation experiments, semantic translation benchmark, Python compilation, package install/CLI smoke test and documentation smoke test.
+- Work added: deterministic 1,000-case malformed-source fuzzing; parser/evaluator and storage resource caps; bounded record reads; strict persistence schema types; semantic value validation; iterative ancestry verification; targeted regression tests.
+- Status: first and second audit passes have passing CI, but the project-wide audit remains in progress. No independent external reviewer result, production security assessment, or production privacy guarantee is claimed.
+- PR stack: #1 → #2 → #4 → #5 → #6. All remain draft/open/unmerged unless a later explicit status says otherwise. Do not merge out of order.
