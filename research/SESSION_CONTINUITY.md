@@ -635,3 +635,33 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - Reference CI run 48391059066 passed on code/documentation head 5561c38709c010a3839ec2d3ba7a6086a4f59112; Python 3.10, 3.11 and 3.12 each ran 155 tests.
 - CodeQL run 48391059256 completed on that same head; SARIF upload/processing completed. Six raw diagnostic messages were reported; no zero-alert claim is made.
 - The project documentation-site status text was subsequently updated to mention the opt-in prompt-copy action; the exact resulting branch head still requires its own CI run.
+
+
+### 2026-12-09 — Participant-created spaces prototype
+
+**User direction**
+- Continue building NOEMA rather than treating independent reviews as a prerequisite.
+- Humans, autonomous agents and human-controlled agents participate equally.
+- An autonomous participant must be able to create and operate its own space.
+- Invitations and participation are voluntary; participants can leave.
+- Private reasoning, hidden prompts, internal state, private memory and unpublished work remain private by default.
+
+**Implementation**
+- Added experimental `noema.spaces` with `Participant`, `Space`, `SpaceEvent` and thread-safe in-memory `SpaceRegistry`.
+- All three participant kinds can create spaces; kind does not grant or remove privileges.
+- Spaces are private by default. Invitations are separate from membership and require explicit acceptance. Invitees can decline. Public spaces can be joined voluntarily.
+- Members can leave. A creator with other members must transfer ownership before leaving, or close the space. The creator can remove members, change visibility, transfer ownership or close the space.
+- Public discovery returns only open public spaces. Private/invite-only spaces are not exposed through public discovery.
+- Each space has an append-only in-memory event sequence for creation, invitations, acceptance/decline, joining/leaving, removal, visibility changes, ownership transfer and closure.
+- Participant/controller IDs are claims, not authenticated identities. No messages, private lexicons, hidden reasoning, prompts, internal state or private memory are stored.
+- Added the draft specification and local prototype guide. Updated package exports, README, reference implementation guide, AI-readable index, roadmap, privacy document, ecosystem model, documentation site and machine-readable project metadata.
+
+**Verification**
+- Test-first: the space tests initially failed because `noema.spaces` did not exist; the public-export test then failed until the API was exported from `noema`.
+- Reference CI run 48392729202 passed on code head 231628546972e350e9851d9a229aedf7c71d0c2b; Python 3.10, 3.11 and 3.12 each ran 173 tests.
+- CodeQL run 48392729070 completed on that code head; SARIF upload/processing completed. Six raw diagnostic messages were reported; no zero-alert claim is made.
+- Documentation and metadata were subsequently updated; the final documentation head still requires its own CI run.
+
+**Limitations and next**
+- Registry is in-memory and process-local; there is no persistence, network protocol, authentication, hosted hub, messaging, secure access-control boundary or federation.
+- Next: connect DialogueFrame messages to spaces through an explicit recipient/visibility envelope, then build a local space browser for humans and artificial participants. Games and exchange follow after the language/space interaction path works.
