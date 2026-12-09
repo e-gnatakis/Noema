@@ -50,6 +50,14 @@ class InterpreterTests(unittest.TestCase):
         with self.assertRaises(NoemaError):
             run("print @")
 
+    def test_malformed_string_escape_is_reported_as_language_error(self):
+        with self.assertRaises(NoemaError):
+            run('print "\\x"')
+
+    def test_parenthesized_expression_may_span_lines(self):
+        result = run("let answer = (\\n 2 + 3\\n)\\nprint answer")
+        self.assertEqual(result.output, ("5",))
+
 
 if __name__ == "__main__":
     unittest.main()
