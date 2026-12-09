@@ -4,10 +4,10 @@ These tests exercise the experimental Python implementation against the draft 0.
 
 Run from the repository root:
 
-```sh
+\`\`\`sh
 PYTHONPATH=implementations/reference-python/src python -m unittest discover -s implementations/reference-python/tests -v
-```
+\`\`\`
 
-The current suite covers operator precedence, parentheses, unary operators, strings, booleans, Unicode identifiers, undefined names, duplicate bindings, division by zero, and invalid characters.
+The current suite covers parser/evaluator behaviour, operator precedence, parentheses, unary operators, strings, booleans, Unicode identifiers, reserved words, CRLF line endings, undefined names, duplicate bindings, division by zero, invalid characters, CLI execution, and CLI error reporting.
 
 Passing this small suite is not evidence of full language conformance. The specification and test suite are both incomplete and must evolve together.
