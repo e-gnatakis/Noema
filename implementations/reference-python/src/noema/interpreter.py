@@ -2,9 +2,7 @@
 
 This is an experimental executable model, not a stable language implementation.
 """
-
 from __future__ import annotations
-
 from dataclasses import dataclass
 import ast
 import re
@@ -108,8 +106,7 @@ class _Parser:
             current = self.current()
             expected = repr(value) if value is not None else kind
             raise NoemaSyntaxError(
-                f"Expected {expected} at {current.line}:{current.column}; "
-                f"found {current.value!r}"
+                f"Expected {expected} at {current.line}:{current.column}; found {current.value!r}"
             )
         return token
 
@@ -222,12 +219,8 @@ def _evaluate(node: tuple, environment: dict[str, Any]) -> Any:
         if op == "+" and isinstance(left, str) and isinstance(right, str):
             return left + right
         numeric = (int, float)
-        if (
-            isinstance(left, bool)
-            or isinstance(right, bool)
-            or not isinstance(left, numeric)
-            or not isinstance(right, numeric)
-        ):
+        if (isinstance(left, bool) or isinstance(right, bool)
+                or not isinstance(left, numeric) or not isinstance(right, numeric)):
             raise NoemaTypeError(
                 f"Operator {op} requires two numbers (or two strings for +)"
             )
@@ -254,13 +247,9 @@ def run(source: str) -> ExecutionResult:
         if statement[0] == "let":
             _, name, expression = statement
             if name in environment:
-                raise NoemaNameError(
-                    f"Name already defined in this scope: {name}"
-                )
+                raise NoemaNameError(f"Name already defined in this scope: {name}")
             environment[name] = _evaluate(expression, environment)
         elif statement[0] == "print":
             value = _evaluate(statement[1], environment)
-            output.append(
-                str(value).lower() if isinstance(value, bool) else str(value)
-            )
+            output.append(str(value).lower() if isinstance(value, bool) else str(value))
     return ExecutionResult(tuple(output), dict(environment))
