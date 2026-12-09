@@ -107,6 +107,29 @@ class WorkbenchAssetTests(unittest.TestCase):
             with self.subTest(forbidden=forbidden):
                 self.assertNotIn(forbidden, script)
 
+
+    def test_ai_translation_prompt_requires_an_explicit_copy_control(self):
+        page = (self.assets / "index.html").read_text(encoding="utf-8")
+        script = (self.assets / "app.js").read_text(encoding="utf-8")
+        self.assertIn('id="copy-translation-prompt"', page)
+        self.assertIn("Nothing is sent automatically", page)
+        self.assertIn("paste only into an AI service you trust", page)
+        self.assertIn("async function copyTranslationPrompt()", script)
+
+    def test_source_text_is_used_only_by_explicit_prompt_copy_not_inspection(self):
+        script = (self.assets / "app.js").read_text(encoding="utf-8")
+        inspect_start = script.index("async function inspectFrame()")
+        inspect_end = script.index("async function copyCanonicalFrame()")
+        inspect_code = script[inspect_start:inspect_end]
+        prompt_start = script.index("async function copyTranslationPrompt()")
+        prompt_end = script.index("async function inspectFrame()")
+        prompt_code = script[prompt_start:prompt_end]
+        self.assertNotIn('getElementById("source-text")', inspect_code)
+        self.assertIn('getElementById("source-text")', prompt_code)
+        self.assertIn("navigator.clipboard.writeText(prompt)", prompt_code)
+        self.assertNotIn("fetch(", prompt_code)
+        self.assertIn("JSON.stringify(sourceText)", prompt_code)
+
     def test_workbench_has_no_external_asset_or_api_dependencies(self):
         for name in ("index.html", "app.js", "styles.css"):
             content = (self.assets / name).read_text(encoding="utf-8")
