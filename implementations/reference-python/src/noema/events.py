@@ -148,7 +148,7 @@ class LexicalEventStore:
         }
         event_id = hashlib.sha256(_canonical_json(payload)).hexdigest()
         record = {"event_id": event_id, **payload}
-        encoded = _canonical_json(record) + b"\\n"
+        encoded = _canonical_json(record) + b"\n"
 
         self.directory.mkdir(parents=True, exist_ok=True)
         destination = self._path(event_id)
