@@ -30,7 +30,7 @@
       "context": "Speaker A asks participant B about a prior statement by Mira.",
       "structured_english": "A asks whether Mira made the claim that the archive was deleted. A does not assert that the archive was deleted.",
       "candidate_noema_frame": {"act": "question", "content": "mira_said(archive_deleted)", "embedded_attribution": "Mira", "truth_commitment": "unasserted"},
-      "gold": {"speech_act": "question", "proposition": "mira_said_archive_deleted", "polarity": "positive", "modality": "unknown", "condition": null, "scope": "question_over_reported_claim", "attribution": "Mira", "reference": "archive", "epistemic_status": "unresolved", "quantifier": null, "constraints": ["speaker_A_does_not_assert_archive_deleted"], "unsupported_claims": []},
+      "gold": {"speech_act": "question", "proposition": "mira_said_archive_deleted", "polarity": "positive", "modality": null, "condition": null, "scope": "question_over_reported_claim", "attribution": "Mira", "reference": "archive", "epistemic_status": "unresolved", "quantifier": null, "constraints": ["speaker_A_does_not_assert_archive_deleted"], "unsupported_claims": []},
       "annotation_note": "The question asks about Mira's speech act. It does not assert the embedded proposition or establish that Mira actually said it."
     },
     {
@@ -40,7 +40,7 @@
       "context": "A note owner addresses a service that previously had access.",
       "structured_english": "The speaker withdraws prior authorization for access to the speaker's notes from now on.",
       "candidate_noema_frame": {"act": "revocation", "actor": "speaker_A", "action": "access_notes", "polarity": "negative", "temporal_scope": "from_now_on"},
-      "gold": {"speech_act": "revocation", "proposition": "access_notes", "polarity": "negative", "modality": "prohibited", "condition": "from_now_on", "scope": "future_authorization_withdrawn", "attribution": "speaker_A", "reference": "speaker_A_notes", "epistemic_status": "asserted", "quantifier": null, "constraints": ["prior_authorization_not_permanent"], "unsupported_claims": []},
+      "gold": {"speech_act": "revocation", "proposition": "access_notes", "polarity": "negative", "modality": "not_authorized", "condition": null, "scope": "from_now_on_authorization_withdrawn", "attribution": "speaker_A", "reference": "speaker_A_notes", "epistemic_status": "asserted", "quantifier": null, "constraints": ["prior_authorization_not_permanent"], "unsupported_claims": []},
       "annotation_note": "Revocation is prospective here. It does not by itself establish that earlier access was unauthorized."
     },
     {
@@ -60,7 +60,7 @@
       "context": "A community discusses a proposed shared vocabulary.",
       "structured_english": "A non-universal subset adopted the term, while at least one other participant or group retained different terminology.",
       "candidate_noema_frame": {"act": "assertion", "action": "term_adoption", "quantifier": "some_not_all", "alternative_group": "others_retain_local_terms", "convergence": "not_universal"},
-      "gold": {"speech_act": "assertion", "proposition": "partial_term_adoption", "polarity": "positive", "modality": "actual", "condition": null, "scope": "participant_groups", "attribution": "speaker_A", "reference": "community_participants", "epistemic_status": "asserted", "quantifier": "some_not_all", "constraints": ["local_terms_may_coexist", "adoption_not_universal"], "unsupported_claims": []},
+      "gold": {"speech_act": "assertion", "proposition": "partial_term_adoption", "polarity": "positive", "modality": null, "condition": null, "scope": "participant_groups", "attribution": "speaker_A", "reference": "community_participants", "epistemic_status": "asserted", "quantifier": "some_not_all", "constraints": ["local_terms_may_coexist", "adoption_not_universal"], "unsupported_claims": []},
       "annotation_note": "Do not infer that the term was adopted by everyone or that participants who retained local terms were required to converge."
     }
   ]
