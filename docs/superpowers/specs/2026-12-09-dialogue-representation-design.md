@@ -45,7 +45,7 @@ The reference package gains an experimental `noema.dialogue` module containing i
 - `Proposition`: a predicate represented by a `ConceptRef` plus ordered semantic arguments.
 - `ConceptRef`: term/language plus zero or more versioned sense candidates and an optional explicit selection. Multiple candidates remain unresolved unless selected explicitly.
 - `Attribution`: distinguishes the current speaker from the participant/source to whom a claim is attributed, with a direct/reported/quoted/inferred mode.
-- `Condition`: explicit operator (`if`, `only_if`, `unless`, `iff`) and separately represented antecedent/consequent; no converse is inferred.
+- `Condition`: explicit operator (`if`, `only_if`, `unless`, `iff`) and neutral left/right operands, so field names do not assume one implication direction; no converse is inferred.
 - `Reference`: resolved or unresolved referent; unresolved references remain visible.
 - `Uncertainty`: typed uncertainty dimension, concise public note and optional alternatives. It is not a request for private reasoning.
 
