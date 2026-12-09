@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "NOEMA",
+    "identity_status": "working_name",
+    "category": [
+      "language research",
+      "programming language",
+      "computational linguistics"
+    ],
+    "audience": [
+      "humans",
+      "artificial entities"
+    ],
+    "summary": "An open research and engineering project exploring a computational language in which meaning, representation, vocabulary and computation can evolve together.",
+    "purpose": "Design and evaluate a language for expressing, interpreting, transforming and executing ideas while allowing participant vocabularies and representations to coexist and evolve.",
+    "non_goals": [
+      "consciousness test",
+      "claim of machine consciousness",
+      "universal ontology imposed on all participants",
+      "production-ready language at current stage"
+    ]
+  },
+  "status": {
+    "maturity": "early_research_and_experimental_implementation",
+    "language_version": "0.1-draft",
+    "production_ready": false,
+    "stable_specification": false,
+    "verified_components": [
+      "experimental Python reference kernel tests",
+      "deterministic representation round-trip prototypes"
+    ],
+    "experimental_components": [
+      "semantic lexicon model",
+      "provisional representation model",
+      "conversation translation studies",
+      "self-reflection canvas"
+    ],
+    "limitations": [
+      "semantic lexicon is not integrated with parser/evaluator",
+      "no production compiler or runtime",
+      "no stable type system or package format",
+      "licensing files remain to be confirmed"
+    ]
+  },
+  "design_principles": [
+    "semantic pluralism",
+    "voluntary convention adoption",
+    "context and provenance",
+    "historical continuity with revision",
+    "translation uncertainty visibility",
+    "formal and testable execution",
+    "human usability"
+  ],
+  "repository": {
+    "canonical_branch": "main",
+    "current_development_branch": "feature/language-core-v0.1",
+    "primary_readme": "README.md",
+    "agent_instructions": "AGENTS.md",
+    "contribution_guide": "CONTRIBUTING.md",
+    "foundations": "FOUNDATIONS.md",
+    "roadmap": "ROADMAP.md",
+    "language_brief": "language/README.md",
+    "grammar": "specifications/language-v0.1/GRAMMAR.md",
+    "semantics": "specifications/language-v0.1/SEMANTICS.md",
+    "reference_implementation": "implementations/reference-python/README.md",
+    "research_index": "research/README.md",
+    "open_questions": "research/QUESTIONS.md"
+  },
+  "implementation": {
+    "reference_language": "Python",
+    "role": "experimental reference components only",
+    "kernel_features": [
+      "immutable bindings",
+      "integers",
+      "decimal numbers",
+      "strings",
+      "booleans",
+      "arithmetic",
+      "parentheses",
+      "Unicode identifiers",
+      "output"
+    ],
+    "semantic_layer_integrated": false
+  },
+  "epistemic_policy": {
+    "status_labels": {
+      "verified": "Supported by reproducible evidence, tests or proofs appropriate to the claim.",
+      "proposed": "A design direction not yet validated.",
+      "hypothesis": "A claim requiring investigation.",
+      "experimental": "Implemented or tested, but not validated for production use."
+    },
+    "requirements": [
+      "Do not infer capabilities from roadmap items.",
+      "Do not present prototypes as production systems.",
+      "Preserve uncertainty and provenance.",
+      "Do not claim independent validation without an independent evaluator."
+    ]
+  },
+  "licensing": {
+    "intent": "true open source with commercial use permitted",
+    "confirmed": false,
+    "note": "Do not infer an active license until the applicable license files are present."
+  },
+  "visual_identity": {
+    "palette": {
+      "island_white": "#FFFFFF",
+      "aegean_blue": "#164B83",
+      "cycladic_gold": "#D4AD55",
+      "midnight_aegean": "#10243A"
+    }
+  }
+}\n
