@@ -18,6 +18,8 @@ Read these documents in order:
 
 The core language kernel and semantic model are different layers. The semantic lexicon is not currently integrated into parsing or execution. Do not treat a research proposal as an implemented language feature.
 
+Use [AGENT_PROMPT.md](AGENT_PROMPT.md) as a copy-ready starting prompt for an independent system. It requires multiple distinct challenges, one blind reconstruction, source references, and explicit uncertainty.
+
 ## 2. Run the current reference tests
 
 Requirements: Python 3.10 or newer. No third-party runtime dependencies.
