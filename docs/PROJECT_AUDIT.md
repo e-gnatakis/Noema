@@ -254,4 +254,14 @@ The storage audit now includes 250 deterministic malformed snapshot records and 
 
 Both stores also have same-process concurrent-writer tests: 32 identical writes from eight worker threads must converge on one deterministic content ID and leave a loadable record. This verifies the current atomic-write/idempotency path under a bounded thread race. It does not establish cross-process locking, crash recovery, directory-fsync durability, or distributed consistency.
 
-The latest reference test suite has 114 tests per Python matrix job. The exact latest branch head and CodeQL results must be recorded after the final documentation commit.
+The latest reference test suite has 114 tests per Python matrix job.
+
+
+## 19. Final persistence-fuzz and concurrency validation
+
+- **Exact tested code head:** 6897228beeebd1d4cb186c784815773c40273939.
+- **Reference CI:** [48381744016](https://github.com/e-gnatakis/Noema/actions/runs/48381744016) completed successfully on that exact head. Python 3.10, 3.11 and 3.12 all passed; each job ran 114 reference-kernel tests and all configured package, experiment, benchmark, compilation and documentation checks.
+- **CodeQL:** [48381744048](https://github.com/e-gnatakis/Noema/actions/runs/48381744048) completed successfully on that exact head; SARIF upload and processing completed. The alert inventory remains to be triaged in GitHub; no zero-finding claim is made.
+- **Persistence fuzz:** 250 malformed snapshot records and 250 malformed event records were generated with matching content digests to exercise validation beyond hash checking.
+- **Concurrency:** each store passed 32 identical writes across eight threads, converging on one content ID and a loadable record. This is a same-process test, not a cross-process locking or distributed consistency guarantee.
+- **Current PR:** #6 remains draft, open, unmerged and mergeable. No PR was merged and main was not modified.
