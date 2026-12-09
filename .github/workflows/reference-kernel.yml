@@ -1,4 +1,4 @@
-name: Reference kernel and experiment tests
+name: Reference kernel, experiments and documentation
 
 on:
   push:
@@ -26,3 +26,5 @@ jobs:
         run: python experiments/provisional-representation/test_prototype.py -v
       - name: Run representation comparison experiment tests
         run: python experiments/representation-comparison/test_prototype.py -v
+      - name: Run documentation site smoke tests
+        run: python docs/test_site.py
