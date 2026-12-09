@@ -46,6 +46,10 @@ These dimensions must connect without being confused. An expression may preserve
 
 The kernel currently supports immutable bindings, integer and decimal numbers, strings, booleans, arithmetic, parentheses, Unicode identifiers and output. The semantic lexicon is not yet integrated into execution.
 
+## Documentation website
+
+A responsive, dependency-free documentation site is being developed in [`docs/index.html`](docs/index.html). Its source is plain HTML and CSS; it is not yet published as a live website.
+
 ## Start exploring
 
 | If you want to… | Start here |
