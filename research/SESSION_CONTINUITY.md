@@ -335,3 +335,14 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Verified CI:** PR workflow run 48270794000 completed successfully on commit de48a1b8f35925ea794551655dd47d8f051976a9. Python 3.10, 3.11 and 3.12 all passed the full configured matrix, including the semantic benchmark and documentation checks.
 - **Design significance:** Participant-owned vocabularies must not be forced into globally unique local labels. Resolution should preserve the origin of a meaning, not merely its local identifier.
 - **Remaining boundary:** This is an in-memory prototype correction. It does not add persistence, cryptographic identity, authorization, semantic negotiation or parser integration.
+
+
+## 2026-12-09 — Exact lexicon revision provenance
+
+- **Review finding:** InterpretationCandidate retained lexicon ID, entry ID and sense, but omitted the source Lexicon.revision. The lexicon model was explicitly versioned, yet an interpretation could not identify which version supplied its meaning.
+- **Implementation:** Added lexicon_revision to InterpretationCandidate and populate it directly from the source Lexicon during exact-term interpretation.
+- **Regression coverage:** Added a test using lexicon revision 3 with parent revision 2 and verifies that the resolved candidate retains revision 3 and the revised gloss.
+- **Specification:** Updated the semantic lexicon model so each candidate records its source lexicon revision; full candidate identity now includes lexicon ID, revision, entry ID and sense ID.
+- **Roadmap:** Marked exact source-revision provenance complete; persistent versioned history, branching and reproducible snapshots remain open.
+- **Boundary:** This change preserves the revision number in an in-memory interpretation. It does not implement storage, immutable revision hashes, branch ancestry validation, or replay.
+- **CI:** Validation pending for the latest branch commits; do not treat this change as verified until the full matrix completes.
