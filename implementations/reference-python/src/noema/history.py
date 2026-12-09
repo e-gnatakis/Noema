@@ -225,6 +225,8 @@ class LexiconRevisionStore:
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise LexiconHistoryError(f"corrupt revision record: {revision_id}") from exc
 
+        if not isinstance(record, dict):
+            raise LexiconHistoryError("revision record must be a JSON object")
         if record.get("revision_id") != revision_id:
             raise LexiconHistoryError("record revision ID does not match its filename")
         payload = record.get("payload")
@@ -237,13 +239,19 @@ class LexiconRevisionStore:
             raise LexiconHistoryError("unsupported revision schema version")
 
         parent_ids = payload.get("parent_revision_ids", [])
-        if not isinstance(parent_ids, list) or len(set(parent_ids)) != len(parent_ids):
+        if not isinstance(parent_ids, list) or not all(
+            isinstance(parent_id, str) for parent_id in parent_ids
+        ):
             raise LexiconHistoryError("invalid parent revision list")
+        if len(set(parent_ids)) != len(parent_ids):
+            raise LexiconHistoryError("parent revision IDs must be unique")
         for parent_id in parent_ids:
             self._validate_revision_id(parent_id)
             if not self._path(parent_id).is_file():
                 raise LexiconHistoryError(f"missing parent revision: {parent_id}")
 
+        if "lexicon" not in payload or not isinstance(payload["lexicon"], dict):
+            raise LexiconHistoryError("revision payload must contain a lexicon object")
         return _lexicon_from_data(payload["lexicon"], revision_id)
 
     def parents(self, revision_id: str) -> tuple[str, ...]:
