@@ -78,6 +78,39 @@ class InterpreterResourceBoundaryTests(unittest.TestCase):
 
 
 class DeterministicMalformedInputFuzzTests(unittest.TestCase):
+    def test_seeded_valid_expression_corpus_matches_independent_oracle(self):
+        generator = random.Random(20261210)
+
+        def expression(depth):
+            if depth == 0 or generator.random() < 0.3:
+                value = generator.randint(-9, 9)
+                source = f"(-{abs(value)})" if value < 0 else str(value)
+                return source, value
+
+            left_source, left_value = expression(depth - 1)
+            right_source, right_value = expression(depth - 1)
+            operator = generator.choice(("+", "-", "*", "/"))
+            if operator == "/":
+                if right_value == 0:
+                    right_source, right_value = "1", 1
+                expected = left_value / right_value
+            elif operator == "+":
+                expected = left_value + right_value
+            elif operator == "-":
+                expected = left_value - right_value
+            else:
+                expected = left_value * right_value
+            return f"({left_source} {operator} {right_source})", expected
+
+        for case_number in range(500):
+            source, expected = expression(4)
+            result = run(f"print {source}")
+            self.assertEqual(
+                result.output,
+                (str(expected),),
+                msg=f"generated case {case_number}: {source}",
+            )
+
     def test_seeded_random_source_never_leaks_host_exceptions(self):
         generator = random.Random(20261209)
         alphabet = (
