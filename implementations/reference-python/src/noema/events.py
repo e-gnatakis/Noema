@@ -1,0 +1,234 @@
+"""Content-addressed lexical event DAG for the experimental semantic layer.
+
+Events are immutable records. Parent links express explicit causality, not a
+global wall-clock order. Actor identifiers are claims supplied by the caller;
+this module does not authenticate them or enforce permissions.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import tempfile
+from pathlib import Path
+from typing import Any, Iterable
+
+
+_EVENT_SCHEMA_VERSION = 1
+_EVENT_TYPES = {"proposal", "adoption", "adaptation", "contestation"}
+_DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+class LexicalEventError(ValueError):
+    """Invalid event, missing causal reference, or corrupt event history."""
+
+
+def _canonical_json(value: Any) -> bytes:
+    try:
+        return json.dumps(
+            value,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        ).encode("utf-8")
+    except (TypeError, ValueError) as exc:
+        raise LexicalEventError(f"event data is not canonical JSON: {exc}") from exc
+
+
+def _require_text(data: dict[str, Any], key: str) -> str:
+    value = data.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise LexicalEventError(f"event field {key!r} must be non-empty text")
+    return value
+
+
+def _validate_payload(event_type: str, actor_id: str, data: dict[str, Any]) -> None:
+    if event_type == "proposal":
+        for key in ("proposal_id", "lemma", "language", "sense_id", "gloss"):
+            _require_text(data, key)
+        if _require_text(data, "proposer_id") != actor_id:
+            raise LexicalEventError("proposal actor must match proposer_id")
+        return
+
+    if event_type == "adoption":
+        for key in ("adoption_id", "proposal_event_id", "lexicon_id",
+                    "lexicon_revision_id"):
+            _require_text(data, key)
+        if _require_text(data, "adopter_id") != actor_id:
+            raise LexicalEventError("adoption actor must match adopter_id")
+        if not _DIGEST_RE.fullmatch(data["lexicon_revision_id"]):
+            raise LexicalEventError("lexicon_revision_id must be a SHA-256 revision ID")
+        return
+
+    if event_type == "adaptation":
+        for key in ("adaptation_id", "proposal_event_id", "lexicon_id",
+                    "lexicon_revision_id", "adapted_sense_id", "adapted_gloss"):
+            _require_text(data, key)
+        if _require_text(data, "adapter_id") != actor_id:
+            raise LexicalEventError("adaptation actor must match adapter_id")
+        if not _DIGEST_RE.fullmatch(data["lexicon_revision_id"]):
+            raise LexicalEventError("lexicon_revision_id must be a SHA-256 revision ID")
+        return
+
+    if event_type == "contestation":
+        for key in ("contestation_id", "proposal_event_id", "reason"):
+            _require_text(data, key)
+        if _require_text(data, "challenger_id") != actor_id:
+            raise LexicalEventError("contestation actor must match challenger_id")
+        return
+
+    raise LexicalEventError(f"unsupported event type: {event_type!r}")
+
+
+class LexicalEventStore:
+    """Persist immutable lexical events as individually addressed JSON records.
+
+    One file per event avoids partial JSONL-line writes. Each event's digest
+    covers its schema version, type, claimed actor, payload and ordered parents.
+    Concurrent identical writes are idempotent. No global order is invented
+    for concurrent events; parent links represent only declared causality.
+    """
+
+    def __init__(self, directory: str | os.PathLike[str]) -> None:
+        self.directory = Path(directory)
+
+    @staticmethod
+    def _validate_id(event_id: str) -> None:
+        if not isinstance(event_id, str) or not _DIGEST_RE.fullmatch(event_id):
+            raise LexicalEventError("event ID must be a lowercase SHA-256 digest")
+
+    def _path(self, event_id: str) -> Path:
+        self._validate_id(event_id)
+        return self.directory / f"{event_id}.json"
+
+    def record(
+        self,
+        event_type: str,
+        actor_id: str,
+        data: dict[str, Any],
+        *,
+        parent_event_ids: Iterable[str] = (),
+    ) -> str:
+        """Validate and persist one immutable event; return its content ID."""
+        if event_type not in _EVENT_TYPES:
+            raise LexicalEventError(f"unsupported event type: {event_type!r}")
+        if not isinstance(actor_id, str) or not actor_id.strip():
+            raise LexicalEventError("actor_id must be non-empty text")
+        if not isinstance(data, dict):
+            raise LexicalEventError("event data must be an object")
+        parents = tuple(parent_event_ids)
+        if len(set(parents)) != len(parents):
+            raise LexicalEventError("parent event IDs must be unique")
+        parent_records = [self.load(parent_id) for parent_id in parents]
+
+        _validate_payload(event_type, actor_id, data)
+        proposal_ref = data.get("proposal_event_id")
+        if event_type == "proposal":
+            if parents:
+                raise LexicalEventError("a proposal cannot depend on a later response")
+        else:
+            if proposal_ref not in parents:
+                raise LexicalEventError(
+                    "a lexical response must list its proposal event as a parent"
+                )
+            referenced = next(
+                record for record in parent_records if record["event_id"] == proposal_ref
+            )
+            if referenced["event_type"] != "proposal":
+                raise LexicalEventError("proposal_event_id must reference a proposal event")
+
+        payload = {
+            "schema_version": _EVENT_SCHEMA_VERSION,
+            "event_type": event_type,
+            "actor_id": actor_id,
+            "data": data,
+            "parent_event_ids": list(parents),
+        }
+        event_id = hashlib.sha256(_canonical_json(payload)).hexdigest()
+        record = {"event_id": event_id, **payload}
+        encoded = _canonical_json(record) + b"\\n"
+
+        self.directory.mkdir(parents=True, exist_ok=True)
+        destination = self._path(event_id)
+        if destination.exists():
+            if destination.read_bytes() != encoded:
+                raise LexicalEventError("existing event path contains different content")
+            return event_id
+
+        fd, temporary_name = tempfile.mkstemp(
+            prefix=".noema-event-", suffix=".tmp", dir=self.directory
+        )
+        try:
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(encoded)
+                stream.flush()
+                os.fsync(stream.fileno())
+            if destination.exists():
+                if destination.read_bytes() != encoded:
+                    raise LexicalEventError(
+                        "concurrent writer stored different content at this event ID"
+                    )
+                os.unlink(temporary_name)
+            else:
+                os.replace(temporary_name, destination)
+        finally:
+            if os.path.exists(temporary_name):
+                os.unlink(temporary_name)
+        return event_id
+
+    def load(self, event_id: str) -> dict[str, Any]:
+        """Load and verify an event record, its digest, schema and parents."""
+        path = self._path(event_id)
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except FileNotFoundError as exc:
+            raise LexicalEventError(f"unknown event: {event_id}") from exc
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise LexicalEventError(f"corrupt event record: {event_id}") from exc
+
+        if not isinstance(record, dict):
+            raise LexicalEventError("event record must be a JSON object")
+        if record.get("event_id") != event_id:
+            raise LexicalEventError("event ID does not match its filename")
+        payload = {key: value for key, value in record.items() if key != "event_id"}
+        if hashlib.sha256(_canonical_json(payload)).hexdigest() != event_id:
+            raise LexicalEventError("event content digest verification failed")
+        if payload.get("schema_version") != _EVENT_SCHEMA_VERSION:
+            raise LexicalEventError("unsupported event schema version")
+        event_type = payload.get("event_type")
+        actor_id = payload.get("actor_id")
+        data = payload.get("data")
+        parents = payload.get("parent_event_ids")
+        if event_type not in _EVENT_TYPES or not isinstance(actor_id, str):
+            raise LexicalEventError("invalid event type or actor")
+        if not isinstance(data, dict) or not isinstance(parents, list):
+            raise LexicalEventError("invalid event data or parent list")
+        if not all(isinstance(parent, str) for parent in parents):
+            raise LexicalEventError("parent event IDs must be strings")
+        if len(set(parents)) != len(parents):
+            raise LexicalEventError("parent event IDs must be unique")
+        _validate_payload(event_type, actor_id, data)
+        for parent_id in parents:
+            self._validate_id(parent_id)
+            if not self._path(parent_id).is_file():
+                raise LexicalEventError(f"missing parent event: {parent_id}")
+        return record
+
+    def verify_history(self, event_id: str) -> tuple[str, ...]:
+        """Verify all reachable ancestors and return a parent-first ordering."""
+        visited: set[str] = set()
+        ordered: list[str] = []
+
+        def visit(current: str) -> None:
+            if current in visited:
+                return
+            record = self.load(current)
+            visited.add(current)
+            for parent_id in record["parent_event_ids"]:
+                visit(parent_id)
+            ordered.append(current)
+
+        visit(event_id)
+        return tuple(ordered)
