@@ -20,6 +20,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Publish a versioned language design brief.
 - [x] Complete an initial scan of lexical-resource, concept-scheme, and provenance standards.
 - [ ] Survey programming languages, formal semantics, type theory, logic, language evolution, computational morphology, compilers, and developer tooling.
+- [x] Publish a preliminary research synthesis on mathematical linguistics, Greek word formation, lexical productivity, and cultural language evolution.
 - [ ] Define target use cases and non-goals with concrete examples.
 - [ ] Define terminology and distinguish contested concepts.
 - [x] Record provisional requirements for syntax, semantics, types, and representation.
