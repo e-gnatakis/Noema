@@ -22,19 +22,21 @@ The service binds only to loopback (`127.0.0.1`); there is no public-bind option
 4. Validates it with the same `DialogueFrame.from_json` implementation used by the reference package.
 5. Displays a semantic summary of speech act, speaker/attribution, proposition or conditional structure, lexical candidates, references and uncertainty.
 6. Returns canonical JSON for copying into another tool or participant.
+7. Can generate an AI translation prompt locally; the source is copied to the clipboard only after an explicit user click. Nothing is sent to a provider.
 
 This makes semantic structure inspectable and helps identify what a candidate frame preserves or omits. It does not decide whether the proposed interpretation is faithful to the source.
 
 ## Privacy boundary
 
-- The source-text field is read only when the user clears it; it is not read for translation or inspection.
+- The source-text field is read only when the user explicitly chooses **Copy AI translation prompt** or clears it. Prompt creation happens locally and copies the prompt, including the source text, to the clipboard.
+- The inspection request reads and sends only the separate frame JSON. The prompt is never sent automatically; the user chooses whether and where to paste it.
 - The browser sends only the contents of the separate frame JSON editor to `POST /api/inspect`.
-- Source text is not included in the HTTP request, API response, server log, canonical JSON or copy action.
+- Source text is not included in the HTTP request, API response, server log, canonical frame JSON or frame-copy action. The separate, explicit prompt-copy action intentionally includes it on the clipboard.
 - The app does not use localStorage, sessionStorage, cookies, analytics, external assets or third-party requests.
 - The local service disables request logging, applies a 1 MB request limit, and sets no-store, nosniff and restrictive content security headers.
 - The app does not ask for hidden chain-of-thought, private prompts, internal state or private memory.
 
-The app does not intentionally persist source text. It remains in the browser page's memory until cleared or the page is closed; browser/operating-system memory and session-restore behaviour are outside the application's control. Do not paste material into a shared or untrusted browser session.
+The app does not intentionally persist source text. It remains in the browser page's memory until cleared or the page is closed. If the user copies an AI prompt, the text is also placed on the clipboard; the user controls any subsequent paste or disclosure. Browser/operating-system memory, clipboard managers and session-restore behaviour are outside the application's control. Do not paste material into a shared or untrusted browser session.
 
 ## Limitations
 
