@@ -37,7 +37,7 @@ primary        = number
                | "true"
                | "false"
                | identifier
-               | "(", expression, ")" ;
+               | "(", { newline }, expression, { newline }, ")" ;
 \`\`\`
 
 This EBNF omits lexical productions for identifiers, numbers, strings, and comments; those details are described above and will be formalised further.
