@@ -36,7 +36,8 @@
       "conversation translation studies",
       "self-reflection canvas",
       "semantic translation benchmark scaffold",
-      "non-destructive lexical proposal response records"
+      "non-destructive lexical proposal response records",
+      "local content-addressed lexicon snapshot store with parent-history verification"
     ],
     "limitations": [
       "semantic lexicon is not integrated with parser/evaluator",
@@ -44,7 +45,8 @@
       "no stable type system or package format",
       "licensing files remain to be confirmed",
       "semantic translation benchmark uses unadjudicated synthetic labels and candidate frames that are not executable NOEMA syntax",
-      "lexical proposal responses are in-memory records; no persistence, authorization, automatic lexicon mutation, or revocation"
+      "lexical proposal responses are in-memory records; no persistence, authorization, automatic lexicon mutation, or revocation",
+      "lexicon snapshot hashes detect content changes but do not authenticate authorship, sign revisions, replicate history, or prevent filesystem deletion"
     ]
   },
   "design_principles": [
