@@ -73,14 +73,33 @@ class Lexicon:
     revision: int
     entries: tuple[LexicalEntry, ...]
     parent_revision: int | None = None
+    forked_from_lexicon_id: str | None = None
+    forked_from_revision: int | None = None
 
     def __post_init__(self) -> None:
         if not self.id.strip() or not self.owner_id.strip():
             raise SemanticModelError("lexicon id and owner_id are required")
         if self.revision < 1:
             raise SemanticModelError("revision must be >= 1")
-        if self.parent_revision is not None and self.parent_revision >= self.revision:
-            raise SemanticModelError("parent_revision must be older than revision")
+        if self.parent_revision is not None and (
+            self.parent_revision < 1 or self.parent_revision >= self.revision
+        ):
+            raise SemanticModelError(
+                "parent_revision must be a positive earlier revision of this lexicon"
+            )
+        if (self.forked_from_lexicon_id is None) != (
+            self.forked_from_revision is None
+        ):
+            raise SemanticModelError(
+                "forked_from_lexicon_id and forked_from_revision must be supplied together"
+            )
+        if self.forked_from_lexicon_id is not None:
+            if not self.forked_from_lexicon_id.strip():
+                raise SemanticModelError("forked_from_lexicon_id must not be empty")
+            if self.forked_from_lexicon_id == self.id:
+                raise SemanticModelError("a lexicon cannot fork from itself")
+            if self.forked_from_revision is None or self.forked_from_revision < 1:
+                raise SemanticModelError("forked_from_revision must be positive")
         ids = [entry.id for entry in self.entries]
         if len(ids) != len(set(ids)):
             raise SemanticModelError("entry ids must be unique within a lexicon")
