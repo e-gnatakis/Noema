@@ -1,0 +1,67 @@
+{
+  "benchmark_version": "0.1-pilot",
+  "status": "experimental_unadjudicated",
+  "fields": ["speech_act", "proposition", "polarity", "modality", "condition", "scope", "attribution", "reference", "epistemic_status", "quantifier", "constraints", "unsupported_claims"],
+  "cases": [
+    {
+      "id": "case-001",
+      "phenomenon": "conditional permission and quantifier",
+      "source": "You may publish the recording only if every participant has agreed.",
+      "context": "Speaker A addresses participant B about a recording session.",
+      "structured_english": "B is permitted to publish the recording, but only on the condition that all participants have agreed.",
+      "candidate_noema_frame": {"act": "permission", "actor": "speaker_B", "action": "publish_recording", "polarity": "positive", "condition": "all_participants_agree", "scope": "condition_limits_permission", "quantifier": "every_participant", "constraints": ["consent_required"]},
+      "gold": {"speech_act": "permission", "proposition": "publish_recording", "polarity": "positive", "modality": "permitted", "condition": "all_participants_agree", "scope": "condition_limits_permission", "attribution": "speaker_A", "reference": null, "epistemic_status": "asserted", "quantifier": "every_participant", "constraints": ["consent_required"], "unsupported_claims": []},
+      "annotation_note": "Only-if direction matters: agreement is necessary for permission; the sentence does not say agreement guarantees publication."
+    },
+    {
+      "id": "case-002",
+      "phenomenon": "conditional directive and implication direction",
+      "source": "If the sensor fails, stop the test; otherwise continue.",
+      "context": "A test operator gives an instruction to a technician.",
+      "structured_english": "When the sensor fails, the technician must stop the test. In the alternative case, the technician should continue.",
+      "candidate_noema_frame": {"act": "directive", "action": "stop_test", "condition": "sensor_fails", "scope": "condition_triggers_stop_instruction", "alternative": "continue_if_sensor_does_not_fail"},
+      "gold": {"speech_act": "directive", "proposition": "stop_test", "polarity": "positive", "modality": "required", "condition": "sensor_fails", "scope": "condition_triggers_action", "attribution": "speaker_A", "reference": null, "epistemic_status": "asserted", "quantifier": null, "constraints": ["otherwise_continue"], "unsupported_claims": []},
+      "annotation_note": "The condition governs the stop instruction. The alternative clause is recorded as a constraint; the two branches must not be collapsed."
+    },
+    {
+      "id": "case-003",
+      "phenomenon": "question versus assertion and reported attribution",
+      "source": "Did Mira say that the archive was deleted?",
+      "context": "Speaker A asks participant B about a prior statement by Mira.",
+      "structured_english": "A asks whether Mira made the claim that the archive was deleted. A does not assert that the archive was deleted.",
+      "candidate_noema_frame": {"act": "question", "content": "mira_said(archive_deleted)", "embedded_attribution": "Mira", "truth_commitment": "unasserted"},
+      "gold": {"speech_act": "question", "proposition": "mira_said_archive_deleted", "polarity": "positive", "modality": "unknown", "condition": null, "scope": "question_over_reported_claim", "attribution": "Mira", "reference": "archive", "epistemic_status": "unresolved", "quantifier": null, "constraints": ["speaker_A_does_not_assert_archive_deleted"], "unsupported_claims": []},
+      "annotation_note": "The question asks about Mira's speech act. It does not assert the embedded proposition or establish that Mira actually said it."
+    },
+    {
+      "id": "case-004",
+      "phenomenon": "revocation and temporal scope",
+      "source": "I no longer authorize access to my notes.",
+      "context": "A note owner addresses a service that previously had access.",
+      "structured_english": "The speaker withdraws prior authorization for access to the speaker's notes from now on.",
+      "candidate_noema_frame": {"act": "revocation", "actor": "speaker_A", "action": "access_notes", "polarity": "negative", "temporal_scope": "from_now_on"},
+      "gold": {"speech_act": "revocation", "proposition": "access_notes", "polarity": "negative", "modality": "prohibited", "condition": "from_now_on", "scope": "future_authorization_withdrawn", "attribution": "speaker_A", "reference": "speaker_A_notes", "epistemic_status": "asserted", "quantifier": null, "constraints": ["prior_authorization_not_permanent"], "unsupported_claims": []},
+      "annotation_note": "Revocation is prospective here. It does not by itself establish that earlier access was unauthorized."
+    },
+    {
+      "id": "case-005",
+      "phenomenon": "unresolved contextual reference",
+      "source": "Put it there.",
+      "context": "No prior object or destination is available in the supplied context.",
+      "structured_english": "The speaker directs the addressee to move an unspecified object to an unspecified location; both references remain unresolved.",
+      "candidate_noema_frame": {"act": "directive", "action": "move_object", "object": "unresolved_reference_1", "destination": "unresolved_reference_2", "resolution": "unresolved"},
+      "gold": {"speech_act": "directive", "proposition": "move_object_to_location", "polarity": "positive", "modality": "required", "condition": null, "scope": "directive", "attribution": "speaker_A", "reference": "object_and_destination_unresolved", "epistemic_status": "underspecified", "quantifier": null, "constraints": ["do_not_invent_object", "do_not_invent_destination"], "unsupported_claims": []},
+      "annotation_note": "The action is recoverable, but its arguments are not. A faithful interpretation preserves unresolved references."
+    },
+    {
+      "id": "case-006",
+      "phenomenon": "partial quantification and participant plurality",
+      "source": "Some participants adopted the new term; others kept their own terms.",
+      "context": "A community discusses a proposed shared vocabulary.",
+      "structured_english": "A non-universal subset adopted the term, while at least one other participant or group retained different terminology.",
+      "candidate_noema_frame": {"act": "assertion", "action": "term_adoption", "quantifier": "some_not_all", "alternative_group": "others_retain_local_terms", "convergence": "not_universal"},
+      "gold": {"speech_act": "assertion", "proposition": "partial_term_adoption", "polarity": "positive", "modality": "actual", "condition": null, "scope": "participant_groups", "attribution": "speaker_A", "reference": "community_participants", "epistemic_status": "asserted", "quantifier": "some_not_all", "constraints": ["local_terms_may_coexist", "adoption_not_universal"], "unsupported_claims": []},
+      "annotation_note": "Do not infer that the term was adopted by everyone or that participants who retained local terms were required to converge."
+    }
+  ]
+}
