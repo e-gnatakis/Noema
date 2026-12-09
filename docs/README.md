@@ -38,11 +38,14 @@ Specifications should be versioned and written so independent implementations ca
 
 ## Publishing
 
-The site is prepared for static hosting but has not been deployed or enabled in repository settings. Before publication:
-1. Check all relative paths and canonical GitHub links.
-2. Test the page at desktop and mobile widths and with keyboard navigation.
-3. Validate HTML, CSS, SVG and metadata.
-4. Choose and configure the GitHub Pages publishing source.
-5. Confirm the published URL and verify the live result.
+A GitHub Actions deployment workflow is provided at `.github/workflows/pages.yml`. It publishes the `docs/` directory from `main` when documentation changes, or when manually dispatched.
+
+The repository owner must enable GitHub Pages once in **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow does not claim that this repository setting has already been changed.
+
+Before publication:
+1. Merge the reviewed site source to `main`.
+2. Enable GitHub Pages with the setting above.
+3. Run or wait for the Pages deployment workflow.
+4. Open the published URL and verify navigation, images, responsive layout and metadata.
 
 Do not describe the documentation site as live until the published page has been opened and checked.
