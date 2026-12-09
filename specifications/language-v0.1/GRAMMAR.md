@@ -13,7 +13,7 @@ This grammar is deliberately small. It is not the complete grammar for NOEMA's c
 - Identifiers are case-sensitive.
 - The keywords \`let\`, \`print\`, \`true\`, and \`false\` are reserved and cannot be binding names.
 - Numbers are decimal integers or decimal fractions with digits on both sides of the decimal point.
-- Strings may use single or double quotes and support the escape sequences accepted by the reference implementation.
+- Strings may use single or double quotes. The draft escape set is `\\`, `\"`, `\'`, `\n`, `\r`, `\t`, `\0`, `\u` followed by four hexadecimal digits, and `\U` followed by eight hexadecimal digits. Unicode escapes must denote scalar values; surrogates and values above U+10FFFF are rejected. Literal newlines inside strings are not permitted. Unsupported or malformed escapes are syntax errors.
 - A hash (\`#\`) begins a line comment.
 - Statements are separated by a newline or semicolon; LF and CRLF line endings are accepted by the reference interpreter.
 - Spaces and tabs are insignificant outside strings.
