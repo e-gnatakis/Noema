@@ -16,7 +16,8 @@ from typing import Any, Iterable
 
 
 _EVENT_SCHEMA_VERSION = 1
-_LEXICAL_EVENT_TYPES = {"proposal", "adoption", "adaptation", "contestation"}
+_LEXICAL_LEXICAL_EVENT_TYPES = {"proposal", "adoption", "adaptation", "contestation"}
+_EVENT_TYPES = _LEXICAL_EVENT_TYPES | {"withdrawal"}
 _EVENT_TYPES = _LEXICAL_EVENT_TYPES | {"withdrawal"}
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -78,6 +79,15 @@ def _validate_payload(event_type: str, actor_id: str, data: dict[str, Any]) -> N
             _require_text(data, key)
         if _require_text(data, "challenger_id") != actor_id:
             raise LexicalEventError("contestation actor must match challenger_id")
+        return
+
+    if event_type == "withdrawal":
+        for key in ("withdrawal_id", "target_event_id", "withdrawer_id", "reason"):
+            _require_text(data, key)
+        if _require_text(data, "withdrawer_id") != actor_id:
+            raise LexicalEventError("withdrawal actor must match withdrawer_id")
+        if not _DIGEST_RE.fullmatch(data["target_event_id"]):
+            raise LexicalEventError("target_event_id must be a SHA-256 event ID")
         return
 
     if event_type == "withdrawal":
