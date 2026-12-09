@@ -163,11 +163,14 @@ def decode_mathematical(source: str) -> Situation:
     edge_text = match.group(2).strip()
     edges = set()
     if edge_text:
-        for item in edge_text.split("),"):
-            pair = re.fullmatch(r"\s*\(([A-Za-z][A-Za-z0-9_]*),([A-Za-z][A-Za-z0-9_]*)\)\s*", item)
+        pattern = re.compile(r"\s*\(([A-Za-z][A-Za-z0-9_]*),([A-Za-z][A-Za-z0-9_]*)\)\s*(?:,|$)")
+        position = 0
+        while position < len(edge_text):
+            pair = pattern.match(edge_text, position)
             if not pair:
-                raise ValueError(f"invalid relation pair: {item}")
-            edges.add(Edge(*pair.groups()))
+                raise ValueError(f"invalid relation pair near: {edge_text[position:]}")
+            edges.add(Edge(pair.group(1), pair.group(2)))
+            position = pair.end()
     return Situation(nodes, frozenset(edges))
 
 
