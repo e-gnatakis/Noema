@@ -41,7 +41,8 @@ These dimensions must connect without being confused. An expression may preserve
 
 - **Executable kernel:** a provisional grammar, semantics and Python reference interpreter.
 - **Semantic model:** an experimental participant-owned lexicon model with independent forks, non-destructive proposal responses, and a local content-addressed snapshot store with parent-history verification. It remains separate from the parser and evaluator.
-- **Dialogue model:** an experimental typed interchange model for speech acts, propositions, attribution, conditions, references, ambiguity and uncertainty. It uses strict canonical JSON but is not the final NOEMA surface syntax or a translator.
+- **Dialogue model:** an experimental typed interchange model for speech acts, propositions, attribution, conditions, references, ambiguity and uncertainty. It uses strict canonical JSON but is not the final NOEMA surface syntax.
+- **Translation workbench:** a local manual/assisted inspector lets humans compare source text with a validated NOEMA frame. Source text stays in the browser; only frame JSON reaches the loopback validator. It does not automatically translate yet.
 - **Representation research:** small prototypes comparing sequential, graph, cyclic and mathematical encodings.
 - **Evaluation research:** conversation-translation and self-reflection experiments, with methodological limits documented.
 
@@ -66,6 +67,7 @@ A responsive, dependency-free documentation site is being developed in [`docs/in
 | Understand the communicative dialogue representation | [Dialogue interchange model](specifications/dialogue-v0.1/UTTERANCE_MODEL.md) |
 | Explore the research programme | [Research index](research/README.md) · [Open questions](research/QUESTIONS.md) |
 | Inspect semantic translation evaluation | [Benchmark protocol and pilot fixtures](experiments/semantic-translation-benchmark/README.md) |
+| Use the local manual/assisted workbench | [Translation workbench guide](experiments/translation-workbench/README.md) |
 | Understand the proposed autonomous ecosystem and participant spaces | [Ecosystem model](architecture/ECOSYSTEM_MODEL.md) |
 | Review current audit findings and priorities | [Project audit](docs/PROJECT_AUDIT.md) |
 | See what is planned and what is not done yet | [Roadmap](ROADMAP.md) |
