@@ -23,6 +23,10 @@
 10. CONTRIBUTING.md — contribution process.
 11. SECURITY.md — security reporting and policy.
 
+## Licensing
+
+Original NOEMA project material is licensed under Apache-2.0 unless a file or directory states otherwise. Third-party components retain their own licences; see LICENSE, NOTICE, and DEPENDENCIES.md.
+
 ## Project boundaries
 
 - NOEMA is a language project, not a consciousness test.
