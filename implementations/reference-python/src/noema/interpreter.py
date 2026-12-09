@@ -46,13 +46,13 @@ class ExecutionResult:
 
 
 _TOKEN_RE = re.compile(
-    r'(?P<SPACE>[ \\t]+)'
-    r'|(?P<COMMENT>\\#[^\\n]*)'
-    r'|(?P<NUMBER>(?:\\d+\\.\\d+|\\d+))'
-    r'|(?P<STRING>"(?:\\\\.|[^"\\\\])*"|\\'(?:\\\\.|[^\\'\\\\])*\\')'
-    r'|(?P<IDENT>(?:[^\\W\\d]|_)\\w*)'
-    r'|(?P<OP>[+*/()=;\\-])'
-    r'|(?P<NEWLINE>\\n)'
+    r'(?P<SPACE>[ \t]+)'
+    r'|(?P<COMMENT>\#[^\n]*)'
+    r'|(?P<NUMBER>(?:\d+\.\d+|\d+))'
+    r'|(?P<STRING>"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')'
+    r'|(?P<IDENT>(?:[^\W\d]|_)\w*)'
+    r'|(?P<OP>[+*/()=;\-])'
+    r'|(?P<NEWLINE>\n)'
 )
 
 
