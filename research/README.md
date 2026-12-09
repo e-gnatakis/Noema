@@ -40,9 +40,10 @@ Do not claim novelty before comparing the proposal with established work. Do not
 
 - `MATHEMATICAL_LINGUISTICS_AND_LEXICAL_EVOLUTION.md` — an initial synthesis covering mathematical linguistics and categorial grammars, Greek morphology, lexical productivity, and cultural evolution. The user's exact historical reference to “mathematical glossology” remains unresolved.
 
-## Active experimental direction
+## Active experimental directions
 
-- `SELF_DIALOGUE_AND_LEXICAL_EVOLUTION.md` — structured self-dialogue across bounded operation windows, productive lexical innovation, plural adoption, provenance, and evaluation experiments. This is a research proposal, not an implemented capability.
+- [Self-dialogue and lexical evolution](SELF_DIALOGUE_AND_LEXICAL_EVOLUTION.md) — structured self-dialogue across bounded operation windows, productive lexical innovation, plural adoption, provenance, and evaluation experiments. This is a research proposal, not an implemented capability.
+- [Provisional representation experiment](../experiments/provisional-representation/README.md) — a small data-model prototype for participant-supplied distinctions and representations that do not yet have stable lexical labels.
 
 ## Research register
 
