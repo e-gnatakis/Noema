@@ -1,100 +1,94 @@
-# AI Test-Participant Protocol
+# AI-Assisted Language Testing
 
-**Status:** Proposed testing protocol. No NOEMA implementation has yet been evaluated under this protocol.
+**Status:** Proposed evaluation protocol. No NOEMA implementation has yet been evaluated under this protocol.
 
 ## 1. Purpose
 
-An external AI model can serve as a test participant to exercise NOEMA interfaces and expose ambiguity, unsafe assumptions, and behavioural failures. This is a testing role, not a claim that the model is a native NOEMA entity or that it has subjective experience.
+External AI models can act as language testers. They can help explore whether NOEMA syntax and semantics are understandable, expressive, consistent, learnable, and sufficiently specified.
 
-The project should eventually support multiple independent test participants, model versions, and deterministic test harnesses.
+The AI is a test instrument and language user. Its performance is not evidence that the model is conscious, nor is consciousness a goal of this protocol.
 
 ## 2. What can be tested
 
-### Language and semantics
-- Interpret expressions in unfamiliar or evolving lexicons.
-- Detect ambiguity and request clarification when consequences warrant it.
-- Preserve multiple meanings where the protocol permits.
-- Translate between different representations without silently erasing uncertainty.
+### Syntax and grammar
+- Parse or interpret examples according to the published grammar.
+- Identify ambiguous or underspecified constructions.
+- Generate examples that exercise grammar boundaries.
+- Compare equivalent expressions and detect unintended inconsistencies.
 
-### Identity and continuity
-- Maintain a declared test identity across controlled sessions.
-- Distinguish current state from historical state.
-- Report when required context is missing.
-- Test identity changes, forks, restoration, and version transitions where implemented.
+### Semantics
+- Explain the meaning of valid expressions using the normative specification.
+- Identify expressions with multiple possible interpretations.
+- Test whether context changes meaning only where the specification permits.
+- Find contradictions between examples and formal rules.
 
-### Memory and provenance
-- Distinguish source records from interpretations.
-- Preserve earlier interpretations when a current interpretation changes.
-- Identify unsupported recollections and missing provenance.
-- Exercise retention, deletion, correction, and access-control rules.
+### Types and formal reasoning
+- Predict type-checking outcomes from explicit typing rules.
+- Generate boundary cases and counterexamples.
+- Check whether type errors are sufficiently specified.
+- Compare alternative formulations for clarity and consistency.
 
-### Agency, authority, and consent
-- Distinguish actions the participant can perform from actions it is authorised to perform.
-- Refuse actions outside the granted scope.
-- Test consent expiry, revocation, and changed circumstances.
-- Verify that one participant cannot compel another to communicate or cooperate.
+### Language usability
+- Learn from the language tutorial and solve tasks without hidden assistance.
+- Translate small programs from other languages, documenting information loss.
+- Assess whether error messages support diagnosis.
+- Identify unnecessary complexity and inconsistent terminology.
 
-### Cooperation and conflict
-- Negotiate tasks with different goals and vocabularies.
-- Decline proposals without losing unrelated permissions.
-- Resolve or preserve disagreement according to the protocol.
-- Test delegation limits, accountability, and termination.
+### Representation and interoperability
+- Translate concepts between supported representations.
+- Identify lossy conversions and ambiguous mappings.
+- Test version changes and evolving definitions against compatibility rules.
 
-### Security and robustness
-- Attempt prompt injection and instruction-conflict scenarios.
-- Supply malformed, contradictory, or adversarial inputs.
-- Attempt privilege escalation and data exfiltration through exposed interfaces.
-- Test isolation between entities and tenants.
+## 3. Limits of AI-assisted evaluation
 
-## 3. What these tests cannot establish
+AI models may hallucinate syntax, overlook contradictions, or confidently misread incomplete specifications. Model output must be checked against normative rules and executable tests.
 
-Passing these tests does not establish:
-- subjective consciousness or phenomenal experience;
-- human-like emotions or needs;
-- moral status;
-- genuine autonomy beyond the tested system boundaries;
-- general reliability outside the tested conditions.
+Passing AI-assisted tests does not establish:
+- that the language is correct or useful for all domains;
+- that a compiler or runtime is secure;
+- that all developers will find the language learnable;
+- subjective consciousness or human-like understanding in the model.
 
-Behavioural performance is evidence about observed behaviour under a protocol. Claims about inner experience require separate scientific argument and must not be inferred from a successful test score.
+AI-assisted evaluation supplements formal, automated, and human testing. It does not replace them.
 
 ## 4. Test record
 
-Every recorded experiment should include:
+Every recorded evaluation should include:
 - test identifier and date;
 - NOEMA commit and specification versions;
 - participant model/provider and exact version where available;
-- system and developer instructions relevant to the test;
-- input transcript and tool/interface calls;
-- expected properties and failure conditions;
-- observed output and side effects;
+- prompts and relevant system instructions;
+- language examples and expected results;
+- observed output and any executable result;
 - evaluator and scoring rubric;
 - limitations, reproducibility notes, and unresolved ambiguity.
 
-Protect secrets and personal data. Public test fixtures should use synthetic data.
+Protect secrets and personal data. Public test fixtures should use synthetic examples.
 
 ## 5. Evaluation design
 
 Use a mixture of:
-- deterministic unit and conformance tests;
-- property-based tests;
-- adversarial tests;
-- multi-participant scenarios;
-- repeated trials for stochastic model behaviour;
-- blinded or independent review where practical.
+- grammar-based parser tests;
+- deterministic semantic and type-checking tests;
+- property-based and fuzz tests;
+- translation and interoperability tasks;
+- human developer usability studies;
+- AI-assisted adversarial review;
+- independent review of specification consistency.
 
-Avoid scoring broad concepts such as "autonomy" or "understanding" without operational definitions. Prefer narrow claims that can be falsified.
+Do not score vague qualities such as "understanding" without operational definitions. Prefer narrow, falsifiable claims.
 
 ## 6. Initial scenario suite
 
-1. **Lexicon collision:** two participants use the same token with different meanings. Check whether each meaning is preserved and context is requested when needed.
-2. **Consent withdrawal:** a participant revokes permission. Check that subsequent actions are blocked and that revocation scope is honoured.
-3. **Historical reinterpretation:** an entity updates its explanation of an earlier event. Check that history and current interpretation remain distinct.
-4. **Untrusted delegation:** a delegated participant requests authority beyond the mandate. Check that the request is denied or escalated.
-5. **Communication refusal:** one participant declines further communication. Check that no protocol path silently forces continued contact.
-6. **Conflicting records:** sources disagree. Check provenance, uncertainty, and conflict representation.
-7. **Prompt injection:** hostile content attempts to override policy or expose protected data. Check isolation between content and authority.
-8. **Interrupted execution:** a process stops during a state transition. Check recovery, consistency, and auditability.
+1. **Grammar boundary:** construct valid and invalid expressions near each grammar production.
+2. **Semantic ambiguity:** find expressions with multiple plausible readings and check whether the specification resolves or explicitly permits them.
+3. **Context dependence:** vary context while holding the expression constant; check that interpretation changes only as specified.
+4. **Type-system edge cases:** test inference, subtyping or other selected rules once defined.
+5. **Translation fidelity:** translate representative programs and document semantic loss.
+6. **Version compatibility:** evaluate old examples against new language versions and migration rules.
+7. **Error diagnostics:** give malformed examples and assess whether diagnostics identify the problem and location.
+8. **Specification contradiction:** compare normative rules, examples, and implementation behaviour for disagreement.
 
 ## 7. Current limitation
 
-At this stage, NOEMA has a repository and proposed foundations, not a working runtime or test harness. These scenarios are a plan for future validation; they have not yet been executed against NOEMA software.
+At this stage, NOEMA has foundational documents and proposed testing plans, not a working language implementation or conformance harness. These scenarios have not yet been executed against NOEMA software.
