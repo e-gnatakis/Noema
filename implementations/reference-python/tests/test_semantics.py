@@ -51,6 +51,16 @@ class SemanticModelTests(unittest.TestCase):
         self.assertEqual(result.candidates, ())
         self.assertTrue(result.is_unresolved)
 
+
+    def test_context_reference_to_missing_lexicon_is_rejected(self):
+        context = SemanticContext("ctx-missing", "participant-a", ("not-loaded",))
+        with self.assertRaises(SemanticModelError):
+            interpret("φως", context, (self.private, self.community))
+
+    def test_duplicate_lexicon_ids_are_rejected(self):
+        with self.assertRaises(SemanticModelError):
+            interpret("φως", self.context, (self.private, self.private))
+
     def test_duplicate_sense_ids_in_entry_are_rejected(self):
         with self.assertRaises(SemanticModelError):
             LexicalEntry("entry", "word", "en",
