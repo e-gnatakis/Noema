@@ -227,3 +227,12 @@ Exact tested head: 81247e171868821ad2dda3752d08922785fc0c5e. CI run 48378755284 
 Added .github/workflows/codeql.yml using the pinned GitHub CodeQL Action v4.39.6 commit and Python's security-extended query suite. The workflow is configured for pushes and pull requests to main and feature branches, a weekly schedule, and manual dispatch, with only the permissions needed to read source and upload security results.
 
 The first CodeQL runs are in progress on the follow-up audit head. Results must be inspected before recording a finding count or claiming the scan is clean. CodeQL is a static-analysis aid, not a proof of safety or a substitute for dynamic testing and independent review.
+
+
+## 16. Exact-head static analysis and final second-stage validation
+
+- **Exact branch/PR head:** 0940758e3a95ee6e573fd7bc7633e8951fdae921.
+- **Reference workflow:** [48379269075](https://github.com/e-gnatakis/Noema/actions/runs/48379269075) completed successfully on that exact head. Python 3.10, 3.11 and 3.12 all passed package installation, installed CLI smoke test, 104 reference-kernel tests, experiments, semantic benchmark, compilation and documentation smoke tests.
+- **CodeQL workflow:** [48379269183](https://github.com/e-gnatakis/Noema/actions/runs/48379269183) completed successfully on that exact head; SARIF results were uploaded and processing completed. The available integration exposes job success and upload status but not the alert inventory here, so this report does not claim zero findings. Findings must be triaged in GitHub's code-scanning interface.
+- **PR #6:** remains draft, open, unmerged and mergeable; it is stacked on PR #5.
+- **Limitations:** a successful static scan does not prove security. The Pages workflow was upgraded and pinned but has not been deployed or verified on main. Independent review, coverage-guided fuzzing, filesystem/concurrency testing, and production security/privacy controls remain open.
