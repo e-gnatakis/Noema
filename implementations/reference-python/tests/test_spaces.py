@@ -1,6 +1,10 @@
 import unittest
 
+from noema.dialogue import (
+    ConceptRef, DialogueAct, DialogueFrame, Proposition, SemanticArgument,
+)
 from noema.spaces import (
+    MessageVisibility,
     Participant,
     ParticipantKind,
     SpaceError,
@@ -189,6 +193,103 @@ class ParticipantSpaceTests(unittest.TestCase):
         )
         with self.assertRaises(SpaceError):
             self.registry.join_public_space("public", "unknown")
+
+
+    def make_frame(self, speaker_id="agent-1"):
+        return DialogueFrame(
+            id="message-frame-" + speaker_id,
+            speaker_id=speaker_id,
+            act=DialogueAct.ASSERTION,
+            proposition=Proposition(
+                ConceptRef("hello", "en"),
+                (SemanticArgument("recipient", "participants"),),
+            ),
+        )
+
+    def test_member_can_post_a_dialogue_frame_message(self):
+        self.registry.create_space("space-a", "agent-1", "Agent space")
+        message = self.registry.post_message("space-a", "agent-1", self.make_frame())
+        self.assertEqual(message.sender_id, "agent-1")
+        self.assertEqual(message.frame.act, DialogueAct.ASSERTION)
+        self.assertEqual(message.visibility, MessageVisibility.MEMBERS_ONLY)
+        self.assertEqual(self.registry.list_messages("space-a", "agent-1"), (message,))
+        self.assertEqual(self.registry.events("space-a", "agent-1")[-1].kind,
+                         SpaceEventKind.MESSAGE_POSTED)
+
+    def test_non_member_cannot_post_a_message(self):
+        self.registry.create_space("space-a", "agent-1", "Agent space")
+        with self.assertRaises(SpaceError):
+            self.registry.post_message("space-a", "human-1", self.make_frame("human-1"))
+
+    def test_frame_speaker_must_match_sender_claim(self):
+        self.registry.create_space("space-a", "agent-1", "Agent space")
+        with self.assertRaises(SpaceError):
+            self.registry.post_message("space-a", "agent-1", self.make_frame("agent-2"))
+
+    def test_members_only_messages_are_hidden_from_public_non_members(self):
+        self.registry.create_space(
+            "public", "agent-1", "Public", visibility=SpaceVisibility.PUBLIC
+        )
+        self.registry.post_message("public", "agent-1", self.make_frame())
+        self.assertEqual(self.registry.list_messages("public", "human-1"), ())
+
+    def test_public_message_is_visible_to_registered_non_members(self):
+        self.registry.create_space(
+            "public", "agent-1", "Public", visibility=SpaceVisibility.PUBLIC
+        )
+        message = self.registry.post_message(
+            "public", "agent-1", self.make_frame(),
+            visibility=MessageVisibility.PUBLIC,
+        )
+        self.assertEqual(self.registry.list_messages("public", "human-1"), (message,))
+
+    def test_public_message_cannot_be_posted_to_private_space(self):
+        self.registry.create_space("private", "agent-1", "Private")
+        with self.assertRaises(SpaceError):
+            self.registry.post_message(
+                "private", "agent-1", self.make_frame(),
+                visibility=MessageVisibility.PUBLIC,
+            )
+
+    def test_invitee_cannot_read_members_only_messages_before_joining(self):
+        self.registry.create_space("private", "agent-1", "Private")
+        self.registry.post_message("private", "agent-1", self.make_frame())
+        self.registry.invite("private", "agent-1", "agent-2")
+        with self.assertRaises(SpaceError):
+            self.registry.list_messages("private", "agent-2")
+
+    def test_public_messages_become_hidden_from_non_members_after_visibility_downgrade(self):
+        self.registry.create_space(
+            "public", "agent-1", "Public", visibility=SpaceVisibility.PUBLIC
+        )
+        self.registry.post_message(
+            "public", "agent-1", self.make_frame(),
+            visibility=MessageVisibility.PUBLIC,
+        )
+        self.assertEqual(len(self.registry.list_messages("public", "human-1")), 1)
+        self.registry.change_visibility("public", "agent-1", SpaceVisibility.PRIVATE)
+        with self.assertRaises(SpaceError):
+            self.registry.list_messages("public", "human-1")
+
+    def test_closed_space_history_is_visible_only_to_current_members(self):
+        self.registry.create_space(
+            "public", "agent-1", "Public", visibility=SpaceVisibility.PUBLIC
+        )
+        self.registry.post_message(
+            "public", "agent-1", self.make_frame(),
+            visibility=MessageVisibility.PUBLIC,
+        )
+        self.registry.close_space("public", "agent-1")
+        self.assertEqual(len(self.registry.list_messages("public", "agent-1")), 1)
+        with self.assertRaises(SpaceError):
+            self.registry.list_messages("public", "human-1")
+
+    def test_messages_store_dialogue_frames_not_raw_source_text(self):
+        self.registry.create_space("space-a", "agent-1", "Agent space")
+        message = self.registry.post_message("space-a", "agent-1", self.make_frame())
+        self.assertIsInstance(message.frame, DialogueFrame)
+        self.assertFalse(hasattr(message, "source_text"))
+        self.assertFalse(hasattr(message, "private_reasoning"))
 
 
 if __name__ == "__main__":
