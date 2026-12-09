@@ -317,3 +317,10 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Verified PR state:** PR #1 remains open, draft, unmerged and mergeable. Head branch: feature/language-core-v0.1. Head SHA at this check: cb3884cc05daad287bde92f47fa6a434161fd037. Changed files: 53. No changes were merged into main.
 - **Remaining limitations:** The benchmark fixtures and gold labels are assistant-authored and unadjudicated. No independent interpreter has reconstructed them. The candidate frames are not executable NOEMA syntax. CI validates the evaluator and fixture schema, not semantic fidelity.
 - **Next step:** Arrange independent review of the gold labels and run a genuinely blind three-condition comparison before drawing conclusions or extending the semantic grammar.
+
+
+## 2026-12-09 — Final benchmark documentation and PR check
+
+- **Field definitions:** Added a field guide clarifying that modality, epistemic status, conditional antecedent, temporal scope and reference are distinct annotation dimensions. Null is used where a dimension is not expressed rather than inventing a value.
+- **Latest verified CI before this ledger update:** PR workflow run 48270536574 passed on commit bd80eab97f2b2e1e52ff9ca85ffec66a229d7356. All three Python versions passed reference-kernel tests, both representation experiments, semantic benchmark validation/tests, and documentation smoke tests.
+- **Latest verified PR snapshot before this ledger update:** PR #1 remained open, draft, unmerged and mergeable, with 53 changed files. The benchmark remains experimental and its gold labels still require independent adjudication.
