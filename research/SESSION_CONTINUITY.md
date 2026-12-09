@@ -288,3 +288,19 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Validation:** The documentation smoke-test workflow passed on Python 3.10, 3.11 and 3.12, including local link/asset resolution, fragment targets, JSON-LD parsing, responsive/accessibility markers, and no remote script/font dependencies.
 - **Limitations:** No live browser rendering or deployed URL has been verified. The website remains unpublished until PR review/merge, Pages enablement and successful deployment.
 - **Current state:** Work remains on `feature/language-core-v0.1`; PR #1 is draft and unmerged.
+
+
+## 2026-12-09 — Semantic translation benchmark scaffold
+
+- **Verified repository review:** Refreshed PR #1 and inspected the draft grammar, operational semantics, Python interpreter, semantic lexicon model, its tests, contributor instructions and current CI workflow.
+- **Verified implementation boundary:** The executable draft 0.1 kernel currently supports immutable bindings, scalar literals, arithmetic, Unicode identifiers and output. The semantic lexicon model is a separate module and is not connected to parser/evaluator execution.
+- **Assistant design finding:** SemanticContext.participant_id is stored but not used by the current lookup operation. This is consistent with the prototype's explicit assumption that visible_lexicon_ids are already authorised; it is not an implemented access-control boundary. Lexicon scope labels are likewise descriptive metadata only.
+- **User-aligned engineering decision:** Establish a reproducible translation benchmark before adding semantic grammar constructs. Compare source English, structured English and a candidate NOEMA semantic frame; do not describe the frame as executable NOEMA syntax.
+- **Repository action:** Added experiments/semantic-translation-benchmark/ with six synthetic, non-personal fixtures covering conditional permission, conditional directives, question/report attribution, prospective revocation, unresolved reference, and partial lexical adoption.
+- **Evaluator:** Added a dependency-free Python evaluator for categorical exact-match accuracy and list-valued precision/recall/F1, including penalties for unsupported additions and missing fields.
+- **Tests and CI:** Added tests for perfect reconstruction, missing predictions, unsupported additions, unknown case IDs and invalid gold schema. Wired benchmark validation and tests into the Python 3.10–3.12 CI matrix.
+- **Documentation:** Indexed the benchmark in the research register, roadmap, root README, machine-readable project metadata and AI-readable docs index. The roadmap explicitly records that gold labels remain unadjudicated and candidate frames are not executable syntax.
+- **Methodological limitations:** Fixtures and gold labels were authored by the same assistant and have not received independent review. No reconstruction experiment has been run; no semantic performance result is claimed.
+- **Privacy:** The new fixtures are synthetic and contain no raw private conversation excerpts.
+- **Next actions:** Verify the latest CI run on the updated workflow; fetch all new files and inspect their saved revisions; independently review the gold labels and schema; only then run a blind three-condition interpretation comparison.
+- **PR status at last refresh before these commits:** PR #1 remained open, draft and unmerged on feature/language-core-v0.1. Refresh head and checks before relying on that snapshot.
