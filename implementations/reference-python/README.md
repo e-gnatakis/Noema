@@ -71,3 +71,18 @@ This is local filesystem persistence and content-integrity checking only. It doe
 The separate `noema.events.LexicalEventStore` persists proposals, adoptions, adaptations, contestations, and participant-local withdrawals as individual content-addressed JSON records. A participant may retract only an event carrying their own actor claim; the withdrawal is a new event and does not erase the target or cascade to other participants' responses. Parent links express explicit causal relationships; concurrent responses can remain siblings without inventing a global order. A response must reference a stored proposal event. Event records are immutable through the API and can be recursively verified. Actor identifiers are claimed metadata, not authenticated identities. Withdrawal, revocation, authorization, event compaction, and distributed replication are not implemented.
 
 See [the semantic lexicon model](../../specifications/semantic-layer-v0.1/LEXICON_MODEL.md).
+
+
+## Reference implementation resource limits
+
+The experimental interpreter applies defensive implementation limits to untrusted or accidental oversized inputs. Current defaults are:
+
+- Source: 1,000,000 Unicode code points.
+- Tokens: 100,000, including newline tokens.
+- Integer literal: 1,024 decimal digits.
+- Parenthesis/unary nesting: 64 levels.
+- Expression nodes: 128 per statement.
+- Computed integer values: 4,096 bits.
+- Computed strings: 1,000,000 Unicode code points.
+
+The local snapshot and event stores also cap each encoded/read record at 1,000,000 bytes and parent references at 1,024 per record. These are reference-implementation safeguards, not yet normative language limits. They may change after profiling and specification review. They do not constitute a sandbox or production service security boundary.
