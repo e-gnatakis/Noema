@@ -175,3 +175,7 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Assistant analysis:** Grote's phone/noem distinction and his notion of an incomplete “dictionary of ideas” may be relevant historical precedents for NOEMA's separation of expression, meaning, and participant-specific conceptual structure. This is a research lead, not a basis for copying his ontology or claiming he anticipated modern AI.
 - **Research artifact:** Added `research/HISTORICAL_GLOSSOLOGY_AND_NOEMATISM.md` with bibliographic leads, provisional interpretation, caveats, and next verification steps.
 - **Open question:** Does this historical work match the user's remembered “mathematical glossology,” or is it adjacent rather than identical?
+
+
+- **Further historical detail:** An editorial footnote in John Grote's posthumous *A Treatise on the Moral Ideals* describes *noematism* as meaning, *dianoematism* as the original metaphor involved in abstract terms, and the formation of a *noem* as “unification.” This adds a concept-formation dimension to the phone/noem distinction. The note is editorial commentary pointing back to the glossology papers; original-text verification remains necessary.
+- **Assistant hypothesis:** NOEMA should investigate expression form, participant-specific noematic content, concept formation/unification, and interpretation as related but distinct processes. Do not copy Grote's terminology wholesale or prematurely freeze this into the language's ontology.
