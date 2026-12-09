@@ -206,3 +206,17 @@ Parent-reference limits are now 64 per record; ancestry verification is capped a
 - **Matrix:** Python 3.10, 3.11 and 3.12 all passed package installation, installed CLI smoke test, 104 reference-kernel tests, provisional representation tests, representation comparison tests, semantic translation benchmark tests, Python compilation and documentation smoke tests.
 - **Fuzz scope:** 1,000 deterministic seeded malformed-source cases plus targeted resource-boundary and malformed persistence tests. This is not coverage-guided fuzzing, a Hypothesis property-based suite, or an exhaustive security test.
 - **Remaining:** independent review, coverage-guided/property-based fuzzing, filesystem symlink and concurrent-writer testing, performance profiling, full dependency inventory/SBOM, branch protection, and production security/privacy controls.
+
+
+## 14. GitHub Actions supply-chain follow-up
+
+The audit found that the workflows used mutable major-version action tags, and the previous CI logs warned that the Node.js 20 runtime for checkout/setup-python was being forced onto Node.js 24.
+
+- Upgraded checkout to v7.0.1 and setup-python to v7.1.0.
+- Upgraded GitHub Pages actions to configure-pages v6.0.0, upload-pages-artifact v5.0.0, and deploy-pages v5.0.1.
+- Pinned all these actions to the exact upstream release commit SHAs and documented the pinning/review policy in DEPENDENCIES.md.
+- Preserved least-privilege workflow permissions and job timeouts.
+
+The reference-kernel workflow passed after the upgrade, and its latest logs no longer contain the previous Node.js deprecation warning. The Pages deployment workflow is configured for pushes to main and was not deployed or exercised by this feature-branch CI run; verify it after the PR stack is integrated and Pages is enabled.
+
+Exact tested head: 81247e171868821ad2dda3752d08922785fc0c5e. CI run 48378755284 completed successfully on that exact head across Python 3.10, 3.11 and 3.12.
