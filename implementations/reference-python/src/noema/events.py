@@ -21,6 +21,7 @@ _EVENT_TYPES = _LEXICAL_EVENT_TYPES | {"withdrawal"}
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 _MAX_RECORD_BYTES = 1_000_000
 _MAX_PARENT_REFERENCES = 1_024
+_MAX_HISTORY_NODES = 10_000
 
 
 class LexicalEventError(ValueError):
@@ -292,29 +293,46 @@ class LexicalEventStore:
         return record
 
     def verify_history(self, event_id: str) -> tuple[str, ...]:
-        """Verify ancestry iteratively to avoid recursion on long event histories."""
+        """Verify ancestry iteratively with bounded memory and explicit cycle detection."""
         visited: set[str] = set()
         active: set[str] = set()
         ordered: list[str] = []
-        stack: list[tuple[str, bool]] = [(event_id, False)]
+        # Each stack frame holds a node and its remaining parent iterator.
+        stack: list[tuple[str, Any]] = [( event_id, None)]
 
         while stack:
-            current, expanded = stack.pop()
-            if expanded:
+            current, parent_iterator = stack[-1]
+            if parent_iterator is None:
+                if current in active:
+                    raise LexicalEventError("cycle detected in history")
+                if current in visited:
+                    stack.pop()
+                    continue
+                parents = self.load(current)["parent_event_ids"]
+                active.add(current)
+                stack[-1] = (current, iter(parents))
+                if len(active) + len(visited) > _MAX_HISTORY_NODES:
+                    raise LexicalEventError(
+                        f"history exceeds the {_MAX_HISTORY_NODES}-node verification limit"
+                    )
+                continue
+
+            try:
+                parent_id = next(parent_iterator)
+            except StopIteration:
                 active.remove(current)
                 visited.add(current)
                 ordered.append(current)
+                stack.pop()
                 continue
-            if current in visited:
-                continue
-            if current in active:
-                raise LexicalEventError("cycle detected in lexical event history")
-            record = self.load(current)
-            active.add(current)
-            stack.append((current, True))
-            for parent_id in reversed(record["parent_event_ids"]):
-                if parent_id in active:
-                    raise LexicalEventError("cycle detected in lexical event history")
-                if parent_id not in visited:
-                    stack.append((parent_id, False))
+
+            if parent_id in active:
+                raise LexicalEventError("cycle detected in history")
+            if parent_id not in visited:
+                if len(active) + len(visited) + len(stack) >= _MAX_HISTORY_NODES:
+                    raise LexicalEventError(
+                        f"history exceeds the {_MAX_HISTORY_NODES}-node verification limit"
+                    )
+                stack.append((parent_id, None))
+
         return tuple(ordered)
