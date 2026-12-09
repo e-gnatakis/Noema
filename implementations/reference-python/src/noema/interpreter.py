@@ -54,6 +54,8 @@ class ExecutionResult:
 MAX_SOURCE_CHARS = 1_000_000
 MAX_TOKENS = 100_000
 MAX_INTEGER_DIGITS = 1_024
+MAX_INTEGER_RESULT_BITS = 4_096
+MAX_STRING_CHARS = 1_000_000
 MAX_PARSE_NESTING = 64
 MAX_EXPRESSION_NODES = 128
 
@@ -171,6 +173,10 @@ def _lex(source: str) -> list[Token]:
                 f"Program exceeds the {MAX_TOKENS}-token implementation limit"
             )
         pos = match.end()
+    if len(tokens) >= MAX_TOKENS:
+        raise NoemaSyntaxError(
+            f"Program exceeds the {MAX_TOKENS}-token implementation limit"
+        )
     tokens.append(Token("EOF", None, line, column))
     return tokens
 
@@ -351,12 +357,17 @@ def _evaluate(node: tuple, environment: dict[str, Any]) -> Any:
         op, value = node[1], _evaluate(node[2], environment)
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise NoemaTypeError(f"Unary {op} requires a number")
-        return value if op == "+" else -value
+        result = value if op == "+" else -value
+        if isinstance(result, int) and result.bit_length() > MAX_INTEGER_RESULT_BITS:
+            raise NoemaEvaluationError("Integer result exceeds the implementation limit")
+        return result
     if kind == "binary":
         op = node[1]
         left = _evaluate(node[2], environment)
         right = _evaluate(node[3], environment)
         if op == "+" and isinstance(left, str) and isinstance(right, str):
+            if len(left) + len(right) > MAX_STRING_CHARS:
+                raise NoemaEvaluationError("String result exceeds the implementation limit")
             return left + right
         numeric = (int, float)
         if (isinstance(left, bool) or isinstance(right, bool)
@@ -364,16 +375,26 @@ def _evaluate(node: tuple, environment: dict[str, Any]) -> Any:
             raise NoemaTypeError(
                 f"Operator {op} requires two numbers (or two strings for +)"
             )
-        if op == "+":
-            return left + right
-        if op == "-":
-            return left - right
-        if op == "*":
-            return left * right
-        if op == "/":
-            if right == 0:
-                raise NoemaEvaluationError("Division by zero")
-            return left / right
+        if op == "/" and right == 0:
+            raise NoemaEvaluationError("Division by zero")
+        try:
+            if op == "+":
+                result = left + right
+            elif op == "-":
+                result = left - right
+            elif op == "*":
+                result = left * right
+            elif op == "/":
+                result = left / right
+            else:
+                raise NoemaEvaluationError(f"Unsupported numeric operator: {op}")
+        except OverflowError as exc:
+            raise NoemaEvaluationError("Numeric result exceeds the implementation range") from exc
+        if isinstance(result, int) and result.bit_length() > MAX_INTEGER_RESULT_BITS:
+            raise NoemaEvaluationError("Integer result exceeds the implementation limit")
+        if isinstance(result, float) and not math.isfinite(result):
+            raise NoemaEvaluationError("Numeric result is not finite")
+        return result
     raise NoemaEvaluationError(f"Unsupported expression node: {kind}")
 
 
