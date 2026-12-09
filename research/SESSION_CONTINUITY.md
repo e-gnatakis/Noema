@@ -511,3 +511,12 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - Verified CI: run 48378755284 completed successfully on that exact head. Python 3.10, 3.11 and 3.12 passed all configured steps; each ran 104 reference-kernel tests. The previous Node.js deprecation warning was absent from the latest job log.
 - The Pages workflow was updated but not deployed or exercised by this feature-branch CI run; validate it after integration and Pages enablement.
 - PR #6 remains draft/open/unmerged and stacked on PR #5. The wider audit is still in progress.
+
+
+### 2026-12-09 — CodeQL and exact-head audit verification
+
+- Exact PR #6 head: 0940758e3a95ee6e573fd7bc7633e8951fdae921.
+- Reference CI run 48379269075 passed on the exact head; Python 3.10, 3.11 and 3.12 each passed 104 reference-kernel tests and all configured experiments, benchmark, package install/CLI, compilation and documentation checks.
+- CodeQL run 48379269183 passed on the exact head and uploaded SARIF successfully. The connector does not expose the code-scanning alert inventory; do not describe the scan as having zero findings. Triage the alert inventory in GitHub.
+- PR #6 remains draft/open/unmerged and mergeable; no merge was performed.
+- Pages deployment remains unverified because the workflow is configured for main and Pages has not been enabled/deployed in this audit.
