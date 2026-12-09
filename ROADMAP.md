@@ -18,7 +18,8 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 ## Phase 1 — Language research and requirements
 
 - [x] Publish a versioned language design brief.
-- [ ] Survey relevant work in programming languages, formal semantics, type theory, logic, language evolution, computational morphology, compilers, and developer tooling.
+- [x] Complete an initial scan of lexical-resource, concept-scheme, and provenance standards.
+- [ ] Survey programming languages, formal semantics, type theory, logic, language evolution, computational morphology, compilers, and developer tooling.
 - [ ] Define target use cases and non-goals with concrete examples.
 - [ ] Define terminology and distinguish contested concepts.
 - [x] Record provisional requirements for syntax, semantics, types, and representation.
@@ -34,6 +35,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [ ] Define the core computational and semantic model.
 - [x] Publish a provisional lexical and grammatical specification for the first kernel.
 - [x] Publish provisional operational semantics for the first kernel.
+- [x] Publish an experimental semantic lexicon model and document its limits.
 - [ ] Evaluate type-system alternatives.
 - [ ] Define values, expressions, composition, and effects for the intended full language.
 - [ ] Define error and ambiguity behaviour for the semantic layer.
@@ -46,12 +48,14 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 
 - [x] Implement an experimental lexer and parser for the draft 0.1 subset.
 - [x] Implement an experimental evaluator for the draft 0.1 subset.
+- [x] Implement an isolated experimental semantic data model.
+- [ ] Integrate semantic references into language expressions only after the semantics are specified.
 - [ ] Implement a type checker or validation system.
 - [ ] Define and implement an intermediate representation where justified.
 - [ ] Add a minimal standard library.
-- [x] Add an initial deterministic unit-test suite.
+- [x] Add deterministic unit tests for the executable kernel and semantic model.
 - [ ] Publish a language tutorial and runnable examples.
-- [x] Run tests in continuous integration (Python 3.10, 3.11, and 3.12; passing on the draft PR).
+- [x] Configure CI for Python 3.10, 3.11, and 3.12.
 
 **Exit criteria:** users can write, validate, and execute a small set of useful programs reproducibly. The implementation is labelled experimental.
 
