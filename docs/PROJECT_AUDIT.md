@@ -254,4 +254,4 @@ The storage audit now includes 250 deterministic malformed snapshot records and 
 
 Both stores also have same-process concurrent-writer tests: 32 identical writes from eight worker threads must converge on one deterministic content ID and leave a loadable record. This verifies the current atomic-write/idempotency path under a bounded thread race. It does not establish cross-process locking, crash recovery, directory-fsync durability, or distributed consistency.
 
-The latest reference test suite has 112 tests per Python matrix job. The exact latest branch head and CodeQL results must be recorded after the final documentation commit.
+The latest reference test suite has 114 tests per Python matrix job. The exact latest branch head and CodeQL results must be recorded after the final documentation commit.
