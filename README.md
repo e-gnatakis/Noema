@@ -40,7 +40,7 @@ These dimensions must connect without being confused. An expression may preserve
 <sub>Current status: early language design with experimental reference components. Draft 0.1 is not a stable specification or production runtime.</sub>
 
 - **Executable kernel:** a provisional grammar, semantics and Python reference interpreter.
-- **Semantic model:** an experimental lexicon data model, currently separate from the parser and evaluator.
+- **Semantic model:** an experimental participant-owned lexicon model with independent forks and immutable proposal/adoption/adaptation/contestation records. It remains separate from the parser and evaluator.
 - **Representation research:** small prototypes comparing sequential, graph, cyclic and mathematical encodings.
 - **Evaluation research:** conversation-translation and self-reflection experiments, with methodological limits documented.
 
