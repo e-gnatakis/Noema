@@ -278,11 +278,12 @@ class LexicalEventStoreTests(unittest.TestCase):
                 "lexicon_id": "lex-bob",
                 "lexicon_revision_id": "a" * 64,
             }
+            parents = (proposal,) if previous == proposal else (proposal, previous)
             previous = self.store.record(
                 "adoption",
                 "bob",
                 data,
-                parent_event_ids=(proposal, previous),
+                parent_event_ids=parents,
             )
         history = self.store.verify_history(previous)
         self.assertEqual(len(history), total + 1)
