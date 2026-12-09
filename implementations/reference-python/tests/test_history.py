@@ -3,7 +3,8 @@ import json
 import random
 import tempfile
 import unittest
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from unittest.mock import patch
 from pathlib import Path
 
 from noema.history import LexiconHistoryError, LexiconRevisionStore
@@ -37,6 +38,10 @@ def make_lexicon(
         forked_from_lexicon_id=forked_from_lexicon_id,
         forked_from_revision=forked_from_revision,
     )
+
+
+def _save_snapshot_in_process(directory, lexicon):
+    return LexiconRevisionStore(directory).save(lexicon)
 
 
 class LexiconRevisionStoreTests(unittest.TestCase):
@@ -230,6 +235,25 @@ class LexiconRevisionStoreTests(unittest.TestCase):
         self.assertEqual(len(set(revision_ids)), 1)
         loaded = self.store.load(revision_ids[0])
         self.assertEqual((loaded.id, loaded.revision), (lexicon.id, lexicon.revision))
+
+    def test_cross_process_identical_snapshot_writes_converge(self):
+        lexicon = make_lexicon()
+        with ProcessPoolExecutor(max_workers=4) as executor:
+            revision_ids = list(executor.map(
+                _save_snapshot_in_process,
+                [self.temporary.name] * 8,
+                [lexicon] * 8,
+            ))
+        self.assertEqual(len(set(revision_ids)), 1)
+        self.assertEqual(self.store.load(revision_ids[0]).revision, lexicon.revision)
+
+    def test_interrupted_snapshot_write_cleans_temporary_file(self):
+        lexicon = make_lexicon()
+        with patch("noema.history.os.replace", side_effect=OSError("simulated interruption")):
+            with self.assertRaises(OSError):
+                self.store.save(lexicon)
+        self.assertFalse(list(Path(self.temporary.name).glob(".noema-revision-*.tmp")))
+        self.assertEqual(self.store.save(lexicon), self.store.save(lexicon))
 
     def test_seeded_malformed_snapshot_records_never_leak_host_exceptions(self):
         generator = random.Random(20261211)
