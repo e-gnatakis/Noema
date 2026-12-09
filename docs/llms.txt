@@ -20,8 +20,11 @@
 7. ROADMAP.md — workstreams and exit criteria.
 8. research/README.md — research index and experiment links.
 9. experiments/semantic-translation-benchmark/README.md — experimental translation benchmark protocol, fixtures and evaluator.
-10. CONTRIBUTING.md — contribution process.
-11. SECURITY.md — security reporting and policy.
+10. architecture/ECOSYSTEM_MODEL.md — proposed language-first autonomous ecosystem, participant spaces, translation, games, open exchange and federation.
+11. docs/PRIVACY_AND_PARTICIPANT_AUTONOMY.md — privacy and safe participation requirements.
+12. docs/PROJECT_AUDIT.md — current audit findings and priorities.
+13. CONTRIBUTING.md — contribution process.
+14. SECURITY.md — security reporting and policy.
 
 ## Licensing
 
@@ -38,7 +41,9 @@ Original NOEMA project material is licensed under Apache-2.0 unless a file or di
 - The semantic translation benchmark is experimental; its synthetic gold labels are unadjudicated, and candidate frames are not executable NOEMA syntax.
 - Distinguish verified facts, proposals, hypotheses and experimental results.
 - Do not infer implemented capability from roadmap items.
-- Do not commit secrets, personal data or raw private conversations.
+- Do not commit secrets, personal data, raw private conversations, hidden reasoning, private prompts or internal state.
+- Human and artificial participants are intended to have equal standing. Private internal processes are not presumed public.
+- Participant-created spaces, the human translator, games, marketplace/exchange and federation are proposed requirements, not implemented capabilities.
 
 ## Design direction
 
