@@ -37,7 +37,7 @@ Original NOEMA project material is licensed under Apache-2.0 unless a file or di
 - The Python reference kernel is experimental.
 - The semantic lexicon model is not integrated into parser/evaluator execution.
 - The typed dialogue interchange model is experimental and separate from executable syntax.
-- A local manual/assisted translation workbench exists; it validates supplied frames but does not automatically translate. Source text remains in the browser and only frame JSON is sent to a loopback service.
+- A local manual/assisted translation workbench exists; it validates supplied frames but does not automatically translate. Source text remains in the browser and only frame JSON is sent to a loopback service. An explicit prompt-copy action places source text on the clipboard; no provider is contacted automatically.
 - Lexicon snapshots and lexical proposal/response/withdrawal events have experimental local content-addressed stores; actor IDs are claims, not authenticated identities, and there is no distributed replication or access-control enforcement. Retraction does not implement permission revocation or deletion.
 - Research prototypes do not establish cognitive or semantic superiority.
 - The semantic translation benchmark is experimental; its synthetic gold labels are unadjudicated, and candidate frames are not executable NOEMA syntax.
