@@ -370,3 +370,13 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Roadmap:** Marked the immutable response-record prototype complete. Persistent event history, consent/withdrawal, revocation, and deprecation semantics remain open.
 - **Limitations:** Proposal references are not yet resolved against a store; no event IDs are persisted or deduplicated; no cryptographic identity, access control, automatic insertion, or response lifecycle is implemented.
 - **CI:** Pending for the latest branch commits.
+
+## 2026-12-09 — Content-addressed lexicon snapshots
+
+- **Design decision:** Local revision numbers remain useful display/branch sequence values but are not globally unique identities. A stored lexicon snapshot receives a deterministic SHA-256 content ID over canonical JSON containing the complete lexicon data and ordered parent revision IDs.
+- **Implementation:** Added `noema.history.LexiconRevisionStore` with local filesystem persistence, deterministic save, snapshot loading, parent existence checks, exact same-lexicon parent and fork-source validation, and recursive ancestry verification. The store exposes no update/delete operation. Writes use a temporary file followed by atomic replacement.
+- **Semantic integration:** Added optional `Lexicon.revision_id`; snapshots loaded from the store carry their content ID into each `InterpretationCandidate`. In-memory lexicons not loaded from the store retain `revision_id=None`.
+- **Tests:** Added tests for deterministic idempotent storage, round-trip restoration, candidate revision identity, distinct IDs for different lexicons sharing local revision numbers, exact parent matching, fork-source matching, missing parents, tamper detection, missing parent files, and invalid path-like IDs.
+- **Specification and docs:** Documented local snapshot persistence, content-addressed identity, parent verification, and limitations.
+- **Limitations:** SHA-256 provides content-integrity detection, not identity/authorship/time authentication. The local store does not prevent filesystem-level deletion, replicate data, sign revisions, or implement merge semantics. A future multi-parent record can preserve ancestry, but semantic conflict resolution is not implemented. No claim of production-grade crash/concurrency guarantees is made.
+- **CI:** Pending for the current branch head.
