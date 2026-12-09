@@ -35,11 +35,11 @@ Do not silently convert an assistant suggestion into a user decision. Preserve m
 
 - **Name:** NOEMA (working identity; availability checks remain outstanding).
 - **Audience:** humans and artificial entities.
-- **Licensing direction:** true open source; exact license files and governance still require confirmation.
+- **Licensing:** original NOEMA project material is licensed under Apache License 2.0 unless a file or directory states otherwise; third-party components retain their own licences. See `LICENSE`, `NOTICE`, and `DEPENDENCIES.md`.
 - **Brand direction:** white, Aegean blue, and gold inspired by the Greek islands; restrained, scientific, modern, precise, and geometric.
 - **Repository:** https://github.com/e-gnatakis/Noema
-- **Current development branch:** `feature/language-core-v0.1`
-- **Current draft PR:** https://github.com/e-gnatakis/Noema/pull/1
+- **Current development branch:** `feature/lexical-withdrawal-license` (stacked on `feature/language-core-v0.1`)
+- **Current draft PRs:** https://github.com/e-gnatakis/Noema/pull/1 (language kernel) and https://github.com/e-gnatakis/Noema/pull/2 (licensing and retraction)
 
 ### User-established foundational direction
 
@@ -106,7 +106,7 @@ It does not prove that thought exists before language, model consciousness, rend
 
 The CI workflow was updated to run the experiment tests alongside the reference-kernel tests. At the last check, the Python 3.11 and 3.12 jobs passed; Python 3.10 was still in progress. Do not report the complete matrix as passing until rechecked.
 
-## Current repository state — last verified
+## Historical repository state — superseded snapshots
 
 - PR #1 is open and marked draft.
 - Head branch: `feature/language-core-v0.1`.
@@ -116,7 +116,7 @@ The CI workflow was updated to run the experiment tests alongside the reference-
 
 These facts are a snapshot. Recheck the PR and CI before relying on them in a later session.
 
-## Next research and engineering actions
+## Next research and engineering actions (historical list; recheck current PRs and roadmap before acting)
 
 1. Recheck all CI matrix jobs for the current PR head.
 2. Build a controlled representation-comparison experiment: encode the same small situation sequentially, as a directed graph, cyclically, and mathematically.
