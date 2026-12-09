@@ -538,3 +538,13 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - Added same-process concurrent idempotent write tests: 32 identical writes across eight threads for each local store must converge to one content ID and a loadable record.
 - Expanded the reference suite to 114 tests per Python matrix job.
 - This is not a cross-process locking, crash-recovery, directory-fsync durability, or distributed-consistency guarantee.
+
+
+### 2026-12-09 — Final persistence and concurrency validation
+
+- Exact tested code head: 6897228beeebd1d4cb186c784815773c40273939.
+- Reference CI 48381744016 passed on exact head across Python 3.10, 3.11 and 3.12; each matrix job ran 114 reference-kernel tests and all configured checks.
+- CodeQL 48381744048 passed on exact head and SARIF upload/processing completed. Alert inventory still requires GitHub UI triage; do not claim zero findings.
+- Added 250 malformed snapshot and 250 malformed event records with matching content digests for structured validation fuzzing.
+- Added 32 identical writes across eight threads for each local store; both converged on one content ID and a loadable record. This does not prove cross-process locking, crash recovery or distributed consistency.
+- PR #6 remains draft/open/unmerged/mergeable; main remains unchanged.
