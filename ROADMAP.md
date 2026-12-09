@@ -7,51 +7,51 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 ## Phase 0 — Project foundations
 
 - [x] Create the public repository.
-- [x] Publish the initial project overview.
-- [x] Establish foundational principles and project scope.
+- [x] Publish the project overview and initial foundations.
 - [ ] Confirm governance and contribution process.
 - [ ] Confirm software, specification, and documentation licensing.
-- [ ] Publish brand guidelines and initial identity assets.
+- [x] Publish initial brand guidelines and tokens.
 - [ ] Establish research and decision registers.
 
 **Exit criteria:** contributors understand the language project's purpose, status vocabulary, decision process, and how to propose changes.
 
 ## Phase 1 — Language research and requirements
 
-- [ ] Survey relevant work in programming languages, formal semantics, type theory, logic, language evolution, compilers, and developer tooling.
-- [ ] Define target use cases and non-goals.
+- [x] Publish a versioned language design brief.
+- [ ] Survey relevant work in programming languages, formal semantics, type theory, logic, language evolution, computational morphology, compilers, and developer tooling.
+- [ ] Define target use cases and non-goals with concrete examples.
 - [ ] Define terminology and distinguish contested concepts.
-- [ ] Specify requirements for syntax, semantics, types, and representation.
-- [ ] Investigate context, ambiguity, polysemy, and evolving vocabularies.
+- [x] Record provisional requirements for syntax, semantics, types, and representation.
+- [ ] Investigate context, ambiguity, polysemy, and evolving vocabularies in depth.
 - [ ] Define interoperability and compatibility requirements.
 - [ ] Identify measurable language properties and falsifiable hypotheses.
 - [ ] Maintain a public register of open questions and rejected alternatives.
 
-**Exit criteria:** the language has a clear design brief, testable requirements, defined terminology, and documented comparisons with existing languages.
+**Exit criteria:** the language has testable requirements, defined terminology, and documented comparisons with existing languages and language systems.
 
 ## Phase 2 — Formal language design
 
-- [ ] Define the core computational model.
-- [ ] Specify lexical and grammatical structure.
-- [ ] Define static and dynamic semantics.
+- [ ] Define the core computational and semantic model.
+- [x] Publish a provisional lexical and grammatical specification for the first kernel.
+- [x] Publish provisional operational semantics for the first kernel.
 - [ ] Evaluate type-system alternatives.
-- [ ] Define values, expressions, composition, and effects.
-- [ ] Define error and ambiguity behaviour.
+- [ ] Define values, expressions, composition, and effects for the intended full language.
+- [ ] Define error and ambiguity behaviour for the semantic layer.
 - [ ] Define representation and intermediate representation requirements.
 - [ ] Publish architecture and language decision records.
 
-**Exit criteria:** a small core language is formally specified well enough for an independent parser and semantic implementation.
+**Exit criteria:** a small core language is formally specified well enough for independent implementations and conformance testing.
 
 ## Phase 3 — Minimal implementation
 
-- [ ] Build a lexer and parser.
-- [ ] Implement syntax and semantic diagnostics.
-- [ ] Implement the initial type checker or validation system.
-- [ ] Implement a minimal interpreter or compiler pipeline.
+- [x] Implement an experimental lexer and parser for the draft 0.1 subset.
+- [x] Implement an experimental evaluator for the draft 0.1 subset.
+- [ ] Implement a type checker or validation system.
 - [ ] Define and implement an intermediate representation where justified.
 - [ ] Add a minimal standard library.
-- [ ] Add deterministic unit, property, and conformance tests.
+- [x] Add an initial deterministic unit-test suite.
 - [ ] Publish a language tutorial and runnable examples.
+- [ ] Run tests in continuous integration.
 
 **Exit criteria:** users can write, validate, and execute a small set of useful programs reproducibly. The implementation is labelled experimental.
 
