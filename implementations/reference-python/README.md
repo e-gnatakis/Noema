@@ -66,4 +66,8 @@ The separate semantic model now includes a local content-addressed snapshot stor
 
 It writes canonical JSON snapshots under SHA-256 content IDs, checks declared parent revisions, reloads exact lexicon snapshots, and verifies reachable ancestry. Loaded lexicons carry their content revision ID into interpretation candidates.
 
-This is local filesystem persistence and content-integrity checking only. It does not authenticate authors, sign revisions, provide distributed replication, guarantee protection against filesystem deletion, or implement merges. See [the semantic lexicon model](../../specifications/semantic-layer-v0.1/LEXICON_MODEL.md).
+This is local filesystem persistence and content-integrity checking only. It does not authenticate authors, sign revisions, provide distributed replication, guarantee protection against filesystem deletion, or implement semantic merges.
+
+The separate `noema.events.LexicalEventStore` persists proposals, adoptions, adaptations, and contestations as individual content-addressed JSON records. Parent links express explicit causal relationships; concurrent responses can remain siblings without inventing a global order. A response must reference a stored proposal event. Event records are immutable through the API and can be recursively verified. Actor identifiers are claimed metadata, not authenticated identities. Withdrawal, revocation, authorization, event compaction, and distributed replication are not implemented.
+
+See [the semantic lexicon model](../../specifications/semantic-layer-v0.1/LEXICON_MODEL.md).
