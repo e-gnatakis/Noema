@@ -14,7 +14,7 @@ The model is deliberately conservative: it records candidate meanings and their 
 - **Lexical entry:** a language-tagged lemma with one or more senses.
 - **Sense:** a separately identified interpretation of an entry, with a gloss, optional concept reference, domain tags, and provenance.
 - **Semantic context:** a participant's declared view of lexicons relevant to a particular act of interpretation.
-- **Interpretation:** the candidate senses found for a term in the declared context.
+- **Interpretation:** the candidate senses found for a term in the declared context, with the exact source lexicon revision retained on every candidate.
 - **Provenance:** the source and recorder associated with a sense assertion.
 
 A term is not itself a concept, and a sense is not assumed to be a universally accepted truth.
@@ -34,7 +34,7 @@ An empty candidate set means the term was not found in the supplied view. Multip
 
 ## 4. Explicit resolution
 
-A downstream operation that requires one interpretation must identify the selected candidate explicitly. A sense identifier is only required to be unique within its lexical entry; it is not assumed to be globally unique across participant-owned lexicons. Therefore, resolution must use the candidate's full identity (lexicon ID, entry ID, and sense ID) whenever a shorter identifier is ambiguous. A convenience lookup by sense ID may be used only when it matches exactly one visible candidate.
+Every interpretation candidate records the lexicon revision from which it was read. A downstream operation that requires one interpretation must identify the selected candidate explicitly. A sense identifier is only required to be unique within its lexical entry; it is not assumed to be globally unique across participant-owned lexicons. Therefore, resolution must use the candidate's full identity (lexicon ID, entry ID, and sense ID) whenever a shorter identifier is ambiguous. A convenience lookup by sense ID may be used only when it matches exactly one visible candidate.
 
 This is not yet a negotiation protocol. The model does not decide who has authority to resolve a disagreement, nor does it imply that a participant must accept another participant's interpretation.
 
@@ -65,6 +65,7 @@ Later research must distinguish linguistic context, discourse context, social co
 - Lexicon revisions are positive.
 - A parent revision, if supplied, is older than the current revision.
 - Interpretation returns every exact-match candidate in the supplied context.
+- Every interpretation candidate records its source lexicon ID and revision.
 - Explicit resolution fails if the requested sense is absent or not unique.
 
 ## 9. Known limitations
