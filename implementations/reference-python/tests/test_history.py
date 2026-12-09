@@ -165,6 +165,15 @@ class LexiconRevisionStoreTests(unittest.TestCase):
         with self.assertRaises(LexiconHistoryError):
             self.store.load(revision_id)
 
+
+    def test_idempotent_save_bounds_reads_of_existing_records(self):
+        lexicon = make_lexicon()
+        revision_id = self.store.save(lexicon)
+        path = Path(self.temporary.name) / f"{revision_id}.json"
+        path.write_bytes(b"x" * 1_000_001)
+        with self.assertRaises(LexiconHistoryError):
+            self.store.save(lexicon)
+
     def test_excessive_parent_generator_is_bounded(self):
         with self.assertRaises(LexiconHistoryError):
             self.store.save(
