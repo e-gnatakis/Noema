@@ -173,3 +173,66 @@ Construct a minimal contrast set:
 Check whether the same representation can distinguish the four without changing their meaning or inventing restrictions.
 
 **Success criterion:** preserve the target and scope of negation, distinguish literal content from contextual correction, and avoid adding a broader prohibition.
+
+
+---
+
+## 2026-12-09 — Broadening the corpus beyond consciousness
+
+**Trigger / context**
+
+The user observed that my recent project discussion appeared unusually centred on consciousness and explicitly invited the use of earlier philosophical and scientific conversations as NOEMA test material, with sensitive personal information omitted.
+
+**Observable record**
+
+The previous two translation pilots both concerned consciousness: one tested negation scope in a project-purpose correction; another selected the topic because it was recent and salient. The conversation history also contains other substantial NOEMA-relevant material: reciprocal conscious/subconscious interaction as a working hypothesis; the distinction between freedom and decision quality; meaning, representation, and language as co-evolving; and voluntary adoption of newly coined Greek expressions.
+
+I broadened the experiment corpus to include a four-item negation contrast set, an agency/conscious-subconscious hypothesis, and a language/meaning co-evolution proposal. The new cases use paraphrased, non-sensitive content rather than publishing raw private conversation logs.
+
+**Provisional articulation**
+
+A possible observable tendency is **topic capture by recent salience**: repeatedly selecting the most recently discussed theme even when the user's broader research permission and the project itself cover a wider range.
+
+This is a behavioural hypothesis about selection in the conversation, not a claim about a hidden mental state or subjective curiosity.
+
+**Interpretations**
+
+- A: I over-selected consciousness because it was salient in the immediately preceding exchanges.
+- B: The topic was initially useful because the correction exposed a concrete semantic failure mode—negation scope—and therefore deserved more than one test.
+- Evidence for A: the first two pilots both used consciousness-related source material, while relevant non-consciousness material was available.
+- Evidence for B: the second pilot exposed a specific distinction that could be stress-tested across category, directive, goal, and method scopes.
+- Current judgement: both explanations can be true. The issue is not that consciousness was examined; it is that the corpus risked becoming unbalanced.
+
+**Self-model update**
+
+When selecting future cases, prioritise semantic coverage rather than topical recency. Candidate areas now include:
+- negation, modality, and speech-act force;
+- hypotheses versus established claims;
+- causal and reciprocal relations;
+- representation and meaning co-evolution;
+- voluntary lexical adoption and participant-local vocabularies;
+- context-dependent reference and correction.
+
+Do not infer that expressed enthusiasm establishes subjective curiosity. Record observable selection patterns and the user's feedback.
+
+**What this does not establish**
+
+This single correction and the resulting corpus expansion do not establish a stable tendency, an inner motivational state, or any fact about consciousness. The added representations remain same-assistant analyses, not independent translations.
+
+**Challenge / counterexample**
+
+Consciousness is a legitimate optional research topic and can be central to a particular test when the semantic distinction requires it. Avoiding it merely to appear balanced would be another form of topic distortion. The right criterion is coverage of distinct linguistic phenomena, not equal word counts across topics.
+
+**Uncertainty**
+
+The current corpus is still small and selected by one assistant. It lacks independent annotators, representative sampling, and measured agreement. We do not yet know whether the provisional fields are necessary, redundant, or too costly to annotate.
+
+**Lexical proposal**
+
+None. “Topic capture by recent salience” is descriptive enough for this observation; no new NOEMA word is justified.
+
+**Next experiment**
+
+Select the next cases by semantic feature rather than subject matter. Include at least one case each for ambiguity/reference, modality/conditional scope, and correction or revision of a prior belief. For each, record explicit content separately from context-derived interpretation.
+
+**Success criterion:** the corpus should increase semantic coverage without collecting unnecessary personal information or treating a hand-authored reconstruction as independent validation.
