@@ -1,24 +1,44 @@
 # NOEMA
 
-**An open research and engineering project for a new programming and computational language.**
+**An open research and engineering project for a new computational language for human and artificial participants.**
 
-NOEMA is a language project. Its central goal is to investigate and develop a coherent language in which meaning, representation, and computation can evolve together. It is intended for both human and artificial users, but it must stand as a useful language independently of any particular AI system.
+NOEMA investigates how language can express, interpret, transform, and execute ideas while allowing meaning, representation, and vocabulary to evolve together. It is intended for both human and artificial users and must be useful independently of any particular AI system.
 
-The language may require a carefully designed ecosystem: formal semantics, syntax, a type system, compiler or interpreter, intermediate representation, runtime, standard libraries, package tooling, documentation, testing, and interoperability.
+The design has two connected concerns: a communicative and semantic layer (terms, concepts, context, lexicons, ambiguity, and translation) and an executable computational layer (expressions, types, evaluation, and runtime). Their relationship is a central design problem, not an assumption already solved.
 
-> **Status:** Foundational research and language architecture. NOEMA is not yet an implemented or production-ready language. Proposals, hypotheses, experiments, and verified results will be labelled separately.
+> **Status:** Early language design plus an experimental reference kernel. NOEMA is not a stable language, production compiler, or production runtime.
+
+## First executable kernel
+
+A provisional draft 0.1 grammar and semantics, plus a small Python reference interpreter, now exist:
+- [Language design brief](language/README.md)
+- [Core grammar](specifications/language-v0.1/GRAMMAR.md)
+- [Core semantics](specifications/language-v0.1/SEMANTICS.md)
+- [Python reference kernel](implementations/reference-python/README.md)
+
+Example:
+
+\`\`\`noema
+let answer = 6 * 7
+print answer
+
+let νόημα = "meaning"
+print νόημα
+\`\`\`
+
+The kernel currently supports immutable bindings, integers, decimal numbers, strings, booleans, arithmetic, parentheses, Unicode identifiers, and output. It does **not** yet implement NOEMA's proposed local/community lexicons, context model, or semantic pluralism.
 
 ## Guiding principles
 
-- **Expressiveness:** language constructs should represent concepts and computations clearly and precisely.
+- **Expressiveness:** language constructs should represent concepts and computations clearly.
 - **Semantic pluralism:** different vocabularies and interpretations may coexist where the language model permits.
 - **Context:** meaning may depend on context, history, and declared conventions.
-- **Evolution:** definitions and shared conventions should be able to evolve without silently rewriting historical meaning.
-- **Interoperability:** different representations and implementations should be able to exchange meaning with explicit treatment of uncertainty.
-- **Formal clarity:** syntax, semantics, typing, and execution behaviour must be specified and testable.
-- **Scientific honesty:** claims about cognition or consciousness must remain separate from language capabilities and implementation results.
+- **Evolution:** definitions and shared conventions should evolve without silently rewriting historical meaning.
+- **Interoperability:** translations should expose uncertainty and information loss.
+- **Formal clarity:** grammar, semantics, typing, and execution must be testable.
+- **Human usability:** learnability and developer experience are core requirements.
 
-## Core engineering scope
+## Engineering scope
 
 1. Language goals, design constraints, and use cases
 2. Syntax, grammar, and parsing
@@ -31,50 +51,23 @@ The language may require a carefully designed ecosystem: formal semantics, synta
 9. Testing, conformance, performance, and security
 10. Documentation, examples, and interoperability
 
-Research into cognition, language evolution, and artificial intelligence may inform design decisions or provide future application domains. None is a prerequisite for NOEMA to succeed as a language.
+Research into cognition and artificial intelligence may inform design decisions or future applications. Consciousness is not the language's purpose, acceptance criterion, or implementation dependency.
 
-## Project status vocabulary
+## Status vocabulary
 
 - **Verified** — supported by reproducible evidence, tests, or proofs appropriate to the claim.
-- **Proposed** — a design or architectural direction not yet validated.
+- **Proposed** — a design direction not yet validated.
 - **Hypothesis** — a claim requiring investigation.
-- **Experimental** — implemented or tested, but not yet validated for production use.
-
-## Repository map
-
-The repository is being established in stages. Its planned areas include:
-
-- `foundations/` — principles, terminology, and language design constraints
-- `research/` — literature reviews, hypotheses, and research questions
-- `specifications/` — syntax, semantics, types, and protocols
-- `architecture/` — compiler, intermediate representation, runtime, and tooling
-- `formal/` — mathematical models and verification
-- `implementations/` — reference implementations
-- `libraries/` — reusable components and standard library modules
-- `tools/` — compiler tools and developer utilities
-- `experiments/` — prototypes, benchmarks, and recorded results
-- `tests/` — conformance, security, and interoperability tests
-- `branding/` — visual identity and usage guidelines
-- `docs/` — language and developer documentation
-
-Directories and components will be added when they have a defined purpose; planned work will not be presented as completed functionality.
+- **Experimental** — implemented or tested, but not validated for production use.
 
 ## Technology
 
-No implementation language, compiler framework, runtime, or serialization format is considered final at this stage. Candidates will be evaluated against the language's requirements, trade-offs, security implications, portability, and maintainability before adoption.
-
-## Contributing
-
-NOEMA is intended to be an open research and engineering effort. Contributions should explain their motivation, evidence, assumptions, alternatives, limitations, and impact on existing specifications. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Python is currently used only for the experimental reference kernel. No production implementation language, compiler framework, runtime, or serialization format has been selected.
 
 ## License
 
-The project intends to use licenses that permit genuine open collaboration and commercial use. Exact license files and the licensing split between software, specifications, and documentation will be added after the project confirms and documents that policy.
-
-## Research boundaries
-
-NOEMA does not assume that current or future artificial systems are conscious. Research into cognition or consciousness may be pursued separately where it is scientifically useful, but it is not the language's purpose, acceptance criterion, or implementation dependency.
+The project intends to use licenses that permit genuine open collaboration and commercial use. Exact license files and the licensing split between software, specifications, and documentation remain to be confirmed and documented.
 
 ---
 
-*NOEMA is an evolving language research project. This README describes its direction, not a claim that the proposed language or tools already exist.*
+*This repository describes an evolving language project. The existence of a prototype does not imply a complete or production-ready language.*
