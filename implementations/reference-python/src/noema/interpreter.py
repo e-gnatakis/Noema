@@ -165,10 +165,10 @@ def _lex(source: str) -> list[Token]:
                             f"Invalid string literal at {line}:{column}: {exc}"
                         ) from exc
                 tokens.append(Token(kind, value, line, column))
-                if len(tokens) > MAX_TOKENS:
-                    raise NoemaSyntaxError(
-                        f"Program exceeds the {MAX_TOKENS}-token implementation limit"
-                    )
+            if len(tokens) > MAX_TOKENS:
+                raise NoemaSyntaxError(
+                    f"Program exceeds the {MAX_TOKENS}-token implementation limit"
+                )
             column += len(raw)
         pos = match.end()
     tokens.append(Token("EOF", None, line, column))
