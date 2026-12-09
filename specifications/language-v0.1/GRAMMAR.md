@@ -11,11 +11,11 @@ This grammar is deliberately small. It is not the complete grammar for NOEMA's c
 - Source text is Unicode.
 - Identifiers may contain Unicode letters, digits, and underscores, and must not begin with a digit.
 - Identifiers are case-sensitive.
-- The keywords \`let\`, \`print\`, \`true\`, and \`false\` are reserved in this draft.
-- Numbers are decimal integers or decimal fractions.
+- The keywords \`let\`, \`print\`, \`true\`, and \`false\` are reserved and cannot be binding names.
+- Numbers are decimal integers or decimal fractions with digits on both sides of the decimal point.
 - Strings may use single or double quotes and support the escape sequences accepted by the reference implementation.
 - A hash (\`#\`) begins a line comment.
-- Statements are separated by a newline or semicolon.
+- Statements are separated by a newline or semicolon; LF and CRLF line endings are accepted by the reference interpreter.
 - Spaces and tabs are insignificant outside strings.
 - Unicode normalization, confusable-character handling, and exact identifier conformance are open specification issues.
 
@@ -64,6 +64,7 @@ let 2fast = 10       # identifier cannot begin with a digit
 print unknown_name  # name is not defined
 let x = 1
 let x = 2            # duplicate binding in the same program scope
+let true = 1         # reserved keyword cannot be a binding name
 \`\`\`
 
 ## 4. Precedence and associativity
