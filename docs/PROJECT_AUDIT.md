@@ -246,3 +246,12 @@ The first CodeQL runs are in progress on the follow-up audit head. Results must 
 - **Additional tests:** 500 generated valid arithmetic expressions are checked against an independent test oracle; 1,000 deterministic malformed-source cases check that host exceptions do not leak. Persistence tests now cover symlinked records and bounded idempotency checks in addition to oversized records, parent generators, deeply nested JSON and histories deeper than the usual recursion limit.
 - **Regression caught during audit:** run [48380412185](https://github.com/e-gnatakis/Noema/actions/runs/48380412185) failed because the event loader did not yet reject a symlink at the record path. The missing check was added; the exact-head run above passed the symlink regression test on all three Python versions.
 - **Status:** PR #6 is draft/open/unmerged and mergeable. The audit remains incomplete pending external review, code-scanning alert triage, broader fuzzing, filesystem/concurrency stress and production security/privacy assessment.
+
+
+## 18. Persistence fuzzing and concurrent-writer checks
+
+The storage audit now includes 250 deterministic malformed snapshot records and 250 deterministic malformed event records. Each record is constructed with a matching content digest so the tests exercise schema and semantic validation after the integrity check, rather than only failing on a stale hash. The contract is that malformed records either load as a valid value or raise the store's domain error; raw host exceptions are failures.
+
+Both stores also have same-process concurrent-writer tests: 32 identical writes from eight worker threads must converge on one deterministic content ID and leave a loadable record. This verifies the current atomic-write/idempotency path under a bounded thread race. It does not establish cross-process locking, crash recovery, directory-fsync durability, or distributed consistency.
+
+The latest reference test suite has 112 tests per Python matrix job. The exact latest branch head and CodeQL results must be recorded after the final documentation commit.
