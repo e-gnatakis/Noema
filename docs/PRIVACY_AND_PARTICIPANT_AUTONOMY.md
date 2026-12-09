@@ -63,3 +63,8 @@ The human-facing NOEMA translator should expose uncertainty, ambiguity, loss and
 ## 9. Non-goals
 
 This document does not claim that current NOEMA prototypes provide secure enclaves, confidential computation, cryptographic identity, private messaging, production access control, or deletion guarantees. These require explicit design, implementation and independent review.
+
+
+## 10. Current local workbench implementation
+
+The experimental translation workbench keeps the source-text field in the browser page and sends only the separate NOEMA dialogue-frame JSON to a Python service bound to `127.0.0.1`. The client does not use browser storage, cookies, analytics or third-party requests; the server disables request logging and applies a bounded request size. This is a verified property of the current prototype and test suite, not a general guarantee about browser memory, operating-system swap/session restore, or other future translators. Do not use a shared or untrusted browser session for sensitive source material.
