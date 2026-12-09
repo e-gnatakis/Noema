@@ -194,5 +194,13 @@ class LexiconRevisionStoreTests(unittest.TestCase):
         self.assertEqual(history[-1], parent_id)
 
 
+    def test_parent_reference_limit_is_enforced(self):
+        with self.assertRaises(LexiconHistoryError):
+            self.store.save(
+                make_lexicon(),
+                parent_revision_ids=(str(index) for index in range(1_025)),
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
