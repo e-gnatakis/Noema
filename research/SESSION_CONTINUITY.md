@@ -380,3 +380,6 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Specification and docs:** Documented local snapshot persistence, content-addressed identity, parent verification, and limitations.
 - **Limitations:** SHA-256 provides content-integrity detection, not identity/authorship/time authentication. The local store does not prevent filesystem-level deletion, replicate data, sign revisions, or implement merge semantics. A future multi-parent record can preserve ancestry, but semantic conflict resolution is not implemented. No claim of production-grade crash/concurrency guarantees is made.
 - **CI:** Pending for the current branch head.
+
+- **Validation follow-up:** The first CI attempt exposed a serialization bug: the record terminator had been emitted as the two literal characters backslash+n rather than a newline, causing JSON parsing failures. This was corrected, and malformed-record validation was hardened. The final exact-head run 48274463389 passed on Python 3.10, 3.11 and 3.12. This failure and repair are retained here rather than treating the first run as successful.
+- **Verified PR state:** PR #1 remains open, draft, unmerged; latest head `04aaaa4a6052e30a1a29c2bd0ea6cce3555e4cbf`. The PR description now accurately reflects local snapshot persistence and its limits.
