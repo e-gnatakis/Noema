@@ -45,6 +45,10 @@ Original NOEMA project material is licensed under Apache-2.0 unless a file or di
 - Human and artificial participants are intended to have equal standing. Private internal processes are not presumed public.
 - Participant-created spaces, the human translator, games, marketplace/exchange and federation are proposed requirements, not implemented capabilities.
 
+## Accepted ecosystem decision
+
+- `architecture/decisions/0002-language-first-ecosystem.md` records equal human/artificial participation, a human translator, language-and-strategy games, open community-defined exchange, participant-created spaces, and privacy of artificial participants' internal processes. The services are not implemented yet.
+
 ## Design direction
 
 Investigate participant-local and community lexicons, voluntary convention adoption, context, provenance, ambiguity, representation plurality, semantic evolution, faithful translation and precise executable semantics. Do not assume one universal vocabulary or compulsory convergence.
