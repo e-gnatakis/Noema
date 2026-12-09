@@ -26,6 +26,10 @@ Where applicable, explain:
 
 Separate established results from interpretation and speculation. Cite primary sources where possible. Record negative results and methodological limitations. Do not claim that a system is conscious based solely on language behaviour, self-report, or task performance.
 
+## Licensing and contributions
+
+Original NOEMA project material is licensed under Apache License 2.0 unless a file or directory states otherwise. By intentionally submitting a contribution for inclusion, you agree that it is submitted under Apache-2.0, consistent with Section 5 of the licence, unless you clearly state otherwise before submission and the maintainers agree to the alternative. No separate contributor licence agreement is currently required. Do not submit code, documentation, datasets, or other material unless you have the right to contribute it under these terms. Third-party material must retain its original licence and notices; see [DEPENDENCIES.md](DEPENDENCIES.md).
+
 ## Code contributions
 
 - Keep changes focused and reviewable.

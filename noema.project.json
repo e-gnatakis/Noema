@@ -38,16 +38,15 @@
       "semantic translation benchmark scaffold",
       "non-destructive lexical proposal response records",
       "local content-addressed lexicon snapshot store with parent-history verification",
-      "content-addressed lexical event store for proposals, adoptions, adaptations, and contestations"
+      "content-addressed lexical event store for proposals, adoptions, adaptations, contestations, and participant-local withdrawals"
     ],
     "limitations": [
       "semantic lexicon is not integrated with parser/evaluator",
       "no production compiler or runtime",
       "no stable type system or package format",
-      "licensing files remain to be confirmed",
       "semantic translation benchmark uses unadjudicated synthetic labels and candidate frames that are not executable NOEMA syntax",
       "lexicon snapshot hashes detect content changes but do not authenticate authorship, sign revisions, replicate history, or prevent filesystem deletion",
-      "lexical event records persist locally with content-addressed causal links, but actor identities are unauthenticated claims; no authorization, automatic lexicon mutation, withdrawal/revocation, or distributed replication"
+      "lexical event records persist locally with content-addressed causal links; participant-local retraction is experimental, actor identities remain unauthenticated claims, and permission revocation, automatic lexicon mutation, and distributed replication are not implemented"
     ]
   },
   "design_principles": [
@@ -61,7 +60,7 @@
   ],
   "repository": {
     "canonical_branch": "main",
-    "current_development_branch": "feature/language-core-v0.1",
+    "current_development_branch": "feature/lexical-withdrawal-license",
     "primary_readme": "README.md",
     "agent_instructions": "AGENTS.md",
     "contribution_guide": "CONTRIBUTING.md",
@@ -78,7 +77,8 @@
     "documentation_site_status": "static_source_and_deployment_workflow_created_not_published",
     "pages_deployment_workflow": ".github/workflows/pages.yml",
     "semantic_translation_benchmark": "experiments/semantic-translation-benchmark/README.md",
-    "lexicon_model": "specifications/semantic-layer-v0.1/LEXICON_MODEL.md"
+    "lexicon_model": "specifications/semantic-layer-v0.1/LEXICON_MODEL.md",
+    "current_draft_pr": 2
   },
   "implementation": {
     "reference_language": "Python",
@@ -112,8 +112,11 @@
   },
   "licensing": {
     "intent": "true open source with commercial use permitted",
-    "confirmed": false,
-    "note": "Do not infer an active license until the applicable license files are present."
+    "confirmed": true,
+    "license": "Apache-2.0",
+    "scope": "original NOEMA project material unless a file or directory states otherwise",
+    "third_party_components": "retain their own licences; see DEPENDENCIES.md",
+    "notice": "NOTICE"
   },
   "visual_identity": {
     "palette": {

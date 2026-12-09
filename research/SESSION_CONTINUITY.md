@@ -35,11 +35,11 @@ Do not silently convert an assistant suggestion into a user decision. Preserve m
 
 - **Name:** NOEMA (working identity; availability checks remain outstanding).
 - **Audience:** humans and artificial entities.
-- **Licensing direction:** true open source; exact license files and governance still require confirmation.
+- **Licensing:** original NOEMA project material is licensed under Apache License 2.0 unless a file or directory states otherwise; third-party components retain their own licences. See `LICENSE`, `NOTICE`, and `DEPENDENCIES.md`.
 - **Brand direction:** white, Aegean blue, and gold inspired by the Greek islands; restrained, scientific, modern, precise, and geometric.
 - **Repository:** https://github.com/e-gnatakis/Noema
-- **Current development branch:** `feature/language-core-v0.1`
-- **Current draft PR:** https://github.com/e-gnatakis/Noema/pull/1
+- **Current development branch:** `feature/lexical-withdrawal-license` (stacked on `feature/language-core-v0.1`)
+- **Current draft PRs:** https://github.com/e-gnatakis/Noema/pull/1 (language kernel) and https://github.com/e-gnatakis/Noema/pull/2 (licensing and retraction)
 
 ### User-established foundational direction
 
@@ -106,7 +106,7 @@ It does not prove that thought exists before language, model consciousness, rend
 
 The CI workflow was updated to run the experiment tests alongside the reference-kernel tests. At the last check, the Python 3.11 and 3.12 jobs passed; Python 3.10 was still in progress. Do not report the complete matrix as passing until rechecked.
 
-## Current repository state — last verified
+## Historical repository state — superseded snapshots
 
 - PR #1 is open and marked draft.
 - Head branch: `feature/language-core-v0.1`.
@@ -116,7 +116,7 @@ The CI workflow was updated to run the experiment tests alongside the reference-
 
 These facts are a snapshot. Recheck the PR and CI before relying on them in a later session.
 
-## Next research and engineering actions
+## Next research and engineering actions (historical list; recheck current PRs and roadmap before acting)
 
 1. Recheck all CI matrix jobs for the current PR head.
 2. Build a controlled representation-comparison experiment: encode the same small situation sequentially, as a directed graph, cyclically, and mathematically.
@@ -396,3 +396,37 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 - **Documentation:** Updated the semantic-layer specification, Python implementation README, roadmap, AI-readable docs index, and machine-readable project metadata.
 - **Open work:** Consent, withdrawal/revocation, deprecation, signed authorship, authorization, event compaction, semantic merge resolution, and distributed replication remain unimplemented.
 - **CI:** New event-store tests are included automatically by the existing unittest discovery job. Exact-head result must be checked before reporting validation.
+
+
+## 2026-12-09 — Apache licensing, dependency policy, and participant-local retraction
+
+**User decision:** Proceed with the proposed open-source licensing and dependency approach; asked whether NOEMA can create its own libraries later. Yes: the project should build native libraries where they deliver defined language capabilities, while retaining mature external components where reinvention would add risk or maintenance burden.
+
+**Verified repository action:** Created branch `feature/lexical-withdrawal-license` from PR #1 head `435c97103d17c62ed9ec4a355205581af4aae9e5`. Added Apache License 2.0 as the licence for original NOEMA project material, plus `NOTICE` and `DEPENDENCIES.md`. Updated the root README to link these files. Third-party components retain their own licences; the policy requires review and attribution before adding dependencies.
+
+**Dependency audit (current reference Python package):** `implementations/reference-python/pyproject.toml` declares no runtime dependencies. Its build-system requirement is `setuptools>=68`; this is a build-time dependency, not a runtime library. The reference implementation otherwise uses the Python standard library. This is a manifest-level inspection, not a complete transitive SBOM or a scan of every workflow/tooling action.
+
+**Experimental implementation:** Added a `withdrawal` lexical event. It can target an original proposal, adoption, adaptation, or contestation only when the target's claimed actor ID matches the withdrawing actor ID. The withdrawal must have exactly the target event as its causal parent. It is append-only, does not erase the target, and does not cascade to other participants' responses. A withdrawal cannot target another withdrawal.
+
+**Limits:** actor IDs are unauthenticated claims; these checks do not provide identity or authorization. Retraction is distinct from permission revocation and data deletion. The event store does not yet compute authoritative current status or define all future use/retention consequences.
+
+**Validation status:** Tests were added for own-event retraction, third-party retraction rejection, and preventing retraction-of-retraction. CI must be checked on the new branch before claiming these changes pass.
+
+## 2026-12-09 — Licensing metadata, continuity correction, and verified retraction CI
+
+**Verified live PR state:** PR #2 is open, draft, unmerged, and targets main: https://github.com/e-gnatakis/Noema/pull/2. Development branch: feature/lexical-withdrawal-license. Latest verified head before this ledger update: f44b8739a5d3ccf74616355dd70703e8856b9bd2. PR #1 remains the earlier draft language-kernel foundation. Do not merge either PR without review.
+
+**CI:** GitHub Actions run 48344559046 completed successfully for PR #2. All three matrix jobs (Python 3.10, 3.11, 3.12) passed all eight workflow steps, including reference-kernel tests, provisional representation tests, representation comparison tests, semantic translation benchmark checks, and documentation smoke tests. Run URL: https://github.com/e-gnatakis/Noema/actions/runs/48344559046. This verifies the tested commit, not later changes.
+
+**Licensing:** Added Apache-2.0 LICENSE, NOTICE, and DEPENDENCIES.md; corrected the root README, machine-readable project index, and AI-readable documentation to state the active project licence. Python package metadata now declares Apache-2.0. Original NOEMA material is covered unless a file/directory says otherwise; third-party components keep their own licences. This is a repository licensing choice, not legal advice or a substitute for checking ownership and third-party notices.
+
+**Dependency review:** implementations/reference-python/pyproject.toml declares an empty runtime dependency list. setuptools>=68 is the build backend requirement. A full inventory of GitHub Actions, transitive build tools, and future dependencies remains open.
+
+**Retraction prototype:** Added append-only withdrawal events. A withdrawal references exactly one original lexical event and must match its claimed actor ID. It cannot target another withdrawal, erase the original, or cascade to independent participant responses. Tests cover own-event retraction, rejection of a third party's retraction, and rejection of retraction-of-retraction. Actor IDs remain unauthenticated claims; this is not secure authorization. Permission revocation, deletion, current-status projection, and retention policy remain separate open mechanisms.
+
+**Native library direction (user asked and approved continuation):** NOEMA may develop its own parser, semantic engine, type system, standard library, collections, representation tools, serialization and developer tooling where there is a concrete benefit. Do not reinvent cryptography or mature security-sensitive foundations without a strong technical reason. External dependencies should remain replaceable and be inventoried/licence-reviewed.
+
+**Documentation corrections:** Root README, noema.project.json, docs/llms.txt, and Python package metadata were updated after CI run 48344559046; rerun CI after these metadata changes before claiming the latest head passes.
+
+
+**Follow-up CI verification:** After updating the README, Python package metadata, roadmap, contributor guide, machine-readable metadata, and AI-readable documentation, GitHub Actions run 48364591595 completed successfully on head df00493b60ad87644b1cde461fa63ee41a03bd70. All three Python matrix jobs passed all eight configured steps. The CI workflow now also runs on pull requests targeting feature branches, allowing PR #2 to remain a clean stacked PR against PR #1. PR #2 is mergeable according to GitHub at this check, but remains draft and unmerged.

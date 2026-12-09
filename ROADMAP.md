@@ -12,7 +12,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Add a GitHub Pages deployment workflow for the static documentation site.
 - [ ] Enable Pages in repository settings and verify the published documentation site.
 - [ ] Confirm governance and contribution process.
-- [ ] Confirm software, specification, and documentation licensing.
+- [x] Establish Apache-2.0 licensing for original project material and document third-party dependency policy.
 - [x] Publish initial brand guidelines and tokens.
 - [ ] Establish research and decision registers.
 
@@ -46,7 +46,8 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Prototype immutable proposal, adoption, adaptation, and contestation records.
 - [x] Prototype local content-addressed lexicon snapshots with deterministic IDs and parent-history verification.
 - [x] Persist proposal, adoption, adaptation, and contestation events as content-addressed records with explicit causal ancestry.
-- [ ] Specify scoped consent, withdrawal/revocation, deprecation, signed authorship, replication, and explicit semantic merge rules.
+- [x] Prototype participant-local retraction events for proposals, adoptions, adaptations, and contestations; preserve original history and do not cascade to independent responses. (Actor identity remains an unauthenticated claim.)
+- [ ] Specify scoped consent and permission revocation, deprecation, signed authorship, replication, and explicit semantic merge rules.
 - [ ] Separate language-level records from runtime persistence, scheduling, permissions, and resource controls.
 - [x] Implement a deterministic round-trip prototype for sequential, graph, cyclic, and mathematical representations. (Experimental; one synthetic fixture only.)
 - [ ] Compare these representations with human/agent reconstruction and query tasks under controlled training.
