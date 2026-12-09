@@ -155,3 +155,100 @@ Potential loss: the English phrase “same understanding and meaning of my reque
 ## Dataset governance
 
 Each case should have a stable ID, minimal source excerpt or safe paraphrase, source annotation, representation version, independent reconstruction, discrepancy analysis, and adjudication status. Never overwrite an earlier interpretation; append corrections with provenance. The experiment corpus should be small, purposeful, and privacy-minimised rather than a full archive of personal conversation.
+
+
+## Pilot case 002 — A purpose correction and the scope of negation
+
+### Minimal source excerpt
+
+> “It's a language, not a consciousness test.”
+
+### Necessary conversational context
+
+The statement corrected an assistant framing that risked making consciousness testing appear central to the project. The user's point was to define NOEMA positively as a language project and reject consciousness testing as its purpose.
+
+### Source-side meaning annotation
+
+- **Speaker:** participant A.
+- **Addressee:** participant B.
+- **Speech act:** corrective assertion / project-scope clarification.
+- **Positive classification:** NOEMA is a language project.
+- **Negated classification:** NOEMA is not a consciousness test.
+- **Scope of negation:** the negation rejects the purpose/category “consciousness test”; it does not, by itself, prohibit every discussion or optional research question involving consciousness.
+- **Pragmatic force:** the assistant should stop treating consciousness testing as a central objective or success criterion and return to language design and experimentation.
+- **Not entailed:** “Never mention consciousness,” “consciousness is irrelevant to every possible research question,” or “NOEMA must prove or disprove consciousness.”
+- **Context dependence:** the correction responds to an earlier framing. Without that context, a reader can recover the literal contrast but may miss why the correction was necessary.
+
+### Provisional NOEMA-oriented representation
+
+```text
+utterance U002
+  participants:
+    speaker: participant_A
+    addressee: participant_B
+
+  act:
+    type: correction
+    corrects: project_purpose(participant_B)
+
+  assertion:
+    subject: NOEMA
+    classification:
+      positive: language_project
+
+  rejection:
+    subject: NOEMA
+    classification: consciousness_test
+    polarity: false
+    scope: project_purpose
+
+  pragmatic_effect:
+    revise:
+      project_primary_goal: language_design_and_experimentation
+      success_criterion: language_quality_and_usefulness
+    do_not_infer:
+      - universal_ban_on_consciousness_discussion
+      - requirement_to_test_or_prove_consciousness
+
+  context:
+    relation: responds_to_prior_assistant_framing
+    source_context_required: true
+
+  provenance:
+    source: user_correction
+    status: pilot_annotation
+```
+
+### Blind reconstruction target
+
+> The user is correcting the project's framing: NOEMA is a language project, and consciousness testing is not its purpose. The assistant should not make consciousness testing a central goal or success criterion. This does not amount to a blanket ban on discussing consciousness in an optional, relevant context.
+
+### Scope stress test
+
+Compare the source with two deliberately incorrect reconstructions:
+
+1. **Over-broad negation:** “NOEMA must never discuss consciousness.”
+   - Failure: expands a negation about project purpose into a universal topic prohibition.
+2. **Negation loss:** “NOEMA is a language project that tests consciousness.”
+   - Failure: reverses the explicit contrast and inserts a rejected purpose.
+
+The candidate representation must preserve both the positive classification and the exact scope of the rejected classification.
+
+### Initial comparison
+
+The scaffold makes the scope of negation explicit and separately records the pragmatic correction to the assistant's project framing. This avoids treating the sentence as a context-free definition alone.
+
+A useful distinction emerges between:
+- **category negation:** X is not of category Y;
+- **purpose exclusion:** Y is not an objective of X;
+- **topic prohibition:** discussion of Y is disallowed.
+
+These are not interchangeable. This distinction should be tested across more examples before becoming a fixed NOEMA primitive.
+
+### Pilot result
+
+**Provisional assessment:** the representation preserves the intended correction and avoids both over-broad negation and negation loss. This remains a hand-authored analysis, not a blind test or proof of formal equivalence.
+
+### Open design question
+
+Should NOEMA encode negation as a typed operator with explicit scope over a proposition, classification, purpose, or speech act, rather than relying on a generic boolean polarity? A small set of contrastive examples is needed before deciding.
