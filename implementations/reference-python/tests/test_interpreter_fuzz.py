@@ -60,7 +60,7 @@ class DeterministicMalformedInputFuzzTests(unittest.TestCase):
             "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
             "0123456789"
             "_+-*/()=;#'\"" 
-            " \\t\\r\\n"
+            " \t\r\n"
             "αβγ漢字🙂"
         )
         for case_number in range(1_000):
