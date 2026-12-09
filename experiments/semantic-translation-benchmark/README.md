@@ -54,6 +54,23 @@ Prediction file shape (one object per case ID):
 
 The evaluator reports exact-match accuracy for categorical fields and set precision/recall/F1 for list fields. Missing fields are scored as incorrect. An empty gold and empty predicted set scores 1.0; extra unsupported claims are penalised.
 
+## Label field guide
+
+- **speech_act:** assertion, question, permission, directive, correction, revocation, and similar communicative force.
+- **proposition:** the controlled proposition/action being evaluated.
+- **polarity:** positive or negative polarity of that proposition.
+- **modality:** modal force such as permitted, required, or not_authorized. Use null when no modality is expressed; do not use this field as a substitute for uncertainty.
+- **condition:** a conditional antecedent or explicit condition. Temporal expressions such as “from now on” belong in scope, not here.
+- **scope:** what the operator, condition, negation, or speech act governs.
+- **attribution:** the participant to whom the utterance or reported claim is attributed.
+- **reference:** resolved or unresolved discourse referents.
+- **epistemic_status:** asserted, questioned, unresolved, underspecified, or another explicitly defined status.
+- **quantifier:** a controlled quantifier label where relevant.
+- **constraints:** additional meaning-preserving constraints that must survive reconstruction.
+- **unsupported_claims:** claims added by the interpreter that are not licensed by the source.
+
+These labels are deliberately coarse for the pilot. They are an evaluation vocabulary, not a final NOEMA ontology.
+
 ## Experimental procedure
 
 1. Freeze a case version and its gold labels before collecting interpretations.
