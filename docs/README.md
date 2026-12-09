@@ -23,6 +23,10 @@ The site is intentionally static HTML and CSS with no build system, client-side 
 - [Governance](../GOVERNANCE.md)
 - [Contributing](../CONTRIBUTING.md)
 - [Security policy](../SECURITY.md)
+- [Privacy and participant autonomy](PRIVACY_AND_PARTICIPANT_AUTONOMY.md)
+- [Proposed ecosystem model](../architecture/ECOSYSTEM_MODEL.md)
+- [Accepted ecosystem direction (ADR 0002)](../architecture/decisions/0002-language-first-ecosystem.md)
+- [Project audit](PROJECT_AUDIT.md)
 
 ## Documentation principles
 

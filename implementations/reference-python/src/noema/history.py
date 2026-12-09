@@ -33,12 +33,18 @@ class LexiconHistoryError(ValueError):
 
 
 def _canonical_json(value: Any) -> bytes:
-    return json.dumps(
-        value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-    ).encode("utf-8")
+    """Encode JSON deterministically and reject non-standard NaN/Infinity values."""
+    try:
+        return json.dumps(
+            value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+            allow_nan=False,
+        ).encode("utf-8")
+    except (TypeError, ValueError, UnicodeError) as exc:
+        raise LexiconHistoryError(f"snapshot is not canonical JSON: {exc}") from exc
 
 
 def _sense_to_data(sense: Sense) -> dict[str, Any]:
+    """Convert one validated sense into the versioned JSON snapshot shape."""
     return {
         "id": sense.id,
         "gloss": sense.gloss,
@@ -54,6 +60,7 @@ def _sense_to_data(sense: Sense) -> dict[str, Any]:
 
 
 def _sense_from_data(data: dict[str, Any]) -> Sense:
+    """Rebuild a sense and its provenance from a decoded snapshot object."""
     provenance = data["provenance"]
     return Sense(
         id=data["id"],
@@ -70,6 +77,7 @@ def _sense_from_data(data: dict[str, Any]) -> Sense:
 
 
 def _lexicon_to_data(lexicon: Lexicon) -> dict[str, Any]:
+    """Serialize a lexicon without its derived content-addressed revision ID."""
     return {
         "id": lexicon.id,
         "owner_id": lexicon.owner_id,
@@ -91,6 +99,7 @@ def _lexicon_to_data(lexicon: Lexicon) -> dict[str, Any]:
 
 
 def _lexicon_from_data(data: dict[str, Any], revision_id: str) -> Lexicon:
+    """Validate decoded snapshot fields and restore the exact stored revision ID."""
     try:
         entries = tuple(
             LexicalEntry(
@@ -125,14 +134,16 @@ class LexiconRevisionStore:
     """
 
     def __init__(self, directory: str | os.PathLike[str]) -> None:
+        """Create a store rooted at ``directory``; callers control filesystem access."""
         self.directory = Path(directory)
 
     @staticmethod
     def _validate_revision_id(revision_id: str) -> None:
-        if not _DIGEST_RE.fullmatch(revision_id):
+        if not isinstance(revision_id, str) or not _DIGEST_RE.fullmatch(revision_id):
             raise LexiconHistoryError("revision ID must be a lowercase SHA-256 digest")
 
     def _path(self, revision_id: str) -> Path:
+        """Build a safe filename after validating the digest-only identifier."""
         self._validate_revision_id(revision_id)
         return self.directory / f"{revision_id}.json"
 
@@ -143,6 +154,12 @@ class LexiconRevisionStore:
         parent_revision_ids: tuple[str, ...] = (),
     ) -> str:
         """Persist a snapshot and return its deterministic content revision ID."""
+        try:
+            parent_revision_ids = tuple(parent_revision_ids)
+        except TypeError as exc:
+            raise LexiconHistoryError("parent revision IDs must be iterable") from exc
+        if not all(isinstance(parent_id, str) for parent_id in parent_revision_ids):
+            raise LexiconHistoryError("parent revision IDs must be strings")
         if len(set(parent_revision_ids)) != len(parent_revision_ids):
             raise LexiconHistoryError("parent revision IDs must be unique")
 
@@ -216,6 +233,7 @@ class LexiconRevisionStore:
         return revision_id
 
     def load(self, revision_id: str) -> Lexicon:
+        """Load a snapshot, verify its digest/schema, and check parent presence."""
         """Load and verify one snapshot's content digest and parent references."""
         path = self._path(revision_id)
         try:
@@ -227,6 +245,8 @@ class LexiconRevisionStore:
 
         if not isinstance(record, dict):
             raise LexiconHistoryError("revision record must be a JSON object")
+        if set(record) != {"revision_id", "payload"}:
+            raise LexiconHistoryError("revision record contains missing or unsupported fields")
         if record.get("revision_id") != revision_id:
             raise LexiconHistoryError("record revision ID does not match its filename")
         payload = record.get("payload")
@@ -237,6 +257,8 @@ class LexiconRevisionStore:
             raise LexiconHistoryError("revision content digest verification failed")
         if payload.get("schema_version") != _SCHEMA_VERSION:
             raise LexiconHistoryError("unsupported revision schema version")
+        if set(payload) != {"schema_version", "lexicon", "parent_revision_ids"}:
+            raise LexiconHistoryError("revision payload contains missing or unsupported fields")
 
         parent_ids = payload.get("parent_revision_ids", [])
         if not isinstance(parent_ids, list) or not all(

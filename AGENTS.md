@@ -58,3 +58,9 @@ NOEMA is a language project. Consciousness is not its purpose, acceptance criter
 - Do not add analytics, external font requests, tracking, or client-side scripts without a documented need and review.
 - When canonical documentation paths or project status change, update `docs/llms.txt` and `noema.project.json` as appropriate.
 - The site is not live until publishing is configured and the deployed URL is verified.
+
+## Readability and documentation
+
+- Add comments and docstrings when they explain invariants, data shapes, security assumptions, non-obvious trade-offs, or why a constraint exists. Do not narrate obvious statements or duplicate the code in prose.
+- Keep human-facing documentation, specifications, `noema.project.json`, and `docs/llms.txt` consistent when project status or architecture changes.
+- Treat the autonomous ecosystem, translator, participant spaces, games, open exchange, and federation as proposed until the relevant implementation and tests exist.

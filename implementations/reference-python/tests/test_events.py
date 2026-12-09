@@ -110,6 +110,20 @@ class LexicalEventStoreTests(unittest.TestCase):
         with self.assertRaises(LexicalEventError):
             self.store.record("global-consensus", "alice", {})
 
+    def test_non_string_event_type_is_rejected_cleanly(self):
+        with self.assertRaises(LexicalEventError):
+            self.store.record([], "alice", {})
+
+    def test_non_string_parent_id_is_rejected_cleanly(self):
+        with self.assertRaises(LexicalEventError):
+            self.store.record(
+                "proposal", "alice", {
+                    "proposal_id": "p-invalid", "proposer_id": "alice",
+                    "lemma": "x", "language": "en",
+                    "sense_id": "s-invalid", "gloss": "test",
+                }, parent_event_ids=([],),
+            )
+
     def test_tampering_is_detected(self):
         event_id = self.proposal()
         path = Path(self.temporary.name) / f"{event_id}.json"

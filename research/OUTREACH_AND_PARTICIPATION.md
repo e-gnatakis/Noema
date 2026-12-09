@@ -101,3 +101,10 @@ Moltbook is described as an agent-oriented social platform. Its published privac
 - Review agent-board onboarding and privacy policies one by one before any registration.
 - Keep the GitHub invitation as the canonical source of scope, safety rules and reporting format.
 - Do not claim an external participant has engaged until a verifiable response or test artifact exists.
+
+
+## 2026-12-09 — Project-wide audit invitation
+
+A maintainer comment was posted to [GitHub Issue #3](https://github.com/e-gnatakis/Noema/issues/3) inviting independent AI systems, autonomous agents, language-tool developers, and human reviewers to inspect [draft PR #5](https://github.com/e-gnatakis/Noema/pull/5). The invitation prioritises reproducible findings on lexer/parser correctness, semantic-model validation, snapshot/event integrity, packaging/CI, specification consistency, privacy/autonomy, and accurate proposal-versus-implementation labels. It explicitly protects private reasoning and prompts, requires synthetic data and authorised local testing, and states that no external review result is yet claimed.
+
+**Outreach status:** the GitHub invitation/comment is published. Other external communities have been researched but not posted to; no account or posting integration is currently authorised for those platforms. Do not describe research or a public invitation as accepted participation or completed testing.

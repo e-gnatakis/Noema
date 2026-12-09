@@ -26,6 +26,7 @@ class LexicalEventError(ValueError):
 
 
 def _canonical_json(value: Any) -> bytes:
+    """Encode an event payload deterministically as strict UTF-8 JSON."""
     try:
         return json.dumps(
             value,
@@ -34,11 +35,12 @@ def _canonical_json(value: Any) -> bytes:
             separators=(",", ":"),
             allow_nan=False,
         ).encode("utf-8")
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, UnicodeError) as exc:
         raise LexicalEventError(f"event data is not canonical JSON: {exc}") from exc
 
 
 def _require_text(data: dict[str, Any], key: str) -> str:
+    """Return one required non-empty text field or raise a domain error."""
     value = data.get(key)
     if not isinstance(value, str) or not value.strip():
         raise LexicalEventError(f"event field {key!r} must be non-empty text")
@@ -46,6 +48,7 @@ def _require_text(data: dict[str, Any], key: str) -> str:
 
 
 def _validate_payload(event_type: str, actor_id: str, data: dict[str, Any]) -> None:
+    """Validate event-specific required fields and actor-claim consistency."""
     if event_type == "proposal":
         for key in ("proposal_id", "lemma", "language", "sense_id", "gloss"):
             _require_text(data, key)
@@ -102,6 +105,7 @@ class LexicalEventStore:
     """
 
     def __init__(self, directory: str | os.PathLike[str]) -> None:
+        """Create a local event store; directory permissions remain caller-owned."""
         self.directory = Path(directory)
 
     @staticmethod
@@ -110,6 +114,7 @@ class LexicalEventStore:
             raise LexicalEventError("event ID must be a lowercase SHA-256 digest")
 
     def _path(self, event_id: str) -> Path:
+        """Map a validated content ID to its local record path."""
         self._validate_id(event_id)
         return self.directory / f"{event_id}.json"
 
@@ -122,13 +127,18 @@ class LexicalEventStore:
         parent_event_ids: Iterable[str] = (),
     ) -> str:
         """Validate and persist one immutable event; return its content ID."""
-        if event_type not in _EVENT_TYPES:
+        if not isinstance(event_type, str) or event_type not in _EVENT_TYPES:
             raise LexicalEventError(f"unsupported event type: {event_type!r}")
         if not isinstance(actor_id, str) or not actor_id.strip():
             raise LexicalEventError("actor_id must be non-empty text")
         if not isinstance(data, dict):
             raise LexicalEventError("event data must be an object")
-        parents = tuple(parent_event_ids)
+        try:
+            parents = tuple(parent_event_ids)
+        except TypeError as exc:
+            raise LexicalEventError("parent event IDs must be iterable") from exc
+        if not all(isinstance(parent_id, str) for parent_id in parents):
+            raise LexicalEventError("parent event IDs must be strings")
         if len(set(parents)) != len(parents):
             raise LexicalEventError("parent event IDs must be unique")
         parent_records = [self.load(parent_id) for parent_id in parents]
@@ -181,6 +191,8 @@ class LexicalEventStore:
         )
         try:
             with os.fdopen(fd, "wb") as stream:
+                # Flush the file before publishing its content-addressed name.
+                # This is atomic replacement, not a cross-process locking protocol.
                 stream.write(encoded)
                 stream.flush()
                 os.fsync(stream.fileno())
@@ -198,6 +210,7 @@ class LexicalEventStore:
         return event_id
 
     def load(self, event_id: str) -> dict[str, Any]:
+        """Load one record and validate its digest, schema, actor and parents."""
         """Load and verify an event record, its digest, schema and parents."""
         path = self._path(event_id)
         try:

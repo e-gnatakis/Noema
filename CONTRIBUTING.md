@@ -36,7 +36,9 @@ Original NOEMA project material is licensed under Apache License 2.0 unless a fi
 - Add tests for changed behaviour.
 - Avoid unnecessary dependencies.
 - Do not introduce network calls, telemetry, or data collection without explicit documentation and review.
-- Never commit secrets, credentials, personal data, or private user conversations.
+- Never commit secrets, credentials, personal data, private user conversations, hidden reasoning, private prompts, or internal state.
+- Comments and docstrings should explain invariants, non-obvious decisions, data shapes, and security assumptions; avoid narrating obvious code.
+- Preserve the privacy of human and artificial participants. A request for test evidence is not a request for private internal reasoning.
 - Document unsafe or experimental capabilities clearly.
 - Prefer reproducible builds and pinned dependency versions.
 

@@ -15,7 +15,15 @@ class SemanticModelError(ValueError):
     """Invalid semantic-model data or resolution request."""
 
 
+def _require_text(value: object, field: str) -> None:
+    """Reject missing or non-text identifiers before string operations occur."""
+    if not isinstance(value, str) or not value.strip():
+        raise SemanticModelError(f"{field} must be non-empty text")
+
+
 class LexiconScope(str, Enum):
+    """Descriptive visibility label; not an access-control mechanism."""
+
     PRIVATE = "private"
     COMMUNITY = "community"
     PUBLIC = "public"
@@ -23,18 +31,22 @@ class LexiconScope(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class Provenance:
+    """Source metadata for a lexical assertion; fields are not authenticated."""
+
     source: str
     recorded_by: str
     recorded_at: str | None = None
     note: str | None = None
 
     def __post_init__(self) -> None:
-        if not self.source.strip() or not self.recorded_by.strip():
-            raise SemanticModelError("provenance source and recorded_by are required")
+        _require_text(self.source, "provenance source")
+        _require_text(self.recorded_by, "provenance recorded_by")
 
 
 @dataclass(frozen=True, slots=True)
 class Sense:
+    """One participant-defined interpretation of a lexical entry."""
+
     id: str
     gloss: str
     provenance: Provenance
@@ -42,22 +54,35 @@ class Sense:
     domain_tags: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        if not self.id.strip() or not self.gloss.strip():
-            raise SemanticModelError("sense id and gloss are required")
+        _require_text(self.id, "sense id")
+        _require_text(self.gloss, "sense gloss")
+        if not isinstance(self.provenance, Provenance):
+            raise SemanticModelError("sense provenance must be a Provenance value")
+        if not isinstance(self.domain_tags, tuple) or not all(
+            isinstance(tag, str) and tag.strip() for tag in self.domain_tags
+        ):
+            raise SemanticModelError("domain_tags must be a tuple of non-empty strings")
         if len(set(self.domain_tags)) != len(self.domain_tags):
             raise SemanticModelError("domain_tags must not contain duplicates")
 
 
 @dataclass(frozen=True, slots=True)
 class LexicalEntry:
+    """A language-tagged lemma with locally identified senses."""
+
     id: str
     lemma: str
     language: str
     senses: tuple[Sense, ...]
 
     def __post_init__(self) -> None:
-        if not self.id.strip() or not self.lemma.strip() or not self.language.strip():
-            raise SemanticModelError("entry id, lemma, and language are required")
+        _require_text(self.id, "entry id")
+        _require_text(self.lemma, "entry lemma")
+        _require_text(self.language, "entry language")
+        if not isinstance(self.senses, tuple) or not all(
+            isinstance(sense, Sense) for sense in self.senses
+        ):
+            raise SemanticModelError("entry senses must be a tuple of Sense values")
         if not self.senses:
             raise SemanticModelError("a lexical entry must contain at least one sense")
         ids = [sense.id for sense in self.senses]
@@ -67,6 +92,8 @@ class LexicalEntry:
 
 @dataclass(frozen=True, slots=True)
 class Lexicon:
+    """A participant-owned, versioned collection of lexical entries."""
+
     id: str
     owner_id: str
     scope: LexiconScope
@@ -78,12 +105,25 @@ class Lexicon:
     revision_id: str | None = None
 
     def __post_init__(self) -> None:
-        if not self.id.strip() or not self.owner_id.strip():
-            raise SemanticModelError("lexicon id and owner_id are required")
-        if self.revision < 1:
+        _require_text(self.id, "lexicon id")
+        _require_text(self.owner_id, "lexicon owner_id")
+        if not isinstance(self.entries, tuple) or not all(
+            isinstance(entry, LexicalEntry) for entry in self.entries
+        ):
+            raise SemanticModelError("lexicon entries must be a tuple of LexicalEntry values")
+        if not isinstance(self.scope, LexiconScope):
+            raise SemanticModelError("scope must be a LexiconScope value")
+        if (
+            isinstance(self.revision, bool)
+            or not isinstance(self.revision, int)
+            or self.revision < 1
+        ):
             raise SemanticModelError("revision must be >= 1")
         if self.parent_revision is not None and (
-            self.parent_revision < 1 or self.parent_revision >= self.revision
+            isinstance(self.parent_revision, bool)
+            or not isinstance(self.parent_revision, int)
+            or self.parent_revision < 1
+            or self.parent_revision >= self.revision
         ):
             raise SemanticModelError(
                 "parent_revision must be a positive earlier revision of this lexicon"
@@ -95,14 +135,18 @@ class Lexicon:
                 "forked_from_lexicon_id and forked_from_revision must be supplied together"
             )
         if self.forked_from_lexicon_id is not None:
-            if not self.forked_from_lexicon_id.strip():
-                raise SemanticModelError("forked_from_lexicon_id must not be empty")
+            _require_text(self.forked_from_lexicon_id, "forked_from_lexicon_id")
             if self.forked_from_lexicon_id == self.id:
                 raise SemanticModelError("a lexicon cannot fork from itself")
-            if self.forked_from_revision is None or self.forked_from_revision < 1:
-                raise SemanticModelError("forked_from_revision must be positive")
+            if (
+                isinstance(self.forked_from_revision, bool)
+                or not isinstance(self.forked_from_revision, int)
+                or self.forked_from_revision < 1
+            ):
+                raise SemanticModelError("forked_from_revision must be a positive integer")
         if self.revision_id is not None and (
-            len(self.revision_id) != 64
+            not isinstance(self.revision_id, str)
+            or len(self.revision_id) != 64
             or any(char not in "0123456789abcdef" for char in self.revision_id)
         ):
             raise SemanticModelError("revision_id must be a lowercase SHA-256 digest")
@@ -113,14 +157,32 @@ class Lexicon:
 
 @dataclass(frozen=True, slots=True)
 class SemanticContext:
+    """Caller-supplied view of lexicons considered during interpretation.
+
+    ``visible_lexicon_ids`` is assumed to have been authorised upstream; it is
+    not a permission check and must never be treated as one.
+    """
+
     id: str
     participant_id: str
     visible_lexicon_ids: tuple[str, ...]
     domain_tags: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        if not self.id.strip() or not self.participant_id.strip():
-            raise SemanticModelError("context id and participant_id are required")
+        _require_text(self.id, "context id")
+        _require_text(self.participant_id, "context participant_id")
+        if not isinstance(self.visible_lexicon_ids, tuple) or not all(
+            isinstance(value, str) and value.strip() for value in self.visible_lexicon_ids
+        ):
+            raise SemanticModelError(
+                "visible_lexicon_ids must be a tuple of non-empty strings"
+            )
+        if not isinstance(self.domain_tags, tuple) or not all(
+            isinstance(tag, str) and tag.strip() for tag in self.domain_tags
+        ):
+            raise SemanticModelError(
+                "context domain_tags must be a tuple of non-empty strings"
+            )
         if len(set(self.visible_lexicon_ids)) != len(self.visible_lexicon_ids):
             raise SemanticModelError("visible lexicon ids must be unique")
 
@@ -136,12 +198,15 @@ class LexicalProposal:
     proposed_sense: Sense
 
     def __post_init__(self) -> None:
-        if not all(value.strip() for value in (
-            self.id, self.proposer_id, self.lemma, self.language
-        )):
-            raise SemanticModelError(
-                "proposal id, proposer_id, lemma, and language are required"
-            )
+        for field, value in (
+            ("proposal id", self.id),
+            ("proposer_id", self.proposer_id),
+            ("lemma", self.lemma),
+            ("language", self.language),
+        ):
+            _require_text(value, field)
+        if not isinstance(self.proposed_sense, Sense):
+            raise SemanticModelError("proposal proposed_sense must be a Sense value")
 
 
 @dataclass(frozen=True, slots=True)
@@ -155,11 +220,18 @@ class LexicalAdoption:
     recorded_against_revision: int
 
     def __post_init__(self) -> None:
-        if not all(value.strip() for value in (
-            self.id, self.proposal_id, self.adopter_id, self.lexicon_id
-        )):
-            raise SemanticModelError("adoption identity fields are required")
-        if self.recorded_against_revision < 1:
+        for field, value in (
+            ("adoption id", self.id),
+            ("proposal_id", self.proposal_id),
+            ("adopter_id", self.adopter_id),
+            ("lexicon_id", self.lexicon_id),
+        ):
+            _require_text(value, field)
+        if (
+            isinstance(self.recorded_against_revision, bool)
+            or not isinstance(self.recorded_against_revision, int)
+            or self.recorded_against_revision < 1
+        ):
             raise SemanticModelError("adoption revision must be positive")
 
 
@@ -175,11 +247,16 @@ class LexicalAdaptation:
     adapted_sense: Sense
 
     def __post_init__(self) -> None:
-        if not all(value.strip() for value in (
-            self.id, self.proposal_id, self.adapter_id, self.lexicon_id
-        )):
-            raise SemanticModelError("adaptation identity fields are required")
-        if self.recorded_against_revision < 1:
+        for field, value in (
+            ("adaptation id", self.id),
+            ("proposal_id", self.proposal_id),
+            ("adapter_id", self.adapter_id),
+            ("lexicon_id", self.lexicon_id),
+        ):
+            _require_text(value, field)
+        if (isinstance(self.recorded_against_revision, bool)
+                or not isinstance(self.recorded_against_revision, int)
+                or self.recorded_against_revision < 1):
             raise SemanticModelError("adaptation revision must be positive")
 
 
@@ -193,16 +270,19 @@ class LexicalContestation:
     reason: str
 
     def __post_init__(self) -> None:
-        if not all(value.strip() for value in (
-            self.id, self.proposal_id, self.challenger_id, self.reason
-        )):
-            raise SemanticModelError(
-                "contestation identity fields and reason are required"
-            )
+        for field, value in (
+            ("contestation id", self.id),
+            ("proposal_id", self.proposal_id),
+            ("challenger_id", self.challenger_id),
+            ("reason", self.reason),
+        ):
+            _require_text(value, field)
 
 
 @dataclass(frozen=True, slots=True)
 class InterpretationCandidate:
+    """One possible sense together with the exact lexicon revision it came from."""
+
     lexicon_id: str
     lexicon_revision: int
     entry_id: str
@@ -212,16 +292,20 @@ class InterpretationCandidate:
 
 @dataclass(frozen=True, slots=True)
 class Interpretation:
+    """All candidate senses found for a term in one declared context."""
+
     term: str
     context_id: str
     candidates: tuple[InterpretationCandidate, ...]
 
     @property
     def is_ambiguous(self) -> bool:
+        """Whether multiple candidates exist; zero candidates is unresolved, not ambiguous."""
         return len(self.candidates) > 1
 
     @property
     def is_unresolved(self) -> bool:
+        """Whether the caller still needs to select exactly one candidate."""
         return len(self.candidates) != 1
 
     def resolve(
@@ -263,9 +347,16 @@ def interpret(
     this function does not implement access control. Domain tags are retained
     but are not yet used to filter candidates.
     """
-    if not term.strip():
-        raise SemanticModelError("term must not be empty")
-    supplied = tuple(lexicons)
+    if not isinstance(term, str) or not term.strip():
+        raise SemanticModelError("term must be non-empty text")
+    if not isinstance(context, SemanticContext):
+        raise SemanticModelError("context must be a SemanticContext value")
+    try:
+        supplied = tuple(lexicons)
+    except TypeError as exc:
+        raise SemanticModelError("lexicons must be iterable") from exc
+    if not all(isinstance(lexicon, Lexicon) for lexicon in supplied):
+        raise SemanticModelError("lexicons must contain only Lexicon values")
     by_id = {lexicon.id: lexicon for lexicon in supplied}
     if len(by_id) != len(supplied):
         raise SemanticModelError("supplied lexicon ids must be unique")

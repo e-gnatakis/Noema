@@ -203,6 +203,18 @@ class SemanticModelTests(unittest.TestCase):
         with self.assertRaises(SemanticModelError):
             Lexicon("bad", "owner", LexiconScope.PRIVATE, 0, ())
 
+    def test_lexicon_rejects_untyped_scope(self):
+        with self.assertRaises(SemanticModelError):
+            Lexicon("bad", "owner", "public", 1, ())
+
+    def test_lexicon_rejects_boolean_revision(self):
+        with self.assertRaises(SemanticModelError):
+            Lexicon("bad", "owner", LexiconScope.PRIVATE, True, ())
+
+    def test_entry_rejects_non_sense_values_cleanly(self):
+        with self.assertRaises(SemanticModelError):
+            LexicalEntry("entry", "word", "en", ("not-a-sense",))
+
     def test_duplicate_entry_ids_in_lexicon_are_rejected(self):
         entry = LexicalEntry("same", "word", "en",
                              (make_sense("sense", "meaning"),))

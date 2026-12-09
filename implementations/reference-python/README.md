@@ -56,7 +56,7 @@ You can also try \`examples/greek-identifiers.noema\`.
 - compiler, bytecode, or virtual machine;
 - sandboxing or production security boundaries.
 
-The implementation is deliberately small so that the language design can change without preserving accidental complexity.
+The implementation is deliberately small so that the language design can change without preserving accidental complexity. Parenthesised expressions may span lines; see the grammar and regression tests.
 
 ## Experimental semantic history store
 

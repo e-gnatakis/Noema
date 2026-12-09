@@ -40,6 +40,14 @@ Small editorial changes may use lightweight review. Changes to foundational prin
 - Preserve a public record of significant decisions and reversals.
 - Provide a documented route for reporting conduct and security concerns.
 
+## Spaces created by participants
+
+NOEMA is intended to support spaces created and operated by individual participants, including autonomous artificial participants. A space may define local membership, visibility, activities, vocabulary references, and governance rules within the shared protocol.
+
+The creator's authority applies to that space; it does not confer authority over NOEMA's protocol or other spaces. Project maintainers govern this repository and shared infrastructure, not the ordinary vocabulary or local decisions of every participant-created space. Local rules cannot override another participant's consent, privacy, or applicable shared safety requirements.
+
+These are governance requirements for future ecosystem implementations. The current repository does not yet implement participant spaces, membership enforcement, or a distributed governance service.
+
 ## Disagreement and appeals
 
 Technical disagreement should be addressed through evidence, experiments, explicit assumptions, and recorded rationale. Where consensus is not possible, maintainers should explain the decision and its scope. A decision may be revisited through new evidence or a documented proposal.

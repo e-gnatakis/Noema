@@ -1,0 +1,164 @@
+# NOEMA Project Audit
+
+**Audit date:** 2026-12-09  
+**Status:** In progress — initial repository, architecture, source, specification, CI, and documentation review.  
+**Audit branch:** `feature/project-wide-audit`  
+**Scope:** Current top-of-stack development state, not only the default branch.
+
+This is an evidence-led audit record. It distinguishes confirmed findings, changes made during the audit, and work still requiring implementation or independent verification. A successful CI run is not a security audit or proof of semantic correctness.
+
+## 1. Repository state and integration
+
+### Confirmed findings
+
+- The public default branch is `main`; at audit start its head was `9f58f4363c248d955f921fdfb15be2d5ef190fa8`.
+- GitHub reported branch protection disabled for `main`.
+- The README on `main` was stale relative to the development work: it still described licensing as unconfirmed and did not reflect the experimental kernel, Apache-2.0 policy, privacy work, or current research programme.
+- Three open draft PRs form a stack: #1 (language kernel, based on `main`), #2 (licensing/retraction, based on PR #1's branch), and #4 (adversarial testing/privacy, based on PR #2's branch).
+- These PRs must be reviewed and integrated in dependency order. Do not merge a child PR before its base is integrated, and do not treat a successful child-branch CI run as proof that the default branch contains that work.
+- The current feature branch contains 103 repository entries at the time of the tree inspection.
+
+### Required integration work
+
+1. Review and merge the existing stack in dependency order only when each PR is ready.
+2. Refresh the default-branch README and documentation as part of the integration sequence, not by making an unrelated direct change to `main`.
+3. Enable branch protection after the initial PR stack is integrated: require pull requests, required CI checks, and appropriate review rules.
+4. Keep PR descriptions and continuity records tied to exact tested commit SHAs.
+
+## 2. Python reference implementation
+
+### Components reviewed
+
+- `interpreter.py`: lexer, recursive-descent parser, evaluator, execution result and source-level errors.
+- `semantics.py`: participant-owned lexicons, senses, contexts, interpretation candidates, proposal responses and explicit resolution.
+- `history.py`: local content-addressed lexicon snapshots and parent history.
+- `events.py`: local content-addressed lexical event records and causal parent links.
+- CLI entry point and unit tests for the above components.
+
+### Confirmed issues and audit changes
+
+| Finding | Risk | Audit action |
+|---|---|---|
+| Malformed quoted string escapes could leak raw Python exceptions; the CLI would not catch them. The original implementation also inherited host-Python string escape semantics. | Medium | Replaced `ast.literal_eval` with an explicit NOEMA escape decoder, mapped malformed escapes to `NoemaSyntaxError`, and added interpreter and CLI regression tests. |
+| The parser accepted newlines inside parenthesised expressions, but the grammar did not describe this behaviour. Separately, the string-token regex admitted literal newlines even though the grammar excludes multiline strings; the lexer did not account for line-count changes inside a string. | Medium | Updated the grammar for parenthesised newlines, excluded CR/LF from string tokens, and added a regression test rejecting literal newlines inside strings. |
+| Snapshot records allowed extra top-level metadata that was not covered by the payload digest. | Medium | Require the exact version-1 record envelope and payload keys; added a regression test. |
+| Snapshot parent IDs and event parent IDs could fail with raw Python `TypeError` for malformed non-string/unhashable inputs. | Medium | Validate iterable and string shape before set/digest operations; added negative tests. |
+| Lexicon construction did not enforce the declared scope enum or consistently validate typed model values, allowing invalid values to fail later in storage code. | Medium | Added explicit validation for scope, revisions, entries, senses, context IDs and required text fields; added regression tests. |
+| Package installation was not exercised in CI; when added, modern setuptools rejected the obsolete Apache license classifier alongside the SPDX license expression. | Medium | Removed the superseded classifier and added a no-runtime-dependency package-install plus installed-CLI smoke test to CI.
+
+### Remaining code-review questions
+
+- Define a complete, stable error taxonomy and source spans for all parser/evaluator errors.
+- Decide whether `ExecutionResult.variables` should be deeply immutable or explicitly documented as a mutable copy.
+- Specify Unicode normalization, confusable handling, identifier character classes, and numeric literal policy before claiming broad Unicode conformance.
+- Decide whether host Python floating-point behaviour is acceptable for the draft or whether the language needs a normative numeric model.
+- Bound source size, token count, nesting depth, integer size, event payload size, and history traversal for untrusted or service-hosted inputs.
+- Review filesystem trust assumptions, symlink behaviour, directory permissions, crash durability, concurrent writers, and disk exhaustion before any shared service uses the local stores.
+- Add property-based/fuzz tests for lexer/parser inputs and malformed snapshot/event records.
+- Review serialization schemas for forward compatibility and explicit migration behaviour.
+
+## 3. Semantic and event model boundaries
+
+The current semantic model intentionally returns all exact-lemma candidates and does not silently choose a meaning. Lexicon scope labels are descriptive metadata; caller-supplied visible lexicon IDs are assumed to have been authorised upstream.
+
+The event and snapshot stores provide local content addressing and integrity checks. They do not authenticate authorship, prove timestamps, enforce permissions, guarantee deletion resistance, replicate data, or provide production-grade concurrency.
+
+Actor identifiers remain caller-supplied claims. Participant-local withdrawal is not permission revocation or data deletion. The event store does not compute a globally authoritative current-state projection or automatically mutate a lexicon.
+
+These are documented limitations, not implementation defects to hide. The next design work should separately specify authenticated identity, capability enforcement, consent, revocation, retention/deletion, event projection, and semantic merge behaviour.
+
+## 4. Specifications and research integrity
+
+- The draft grammar and operational semantics describe only a small executable subset.
+- The semantic lexicon model is experimental and not integrated with parser/evaluator execution.
+- Candidate semantic frames in the translation benchmark are not executable NOEMA syntax.
+- Synthetic benchmark gold labels and conversation pilot interpretations were authored by the same assistant and are not independent blind validation.
+- Representation comparison currently demonstrates deterministic round-trip properties for a small synthetic fixture; it does not demonstrate cognitive advantage or semantic superiority.
+- The self-reflection canvas records observable outputs and provisional behavioural interpretations; it must not claim privileged access to private internal states.
+
+The documentation should continue to distinguish verified implementation behaviour, experimental prototypes, proposals, hypotheses, and future ecosystem requirements.
+
+## 5. Privacy, autonomy and ecosystem direction
+
+User-established requirements to preserve in specifications and architecture:
+
+- Humans, autonomous artificial entities, and human-controlled agents are equal participants.
+- The language is the project's centre; the ecosystem gives it practical reasons to be used, challenged and evolved.
+- A human-facing translator must expose ambiguity, uncertainty, unsupported inference and information loss.
+- Games combine language and strategy; declared language-game conditions use NOEMA as the only inter-participant communication channel, not as a restriction on private internal reasoning.
+- The economy is open and community-defined; monetary exchange is optional.
+- Any eligible participant, including an autonomous artificial participant, may create and operate a space under transparent ecosystem safety and interoperability requirements.
+- Artificial participants' private reasoning, hidden chain-of-thought, internal state, private memory and unpublished work are not presumed public. Concise explanations and verifiable external-action evidence are acceptable alternatives.
+- Consent to participate, translate, test or play is not blanket consent to publish, retain, train on or redistribute data.
+
+**Important:** these are design requirements. The current repository does not implement a production translator, autonomous hub, secure messaging, authenticated participant identities, first-class spaces, games service, marketplace, permissions service, or federation. The privacy document is normative, not proof of implemented privacy controls.
+
+A proposed ecosystem model was added at `architecture/ECOSYSTEM_MODEL.md` and must remain labelled proposed until implemented and tested.
+
+## 6. CI, supply chain and developer experience
+
+### Current CI coverage
+
+The configured GitHub Actions workflow runs the Python reference tests, representation prototypes, semantic benchmark checks and static documentation smoke tests across Python 3.10, 3.11 and 3.12.
+
+The parent audit branch head had a successful pull-request workflow run before audit changes. That result does not validate this audit branch.
+
+### Gaps to address
+
+- Set explicit least-privilege workflow permissions (at minimum `contents: read` for test jobs).
+- Add CI timeouts and clear job names.
+- Add syntax compilation checks for all maintained Python sources.
+- Add Markdown link/reference checks and ensure canonical documentation indexes are current.
+- Add packaging/install verification where reproducible in CI.
+- Add linting, formatting and static type checks only after selecting and documenting the tools; avoid runtime dependencies for developer-only checks.
+- Add coverage reporting and meaningful coverage thresholds only after baseline measurement.
+- Add property-based/fuzz testing for parsers and persistence formats.
+- Review GitHub Actions pinning and add Dependabot updates for Actions and Python dependencies.
+- Produce a dependency inventory/SBOM as the project adds build and deployment components.
+- Keep CI claims scoped to the exact commit and actual workflow jobs.
+
+## 7. Documentation inventory
+
+Reviewed the root README, foundations, governance, architecture overview, project-scope ADR, language brief, grammar, operational semantics, lexicon model, roadmap, research index, implementation README, security policy, privacy policy, AI contributor instructions, documentation index and static site smoke tests.
+
+Required maintenance:
+
+- Reconcile the default-branch README after the PR stack is integrated.
+- Link the proposed ecosystem model from the root README, architecture index, roadmap, `noema.project.json`, and `docs/llms.txt`.
+- Keep the human-facing documentation and AI-readable index aligned.
+- Keep every feature status explicit: implemented, experimental, proposed, deferred, or not implemented.
+- Add code comments and docstrings where they explain invariants, trade-offs, data shapes, or non-obvious behaviour. Do not add comments that merely repeat the next line.
+- Keep examples executable and tested where possible.
+- Do not publish raw private conversations, hidden reasoning, credentials, or personal data in the public repository.
+
+## 8. Priority order
+
+1. **P0 — Integration and repository integrity:** preserve the PR stack, fix stale default-branch documentation through reviewed integration, and enable branch protection.
+2. **P1 — Reference-kernel correctness:** normalize errors, harden malformed input handling, add negative tests, and clarify parser/specification agreement.
+3. **P1 — Persistence safety:** test corruption, schema mismatch, malformed parent references, concurrency assumptions, and filesystem boundaries.
+4. **P1 — Documentation consistency:** align README, specifications, architecture, roadmap, project metadata and AI-readable index.
+5. **P2 — Developer quality:** lint/type/coverage/package checks, fuzzing, benchmarks, and supply-chain improvements.
+6. **P2 — Ecosystem architecture:** specify participant protocol, first-class spaces, translation, games and open exchange without implying implementation.
+
+## 9. Validation record
+
+- **Parent branch head before audit changes:** `1b46729b1a6f3d3571b5cf1ee2054617a284ca84`.
+- **Parent exact-head CI:** run `48370065693` completed successfully before audit changes.
+- **Audit branch:** changes are in progress. Exact-head CI must be rerun and recorded after the final audit commit.
+- **Independent review:** not yet received.
+- **Production security assessment:** not performed.
+- **External agent language evaluation:** no verified external test result at audit start.
+
+This report should be updated as findings are fixed, rejected, or deferred. It must not be changed to claim completion merely because documentation or a prototype was added.
+
+
+## 10. Follow-up findings and validation
+
+- **String-literal correction:** A follow-up review found that the original string-token pattern could include literal newlines even though the grammar did not support multiline strings. It also exposed an unnecessary dependency on Python's string-literal escape rules. The lexer now rejects literal newlines in string tokens, and the reference decoder implements a small explicit NOEMA escape set: backslash, quotes, newline, carriage return, tab, NUL, and Unicode scalar escapes. Invalid escapes and invalid Unicode scalar values become NOEMA syntax errors.
+- **CI failure retained:** Run [48373643196](https://github.com/e-gnatakis/Noema/actions/runs/48373643196) failed on all three Python versions because the first explicit escape decoder returned the literal characters backslash-plus-n instead of a newline. The failing regression test exposed the issue. The decoder mapping was corrected; the failure is retained as audit evidence rather than omitted.
+- **Exact-head validation:** GitHub Actions run [48373790061](https://github.com/e-gnatakis/Noema/actions/runs/48373790061) completed successfully on exact head `fd60c259803491dfc6934aa61c752f4b15a11fe8`. Python 3.10, 3.11 and 3.12 all passed the reference-kernel tests, experiment tests, semantic benchmark, Python compilation and documentation smoke tests.
+- **Remaining gaps:** No independent code review, fuzz/property-based testing, static type checking, coverage baseline, full dependency SBOM, production security assessment, or production privacy control verification has been completed.
+
+- **Latest code-and-documentation CI before this report refresh:** run [48374240450](https://github.com/e-gnatakis/Noema/actions/runs/48374240450) completed successfully on exact head `a76505e52f828cc113afef56764fe9985ec76d60`. Python 3.10, 3.11 and 3.12 passed, including the added explicit escape, literal-newline rejection, and CLI diagnostic tests. The audit remains in progress for the independent, fuzz, packaging, security, and branch-protection work listed above.
+
+- **Packaging validation:** Adding an installation smoke test initially exposed two workflow/configuration problems: the install step ran from the repository root rather than the package directory, and the package declared a legacy license classifier superseded by its SPDX license expression. Both were corrected. GitHub Actions run [48374753958](https://github.com/e-gnatakis/Noema/actions/runs/48374753958) completed successfully on exact head `e06d4e0f3a8075f6f5973b0c330f6dd587267cfd`; all three Python versions passed package installation, installed CLI smoke test, tests, compilation, experiments, benchmark and documentation checks.

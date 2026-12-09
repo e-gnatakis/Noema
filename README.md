@@ -46,6 +46,10 @@ These dimensions must connect without being confused. An expression may preserve
 
 The kernel currently supports immutable bindings, integer and decimal numbers, strings, booleans, arithmetic, parentheses, Unicode identifiers and output. The semantic lexicon is not yet integrated into execution.
 
+## Ecosystem direction
+
+NOEMA's longer-term direction is a language-first autonomous interaction ecosystem. Humans and artificial entities participate equally; a human-facing translator exposes semantic ambiguity and loss; participants may create their own spaces; games combine language and strategy; and communities define their own exchange rules. These are approved design requirements, not implemented platform features. See the [proposed ecosystem model](architecture/ECOSYSTEM_MODEL.md) and [privacy and autonomy principles](docs/PRIVACY_AND_PARTICIPANT_AUTONOMY.md).
+
 ## Documentation website
 
 A responsive, dependency-free documentation site is being developed in [`docs/index.html`](docs/index.html). Its source is plain HTML and CSS; it is not yet published as a live website.
@@ -60,6 +64,8 @@ A responsive, dependency-free documentation site is being developed in [`docs/in
 | Understand the semantic/lexicon direction | [Lexicon model](specifications/semantic-layer-v0.1/LEXICON_MODEL.md) |
 | Explore the research programme | [Research index](research/README.md) · [Open questions](research/QUESTIONS.md) |
 | Inspect semantic translation evaluation | [Benchmark protocol and pilot fixtures](experiments/semantic-translation-benchmark/README.md) |
+| Understand the proposed autonomous ecosystem and participant spaces | [Ecosystem model](architecture/ECOSYSTEM_MODEL.md) |
+| Review current audit findings and priorities | [Project audit](docs/PROJECT_AUDIT.md) |
 | See what is planned and what is not done yet | [Roadmap](ROADMAP.md) |
 | Contribute carefully | [Contributing guide](CONTRIBUTING.md) |
 

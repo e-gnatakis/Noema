@@ -50,6 +50,34 @@ class InterpreterTests(unittest.TestCase):
         with self.assertRaises(NoemaError):
             run("print @")
 
+    def test_malformed_string_escape_is_reported_as_language_error(self):
+        with self.assertRaises(NoemaError):
+            run(r'print "\x"')
+
+    def test_parenthesized_expression_may_span_lines(self):
+        result = run("""let answer = (
+ 2 + 3
+)
+print answer""")
+        self.assertEqual(result.output, ("5",))
+
+    def test_noema_string_escapes_are_decoded(self):
+        result = run(r'print "line\nnext"; print "\u03B1"')
+        self.assertEqual(result.output, ("line\nnext", "α"))
+
+    def test_literal_newline_inside_string_is_rejected(self):
+        with self.assertRaises(NoemaError):
+            run('print "first\nsecond"')
+
+    def test_invalid_unicode_scalar_escape_is_rejected(self):
+        with self.assertRaises(NoemaError):
+            run(r'print "\uD800"')
+
+
+    def test_backslash_and_quote_escapes_are_decoded(self):
+        result = run(r'print "a\\b"; print "say \"hi\""')
+        self.assertEqual(result.output, ("a\\b", 'say "hi"'))
+
 
 if __name__ == "__main__":
     unittest.main()

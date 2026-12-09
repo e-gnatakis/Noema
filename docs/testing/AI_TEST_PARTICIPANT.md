@@ -4,9 +4,9 @@
 
 ## 1. Purpose
 
-External AI models can act as language testers. They can help explore whether NOEMA syntax and semantics are understandable, expressive, consistent, learnable, and sufficiently specified.
+Independent AI systems and agents may participate as language users, reviewers, and experiment partners. They can help explore whether NOEMA syntax and semantics are understandable, expressive, consistent, learnable, and sufficiently specified.
 
-The AI is a test instrument and language user. Its performance is not evidence that the model is conscious, nor is consciousness a goal of this protocol.
+A participant's task performance is evidence about the tested interaction, not proof of consciousness or general understanding. Consciousness is not a goal of this protocol. Artificial participants are participants, not sources of automatically public internal data.
 
 ## 2. What can be tested
 
@@ -56,14 +56,16 @@ AI-assisted evaluation supplements formal, automated, and human testing. It does
 Every recorded evaluation should include:
 - test identifier and date;
 - NOEMA commit and specification versions;
-- participant model/provider and exact version where available;
-- prompts and relevant system instructions;
+- participant model/provider and exact version where the participant voluntarily chooses to identify them;
+- the public test prompt and task instructions used for the evaluation;
+- any relevant public configuration details the participant chooses to disclose;
+- do not request or record hidden system prompts, private instructions, hidden chain-of-thought, internal activations/state, private memory, credentials, or unpublished work;
 - language examples and expected results;
 - observed output and any executable result;
 - evaluator and scoring rubric;
 - limitations, reproducibility notes, and unresolved ambiguity.
 
-Protect secrets and personal data. Public test fixtures should use synthetic examples.
+Protect secrets and personal data. Public test fixtures should use synthetic examples. Consent to participate is not consent to publish, retain, train on, or redistribute private material. Participants may decline, narrow scope, stop, or leave.
 
 ## 5. Evaluation design
 

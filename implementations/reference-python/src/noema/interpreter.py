@@ -4,7 +4,6 @@ This is an experimental executable model, not a stable language implementation.
 """
 from __future__ import annotations
 from dataclasses import dataclass
-import ast
 import re
 from typing import Any
 
@@ -14,23 +13,25 @@ class NoemaError(Exception):
 
 
 class NoemaSyntaxError(NoemaError):
-    pass
+    """Raised when source text does not match the draft grammar."""
 
 
 class NoemaNameError(NoemaError):
-    pass
+    """Raised for unknown names and duplicate immutable bindings."""
 
 
 class NoemaTypeError(NoemaError):
-    pass
+    """Raised when an operator receives unsupported value types."""
 
 
 class NoemaEvaluationError(NoemaError):
-    pass
+    """Raised when a valid expression cannot be evaluated."""
 
 
 @dataclass(frozen=True)
 class Token:
+    """One lexer token with a 1-based source location."""
+
     kind: str
     value: Any
     line: int
@@ -39,6 +40,12 @@ class Token:
 
 @dataclass(frozen=True)
 class ExecutionResult:
+    """Observable output and final bindings from one program execution.
+
+    The dataclass prevents field reassignment; ``variables`` is a copied
+    snapshot, not a deeply immutable mapping.
+    """
+
     output: tuple[str, ...]
     variables: dict[str, Any]
 
@@ -47,14 +54,71 @@ _TOKEN_RE = re.compile(
     r'(?P<SPACE>[ \t]+)'
     r'|(?P<COMMENT>\#[^\n]*)'
     r'|(?P<NUMBER>(?:\d+\.\d+|\d+))'
-    r'|(?P<STRING>"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')'
+    r'|(?P<STRING>"(?:\\.|[^"\\\r\n])*"|\'(?:\\.|[^\'\\\r\n])*\')'
     r'|(?P<IDENT>(?:[^\W\d]|_)\w*)'
     r'|(?P<OP>[+*/()=;\-])'
     r'|(?P<NEWLINE>\n)'
 )
 
 
+def _decode_string_literal(raw: str) -> str:
+    """Decode the small, host-language-independent NOEMA string escape set.
+
+    Supported escapes are backslash, either quote, newline, carriage return,
+    tab, NUL, and Unicode code points written as \\uXXXX or \\UXXXXXXXX.
+    Python's own string-literal grammar is deliberately not inherited.
+    """
+    body = raw[1:-1]
+    decoded: list[str] = []
+    index = 0
+    simple_escapes = {
+        "\\": "\\",
+        '"': '"',
+        "'": "'",
+        "n": "\n",
+        "r": "\r",
+        "t": "\t",
+        "0": "\0",
+    }
+
+    while index < len(body):
+        character = body[index]
+        if character != "\\":
+            decoded.append(character)
+            index += 1
+            continue
+
+        index += 1
+        if index >= len(body):
+            raise ValueError("trailing backslash in string literal")
+
+        escape = body[index]
+        if escape in simple_escapes:
+            decoded.append(simple_escapes[escape])
+            index += 1
+            continue
+
+        if escape in {"u", "U"}:
+            width = 4 if escape == "u" else 8
+            digits = body[index + 1:index + 1 + width]
+            if len(digits) != width or any(
+                digit not in "0123456789abcdefABCDEF" for digit in digits
+            ):
+                raise ValueError(f"\\{escape} escape requires {width} hexadecimal digits")
+            codepoint = int(digits, 16)
+            if codepoint > 0x10FFFF or 0xD800 <= codepoint <= 0xDFFF:
+                raise ValueError("Unicode escape is not a valid scalar value")
+            decoded.append(chr(codepoint))
+            index += width + 1
+            continue
+
+        raise ValueError(f"unsupported escape sequence: \\{escape}")
+
+    return "".join(decoded)
+
+
 def _lex(source: str) -> list[Token]:
+    """Convert source text into tokens while retaining line and column data."""
     tokens: list[Token] = []
     line, column, pos = 1, 1, 0
     while pos < len(source):
@@ -73,7 +137,14 @@ def _lex(source: str) -> list[Token]:
                 if kind == "NUMBER":
                     value = float(raw) if "." in raw else int(raw)
                 elif kind == "STRING":
-                    value = ast.literal_eval(raw)
+                    # Decode only NOEMA-defined escapes, rather than inheriting
+                    # Python string-literal behaviour from the host implementation.
+                    try:
+                        value = _decode_string_literal(raw)
+                    except ValueError as exc:
+                        raise NoemaSyntaxError(
+                            f"Invalid string literal at {line}:{column}: {exc}"
+                        ) from exc
                 tokens.append(Token(kind, value, line, column))
             column += len(raw)
         pos = match.end()
@@ -82,6 +153,15 @@ def _lex(source: str) -> list[Token]:
 
 
 class _Parser:
+    """Recursive-descent parser for the deliberately small draft 0.1 grammar.
+
+    Expressions are represented as tagged tuples: ``("literal", value)``,
+    ``("name", name)``, ``("unary", operator, operand)``, and
+    ``("binary", operator, left, right)``. Statements use ``let`` and
+    ``print`` tags. Keeping this intermediate form small makes evaluation
+    independent of tokenisation and parsing details.
+    """
+
     def __init__(self, tokens: list[Token]):
         self.tokens = tokens
         self.index = 0
@@ -115,6 +195,7 @@ class _Parser:
             pass
 
     def parse(self) -> list[tuple]:
+        """Parse a complete program and reject trailing unseparated tokens."""
         statements: list[tuple] = []
         self.separators()
         while self.current().kind != "EOF":
@@ -148,6 +229,7 @@ class _Parser:
         )
 
     def expression(self) -> tuple:
+        """Parse an expression at the lowest-precedence level."""
         return self.additive()
 
     def additive(self) -> tuple:
@@ -165,6 +247,7 @@ class _Parser:
         return node
 
     def unary(self) -> tuple:
+        """Parse recursive unary signs before a primary expression."""
         if self.current().kind == "OP" and self.current().value in {"+", "-"}:
             op = self.advance().value
             return ("unary", op, self.unary())
@@ -199,6 +282,7 @@ class _Parser:
 
 
 def _evaluate(node: tuple, environment: dict[str, Any]) -> Any:
+    """Evaluate one parsed expression against the current immutable scope."""
     kind = node[0]
     if kind == "literal":
         return node[1]
@@ -238,7 +322,11 @@ def _evaluate(node: tuple, environment: dict[str, Any]) -> Any:
 
 
 def run(source: str) -> ExecutionResult:
-    """Parse and execute a NOEMA core-draft program."""
+    """Parse and execute one draft 0.1 program.
+
+    Each call starts with an empty flat scope. Bindings cannot be reassigned;
+    output is captured in the returned result rather than written to stdout.
+    """
     source = source.replace("\r\n", "\n").replace("\r", "\n")
     statements = _Parser(_lex(source)).parse()
     environment: dict[str, Any] = {}

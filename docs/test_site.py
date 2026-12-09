@@ -2,6 +2,7 @@
 
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 import unittest
 
@@ -101,6 +102,35 @@ class DocumentationSiteTests(unittest.TestCase):
         self.assertNotIn("<script src=", self.html.lower())
         self.assertNotIn("@import", self.css.lower())
         self.assertNotIn("fonts.googleapis.com", self.html.lower() + self.css.lower())
+
+    def test_key_markdown_documents_have_valid_local_links(self):
+        documents = (
+            ROOT / "README.md",
+            ROOT / "architecture" / "README.md",
+            ROOT / "architecture" / "ECOSYSTEM_MODEL.md",
+            ROOT / "research" / "README.md",
+            DOCS / "README.md",
+        )
+        link_pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+        for document in documents:
+            markdown = document.read_text(encoding="utf-8")
+            for target in link_pattern.findall(markdown):
+                target = target.strip().split(" ", 1)[0].strip("<>")
+                if target.startswith(("#", "https://", "http://", "mailto:")):
+                    continue
+                path = target.split("#", 1)[0].split("?", 1)[0]
+                if not path:
+                    continue
+                resolved = (document.parent / path).resolve()
+                self.assertTrue(
+                    resolved.is_relative_to(ROOT),
+                    f"Markdown link escapes repository in {document}: {target}",
+                )
+                self.assertTrue(
+                    resolved.exists(),
+                    f"Missing Markdown link in {document}: {target}",
+                )
+
 
 
 if __name__ == "__main__":
