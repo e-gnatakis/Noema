@@ -19,6 +19,8 @@ _EVENT_SCHEMA_VERSION = 1
 _LEXICAL_EVENT_TYPES = {"proposal", "adoption", "adaptation", "contestation"}
 _EVENT_TYPES = _LEXICAL_EVENT_TYPES | {"withdrawal"}
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
+_MAX_RECORD_BYTES = 1_000_000
+_MAX_PARENT_REFERENCES = 1_024
 
 
 class LexicalEventError(ValueError):
@@ -35,7 +37,7 @@ def _canonical_json(value: Any) -> bytes:
             separators=(",", ":"),
             allow_nan=False,
         ).encode("utf-8")
-    except (TypeError, ValueError, UnicodeError) as exc:
+    except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
         raise LexicalEventError(f"event data is not canonical JSON: {exc}") from exc
 
 
@@ -133,12 +135,19 @@ class LexicalEventStore:
             raise LexicalEventError("actor_id must be non-empty text")
         if not isinstance(data, dict):
             raise LexicalEventError("event data must be an object")
+        parents_list: list[str] = []
         try:
-            parents = tuple(parent_event_ids)
+            for parent_id in parent_event_ids:
+                if len(parents_list) >= _MAX_PARENT_REFERENCES:
+                    raise LexicalEventError(
+                        f"event exceeds {_MAX_PARENT_REFERENCES} parent references"
+                    )
+                if not isinstance(parent_id, str):
+                    raise LexicalEventError("parent event IDs must be strings")
+                parents_list.append(parent_id)
         except TypeError as exc:
             raise LexicalEventError("parent event IDs must be iterable") from exc
-        if not all(isinstance(parent_id, str) for parent_id in parents):
-            raise LexicalEventError("parent event IDs must be strings")
+        parents = tuple(parents_list)
         if len(set(parents)) != len(parents):
             raise LexicalEventError("parent event IDs must be unique")
         parent_records = [self.load(parent_id) for parent_id in parents]
@@ -178,6 +187,10 @@ class LexicalEventStore:
         event_id = hashlib.sha256(_canonical_json(payload)).hexdigest()
         record = {"event_id": event_id, **payload}
         encoded = _canonical_json(record) + b"\n"
+        if len(encoded) > _MAX_RECORD_BYTES:
+            raise LexicalEventError(
+                f"event exceeds the {_MAX_RECORD_BYTES}-byte record limit"
+            )
 
         self.directory.mkdir(parents=True, exist_ok=True)
         destination = self._path(event_id)
@@ -210,18 +223,24 @@ class LexicalEventStore:
         return event_id
 
     def load(self, event_id: str) -> dict[str, Any]:
-        """Load one record and validate its digest, schema, actor and parents."""
-        """Load and verify an event record, its digest, schema and parents."""
+        """Load and verify one event record, including its digest and parents."""
         path = self._path(event_id)
         try:
+            if path.stat().st_size > _MAX_RECORD_BYTES:
+                raise LexicalEventError("event record exceeds the configured size limit")
             record = json.loads(path.read_text(encoding="utf-8"))
         except FileNotFoundError as exc:
             raise LexicalEventError(f"unknown event: {event_id}") from exc
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
             raise LexicalEventError(f"corrupt event record: {event_id}") from exc
 
         if not isinstance(record, dict):
             raise LexicalEventError("event record must be a JSON object")
+        if set(record) != {
+            "event_id", "schema_version", "event_type", "actor_id", "data",
+            "parent_event_ids",
+        }:
+            raise LexicalEventError("event record contains missing or unsupported fields")
         if record.get("event_id") != event_id:
             raise LexicalEventError("event ID does not match its filename")
         payload = {key: value for key, value in record.items() if key != "event_id"}
@@ -235,7 +254,8 @@ class LexicalEventStore:
         parents = payload.get("parent_event_ids")
         if event_type not in _EVENT_TYPES or not isinstance(actor_id, str):
             raise LexicalEventError("invalid event type or actor")
-        if not isinstance(data, dict) or not isinstance(parents, list):
+        if (not isinstance(data, dict) or not isinstance(parents, list)
+                or len(parents) > _MAX_PARENT_REFERENCES):
             raise LexicalEventError("invalid event data or parent list")
         if not all(isinstance(parent, str) for parent in parents):
             raise LexicalEventError("parent event IDs must be strings")
@@ -270,18 +290,29 @@ class LexicalEventStore:
         return record
 
     def verify_history(self, event_id: str) -> tuple[str, ...]:
-        """Verify all reachable ancestors and return a parent-first ordering."""
+        """Verify ancestry iteratively to avoid recursion on long event histories."""
         visited: set[str] = set()
+        active: set[str] = set()
         ordered: list[str] = []
+        stack: list[tuple[str, bool]] = [(event_id, False)]
 
-        def visit(current: str) -> None:
+        while stack:
+            current, expanded = stack.pop()
+            if expanded:
+                active.remove(current)
+                visited.add(current)
+                ordered.append(current)
+                continue
             if current in visited:
-                return
+                continue
+            if current in active:
+                raise LexicalEventError("cycle detected in lexical event history")
             record = self.load(current)
-            visited.add(current)
-            for parent_id in record["parent_event_ids"]:
-                visit(parent_id)
-            ordered.append(current)
-
-        visit(event_id)
+            active.add(current)
+            stack.append((current, True))
+            for parent_id in reversed(record["parent_event_ids"]):
+                if parent_id in active:
+                    raise LexicalEventError("cycle detected in lexical event history")
+                if parent_id not in visited:
+                    stack.append((parent_id, False))
         return tuple(ordered)
