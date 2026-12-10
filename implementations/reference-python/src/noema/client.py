@@ -8,11 +8,16 @@ from __future__ import annotations
 import json
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 from typing import Any
 
 from .dialogue import DialogueFrame
 from .spaces import ParticipantKind, SpaceVisibility, MessageVisibility
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        return None
 
 
 class HubClientError(RuntimeError):
@@ -60,7 +65,8 @@ class HubClient:
             headers["Content-Type"] = "application/json"
         request = Request(self.base_url + path, data=data, headers=headers, method=method)
         try:
-            with urlopen(request, timeout=self.timeout) as response:
+            opener = build_opener(ProxyHandler({}), _NoRedirect())
+            with opener.open(request, timeout=self.timeout) as response:
                 raw = response.read()
         except HTTPError as exc:
             raw = exc.read()
