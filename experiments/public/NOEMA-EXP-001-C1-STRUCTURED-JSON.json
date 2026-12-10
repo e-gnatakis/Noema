@@ -1,0 +1,57 @@
+{
+  "case_id": "NOEMA-EXP-001",
+  "condition": "C1",
+  "representation": "structured_json_baseline",
+  "context_id": "noema-purpose-correction-001",
+  "conversation_state": {
+    "primary_objective": {
+      "subject": "NOEMA",
+      "purpose": "AI-native communication language for artificial systems and entities",
+      "priority": "primary",
+      "intended_participants": [
+        "AI systems",
+        "LLMs",
+        "autonomous agents",
+        "multi-agent systems",
+        "other artificial entities"
+      ]
+    },
+    "human_interaction": {
+      "humans_continue_using": "natural languages",
+      "translation_layer": {
+        "status": "optional",
+        "function": "interface enabling humans to communicate through NOEMA with artificial participants",
+        "human_learning_requirement": false,
+        "is_the_NOEMA_language_itself": false
+      }
+    },
+    "validation_priorities": {
+      "primary": [
+        "AI-to-AI semantic fidelity",
+        "cross-system interpretation",
+        "expressive adequacy",
+        "coordination utility"
+      ],
+      "supporting": [
+        "human translation quality",
+        "human interface usability"
+      ],
+      "supporting_tracks_are_prerequisites_for_core_AI_to_AI_validation": false
+    },
+    "adoption": {
+      "desired": "voluntary adoption because NOEMA is useful",
+      "forced_adoption": "prohibited"
+    },
+    "correction_history": {
+      "earlier_interpretation": "assistant elevated human-facing validation above its intended supporting role",
+      "correction": "project owner clarified the AI-native purpose and priority hierarchy",
+      "superseded": "earlier assistant interpretation",
+      "preserved": "the original primary project objective",
+      "correction_changes_project_objective": false
+    }
+  },
+  "epistemic_notes": {
+    "source_type": "screened purpose-written paraphrase",
+    "unsupported_technical_inferences_allowed": false
+  }
+}
