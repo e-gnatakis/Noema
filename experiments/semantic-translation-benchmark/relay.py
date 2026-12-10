@@ -21,7 +21,6 @@ from evaluate import evaluate, validate_dataset
 @dataclass(frozen=True, slots=True)
 class SenderTask:
     round_id: str
-    case_id: str
     sender_id: str
     source: str
     context: str
@@ -86,7 +85,6 @@ class SemanticRelayExperiment:
         )
         return SenderTask(
             round_id=round_id,
-            case_id=case_id,
             sender_id=sender_id,
             source=case["source"],
             context=case["context"],
