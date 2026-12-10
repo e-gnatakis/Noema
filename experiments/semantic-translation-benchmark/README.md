@@ -27,7 +27,7 @@ Gold labels are human-authored hypotheses about the intended reading. They requi
 From the repository root, run:
 
     python experiments/semantic-translation-benchmark/evaluate.py
-    python -m unittest discover -s experiments/semantic-translation-benchmark -p "test_*.py" -v
+    PYTHONPATH=implementations/reference-python/src python -m unittest discover -s experiments/semantic-translation-benchmark -p "test_*.py" -v
 
 To score a reconstruction file:
 
@@ -76,6 +76,10 @@ A minimal programmatic round:
 ```python
 from pathlib import Path
 import json
+import sys
+
+sys.path.insert(0, "implementations/reference-python/src")
+sys.path.insert(0, "experiments/semantic-translation-benchmark")
 from relay import SemanticRelayExperiment
 
 dataset = json.loads(
