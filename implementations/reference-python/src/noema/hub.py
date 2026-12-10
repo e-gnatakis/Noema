@@ -264,10 +264,7 @@ def _make_handler(registry: SpaceRegistry) -> type[BaseHTTPRequestHandler]:
                         )
                         envelope = ProtocolEnvelope(
                             message_id=message.id,
-                            sender=ParticipantReference(
-                                participant_id, "local",
-                                kind=registry._require_participant(participant_id).kind.value,
-                            ),
+                            sender=ParticipantReference(participant_id, "local"),
                             destination=destination,
                             frame=frame,
                         )
