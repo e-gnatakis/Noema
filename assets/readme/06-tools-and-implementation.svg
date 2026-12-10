@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-labelledby="title desc">
+  <title id="title">NOEMA — TOOLS & IMPLEMENTATION</title>
+  <desc id="desc">An original Aegean blue, island white and Cycladic gold illustration for the NOEMA project, featuring tools & implementation imagery.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10243A"/><stop offset="1" stop-color="#164B83"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="900" height="180" rx="18" fill="url(#bg)"/><rect width="900" height="180" rx="18" fill="url(#grid)"/>
+  <g fill="none" stroke="#D4AD55" stroke-width="2" opacity=".8"><path d="M30 24h52M30 24v52M870 156h-52M870 156v-52"/></g>
+  <g transform="translate(0 0)">
+  <g transform="translate(650 90)" fill="none" stroke="#E8F0F7" stroke-width="3" stroke-linejoin="round">
+    <path d="M-48-50H48L58-25V36Q0 68-58 36V-25Z" fill="#D4AD55" fill-opacity=".12"/>
+    <path d="M-48-50Q0-25 48-50M-58-25Q0 0 58-25" stroke="#D4AD55"/>
+    <path d="M-26 8H26M-20 22H20M-12-12H12" />
+    <path d="M-72-60h-14v14M72 60h14V46" stroke="#D4AD55"/>
+  </g>
+  <g transform="translate(805 90)" fill="none" stroke="#D4AD55" stroke-width="2"><path d="M-30-20L0-38L30-20V20L0 38L-30 20Z"/><path d="M-30-20L0 0L30-20M0 0V38M-30 20L0 0L30 20"/></g></g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#FFFFFF">
+    <text x="54" y="82" font-size="29" font-weight="650" letter-spacing="2">TOOLS & IMPLEMENTATION</text>
+    <path d="M55 103H330" stroke="#D4AD55" stroke-width="3" stroke-linecap="round"/>
+    <text x="55" y="130" font-size="13" letter-spacing="2" fill="#DCEAF5">NOEMA · MEANING IN MOTION</text>
+  </g>
+</svg>
