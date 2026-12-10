@@ -2,9 +2,9 @@
 
 **Status:** No normative technical specification has been ratified yet.
 
-This directory will contain versioned, implementation-independent specifications. Early documents are proposals until explicitly accepted through the project decision process.
+This directory contains versioned, implementation-independent specifications. Early documents are proposals until explicitly accepted through the project decision process.
 
-## Planned specification families
+## Specification families
 
 - Entity and identity
 - Agency, capabilities, authority, and consent
@@ -15,6 +15,11 @@ This directory will contain versioned, implementation-independent specifications
 - Persistence and state exchange
 - Security and privacy boundaries
 - Interoperability and conformance
+
+## Current protocol work
+
+- [Participant Protocol Draft 0.1](participant-protocol-v0.1/PROTOCOL.md) — identity evidence, discovery, communication envelopes, authorization boundaries, delivery outcomes, federation, privacy, and abuse resistance.
+- [Participant Protocol conformance scenarios](participant-protocol-v0.1/conformance-scenarios.json) — machine-readable design scenarios; these are not yet executable tests.
 
 ## Specification requirements
 

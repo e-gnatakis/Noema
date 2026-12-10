@@ -21,6 +21,7 @@ from .dialogue import (
     Uncertainty,
     UncertaintyDimension,
 )
+from .client import HubClient, HubClientError
 from .spaces import (
     MessageVisibility,
     Participant,
@@ -32,6 +33,18 @@ from .spaces import (
     SpaceEventKind,
     SpaceRegistry,
     SpaceVisibility,
+)
+from .protocol import (
+    DeliveryReceipt,
+    DestinationKind,
+    IdentityAssessment,
+    IdentityEvidenceState,
+    ParticipantReference,
+    ProtocolDestination,
+    ProtocolEnvelope,
+    ProtocolError,
+    ProtocolExtension,
+    ReceiptKind,
 )
 from .interpreter import ExecutionResult, NoemaError, run
 
@@ -45,14 +58,26 @@ __all__ = [
     "DialogueAct",
     "DialogueFrame",
     "DialogueModelError",
+    "DeliveryReceipt",
+    "DestinationKind",
     "EpistemicStatus",
+    "HubClient",
+    "HubClientError",
     "ExecutionResult",
+    "IdentityAssessment",
+    "IdentityEvidenceState",
     "MessageVisibility",
     "Modality",
     "NoemaError",
     "Participant",
+    "ParticipantReference",
     "ParticipantKind",
     "Polarity",
+    "ProtocolDestination",
+    "ProtocolEnvelope",
+    "ProtocolError",
+    "ProtocolExtension",
+    "ReceiptKind",
     "Proposition",
     "Reference",
     "ReferenceStatus",
