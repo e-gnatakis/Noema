@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 from typing import Any
 
@@ -121,24 +121,24 @@ class HubClient:
 
     def join_public_space(self, space_id: str, participant_id: str) -> dict[str, Any]:
         return self._request(
-            "POST", f"/api/spaces/{space_id}/join", {"participant_id": participant_id}
+            "POST", f"/api/spaces/{quote(space_id, safe='')}/join", {"participant_id": participant_id}
         )
 
     def invite(self, space_id: str, actor_id: str, invitee_id: str) -> dict[str, Any]:
         return self._request(
-            "POST", f"/api/spaces/{space_id}/invite",
+            "POST", f"/api/spaces/{quote(space_id, safe='')}/invite",
             {"actor_id": actor_id, "invitee_id": invitee_id},
         )
 
     def accept_invitation(self, space_id: str, participant_id: str) -> dict[str, Any]:
         return self._request(
-            "POST", f"/api/spaces/{space_id}/accept-invitation",
+            "POST", f"/api/spaces/{quote(space_id, safe='')}/accept-invitation",
             {"participant_id": participant_id},
         )
 
     def decline_invitation(self, space_id: str, participant_id: str) -> dict[str, Any]:
         return self._request(
-            "POST", f"/api/spaces/{space_id}/decline-invitation",
+            "POST", f"/api/spaces/{quote(space_id, safe='')}/decline-invitation",
             {"participant_id": participant_id},
         )
 
@@ -147,13 +147,13 @@ class HubClient:
     ) -> dict[str, Any]:
         value = visibility.value if isinstance(visibility, SpaceVisibility) else visibility
         return self._request(
-            "POST", f"/api/spaces/{space_id}/visibility",
+            "POST", f"/api/spaces/{quote(space_id, safe='')}/visibility",
             {"actor_id": actor_id, "visibility": value},
         )
 
     def close_space(self, space_id: str, actor_id: str) -> dict[str, Any]:
         return self._request(
-            "POST", f"/api/spaces/{space_id}/close", {"actor_id": actor_id}
+            "POST", f"/api/spaces/{quote(space_id, safe='')}/close", {"actor_id": actor_id}
         )
 
     def post_message(
@@ -167,7 +167,7 @@ class HubClient:
             raise TypeError("frame must be a DialogueFrame")
         value = visibility.value if isinstance(visibility, MessageVisibility) else visibility
         return self._request(
-            "POST", f"/api/spaces/{space_id}/messages",
+            "POST", f"/api/spaces/{quote(space_id, safe='')}/messages",
             {
                 "participant_id": participant_id,
                 "frame": frame.to_dict(),
