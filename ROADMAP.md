@@ -115,6 +115,8 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Build a local manual/assisted semantic inspector on the typed dialogue model.
 - [ ] Add optional translation adapters and human correction workflows that expose ambiguity, uncertainty and information loss.
 - [ ] Define consent, permission grants, expiry, revocation, retention and deletion mechanisms.
+- [x] Add an in-memory blind semantic relay harness: sender sees source/context, receiver sees only a DialogueFrame, and gold labels are withheld until scoring. (Synthetic pilot; not an independent or live multi-agent result.)
+- [ ] Connect the relay lifecycle to the local participant hub and run independently configured sender/receiver agents with reproducible model and prompt records.
 - [ ] Prototype a bounded NOEMA-only inter-participant language challenge with synthetic data.
 - [ ] Specify open community exchange without requiring a native token or universal reputation score.
 - [ ] Design federation and self-hosted deployment after local protocol requirements are validated.
