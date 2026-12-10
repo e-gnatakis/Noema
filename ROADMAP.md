@@ -109,6 +109,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Publish an experimental participant protocol draft covering identity evidence, discovery, communication envelopes, authorization boundaries, delivery outcomes, federation, privacy and abuse resistance. (Design proposal only; not ratified or implemented.)
 - [x] Implement the initial participant-protocol envelope and delivery-receipt value model, with targeted tests.
 - [x] Connect the in-memory spaces registry to a loopback-only HTTP participant hub for registration, public-space discovery, invitations, joining, DialogueFrame delivery, message retrieval and event inspection.
+- [x] Add a dependency-free Python client SDK for local agent integration, with URL restrictions and HTTP error handling.
 - [ ] Complete executable conformance coverage for the remaining protocol scenarios; the current tests cover only an initial subset.
 - [ ] Review and ratify the participant protocol, then define authentication and interoperability profiles. The current draft is not normative.
 - [ ] Extend first-class spaces into a versioned interoperable protocol: authenticated identity where chosen, local governance, lexicon references, persistent event history, export and migration.
