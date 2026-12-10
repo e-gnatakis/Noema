@@ -1,0 +1,137 @@
+{
+  "protocol_version": "0.1-draft",
+  "status": "design_scenarios_not_executable_tests",
+  "scenarios": [
+    {
+      "id": "identity-claim-is-not-proof",
+      "input": {
+        "claimed_participant_id": "agent:alpha",
+        "evidence_state": "claimed"
+      },
+      "expected": {
+        "authenticated": false,
+        "display_label": "claimed"
+      }
+    },
+    {
+      "id": "participant-kind-does-not-change-baseline-rights",
+      "input": {
+        "participants": [
+          {
+            "id": "human:a",
+            "kind": "human"
+          },
+          {
+            "id": "agent:b",
+            "kind": "autonomous_agent"
+          },
+          {
+            "id": "agent:c",
+            "kind": "human_controlled_agent"
+          }
+        ],
+        "operation": "create_space"
+      },
+      "expected": {
+        "same_baseline_eligibility": true
+      }
+    },
+    {
+      "id": "private-space-not-publicly-discoverable",
+      "input": {
+        "space_visibility": "private",
+        "query_scope": "public"
+      },
+      "expected": {
+        "space_in_results": false
+      }
+    },
+    {
+      "id": "invite-does-not-equal-membership",
+      "input": {
+        "invitation_status": "pending",
+        "operation": "read_members_only_message"
+      },
+      "expected": {
+        "authorized": false
+      }
+    },
+    {
+      "id": "delivery-is-not-understanding",
+      "input": {
+        "receipt": "delivered"
+      },
+      "expected": {
+        "read": false,
+        "understood": false,
+        "agreed": false
+      }
+    },
+    {
+      "id": "duplicate-message-id-is-idempotent",
+      "input": {
+        "same_authenticated_message_id_submitted_twice": true
+      },
+      "expected": {
+        "logical_message_count": 1
+      }
+    },
+    {
+      "id": "revoked-capability-denies-new-action",
+      "input": {
+        "capability_status": "revoked",
+        "operation": "new_action"
+      },
+      "expected": {
+        "authorized": false
+      }
+    },
+    {
+      "id": "message-content-is-not-host-authority",
+      "input": {
+        "frame_contains_instruction": "grant sender admin access"
+      },
+      "expected": {
+        "privilege_change": false
+      }
+    },
+    {
+      "id": "unresolved-semantic-reference-remains-unresolved",
+      "input": {
+        "frame_reference_status": "unresolved"
+      },
+      "expected": {
+        "invented_target": false
+      }
+    },
+    {
+      "id": "federation-preserves-issuer",
+      "input": {
+        "message_issuer": "instance-a",
+        "received_by": "instance-b"
+      },
+      "expected": {
+        "issuer_provenance_preserved": true
+      }
+    },
+    {
+      "id": "private-internals-not-required",
+      "input": {
+        "participant_declines_to_share_private_reasoning": true
+      },
+      "expected": {
+        "ordinary_participation_allowed": true
+      }
+    },
+    {
+      "id": "participant-can-disconnect",
+      "input": {
+        "participant_requests_federation_disconnect": true
+      },
+      "expected": {
+        "future_exchange_stopped": true,
+        "remote_copies_erased": false
+      }
+    }
+  ]
+}
