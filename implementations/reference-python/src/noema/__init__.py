@@ -33,6 +33,18 @@ from .spaces import (
     SpaceRegistry,
     SpaceVisibility,
 )
+from .protocol import (
+    DeliveryReceipt,
+    DestinationKind,
+    IdentityAssessment,
+    IdentityEvidenceState,
+    ParticipantReference,
+    ProtocolDestination,
+    ProtocolEnvelope,
+    ProtocolError,
+    ProtocolExtension,
+    ReceiptKind,
+)
 from .interpreter import ExecutionResult, NoemaError, run
 
 __all__ = [
@@ -45,14 +57,24 @@ __all__ = [
     "DialogueAct",
     "DialogueFrame",
     "DialogueModelError",
+    "DeliveryReceipt",
+    "DestinationKind",
     "EpistemicStatus",
     "ExecutionResult",
+    "IdentityAssessment",
+    "IdentityEvidenceState",
     "MessageVisibility",
     "Modality",
     "NoemaError",
     "Participant",
+    "ParticipantReference",
     "ParticipantKind",
     "Polarity",
+    "ProtocolDestination",
+    "ProtocolEnvelope",
+    "ProtocolError",
+    "ProtocolExtension",
+    "ReceiptKind",
     "Proposition",
     "Reference",
     "ReferenceStatus",
