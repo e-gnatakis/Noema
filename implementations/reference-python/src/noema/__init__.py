@@ -21,6 +21,7 @@ from .dialogue import (
     Uncertainty,
     UncertaintyDimension,
 )
+from .client import HubClient, HubClientError
 from .spaces import (
     MessageVisibility,
     Participant,
@@ -60,6 +61,8 @@ __all__ = [
     "DeliveryReceipt",
     "DestinationKind",
     "EpistemicStatus",
+    "HubClient",
+    "HubClientError",
     "ExecutionResult",
     "IdentityAssessment",
     "IdentityEvidenceState",
