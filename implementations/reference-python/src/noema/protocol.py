@@ -269,3 +269,13 @@ class DeliveryReceipt:
             raise ProtocolError("successful stage receipts cannot carry an error_code")
         if self.kind is not ReceiptKind.FAILED and self.retryable:
             raise ProtocolError("only failed receipts may be marked retryable")
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "message_id": self.message_id,
+            "kind": self.kind.value,
+            "issuer": self.issuer,
+            "occurred_at": self.occurred_at,
+            "error_code": self.error_code,
+            "retryable": self.retryable,
+        }
