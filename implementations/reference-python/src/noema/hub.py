@@ -239,6 +239,28 @@ def _make_handler(registry: SpaceRegistry) -> type[BaseHTTPRequestHandler]:
                 parts = [unquote(part) for part in path.strip("/").split("/")]
                 if len(parts) == 4 and parts[0:2] == ["api", "spaces"]:
                     space_id, action = parts[2], parts[3]
+                    if action == "invite":
+                        space = registry.invite(
+                            space_id,
+                            self._required(data, "actor_id"),
+                            self._required(data, "invitee_id"),
+                        )
+                        self._send(200, {"space": _space_json(space)})
+                        return
+                    if action == "visibility":
+                        space = registry.change_visibility(
+                            space_id,
+                            self._required(data, "actor_id"),
+                            SpaceVisibility(self._required(data, "visibility")),
+                        )
+                        self._send(200, {"space": _space_json(space)})
+                        return
+                    if action == "close":
+                        space = registry.close_space(
+                            space_id, self._required(data, "actor_id")
+                        )
+                        self._send(200, {"space": _space_json(space)})
+                        return
                     participant_id = self._required(data, "participant_id")
                     if action == "join":
                         space = registry.join_public_space(space_id, participant_id)
