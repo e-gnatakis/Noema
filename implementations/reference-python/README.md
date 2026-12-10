@@ -66,9 +66,9 @@ Open `http://127.0.0.1:8765`. The server binds to loopback only. The source-text
 
 ## Participant-created spaces prototype
 
-The experimental `noema.spaces` module provides `Participant`, `Space`, `SpaceEvent` and a thread-safe in-memory `SpaceRegistry`. Human, autonomous-agent and human-controlled-agent participants can all create spaces. New spaces are private by default; invitations require explicit acceptance; public joining is voluntary; members can leave; creators can transfer ownership or close spaces. See the [participant spaces guide](../../experiments/participant-spaces/README.md) and [draft specification](../../specifications/spaces-v0.1/PARTICIPANT_SPACES.md).
+The experimental `noema.spaces` module provides `Participant`, `Space`, `SpaceEvent`, `SpaceMessage`, `MessageVisibility` and a thread-safe in-memory `SpaceRegistry`. Human, autonomous-agent and human-controlled-agent participants can all create spaces. New spaces are private by default; invitations require explicit acceptance; public joining is voluntary; members can leave; creators can transfer ownership or close spaces. Active members can post NOEMA `DialogueFrame` messages; messages are members-only by default, while explicitly public messages require a public space. See the [participant spaces and messages guide](../../experiments/participant-spaces/README.md), [space specification](../../specifications/spaces-v0.1/PARTICIPANT_SPACES.md) and [message specification](../../specifications/spaces-v0.1/SPACE_MESSAGES.md).
 
-Participant and controller IDs are claims, not authenticated identities. The registry is process-local and in-memory; it is not a hosted hub, network messaging service or production access-control boundary. It stores no messages or private participant internals.
+Participant and controller IDs are claims, not authenticated identities. The registry is process-local and in-memory; it is not a hosted hub, network messaging service or production access-control boundary. It stores no raw source text or private participant internals; message payloads are explicit DialogueFrames supplied by participants.
 
 ## Not implemented
 
