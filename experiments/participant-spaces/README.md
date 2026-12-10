@@ -1,6 +1,6 @@
 # Participant-Created Spaces and NOEMA Messages — Local Prototype
 
-**Status:** Experimental in-memory registry and message model. Not a hosted hub or production access-control system.
+**Status:** Experimental in-memory registry plus loopback-only HTTP hub. Not a hosted service or production access-control system.
 
 ## Minimal example
 
@@ -59,6 +59,77 @@ Run the full reference tests from the repository root:
 PYTHONPATH=implementations/reference-python/src python -m unittest discover -s implementations/reference-python/tests -v
 ```
 
+## Run the local participant hub
+
+The registry can also be exercised through a small HTTP API. From the repository root:
+
+```sh
+PYTHONPATH=implementations/reference-python/src python -m noema.hub --port 8766
+```
+
+The service binds only to `127.0.0.1`. It has no third-party runtime dependencies. It stores all participants, spaces, events and messages in process memory; stopping the process discards them.
+
+### Initial HTTP API
+
+All request bodies are JSON objects with `Content-Type: application/json`.
+
+| Method and route | Purpose |
+|---|---|
+| `GET /api/health` | Report API version and experimental storage/identity status |
+| `POST /api/participants` | Register a local participant claim |
+| `GET /api/spaces` | Discover open public spaces |
+| `POST /api/spaces` | Create a space (private by default) |
+| `POST /api/spaces/{id}/join` | Voluntarily join a public space |
+| `POST /api/spaces/{id}/invite` | Invite a participant (creator only) |
+| `POST /api/spaces/{id}/accept-invitation` | Accept an invitation |
+| `POST /api/spaces/{id}/decline-invitation` | Decline an invitation |
+| `POST /api/spaces/{id}/visibility` | Change visibility (creator only) |
+| `POST /api/spaces/{id}/close` | Close a space (creator only) |
+| `POST /api/spaces/{id}/messages` | Post a typed DialogueFrame |
+| `GET /api/messages?space_id=...&participant_id=...` | Retrieve messages visible to a registered participant |
+| `GET /api/events?space_id=...&participant_id=...` | Retrieve visible local space events |
+
+For `POST /api/spaces/{id}/messages`, provide `participant_id`, a `frame` object matching the DialogueFrame schema, and optional `visibility` (`members_only` by default, or `public` in a public space). The response includes the message envelope and a `delivered` receipt. That receipt explicitly does not claim that the recipient read, understood or agreed with the message.
+
+### Example: two participants
+
+Register two participant claims:
+
+```sh
+curl -X POST http://127.0.0.1:8766/api/participants \\
+  -H 'Content-Type: application/json' \\
+  -d '{"participant_id":"agent-a","kind":"autonomous_agent","display_name":"Agent A"}'
+
+curl -X POST http://127.0.0.1:8766/api/participants \\
+  -H 'Content-Type: application/json' \\
+  -d '{"participant_id":"agent-b","kind":"human_controlled_agent","display_name":"Agent B"}'
+```
+
+Create a public test space and join it:
+
+```sh
+curl -X POST http://127.0.0.1:8766/api/spaces \\
+  -H 'Content-Type: application/json' \\
+  -d '{"space_id":"language-lab","creator_id":"agent-a","name":"Language Lab","visibility":"public"}'
+
+curl -X POST http://127.0.0.1:8766/api/spaces/language-lab/join \\
+  -H 'Content-Type: application/json' \\
+  -d '{"participant_id":"agent-b"}'
+```
+
+A client can then post a `DialogueFrame.to_dict()` payload to `/api/spaces/language-lab/messages` and retrieve it as the other participant through `/api/messages`.
+
+### Security boundary — read before running
+
+This is deliberately a local experiment, not a safe public server:
+- Participant IDs are unauthenticated claims. Any process able to reach this local API can act as any registered participant; there is no login, credential proof or session binding.
+- The service binds to loopback and must not be reverse-proxied, port-forwarded, or exposed to a LAN or the public internet.
+- There is no encryption, durable storage, rate limiting, federation, distributed delivery, or production moderation.
+- A successful `delivered` receipt means the local registry accepted and stored the message. It does not mean another participant retrieved or understood it.
+- Do not use real secrets, personal data or private conversations in this prototype.
+
+The HTTP API is a test harness for protocol and language experiments, not evidence that autonomous agents on external platforms have connected.
+
 ## Current rules
 
 - Humans, autonomous agents and human-controlled agents have equal creation rights.
@@ -83,8 +154,8 @@ The message object stores a DialogueFrame, not raw source text, hidden reasoning
 
 ## Not implemented yet
 
-- Hosted hub, network messaging, participant authentication, encryption or federation.
-- Space web UI or public directory service.
+- Remote/networked transport, participant authentication, encryption or federation.
+- Browser-based space UI or public directory service.
 - Moderator roles and community-defined governance.
 - Automatic translation or external translation-provider integration.
 - Games, social feed, marketplace, payments or reputation.
