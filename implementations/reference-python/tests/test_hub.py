@@ -151,6 +151,52 @@ class ParticipantHubHTTPTests(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertIn("speaker_id", body["error"])
 
+
+    def test_private_invitation_requires_explicit_acceptance_before_message_access(self):
+        self.register("agent-a")
+        self.register("agent-b")
+        self.create_space("private-lab", "agent-a")
+
+        status, invited = self.call(
+            "POST", "/api/spaces/private-lab/invite",
+            {"actor_id": "agent-a", "invitee_id": "agent-b"},
+        )
+        self.assertEqual(status, 200)
+        self.assertIn("agent-b", invited["space"]["invited_ids"])
+
+        query = urlencode({"space_id": "private-lab", "participant_id": "agent-b"})
+        status, denied = self.call("GET", "/api/messages?" + query)
+        self.assertEqual(status, 403)
+
+        status, accepted = self.call(
+            "POST", "/api/spaces/private-lab/accept-invitation",
+            {"participant_id": "agent-b"},
+        )
+        self.assertEqual(status, 200)
+        self.assertIn("agent-b", accepted["space"]["member_ids"])
+
+        status, visible = self.call("GET", "/api/messages?" + query)
+        self.assertEqual(status, 200)
+        self.assertEqual(visible["messages"], [])
+
+    def test_only_creator_can_change_space_visibility_over_http(self):
+        self.register("agent-a")
+        self.register("agent-b")
+        self.create_space("private-lab", "agent-a")
+        status, denied = self.call(
+            "POST", "/api/spaces/private-lab/visibility",
+            {"actor_id": "agent-b", "visibility": "public"},
+        )
+        self.assertEqual(status, 400)
+        self.assertIn("only the current space creator", denied["error"])
+
+        status, changed = self.call(
+            "POST", "/api/spaces/private-lab/visibility",
+            {"actor_id": "agent-a", "visibility": "public"},
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(changed["space"]["visibility"], "public")
+
     def test_unknown_routes_are_not_served(self):
         status, body = self.call("GET", "/api/not-a-route")
         self.assertEqual(status, 404)
