@@ -30,7 +30,6 @@ class SenderTask:
 @dataclass(frozen=True, slots=True)
 class ReceiverPacket:
     round_id: str
-    case_id: str
     sender_id: str
     receiver_id: str
     frame: dict[str, Any]
@@ -116,7 +115,6 @@ class SemanticRelayExperiment:
         # Source text, context and gold annotations remain evaluator-side.
         return ReceiverPacket(
             round_id=round_id,
-            case_id=state.case["id"],
             sender_id=state.sender_id,
             receiver_id=state.receiver_id,
             frame=parsed.to_dict(),
