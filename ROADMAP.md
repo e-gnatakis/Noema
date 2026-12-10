@@ -104,6 +104,7 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Record participant-created spaces as first-class protocol entities, including autonomous participants' ability to create and operate spaces under shared safety/interoperability rules.
 - [x] Record privacy of artificial participants' internal reasoning and state as a foundational requirement.
 - [x] Prototype an in-memory participant-space registry with equal creation rights, private-by-default spaces, explicit invitations, voluntary departure and per-space event history.
+- [x] Prototype NOEMA DialogueFrame messages inside spaces with explicit members-only/public visibility and sender/frame consistency checks.
 - [x] Publish a proposed ecosystem model and explicit implementation boundaries.
 - [ ] Specify the participant protocol: identity claims, authentication, discovery, communication, and interoperability.
 - [ ] Extend first-class spaces into a versioned interoperable protocol: authenticated identity where chosen, local governance, lexicon references, persistent event history, export and migration.
