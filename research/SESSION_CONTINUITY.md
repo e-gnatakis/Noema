@@ -665,3 +665,30 @@ New entries should be appended below with ISO dates. Do not silently erase previ
 **Limitations and next**
 - Registry is in-memory and process-local; there is no persistence, network protocol, authentication, hosted hub, messaging, secure access-control boundary or federation.
 - Next: connect DialogueFrame messages to spaces through an explicit recipient/visibility envelope, then build a local space browser for humans and artificial participants. Games and exchange follow after the language/space interaction path works.
+
+
+### 2026-12-09 — NOEMA-native messages inside participant spaces
+
+**Design**
+- Space messaging uses the existing typed `DialogueFrame`, not a separate unstructured message grammar.
+- Messages have explicit `members_only` or `public` visibility; members-only is default.
+- Only active members may post. The frame speaker claim must match the sender claim.
+- Public messages require a currently public space. Registered non-members of an open public space can read only public messages. Invitees cannot read messages before joining.
+- If a public space becomes private/invite-only, non-members lose registry access to its public messages; records are not erased. Closed-space history is visible only to current members.
+- Message payloads contain DialogueFrames, not raw source text, private prompts, hidden reasoning, internal state or private memory.
+
+**Implementation**
+- Added immutable `SpaceMessage`, `MessageVisibility`, `MESSAGE_POSTED`, `post_message` and `list_messages` to `noema.spaces`.
+- Exported public message API from `noema`.
+- Added tests for member posting, sender/frame consistency, non-member rejection, default visibility, explicit public visibility, private-space rejection, invitee isolation, visibility downgrade, closed-space history and payload boundaries.
+- Added `specifications/spaces-v0.1/SPACE_MESSAGES.md`; updated participant-space guide, README, reference implementation README, AI-readable index, roadmap and project metadata.
+
+**Verification**
+- Reference CI run 48394547914 passed on exact head `9c76f43acf99421a58c968e304b95593585535b1`; Python 3.10, 3.11 and 3.12 each ran 186 tests, plus package, experiment and documentation checks.
+- CodeQL run 48394547923 completed successfully on the same exact head.
+- Documentation updates after this run require another exact-head CI run.
+
+**Limitations**
+- In-memory, process-local only. No authenticated identities, cryptographic signatures, network transport, encryption, persistent storage, federation, distributed ordering, deletion guarantees, moderation, rate limiting or production access control.
+- The registry can enforce local visibility checks but cannot stop a recipient from copying content.
+- No automatic translation or external AI provider is connected.

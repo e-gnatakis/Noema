@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-labelledby="title desc">
+  <title id="title">NOEMA — COMPUTATION AND FORMAL METHODS</title>
+  <desc id="desc">An original Aegean blue, island white and Cycladic gold illustration for the NOEMA project, featuring computation AND formal methods imagery.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10243A"/><stop offset="1" stop-color="#164B83"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="900" height="180" rx="18" fill="url(#bg)"/><rect width="900" height="180" rx="18" fill="url(#grid)"/>
+  <g fill="none" stroke="#D4AD55" stroke-width="2" opacity=".8"><path d="M30 24h52M30 24v52M870 156h-52M870 156v-52"/></g>
+  <g transform="translate(0 0)">
+  <g transform="translate(650 90)" fill="none" stroke="#E8F0F7" stroke-width="3">
+    <path d="M-76 52H76M-64-48H64M-56-38V42M-20-38V42M20-38V42M56-38V42" stroke="#D4AD55"/>
+    <path d="M-70-48L-56-62L-42-48M-34-48L-20-62L-6-48M6-48L20-62L34-48M42-48L56-62L70-48" />
+    <path d="M-68 52V66M-28 52V66M28 52V66M68 52V66" />
+  </g>
+  <g transform="translate(800 90)" fill="none" stroke="#D4AD55" stroke-width="2"><path d="M-35-24L0-44L35-24V18L0 40L-35 18Z"/><path d="M-35-24L0 0L35-24M0 0V40M-35 18L0 0L35 18"/></g></g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#FFFFFF">
+    <text x="54" y="82" font-size="29" font-weight="650" letter-spacing="2">COMPUTATION AND FORMAL METHODS</text>
+    <path d="M55 103H330" stroke="#D4AD55" stroke-width="3" stroke-linecap="round"/>
+    <text x="55" y="130" font-size="13" letter-spacing="2" fill="#DCEAF5">NOEMA · MEANING IN MOTION</text>
+  </g>
+</svg>

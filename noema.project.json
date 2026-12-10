@@ -42,7 +42,8 @@
       "content-addressed lexical event store for proposals, adoptions, adaptations, contestations, and participant-local withdrawals",
       "typed dialogue interchange model",
       "local manual/assisted translation workbench with loopback-only frame validation",
-      "in-memory participant-created space registry with equal participant-kind rights and voluntary membership"
+      "in-memory participant-created space registry with equal participant-kind rights and voluntary membership",
+      "local DialogueFrame message exchange inside participant spaces with members-only default visibility"
     ],
     "limitations": [
       "semantic lexicon is not integrated with parser/evaluator",
@@ -55,7 +56,8 @@
       "privacy and autonomy documents state normative requirements; production privacy controls are not implemented",
       "dialogue frames are an experimental interchange representation, not final NOEMA surface syntax; no automatic natural-language translator, messaging transport, authenticated identity, visibility enforcement, or persistent frame storage is implemented",
       "translation workbench does not automatically translate natural language; source text remains in browser memory and only the separate dialogue-frame JSON is sent to a loopback validator",
-      "participant-space registry is process-local and in-memory; participant/controller IDs are claims, not authenticated identities; no hosted hub, network messaging, persistent event history, production access control or federation is implemented"
+      "participant-space registry is process-local and in-memory; participant/controller IDs are claims, not authenticated identities; no hosted hub, network messaging, persistent event history, production access control or federation is implemented",
+      "space messages are in-memory and process-local; no network transport, authentication, encryption, persistence, distributed ordering, or production access-control boundary"
     ],
     "proposed_components": [
       "human-facing NOEMA translator and semantic inspector",
@@ -147,7 +149,7 @@
       "status": "experimental_implementation_safeguards_not_normative_language_limits"
     },
     "test_coverage_summary": {
-      "reference_kernel_tests_per_ci_matrix_job": 173,
+      "reference_kernel_tests_per_ci_matrix_job": 186,
       "generated_valid_expression_cases": 500,
       "seeded_malformed_source_cases": 1000,
       "status": "verified_on_latest_feature_branch_ci",
@@ -187,7 +189,22 @@
       "event_history": "per-space append-only in-memory sequence",
       "identity": "caller-supplied claims; no authentication",
       "network_messaging": false,
-      "persistent_storage": false
+      "persistent_storage": false,
+      "messages": {
+        "payload": "DialogueFrame",
+        "visibility": [
+          "members_only",
+          "public"
+        ],
+        "default_visibility": "members_only",
+        "public_message_requires_public_space": true,
+        "active_member_required_to_post": true,
+        "speaker_claim_must_match_sender_claim": true,
+        "registered_non_members_read_only_public_messages": true,
+        "invitees_read_before_acceptance": false,
+        "persistence": "in-memory",
+        "network_transport": false
+      }
     }
   },
   "epistemic_policy": {

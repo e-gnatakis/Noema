@@ -10,6 +10,8 @@ from dataclasses import dataclass, replace
 from enum import Enum
 from threading import RLock
 
+from .dialogue import DialogueFrame
+
 
 class SpaceError(ValueError):
     """Invalid participant/space data or an unauthorised state transition."""
@@ -27,6 +29,11 @@ class SpaceVisibility(str, Enum):
     PUBLIC = "public"
 
 
+class MessageVisibility(str, Enum):
+    MEMBERS_ONLY = "members_only"
+    PUBLIC = "public"
+
+
 class SpaceEventKind(str, Enum):
     CREATED = "created"
     INVITED = "invited"
@@ -38,6 +45,7 @@ class SpaceEventKind(str, Enum):
     VISIBILITY_CHANGED = "visibility_changed"
     OWNERSHIP_TRANSFERRED = "ownership_transferred"
     CLOSED = "closed"
+    MESSAGE_POSTED = "message_posted"
 
 
 def _require_text(value: object, field: str, *, allow_empty: bool = False) -> None:
@@ -136,6 +144,30 @@ class SpaceEvent:
             _require_text(self.detail, "space event detail")
 
 
+@dataclass(frozen=True, slots=True)
+class SpaceMessage:
+    """Immutable DialogueFrame message stored inside one local space."""
+
+    id: str
+    sequence: int
+    space_id: str
+    sender_id: str
+    frame: DialogueFrame
+    visibility: MessageVisibility = MessageVisibility.MEMBERS_ONLY
+
+    def __post_init__(self) -> None:
+        _require_text(self.id, "space message id")
+        if isinstance(self.sequence, bool) or not isinstance(self.sequence, int) or self.sequence < 1:
+            raise SpaceError("space message sequence must be a positive integer")
+        _require_text(self.space_id, "space message space_id")
+        _require_text(self.sender_id, "space message sender_id")
+        if not isinstance(self.frame, DialogueFrame):
+            raise SpaceError("space message frame must be a DialogueFrame")
+        if self.frame.speaker_id != self.sender_id:
+            raise SpaceError("dialogue frame speaker_id must match the sender claim")
+        _require_enum(self.visibility, MessageVisibility, "space message visibility")
+
+
 class SpaceRegistry:
     """Thread-safe in-memory registry with explicit membership transitions."""
 
@@ -143,6 +175,7 @@ class SpaceRegistry:
         self._participants: dict[str, Participant] = {}
         self._spaces: dict[str, Space] = {}
         self._events: dict[str, list[SpaceEvent]] = {}
+        self._messages: dict[str, list[SpaceMessage]] = {}
         self._lock = RLock()
 
     def register_participant(self, participant: Participant) -> Participant:
@@ -221,6 +254,7 @@ class SpaceRegistry:
             )
             self._spaces[space_id] = space
             self._events[space_id] = []
+            self._messages[space_id] = []
             self._record(space_id, SpaceEventKind.CREATED, creator_id)
             return space
 
@@ -421,5 +455,92 @@ class SpaceRegistry:
 
     def events(self, space_id: str, participant_id: str) -> tuple[SpaceEvent, ...]:
         with self._lock:
-            self.get_space(space_id, participant_id)
-            return tuple(self._events[space_id])
+            self._require_participant(participant_id)
+            space = self._require_space(space_id)
+            is_member = participant_id in space.member_ids
+            if space.closed or space.visibility is not SpaceVisibility.PUBLIC:
+                if not is_member:
+                    raise SpaceError("space event history is visible only to members")
+                return tuple(self._events[space_id])
+            if is_member:
+                return tuple(self._events[space_id])
+            # Public non-members see only explicitly public message events.
+            # Membership and members-only activity metadata stays private.
+            return tuple(
+                event for event in self._events[space_id]
+                if event.kind is SpaceEventKind.MESSAGE_POSTED
+                and event.detail == MessageVisibility.PUBLIC.value
+            )
+
+
+    def post_message(
+        self,
+        space_id: str,
+        sender_id: str,
+        frame: DialogueFrame,
+        visibility: MessageVisibility = MessageVisibility.MEMBERS_ONLY,
+    ) -> SpaceMessage:
+        """Post a DialogueFrame as a space message with explicit visibility."""
+        with self._lock:
+            self._require_participant(sender_id)
+            space = self._require_space(space_id)
+            self._require_open(space)
+            if sender_id not in space.member_ids:
+                raise SpaceError("only active space members may post messages")
+            if not isinstance(frame, DialogueFrame):
+                raise SpaceError("message frame must be a DialogueFrame")
+            if frame.speaker_id != sender_id:
+                raise SpaceError("dialogue frame speaker_id must match the sender claim")
+            _require_enum(visibility, MessageVisibility, "message visibility")
+            if (
+                visibility is MessageVisibility.PUBLIC
+                and space.visibility is not SpaceVisibility.PUBLIC
+            ):
+                raise SpaceError("public messages require a public space")
+
+            messages = self._messages[space_id]
+            sequence = len(messages) + 1
+            message = SpaceMessage(
+                id=f"{space_id}:message:{sequence}",
+                sequence=sequence,
+                space_id=space_id,
+                sender_id=sender_id,
+                frame=frame,
+                visibility=visibility,
+            )
+            messages.append(message)
+            self._record(
+                space_id,
+                SpaceEventKind.MESSAGE_POSTED,
+                sender_id,
+                message.id,
+                visibility.value,
+            )
+            return message
+
+    def list_messages(
+        self, space_id: str, participant_id: str
+    ) -> tuple[SpaceMessage, ...]:
+        """Return only messages visible to the requesting registered participant."""
+        with self._lock:
+            self._require_participant(participant_id)
+            space = self._require_space(space_id)
+            messages = tuple(self._messages[space_id])
+            is_member = participant_id in space.member_ids
+
+            if space.closed:
+                if not is_member:
+                    raise SpaceError("closed space history is visible only to members")
+                return messages
+
+            if space.visibility is not SpaceVisibility.PUBLIC:
+                if not is_member:
+                    raise SpaceError("only active members may read private space messages")
+                return messages
+
+            if is_member:
+                return messages
+            return tuple(
+                message for message in messages
+                if message.visibility is MessageVisibility.PUBLIC
+            )

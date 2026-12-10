@@ -46,11 +46,11 @@ Original NOEMA project material is licensed under Apache-2.0 unless a file or di
 - Do not infer implemented capability from roadmap items.
 - Do not commit secrets, personal data, raw private conversations, hidden reasoning, private prompts or internal state.
 - Human and artificial participants are intended to have equal standing. Private internal processes are not presumed public.
-- A manual/assisted translation workbench and local in-memory participant-space registry are experimental prototypes. Automatic translation, hosted hub, network messaging, games, marketplace/exchange and federation remain unimplemented.
+- A manual/assisted translation workbench and local in-memory participant-space registry with DialogueFrame message exchange are experimental prototypes. Automatic translation, hosted hub, network transport, games, marketplace/exchange and federation remain unimplemented.
 
 ## Accepted ecosystem decision
 
-- `architecture/decisions/0002-language-first-ecosystem.md` records equal human/artificial participation, a human translator, language-and-strategy games, open community-defined exchange, participant-created spaces, and privacy of artificial participants' internal processes. The services are not implemented yet.
+- `architecture/decisions/0002-language-first-ecosystem.md` records equal human/artificial participation, a human translator, language-and-strategy games, open community-defined exchange, participant-created spaces, and privacy of artificial participants' internal processes. The services remain experimental or unimplemented; consult each specification for exact status.
 
 ## Design direction
 
