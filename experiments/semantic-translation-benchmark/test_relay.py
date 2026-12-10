@@ -39,6 +39,7 @@ class SemanticRelayExperimentTests(unittest.TestCase):
         )
         self.assertEqual(packet.receiver_id, "receiver-b")
         self.assertEqual(packet.frame["speaker_id"], "sender-a")
+        self.assertFalse(hasattr(packet, "case_id"))
         self.assertFalse(hasattr(packet, "source"))
         self.assertFalse(hasattr(packet, "context"))
         self.assertFalse(hasattr(packet, "gold"))
