@@ -29,6 +29,7 @@ class SemanticRelayExperimentTests(unittest.TestCase):
         task = self.start()
         self.assertEqual(task.source, self.case["source"])
         self.assertEqual(task.context, self.case["context"])
+        self.assertFalse(hasattr(task, "case_id"))
         self.assertFalse(hasattr(task, "gold"))
         self.assertFalse(hasattr(task, "candidate_noema_frame"))
 
