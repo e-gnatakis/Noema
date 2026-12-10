@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-labelledby="title desc">
+  <title id="title">NOEMA — MEANING & REPRESENTATION</title>
+  <desc id="desc">An original Aegean blue, island white and Cycladic gold illustration for the NOEMA project, featuring meaning & representation imagery.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10243A"/><stop offset="1" stop-color="#164B83"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="900" height="180" rx="18" fill="url(#bg)"/><rect width="900" height="180" rx="18" fill="url(#grid)"/>
+  <g fill="none" stroke="#D4AD55" stroke-width="2" opacity=".8"><path d="M30 24h52M30 24v52M870 156h-52M870 156v-52"/></g>
+  <g transform="translate(0 0)">
+  <g transform="translate(650 94)" fill="none" stroke="#D4AD55" stroke-width="3" stroke-linecap="round">
+    <path d="M0 58Q-4 6 0-48M0 2Q-34-18-48-47M0-12Q35-29 48-57M0 25Q-30 11-56 4M0 12Q30-2 57-8"/>
+    <path d="M-48-47q-26-12-34 7q18 17 34-7M48-57q26-12 34 7q-18 17-34-7M-56 4q-24-4-27 17q20 11 27-17M57-8q24-4 27 17q-20 11-27-17" fill="#D4AD55" fill-opacity=".16"/>
+    <path d="M-18 60H18" stroke="#E8F0F7"/>
+  </g>
+  <g transform="translate(800 90)" fill="none" stroke="#E8F0F7" stroke-width="2"><circle r="33"/><path d="M-33 0H33M0-33V33M-23-23L23 23M23-23L-23 23" stroke="#D4AD55"/></g></g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#FFFFFF">
+    <text x="54" y="82" font-size="29" font-weight="650" letter-spacing="2">MEANING & REPRESENTATION</text>
+    <path d="M55 103H330" stroke="#D4AD55" stroke-width="3" stroke-linecap="round"/>
+    <text x="55" y="130" font-size="13" letter-spacing="2" fill="#DCEAF5">NOEMA · MEANING IN MOTION</text>
+  </g>
+</svg>
