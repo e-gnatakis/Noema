@@ -148,6 +148,18 @@ class ParticipantProtocolTests(unittest.TestCase):
                 "2026-12-10T10:05:00Z", retryable=True,
             )
 
+
+    def test_delivery_receipt_serializes_stage_without_semantic_claims(self):
+        receipt = DeliveryReceipt(
+            "message-1", ReceiptKind.DELIVERED, "instance-b",
+            "2026-12-10T10:05:00Z",
+        )
+        data = receipt.to_dict()
+        self.assertEqual(data["kind"], "delivered")
+        self.assertEqual(data["message_id"], "message-1")
+        self.assertNotIn("understood", data)
+        self.assertNotIn("agreed", data)
+
     def test_delivery_receipt_is_immutable(self):
         receipt = DeliveryReceipt(
             "message-1", ReceiptKind.DELIVERED, "instance-b",
