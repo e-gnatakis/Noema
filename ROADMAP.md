@@ -106,6 +106,8 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 - [x] Prototype an in-memory participant-space registry with equal creation rights, private-by-default spaces, explicit invitations, voluntary departure and per-space event history.
 - [x] Prototype NOEMA DialogueFrame messages inside spaces with explicit members-only/public visibility and sender/frame consistency checks.
 - [x] Publish a proposed ecosystem model and explicit implementation boundaries.
+- [x] Publish an experimental participant protocol draft covering identity evidence, discovery, communication envelopes, authorization boundaries, delivery outcomes, federation, privacy and abuse resistance. (Design proposal only; not ratified or implemented.)
+- [ ] Implement and test a local participant-protocol envelope and delivery-state model against the draft's conformance scenarios.
 - [ ] Specify the participant protocol: identity claims, authentication, discovery, communication, and interoperability.
 - [ ] Extend first-class spaces into a versioned interoperable protocol: authenticated identity where chosen, local governance, lexicon references, persistent event history, export and migration.
 - [x] Build a local manual/assisted semantic inspector on the typed dialogue model.
