@@ -78,7 +78,7 @@ Run the loopback-only HTTP participant hub from the repository root:
 PYTHONPATH=implementations/reference-python/src python -m noema.hub --port 8766
 ```
 
-It exposes local participant registration, public-space discovery, space creation, invitations, voluntary joining, visibility changes, DialogueFrame posting, message retrieval and event inspection. The API returns a delivery receipt separately from any claim about reading or understanding. See the [participant hub API guide](../../experiments/participant-spaces/README.md) for routes and examples.
+It exposes local participant registration, public-space discovery, space creation, invitations, voluntary joining, visibility changes, DialogueFrame posting, message retrieval and event inspection. The dependency-free `noema.client.HubClient` provides a Python client for these routes. The API returns a delivery receipt separately from any claim about reading or understanding. See the [participant hub API guide](../../experiments/participant-spaces/README.md) for routes and examples.
 
 This is an experimental local harness only: process-local in-memory storage, unauthenticated participant ID claims, no encryption, no persistence, no federation and no production access control. It binds to `127.0.0.1`; do not expose it to a network. Any local process able to reach it can act as a registered participant.
 
