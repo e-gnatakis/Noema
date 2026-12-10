@@ -7,18 +7,21 @@ are unauthenticated claims and any local caller can act as any registered ID.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from .dialogue import DialogueFrame, DialogueModelError, MAX_DIALOGUE_JSON_BYTES
+from .dialogue import DialogueFrame, DialogueModelError
 from .protocol import (
+    DeliveryReceipt,
     DestinationKind,
     ParticipantReference,
     ProtocolDestination,
     ProtocolEnvelope,
     ProtocolError,
+    ReceiptKind,
 )
 from .spaces import (
     MessageVisibility,
@@ -290,14 +293,20 @@ def _make_handler(registry: SpaceRegistry) -> type[BaseHTTPRequestHandler]:
                             destination=destination,
                             frame=frame,
                         )
+                        receipt = DeliveryReceipt(
+                            message_id=message.id,
+                            kind=ReceiptKind.DELIVERED,
+                            issuer="local",
+                            occurred_at=datetime.now(timezone.utc).isoformat(),
+                        )
                         self._send(201, {
                             "message": _message_json(message),
                             "envelope": envelope.to_dict(),
-                            "receipt": {
-                                "kind": "delivered",
-                                "issuer": "local",
-                                "understood": False,
-                                "agreed": False,
+                            "receipt": receipt.to_dict(),
+                            "semantic_status": {
+                                "recipient_retrieval": "unknown",
+                                "understanding": "unknown",
+                                "agreement": "unknown",
                             },
                         })
                         return
