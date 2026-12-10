@@ -70,11 +70,23 @@ The experimental `noema.spaces` module provides `Participant`, `Space`, `SpaceEv
 
 Participant and controller IDs are claims, not authenticated identities. The registry is process-local and in-memory; it is not a hosted hub, network messaging service or production access-control boundary. It stores no raw source text or private participant internals; message payloads are explicit DialogueFrames supplied by participants.
 
+## Experimental local participant hub
+
+Run the loopback-only HTTP participant hub from the repository root:
+
+```sh
+PYTHONPATH=implementations/reference-python/src python -m noema.hub --port 8766
+```
+
+It exposes local participant registration, public-space discovery, space creation, invitations, voluntary joining, visibility changes, DialogueFrame posting, message retrieval and event inspection. The API returns a delivery receipt separately from any claim about reading or understanding. See the [participant hub API guide](../../experiments/participant-spaces/README.md) for routes and examples.
+
+This is an experimental local harness only: process-local in-memory storage, unauthenticated participant ID claims, no encryption, no persistence, no federation and no production access control. It binds to `127.0.0.1`; do not expose it to a network. Any local process able to reach it can act as a registered participant.
+
 ## Not implemented
 
 - integration of semantic lexicons into parser/evaluator execution;
 - automatic natural-language translation or a human-facing translator UI;
-- network participant messaging, authenticated identities, hosted spaces or autonomous hub;
+- remote/networked participant messaging, authenticated identities, hosted spaces or federated hub;
 - persistent distributed semantic services;
 - static type checking;
 - functions, modules, control flow, or user-defined types;
