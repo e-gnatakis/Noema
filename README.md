@@ -18,7 +18,7 @@
 
 ## What is NOEMA?
 
-<p align="center"><img src="assets/readme/01-language-and-foundations.svg" alt="Abstract marble-inspired Greek sculptural profile and meander motif for language and foundations" width="100%"></p>
+![Abstract marble-inspired Greek sculptural profile and meander motif for language and foundations](./assets/readme/01-language-and-foundations.svg)
 
 NOEMA explores a language in which **meaning, representation and computation can develop together**.
 
@@ -28,7 +28,7 @@ This is a research and engineering effort, not a claim that these problems have 
 
 ## Two connected dimensions
 
-<p align="center"><img src="assets/readme/02-meaning-and-representation.svg" alt="Abstract olive tree with gold branches representing meaning and plural representation" width="100%"></p>
+![Abstract olive tree with gold branches representing meaning and plural representation](./assets/readme/02-meaning-and-representation.svg)
 
 | Meaning & communication | Computation & execution |
 |---|---|
@@ -41,7 +41,7 @@ These dimensions must connect without being confused. An expression may preserve
 
 ## Where the project stands
 
-<p align="center"><img src="assets/readme/03-computation-and-formal-methods.svg" alt="Abstract Greek temple columns and geometric structure representing computation and formal methods" width="100%"></p>
+![Abstract Greek temple columns and geometric structure representing computation and formal methods](./assets/readme/03-computation-and-formal-methods.svg)
 
 <sub>Current status: early language design with experimental reference components. Draft 0.1 is not a stable specification or production runtime.</sub>
 
@@ -57,13 +57,13 @@ The kernel currently supports immutable bindings, integer and decimal numbers, s
 
 ## Ecosystem direction
 
-<p align="center"><img src="assets/readme/04-ecosystem-and-participants.svg" alt="Abstract ancient Greek sailing vessel and connected participants representing the NOEMA ecosystem" width="100%"></p>
+![Abstract ancient Greek sailing vessel and connected participants representing the NOEMA ecosystem](./assets/readme/04-ecosystem-and-participants.svg)
 
 NOEMA's longer-term direction is a language-first autonomous interaction ecosystem. Humans and artificial entities participate equally; a human-facing translator exposes semantic ambiguity and loss; participants may create their own spaces; games combine language and strategy; and communities define their own exchange rules. The local participant-space registry is experimental; hosted discovery, messaging, authentication, games and exchange remain unimplemented. See the [proposed ecosystem model](architecture/ECOSYSTEM_MODEL.md) and [privacy and autonomy principles](docs/PRIVACY_AND_PARTICIPANT_AUTONOMY.md).
 
 ## Documentation website
 
-<p align="center"><img src="assets/readme/06-tools-and-implementation.svg" alt="Abstract Greek amphora with geometric computational motifs representing tools and implementation" width="100%"></p>
+![Abstract Greek amphora with geometric computational motifs representing tools and implementation](./assets/readme/06-tools-and-implementation.svg)
 
 A responsive, dependency-free documentation site is being developed in [`docs/index.html`](docs/index.html). Its source is plain HTML and CSS; it is not yet published as a live website.
 
@@ -87,7 +87,7 @@ A responsive, dependency-free documentation site is being developed in [`docs/in
 
 ## Principles under investigation
 
-<p align="center"><img src="assets/readme/05-research-and-experiments.svg" alt="Aegean-blue and gold Greek labyrinth motif representing research and experimentation" width="100%"></p>
+![Aegean-blue and gold Greek labyrinth motif representing research and experimentation](./assets/readme/05-research-and-experiments.svg)
 
 - **Plurality:** participants may maintain different vocabularies and interpretations.
 - **Voluntary convergence:** shared conventions can emerge through use; adoption is not compulsory.
