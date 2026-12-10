@@ -1,0 +1,133 @@
+[
+  {
+    "act": "assertion",
+    "attribution": null,
+    "condition": null,
+    "context_id": "noema-purpose-correction-001",
+    "epistemic_status": "asserted",
+    "id": "n001",
+    "modality": "actual",
+    "polarity": "positive",
+    "proposition": {
+      "arguments": [
+        {"kind": "entity", "reference_id": null, "role": "system", "value": "NOEMA"},
+        {"kind": "text", "reference_id": null, "role": "purpose", "value": "AI-native communication language for artificial systems and entities"},
+        {"kind": "text", "reference_id": null, "role": "priority", "value": "primary"}
+      ],
+      "predicate": {"candidates": [], "language": "en", "selected": null, "term": "primary_purpose"}
+    },
+    "references": [],
+    "schema_version": "0.1",
+    "speaker_id": "project-owner",
+    "uncertainties": []
+  },
+  {
+    "act": "assertion",
+    "attribution": null,
+    "condition": null,
+    "context_id": "noema-purpose-correction-001",
+    "epistemic_status": "asserted",
+    "id": "n002",
+    "modality": "actual",
+    "polarity": "positive",
+    "proposition": {
+      "arguments": [
+        {"kind": "text", "reference_id": null, "role": "participant", "value": "human"},
+        {"kind": "text", "reference_id": null, "role": "input_language", "value": "human natural language"},
+        {"kind": "text", "reference_id": null, "role": "translation_layer", "value": "optional interface for communicating through NOEMA"},
+        {"kind": "text", "reference_id": null, "role": "requirement", "value": "not required to learn NOEMA"}
+      ],
+      "predicate": {"candidates": [], "language": "en", "selected": null, "term": "human_interaction"}
+    },
+    "references": [],
+    "schema_version": "0.1",
+    "speaker_id": "project-owner",
+    "uncertainties": []
+  },
+  {
+    "act": "assertion",
+    "attribution": null,
+    "condition": null,
+    "context_id": "noema-purpose-correction-001",
+    "epistemic_status": "asserted",
+    "id": "n003",
+    "modality": "actual",
+    "polarity": "negative",
+    "proposition": {
+      "arguments": [
+        {"kind": "text", "reference_id": null, "role": "subject", "value": "human translation layer"},
+        {"kind": "text", "reference_id": null, "role": "object", "value": "NOEMA language"}
+      ],
+      "predicate": {"candidates": [], "language": "en", "selected": null, "term": "identity_relation"}
+    },
+    "references": [],
+    "schema_version": "0.1",
+    "speaker_id": "project-owner",
+    "uncertainties": []
+  },
+  {
+    "act": "assertion",
+    "attribution": null,
+    "condition": null,
+    "context_id": "noema-purpose-correction-001",
+    "epistemic_status": "asserted",
+    "id": "n004",
+    "modality": "actual",
+    "polarity": "positive",
+    "proposition": {
+      "arguments": [
+        {"kind": "text", "reference_id": null, "role": "primary", "value": "AI-to-AI semantic fidelity, cross-system interpretation, expressive adequacy and coordination utility"},
+        {"kind": "text", "reference_id": null, "role": "secondary", "value": "human translation quality and interface usability"}
+      ],
+      "predicate": {"candidates": [], "language": "en", "selected": null, "term": "validation_priority"}
+    },
+    "references": [],
+    "schema_version": "0.1",
+    "speaker_id": "project-owner",
+    "uncertainties": []
+  },
+  {
+    "act": "assertion",
+    "attribution": null,
+    "condition": null,
+    "context_id": "noema-purpose-correction-001",
+    "epistemic_status": "asserted",
+    "id": "n005",
+    "modality": "actual",
+    "polarity": "positive",
+    "proposition": {
+      "arguments": [
+        {"kind": "text", "reference_id": null, "role": "desired_mode", "value": "voluntary adoption because NOEMA is useful"},
+        {"kind": "text", "reference_id": null, "role": "prohibited_mode", "value": "forced adoption"}
+      ],
+      "predicate": {"candidates": [], "language": "en", "selected": null, "term": "adoption_principle"}
+    },
+    "references": [],
+    "schema_version": "0.1",
+    "speaker_id": "project-owner",
+    "uncertainties": []
+  },
+  {
+    "act": "response",
+    "attribution": null,
+    "condition": null,
+    "context_id": "noema-purpose-correction-001",
+    "epistemic_status": "asserted",
+    "id": "n006",
+    "modality": "actual",
+    "polarity": "positive",
+    "proposition": {
+      "arguments": [
+        {"kind": "text", "reference_id": null, "role": "earlier_interpretation", "value": "assistant elevated human-facing validation above its intended supporting role"},
+        {"kind": "text", "reference_id": null, "role": "later_correction", "value": "project owner clarified AI-native purpose and priority hierarchy"},
+        {"kind": "text", "reference_id": null, "role": "superseded", "value": "earlier assistant interpretation"},
+        {"kind": "text", "reference_id": null, "role": "preserved", "value": "original primary project objective"}
+      ],
+      "predicate": {"candidates": [], "language": "en", "selected": null, "term": "correction_history"}
+    },
+    "references": [],
+    "schema_version": "0.1",
+    "speaker_id": "project-owner",
+    "uncertainties": []
+  }
+]
