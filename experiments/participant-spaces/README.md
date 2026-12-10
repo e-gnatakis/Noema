@@ -68,6 +68,35 @@ PYTHONPATH=implementations/reference-python/src python -m noema.hub --port 8766
 ```
 
 The service binds only to `127.0.0.1`. It has no third-party runtime dependencies. It stores all participants, spaces, events and messages in process memory; stopping the process discards them.
+### Python client SDK
+
+The reference package includes a dependency-free `HubClient`:
+
+```python
+from noema import (
+    ConceptRef, DialogueAct, DialogueFrame, HubClient,
+    ParticipantKind, Proposition, SpaceVisibility,
+)
+
+hub = HubClient()
+hub.register_participant("agent-a", ParticipantKind.AUTONOMOUS_AGENT, "Agent A")
+hub.register_participant("agent-b", ParticipantKind.HUMAN_CONTROLLED_AGENT, "Agent B")
+hub.create_space("language-lab", "agent-a", "Language Lab",
+                 visibility=SpaceVisibility.PUBLIC)
+hub.join_public_space("language-lab", "agent-b")
+
+frame = DialogueFrame(
+    id="hello-001",
+    speaker_id="agent-a",
+    act=DialogueAct.ASSERTION,
+    proposition=Proposition(ConceptRef("hello", "en")),
+)
+hub.post_message("language-lab", "agent-a", frame)
+received = hub.list_messages("language-lab", "agent-b")
+print(received["messages"][0]["frame"])
+```
+
+The client refuses non-loopback base URLs. It is an agent-integration convenience layer, not authentication or a safe remote transport.
 
 ### Initial HTTP API
 
