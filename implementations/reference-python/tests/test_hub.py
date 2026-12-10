@@ -92,8 +92,10 @@ class ParticipantHubHTTPTests(unittest.TestCase):
         )
         self.assertEqual(status, 201, posted)
         self.assertEqual(posted["receipt"]["kind"], "delivered")
-        self.assertFalse(posted["receipt"]["understood"])
-        self.assertFalse(posted["receipt"]["agreed"])
+        self.assertEqual(posted["semantic_status"]["recipient_retrieval"], "unknown")
+        self.assertEqual(posted["semantic_status"]["understanding"], "unknown")
+        self.assertEqual(posted["semantic_status"]["agreement"], "unknown")
+        self.assertIn("occurred_at", posted["receipt"])
         self.assertEqual(posted["envelope"]["sender"]["participant_id"], "agent-a")
 
         query = urlencode({"space_id": "public-lab", "participant_id": "agent-b"})
