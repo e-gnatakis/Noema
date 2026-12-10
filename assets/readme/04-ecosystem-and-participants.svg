@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-labelledby="title desc">
+  <title id="title">NOEMA — ECOSYSTEM & PARTICIPANTS</title>
+  <desc id="desc">An original Aegean blue, island white and Cycladic gold illustration for the NOEMA project, featuring ecosystem & participants imagery.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10243A"/><stop offset="1" stop-color="#164B83"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="900" height="180" rx="18" fill="url(#bg)"/><rect width="900" height="180" rx="18" fill="url(#grid)"/>
+  <g fill="none" stroke="#D4AD55" stroke-width="2" opacity=".8"><path d="M30 24h52M30 24v52M870 156h-52M870 156v-52"/></g>
+  <g transform="translate(0 0)">
+  <g transform="translate(650 92)" stroke="#E8F0F7" stroke-width="3" fill="none" stroke-linejoin="round">
+    <path d="M-100 22Q-42 44 83 22L65 49H-75Z" fill="#D4AD55" fill-opacity=".2"/>
+    <path d="M-20 18V-62L35 14Z" fill="#D4AD55" fill-opacity=".16"/>
+    <path d="M-20-55L-75 13H-20ZM-9-66H-1V18" stroke="#D4AD55"/>
+    <path d="M-90 58H90M-75 68H75" stroke="#D4AD55"/>
+    <path d="M-72 31v12m24-10v12m24-11v12m24-12v12m24-13v12m24-13v12" />
+  </g>
+  <g transform="translate(805 90)" fill="none" stroke="#D4AD55" stroke-width="2"><circle cx="-24" cy="-12" r="13"/><circle cx="24" cy="-12" r="13"/><circle cy="28" r="13"/><path d="M-12-6L-5 18M12-6L5 18M-11-12H11"/></g></g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#FFFFFF">
+    <text x="54" y="82" font-size="29" font-weight="650" letter-spacing="2">ECOSYSTEM & PARTICIPANTS</text>
+    <path d="M55 103H330" stroke="#D4AD55" stroke-width="3" stroke-linecap="round"/>
+    <text x="55" y="130" font-size="13" letter-spacing="2" fill="#DCEAF5">NOEMA · MEANING IN MOTION</text>
+  </g>
+</svg>
