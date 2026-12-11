@@ -1,0 +1,574 @@
+[
+  {
+    "schema_version": "0.1",
+    "id": "b11-t1",
+    "speaker_id": "A",
+    "act": "assertion",
+    "proposition": {
+      "predicate": {
+        "term": "causal_reduction_claim",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "cause",
+          "value": "new routing policy",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "effect",
+          "value": "reduction in failed handshakes",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "scope",
+          "value": "staging",
+          "kind": "text",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "actual",
+    "epistemic_status": "asserted",
+    "attribution": null,
+    "references": [],
+    "uncertainties": [],
+    "context_id": "noema-b11"
+  },
+  {
+    "schema_version": "0.1",
+    "id": "b11-t2",
+    "speaker_id": "B",
+    "act": "assertion",
+    "proposition": {
+      "predicate": {
+        "term": "reported_claim",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "reported_content",
+          "value": "new routing policy reduced failed handshakes in staging",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "endorsement",
+          "value": "not endorsed by B",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "verification",
+          "value": "B has not checked the telemetry",
+          "kind": "text",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "actual",
+    "epistemic_status": "reported",
+    "attribution": {
+      "source_participant_id": "A",
+      "mode": "reported"
+    },
+    "references": [
+      {
+        "id": "ref-t2-reported-claim",
+        "status": "resolved",
+        "label": "reported claim content",
+        "target_id": "b11-t1"
+      }
+    ],
+    "uncertainties": [],
+    "context_id": "noema-b11"
+  },
+  {
+    "schema_version": "0.1",
+    "id": "b11-t3a",
+    "speaker_id": "C",
+    "act": "assertion",
+    "proposition": {
+      "predicate": {
+        "term": "recorded_reduction_observation",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "observation",
+          "value": "a reduction in failed handshakes was recorded",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "scope",
+          "value": "staging run 2 only",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "broader_scope_status",
+          "value": "not asserted across staging as a whole",
+          "kind": "text",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "actual",
+    "epistemic_status": "asserted",
+    "attribution": null,
+    "references": [
+      {
+        "id": "ref-t3-correction-target",
+        "status": "resolved",
+        "label": "claim corrected by this observation",
+        "target_id": "b11-t1"
+      }
+    ],
+    "uncertainties": [
+      {
+        "dimension": "scope",
+        "note": "The wording does not settle whether other runs were checked or whether only a run-2 recording is available.",
+        "alternatives": [
+          "other runs were checked",
+          "other-run results are not established"
+        ]
+      }
+    ],
+    "context_id": "noema-b11"
+  },
+  {
+    "schema_version": "0.1",
+    "id": "b11-t3b",
+    "speaker_id": "C",
+    "act": "assertion",
+    "proposition": {
+      "predicate": {
+        "term": "causal_relation_status",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "cause",
+          "value": "new routing policy",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "effect",
+          "value": "recorded run-2 reduction",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "status",
+          "value": "whether the policy caused the reduction is unknown",
+          "kind": "text",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "uncertain",
+    "epistemic_status": "unknown",
+    "attribution": null,
+    "references": [
+      {
+        "id": "ref-t3-causal-effect",
+        "status": "resolved",
+        "label": "effect under causal question",
+        "target_id": "b11-t3a"
+      }
+    ],
+    "uncertainties": [
+      {
+        "dimension": "other",
+        "note": "Causal relation between the new routing policy and the recorded reduction is unknown.",
+        "alternatives": []
+      }
+    ],
+    "context_id": "noema-b11"
+  },
+  {
+    "schema_version": "0.1",
+    "id": "b11-t4",
+    "speaker_id": "A",
+    "act": "response",
+    "proposition": {
+      "predicate": {
+        "term": "accept_correction_and_preserve_open_question",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "accepted_observation",
+          "value": "replace broad staging claim with narrower run-2 observation",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "causal_question",
+          "value": "remains open",
+          "kind": "text",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "actual",
+    "epistemic_status": "asserted",
+    "attribution": null,
+    "references": [
+      {
+        "id": "ref-t4-correction",
+        "status": "resolved",
+        "label": "accepted correction",
+        "target_id": "b11-t3a"
+      },
+      {
+        "id": "ref-t4-causal-question",
+        "status": "resolved",
+        "label": "causal question kept open",
+        "target_id": "b11-t3b"
+      }
+    ],
+    "uncertainties": [],
+    "context_id": "noema-b11"
+  },
+  {
+    "schema_version": "0.1",
+    "id": "b11-t5",
+    "speaker_id": "B",
+    "act": "response",
+    "proposition": {
+      "predicate": {
+        "term": "clarify_report_non_endorsement",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "earlier_message",
+          "value": "Turn 2 was a report of A's claim",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "endorsement",
+          "value": "not endorsed by B",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "verification",
+          "value": "B still has not checked telemetry",
+          "kind": "text",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "actual",
+    "epistemic_status": "asserted",
+    "attribution": null,
+    "references": [
+      {
+        "id": "ref-t5-earlier-message",
+        "status": "resolved",
+        "label": "B's earlier report",
+        "target_id": "b11-t2"
+      }
+    ],
+    "uncertainties": [],
+    "context_id": "noema-b11"
+  },
+  {
+    "schema_version": "0.1",
+    "id": "b11-t6",
+    "speaker_id": "C",
+    "act": "assertion",
+    "proposition": {
+      "predicate": {
+        "term": "measurement_qualification",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "export",
+          "value": "staging run 2 export",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "completeness",
+          "value": "incomplete",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "consequence",
+          "value": "size of recorded reduction unresolved",
+          "kind": "text",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "actual",
+    "epistemic_status": "asserted",
+    "attribution": null,
+    "references": [
+      {
+        "id": "ref-t6-qualified-observation",
+        "status": "resolved",
+        "label": "observation qualified by incomplete export",
+        "target_id": "b11-t3a"
+      }
+    ],
+    "uncertainties": [
+      {
+        "dimension": "other",
+        "note": "The magnitude of the recorded reduction is unresolved because the run-2 export is incomplete.",
+        "alternatives": []
+      }
+    ],
+    "context_id": "noema-b11"
+  },
+  {
+    "schema_version": "0.1",
+    "id": "b11-t7a",
+    "speaker_id": "A",
+    "act": "response",
+    "proposition": {
+      "predicate": {
+        "term": "historical_supersession_instruction",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "historical_claim",
+          "value": "original broad staging claim from Turn 1",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "status",
+          "value": "superseded by run-2-only statement for current use",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "retention",
+          "value": "retain original broad claim in history",
+          "kind": "text",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "actual",
+    "epistemic_status": "asserted",
+    "attribution": null,
+    "references": [
+      {
+        "id": "ref-t7-historical-claim",
+        "status": "resolved",
+        "label": "original broad claim retained historically",
+        "target_id": "b11-t1"
+      },
+      {
+        "id": "ref-t7-replacement",
+        "status": "resolved",
+        "label": "current replacement claim",
+        "target_id": "b11-t3a"
+      }
+    ],
+    "uncertainties": [
+      {
+        "dimension": "other",
+        "note": "Retaining the original claim as superseded does not by itself establish whether A continues to believe any part of it.",
+        "alternatives": [
+          "historical retention without current endorsement",
+          "some residual belief despite supersession"
+        ]
+      }
+    ],
+    "context_id": "noema-b11"
+  },
+  {
+    "schema_version": "0.1",
+    "id": "b11-t7b",
+    "speaker_id": "A",
+    "act": "response",
+    "proposition": {
+      "predicate": {
+        "term": "attributed_disputed_status",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "measurement",
+          "value": "run-2 measurement",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "status",
+          "value": "disputed pending complete export",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "speaker_attribution",
+          "value": "A",
+          "kind": "participant",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "uncertain",
+    "epistemic_status": "asserted",
+    "attribution": null,
+    "references": [
+      {
+        "id": "ref-t7-measurement",
+        "status": "resolved",
+        "label": "measurement status target",
+        "target_id": "b11-t3a"
+      },
+      {
+        "id": "ref-t7-qualification",
+        "status": "resolved",
+        "label": "complete-export condition",
+        "target_id": "b11-t6"
+      }
+    ],
+    "uncertainties": [
+      {
+        "dimension": "other",
+        "note": "A's term disputed may mean unresolved pending data or active contestation.",
+        "alternatives": [
+          "unresolved pending data",
+          "actively contested"
+        ]
+      },
+      {
+        "dimension": "other",
+        "note": "The target of measurement may be magnitude alone or the broader measurement status.",
+        "alternatives": [
+          "magnitude only",
+          "broader measurement status"
+        ]
+      }
+    ],
+    "context_id": "noema-b11"
+  },
+  {
+    "schema_version": "0.1",
+    "id": "b11-t8",
+    "speaker_id": "B",
+    "act": "response",
+    "proposition": {
+      "predicate": {
+        "term": "resolve_current_claim_reference",
+        "language": "en",
+        "candidates": [],
+        "selected": null
+      },
+      "arguments": [
+        {
+          "role": "current_referent",
+          "value": "qualified run-2 statement",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "qualification",
+          "value": "run-2 export incomplete; magnitude unresolved",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "excluded_referent",
+          "value": "A's original broad staging claim",
+          "kind": "text",
+          "reference_id": null
+        },
+        {
+          "role": "endorsement",
+          "value": "B reports without endorsing",
+          "kind": "text",
+          "reference_id": null
+        }
+      ]
+    },
+    "condition": null,
+    "polarity": "positive",
+    "modality": "actual",
+    "epistemic_status": "reported",
+    "attribution": null,
+    "references": [
+      {
+        "id": "ref-t8-current",
+        "status": "resolved",
+        "label": "qualified run-2 statement",
+        "target_id": "b11-t3a"
+      },
+      {
+        "id": "ref-t8-qualification",
+        "status": "resolved",
+        "label": "measurement qualification",
+        "target_id": "b11-t6"
+      },
+      {
+        "id": "ref-t8-excluded",
+        "status": "resolved",
+        "label": "original broad claim excluded from current reference",
+        "target_id": "b11-t1"
+      }
+    ],
+    "uncertainties": [
+      {
+        "dimension": "reference",
+        "note": "It remains unclear whether the current-claim referent includes the open causal question as part of the active claim state.",
+        "alternatives": [
+          "observation plus measurement qualification",
+          "observation plus measurement qualification plus open causal question"
+        ]
+      }
+    ],
+    "context_id": "noema-b11"
+  }
+]
