@@ -1,0 +1,599 @@
+{
+  "schema_version": "noema.b11.drs/0.1",
+  "case_id": "B11",
+  "candidate": "B",
+  "participants": [
+    {
+      "id": "A",
+      "type": "Participant"
+    },
+    {
+      "id": "B",
+      "type": "Participant"
+    },
+    {
+      "id": "C",
+      "type": "Participant"
+    }
+  ],
+  "turns": [
+    {
+      "id": "t1",
+      "sequence": 1,
+      "speaker_id": "A"
+    },
+    {
+      "id": "t2",
+      "sequence": 2,
+      "speaker_id": "B"
+    },
+    {
+      "id": "t3",
+      "sequence": 3,
+      "speaker_id": "C"
+    },
+    {
+      "id": "t4",
+      "sequence": 4,
+      "speaker_id": "A"
+    },
+    {
+      "id": "t5",
+      "sequence": 5,
+      "speaker_id": "B"
+    },
+    {
+      "id": "t6",
+      "sequence": 6,
+      "speaker_id": "C"
+    },
+    {
+      "id": "t7",
+      "sequence": 7,
+      "speaker_id": "A"
+    },
+    {
+      "id": "t8",
+      "sequence": 8,
+      "speaker_id": "B"
+    }
+  ],
+  "updates": [
+    {
+      "id": "K1",
+      "turn_id": "t1",
+      "speaker_id": "A",
+      "parent_update_id": null,
+      "introduced_referents": [
+        {
+          "id": "r_a",
+          "kind": "participant"
+        },
+        {
+          "id": "r_policy",
+          "kind": "policy"
+        },
+        {
+          "id": "r_metric",
+          "kind": "metric"
+        },
+        {
+          "id": "r_staging",
+          "kind": "environment"
+        },
+        {
+          "id": "r_claim1",
+          "kind": "proposition"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c1_1",
+          "predicate": "asserts",
+          "arguments": [
+            {
+              "referent_id": "r_a"
+            },
+            {
+              "referent_id": "r_claim1"
+            }
+          ]
+        },
+        {
+          "id": "c1_2",
+          "predicate": "causal_claim",
+          "arguments": [
+            {
+              "referent_id": "r_policy"
+            },
+            {
+              "referent_id": "r_metric"
+            },
+            {
+              "referent_id": "r_staging"
+            }
+          ]
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "K2",
+      "turn_id": "t2",
+      "speaker_id": "B",
+      "parent_update_id": "K1",
+      "introduced_referents": [
+        {
+          "id": "r_b",
+          "kind": "participant"
+        },
+        {
+          "id": "r_report1",
+          "kind": "report"
+        },
+        {
+          "id": "r_telemetry",
+          "kind": "evidence_source"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c2_1",
+          "predicate": "reports",
+          "arguments": [
+            {
+              "referent_id": "r_b"
+            },
+            {
+              "referent_id": "r_claim1"
+            },
+            {
+              "referent_id": "r_a"
+            }
+          ]
+        },
+        {
+          "id": "c2_2",
+          "predicate": "does_not_endorse",
+          "arguments": [
+            {
+              "referent_id": "r_b"
+            },
+            {
+              "referent_id": "r_claim1"
+            }
+          ]
+        },
+        {
+          "id": "c2_3",
+          "predicate": "self_reports",
+          "arguments": [
+            {
+              "referent_id": "r_b"
+            },
+            {
+              "literal": "telemetry_checked"
+            },
+            {
+              "literal": false
+            }
+          ]
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "K3",
+      "turn_id": "t3",
+      "speaker_id": "C",
+      "parent_update_id": "K2",
+      "introduced_referents": [
+        {
+          "id": "r_c",
+          "kind": "participant"
+        },
+        {
+          "id": "r_run2",
+          "kind": "test_run"
+        },
+        {
+          "id": "r_obs2",
+          "kind": "observation"
+        },
+        {
+          "id": "r_question1",
+          "kind": "causal_question"
+        },
+        {
+          "id": "r_claim2",
+          "kind": "proposition"
+        },
+        {
+          "id": "r_correction1",
+          "kind": "correction"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c3_1",
+          "predicate": "asserts",
+          "arguments": [
+            {
+              "referent_id": "r_c"
+            },
+            {
+              "referent_id": "r_claim2"
+            }
+          ]
+        },
+        {
+          "id": "c3_2",
+          "predicate": "scoped_to",
+          "arguments": [
+            {
+              "referent_id": "r_obs2"
+            },
+            {
+              "referent_id": "r_run2"
+            }
+          ]
+        },
+        {
+          "id": "c3_3",
+          "predicate": "corrects",
+          "arguments": [
+            {
+              "referent_id": "r_c"
+            },
+            {
+              "referent_id": "r_claim1"
+            },
+            {
+              "referent_id": "r_claim2"
+            }
+          ]
+        },
+        {
+          "id": "c3_4",
+          "predicate": "unknown_causal_relation",
+          "arguments": [
+            {
+              "referent_id": "r_policy"
+            },
+            {
+              "referent_id": "r_obs2"
+            }
+          ]
+        },
+        {
+          "id": "c3_5",
+          "predicate": "not_independently_verified",
+          "arguments": [
+            {
+              "referent_id": "r_claim2"
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "alt_other_run_coverage",
+          "target_referent_id": "r_obs2",
+          "question": "Whether other runs were checked",
+          "readings": [
+            "other_runs_checked",
+            "other_run_results_not_established"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "turn_id": "t4",
+      "speaker_id": "A",
+      "parent_update_id": "K3",
+      "introduced_referents": [],
+      "conditions": [
+        {
+          "id": "c4_1",
+          "predicate": "accepts",
+          "arguments": [
+            {
+              "referent_id": "r_a"
+            },
+            {
+              "referent_id": "r_correction1"
+            }
+          ]
+        },
+        {
+          "id": "c4_2",
+          "predicate": "current_claim",
+          "arguments": [
+            {
+              "referent_id": "r_a"
+            },
+            {
+              "referent_id": "r_claim2"
+            }
+          ]
+        },
+        {
+          "id": "c4_3",
+          "predicate": "supersedes_for_current_use",
+          "arguments": [
+            {
+              "referent_id": "r_claim2"
+            },
+            {
+              "referent_id": "r_claim1"
+            }
+          ]
+        },
+        {
+          "id": "c4_4",
+          "predicate": "retains_in_history",
+          "arguments": [
+            {
+              "referent_id": "r_claim1"
+            }
+          ]
+        },
+        {
+          "id": "c4_5",
+          "predicate": "preserves_as_open",
+          "arguments": [
+            {
+              "referent_id": "r_question1"
+            }
+          ]
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "K5",
+      "turn_id": "t5",
+      "speaker_id": "B",
+      "parent_update_id": "K4",
+      "introduced_referents": [],
+      "conditions": [
+        {
+          "id": "c5_1",
+          "predicate": "clarifies_report",
+          "arguments": [
+            {
+              "referent_id": "r_b"
+            },
+            {
+              "referent_id": "r_report1"
+            },
+            {
+              "referent_id": "r_a"
+            }
+          ]
+        },
+        {
+          "id": "c5_2",
+          "predicate": "does_not_endorse",
+          "arguments": [
+            {
+              "referent_id": "r_b"
+            },
+            {
+              "referent_id": "r_claim1"
+            }
+          ]
+        },
+        {
+          "id": "c5_3",
+          "predicate": "self_reports",
+          "arguments": [
+            {
+              "referent_id": "r_b"
+            },
+            {
+              "literal": "telemetry_checked"
+            },
+            {
+              "literal": false
+            }
+          ]
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "K6",
+      "turn_id": "t6",
+      "speaker_id": "C",
+      "parent_update_id": "K5",
+      "introduced_referents": [
+        {
+          "id": "r_export2",
+          "kind": "export"
+        },
+        {
+          "id": "r_qualification",
+          "kind": "qualification"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c6_1",
+          "predicate": "incomplete",
+          "arguments": [
+            {
+              "referent_id": "r_export2"
+            }
+          ]
+        },
+        {
+          "id": "c6_2",
+          "predicate": "qualifies",
+          "arguments": [
+            {
+              "referent_id": "r_claim2"
+            },
+            {
+              "referent_id": "r_export2"
+            }
+          ]
+        },
+        {
+          "id": "c6_3",
+          "predicate": "unresolved_magnitude",
+          "arguments": [
+            {
+              "referent_id": "r_obs2"
+            }
+          ]
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "K7",
+      "turn_id": "t7",
+      "speaker_id": "A",
+      "parent_update_id": "K6",
+      "introduced_referents": [
+        {
+          "id": "r_status1",
+          "kind": "epistemic_status"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c7_1",
+          "predicate": "retains_in_history",
+          "arguments": [
+            {
+              "referent_id": "r_claim1"
+            }
+          ]
+        },
+        {
+          "id": "c7_2",
+          "predicate": "supersedes_for_current_use",
+          "arguments": [
+            {
+              "referent_id": "r_claim2"
+            },
+            {
+              "referent_id": "r_claim1"
+            }
+          ]
+        },
+        {
+          "id": "c7_3",
+          "predicate": "attributes_status",
+          "arguments": [
+            {
+              "referent_id": "r_a"
+            },
+            {
+              "referent_id": "r_status1"
+            },
+            {
+              "literal": "disputed"
+            }
+          ]
+        },
+        {
+          "id": "c7_4",
+          "predicate": "pending",
+          "arguments": [
+            {
+              "referent_id": "r_status1"
+            },
+            {
+              "referent_id": "r_export2"
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "alt_disputed_status",
+          "target_referent_id": "r_status1",
+          "question": "Meaning of disputed",
+          "readings": [
+            "unresolved_pending_data",
+            "actively_contested"
+          ]
+        },
+        {
+          "id": "alt_measurement_target",
+          "target_referent_id": "r_status1",
+          "question": "Target of measurement",
+          "readings": [
+            "magnitude_only",
+            "broader_measurement_status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K8",
+      "turn_id": "t8",
+      "speaker_id": "B",
+      "parent_update_id": "K7",
+      "introduced_referents": [
+        {
+          "id": "r_current_ref",
+          "kind": "discourse_reference"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c8_1",
+          "predicate": "reports",
+          "arguments": [
+            {
+              "referent_id": "r_b"
+            },
+            {
+              "referent_id": "r_current_ref"
+            }
+          ]
+        },
+        {
+          "id": "c8_2",
+          "predicate": "excludes",
+          "arguments": [
+            {
+              "referent_id": "r_current_ref"
+            },
+            {
+              "referent_id": "r_claim1"
+            }
+          ]
+        },
+        {
+          "id": "c8_3",
+          "predicate": "does_not_endorse",
+          "arguments": [
+            {
+              "referent_id": "r_b"
+            },
+            {
+              "referent_id": "r_current_ref"
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "alt_current_claim_scope",
+          "target_referent_id": "r_current_ref",
+          "question": "Scope of current claim referent",
+          "readings": [
+            "observation_plus_measurement_qualification",
+            "observation_plus_measurement_qualification_plus_open_causal_question"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": "noema.b11.graph/0.1",
+  "case_id": "B11",
+  "candidate": "A",
+  "participants": [
+    {
+      "id": "A",
+      "type": "Participant"
+    },
+    {
+      "id": "B",
+      "type": "Participant"
+    },
+    {
+      "id": "C",
+      "type": "Participant"
+    }
+  ],
+  "turns": [
+    {
+      "id": "t1",
+      "sequence": 1,
+      "speaker_id": "A"
+    },
+    {
+      "id": "t2",
+      "sequence": 2,
+      "speaker_id": "B"
+    },
+    {
+      "id": "t3",
+      "sequence": 3,
+      "speaker_id": "C"
+    },
+    {
+      "id": "t4",
+      "sequence": 4,
+      "speaker_id": "A"
+    },
+    {
+      "id": "t5",
+      "sequence": 5,
+      "speaker_id": "B"
+    },
+    {
+      "id": "t6",
+      "sequence": 6,
+      "speaker_id": "C"
+    },
+    {
+      "id": "t7",
+      "sequence": 7,
+      "speaker_id": "A"
+    },
+    {
+      "id": "t8",
+      "sequence": 8,
+      "speaker_id": "B"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "claim_1",
+      "kind": "proposition",
+      "turn_id": "t1",
+      "speaker_id": "A"
+    },
+    {
+      "id": "report_1",
+      "kind": "report",
+      "turn_id": "t2",
+      "speaker_id": "B"
+    },
+    {
+      "id": "claim_2",
+      "kind": "observation",
+      "turn_id": "t3",
+      "speaker_id": "C"
+    },
+    {
+      "id": "question_1",
+      "kind": "causal_question",
+      "turn_id": "t3",
+      "speaker_id": "C"
+    },
+    {
+      "id": "correction_1",
+      "kind": "correction_event",
+      "turn_id": "t3",
+      "speaker_id": "C"
+    },
+    {
+      "id": "acceptance_1",
+      "kind": "acceptance_event",
+      "turn_id": "t4",
+      "speaker_id": "A"
+    },
+    {
+      "id": "claim_3",
+      "kind": "qualification",
+      "turn_id": "t6",
+      "speaker_id": "C"
+    },
+    {
+      "id": "status_1",
+      "kind": "epistemic_status_attribution",
+      "turn_id": "t7",
+      "speaker_id": "A"
+    },
+    {
+      "id": "event_supersede_1",
+      "kind": "discourse_update",
+      "turn_id": "t7",
+      "speaker_id": "A"
+    },
+    {
+      "id": "report_2",
+      "kind": "report",
+      "turn_id": "t8",
+      "speaker_id": "B"
+    },
+    {
+      "id": "telemetry",
+      "kind": "evidence_source"
+    },
+    {
+      "id": "staging_run_2",
+      "kind": "test_run",
+      "turn_id": "t3",
+      "speaker_id": "C"
+    },
+    {
+      "id": "export_2",
+      "kind": "evidence_source",
+      "turn_id": "t6",
+      "speaker_id": "C"
+    },
+    {
+      "id": "current_claim_ref_1",
+      "kind": "discourse_reference",
+      "turn_id": "t8",
+      "speaker_id": "B"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_01",
+      "source_id": "report_1",
+      "relation": "reports",
+      "target_id": "claim_1",
+      "asserted_at_turn": "t2"
+    },
+    {
+      "id": "edge_02",
+      "source_id": "report_1",
+      "relation": "attributed_to",
+      "target_id": "A",
+      "asserted_at_turn": "t2"
+    },
+    {
+      "id": "edge_03",
+      "source_id": "report_1",
+      "relation": "does_not_endorse",
+      "target_id": "claim_1",
+      "asserted_at_turn": "t2"
+    },
+    {
+      "id": "edge_04",
+      "source_id": "report_1",
+      "relation": "does_not_verify",
+      "target_id": "telemetry",
+      "asserted_at_turn": "t2"
+    },
+    {
+      "id": "edge_05",
+      "source_id": "claim_2",
+      "relation": "scoped_to",
+      "target_id": "staging_run_2",
+      "asserted_at_turn": "t3"
+    },
+    {
+      "id": "edge_06",
+      "source_id": "correction_1",
+      "relation": "corrects",
+      "target_id": "claim_1",
+      "asserted_at_turn": "t3"
+    },
+    {
+      "id": "edge_07",
+      "source_id": "correction_1",
+      "relation": "replaces_for_current_use",
+      "target_id": "claim_2",
+      "asserted_at_turn": "t3"
+    },
+    {
+      "id": "edge_08",
+      "source_id": "correction_1",
+      "relation": "narrows_scope_to",
+      "target_id": "staging_run_2",
+      "asserted_at_turn": "t3"
+    },
+    {
+      "id": "edge_09",
+      "source_id": "correction_1",
+      "relation": "removes_causal_commitment",
+      "target_id": "claim_1",
+      "asserted_at_turn": "t3"
+    },
+    {
+      "id": "edge_10",
+      "source_id": "claim_2",
+      "relation": "leaves_causality_unknown",
+      "target_id": "question_1",
+      "asserted_at_turn": "t3"
+    },
+    {
+      "id": "edge_11",
+      "source_id": "acceptance_1",
+      "relation": "accepts",
+      "target_id": "correction_1",
+      "asserted_at_turn": "t4"
+    },
+    {
+      "id": "edge_12",
+      "source_id": "acceptance_1",
+      "relation": "preserves_as_open",
+      "target_id": "question_1",
+      "asserted_at_turn": "t4"
+    },
+    {
+      "id": "edge_13",
+      "source_id": "claim_3",
+      "relation": "qualifies",
+      "target_id": "claim_2",
+      "asserted_at_turn": "t6"
+    },
+    {
+      "id": "edge_14",
+      "source_id": "claim_3",
+      "relation": "supported_by",
+      "target_id": "export_2",
+      "asserted_at_turn": "t6"
+    },
+    {
+      "id": "edge_15",
+      "source_id": "event_supersede_1",
+      "relation": "retains_historically",
+      "target_id": "claim_1",
+      "asserted_at_turn": "t7"
+    },
+    {
+      "id": "edge_16",
+      "source_id": "event_supersede_1",
+      "relation": "marks_superseded",
+      "target_id": "claim_1",
+      "asserted_at_turn": "t7"
+    },
+    {
+      "id": "edge_17",
+      "source_id": "event_supersede_1",
+      "relation": "current_replacement",
+      "target_id": "claim_2",
+      "asserted_at_turn": "t7"
+    },
+    {
+      "id": "edge_18",
+      "source_id": "status_1",
+      "relation": "attributes_status",
+      "target_id": "claim_2",
+      "asserted_at_turn": "t7"
+    },
+    {
+      "id": "edge_19",
+      "source_id": "status_1",
+      "relation": "pending_on",
+      "target_id": "export_2",
+      "asserted_at_turn": "t7"
+    },
+    {
+      "id": "edge_20",
+      "source_id": "report_2",
+      "relation": "refers_to_current",
+      "target_id": "current_claim_ref_1",
+      "asserted_at_turn": "t8"
+    },
+    {
+      "id": "edge_21",
+      "source_id": "report_2",
+      "relation": "excludes_from_current_reference",
+      "target_id": "claim_1",
+      "asserted_at_turn": "t8"
+    },
+    {
+      "id": "edge_22",
+      "source_id": "report_2",
+      "relation": "does_not_endorse",
+      "target_id": "claim_2",
+      "asserted_at_turn": "t8"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "alt_disputed_status",
+      "introduced_at_turn": "t7",
+      "target_id": "status_1",
+      "question": "Meaning of disputed",
+      "readings": [
+        "unresolved_pending_data",
+        "actively_contested"
+      ]
+    },
+    {
+      "id": "alt_other_run_coverage",
+      "introduced_at_turn": "t3",
+      "target_id": "claim_2",
+      "question": "Whether other runs were checked",
+      "readings": [
+        "other_runs_checked",
+        "other_run_results_not_established"
+      ]
+    },
+    {
+      "id": "alt_current_claim_scope",
+      "introduced_at_turn": "t8",
+      "target_id": "current_claim_ref_1",
+      "question": "Scope of current claim referent",
+      "readings": [
+        "observation_plus_measurement_qualification",
+        "observation_plus_measurement_qualification_plus_open_causal_question"
+      ]
+    },
+    {
+      "id": "alt_measurement_target",
+      "introduced_at_turn": "t7",
+      "target_id": "status_1",
+      "question": "Target of measurement",
+      "readings": [
+        "magnitude_only",
+        "broader_measurement_status"
+      ]
+    }
+  ]
+}

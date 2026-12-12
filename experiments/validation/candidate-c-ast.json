@@ -1,0 +1,347 @@
+{
+  "schema_version": "noema.b11.ast/0.1",
+  "case_id": "B11",
+  "type": "Dialogue",
+  "participants": [
+    {
+      "id": "A",
+      "type": "Participant"
+    },
+    {
+      "id": "B",
+      "type": "Participant"
+    },
+    {
+      "id": "C",
+      "type": "Participant"
+    }
+  ],
+  "turns": [
+    {
+      "id": "t1",
+      "speaker_ref": {
+        "participant_ref": "A"
+      },
+      "act": {
+        "type": "Assert",
+        "content": {
+          "node_id": "c_initial_causal_claim",
+          "type": "CausalClaim",
+          "cause": {
+            "type": "Policy",
+            "id": "new_routing_policy"
+          },
+          "effect": {
+            "type": "Decrease",
+            "measure": {
+              "type": "Metric",
+              "id": "failed_handshakes"
+            },
+            "scope": {
+              "type": "Environment",
+              "id": "staging"
+            }
+          }
+        },
+        "commitment": {
+          "holder_ref": {
+            "participant_ref": "A"
+          },
+          "status": "asserted"
+        }
+      }
+    },
+    {
+      "id": "t2",
+      "speaker_ref": {
+        "participant_ref": "B"
+      },
+      "act": {
+        "type": "Report",
+        "source_ref": {
+          "participant_ref": "A"
+        },
+        "content_ref": {
+          "turn_ref": "t1"
+        },
+        "commitment": {
+          "holder_ref": {
+            "participant_ref": "B"
+          },
+          "status": "not_endorsed"
+        },
+        "additional_content": {
+          "type": "SelfReport",
+          "holder_ref": {
+            "participant_ref": "B"
+          },
+          "property": "telemetry_checked",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": "t3",
+      "speaker_ref": {
+        "participant_ref": "C"
+      },
+      "act": {
+        "type": "Correct",
+        "target_ref": {
+          "turn_ref": "t1"
+        },
+        "replacement": {
+          "node_id": "c_run2_observation",
+          "type": "RecordedObservation",
+          "event": {
+            "type": "Decrease",
+            "measure": {
+              "type": "Metric",
+              "id": "failed_handshakes"
+            }
+          },
+          "scope": {
+            "type": "TestRun",
+            "id": "staging_run_2"
+          },
+          "source_of_assertion_ref": {
+            "participant_ref": "C"
+          },
+          "evidence_status": "asserted_in_dialogue_not_independently_verified"
+        },
+        "scope_operation": "narrow",
+        "causal_commitment_operation": "remove_from_replacement"
+      },
+      "additional_content": {
+        "node_id": "c_unknown_causal_relation",
+        "type": "UnknownCausalRelation",
+        "cause": {
+          "type": "Policy",
+          "id": "new_routing_policy"
+        },
+        "effect_ref": {
+          "node_ref": "c_run2_observation"
+        }
+      }
+    },
+    {
+      "id": "t4",
+      "speaker_ref": {
+        "participant_ref": "A"
+      },
+      "act": {
+        "type": "AcceptCorrection",
+        "correction_ref": {
+          "turn_ref": "t3"
+        },
+        "current_claim_ref": {
+          "node_ref": "c_run2_observation"
+        },
+        "history_operation": {
+          "type": "SupersedeForCurrentUse",
+          "old_ref": {
+            "turn_ref": "t1"
+          },
+          "new_ref": {
+            "node_ref": "c_run2_observation"
+          },
+          "retain_old": true
+        },
+        "preserve_open_question_ref": {
+          "node_ref": "c_unknown_causal_relation"
+        }
+      }
+    },
+    {
+      "id": "t5",
+      "speaker_ref": {
+        "participant_ref": "B"
+      },
+      "act": {
+        "type": "ClarifyAttribution",
+        "target_ref": {
+          "turn_ref": "t2"
+        },
+        "reported_source_ref": {
+          "participant_ref": "A"
+        },
+        "endorsement": "none",
+        "self_report": {
+          "type": "SelfReport",
+          "holder_ref": {
+            "participant_ref": "B"
+          },
+          "property": "telemetry_checked",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": "t6",
+      "speaker_ref": {
+        "participant_ref": "C"
+      },
+      "act": {
+        "type": "Qualify",
+        "target_ref": {
+          "node_ref": "c_run2_observation"
+        },
+        "qualification": {
+          "node_id": "c_incomplete_export_qualification",
+          "type": "IncompleteEvidence",
+          "evidence": {
+            "node_id": "c_export2_evidence",
+            "type": "Export",
+            "id": "staging_run_2_export"
+          },
+          "status": "incomplete"
+        },
+        "consequence": {
+          "node_id": "c_unresolved_magnitude",
+          "type": "Unresolved",
+          "target": {
+            "type": "MagnitudeOf",
+            "ref": {
+              "node_ref": "c_run2_observation"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "t7",
+      "speaker_ref": {
+        "participant_ref": "A"
+      },
+      "act": {
+        "type": "RetainHistoricalClaim",
+        "claim_ref": {
+          "turn_ref": "t1"
+        },
+        "status": "superseded_for_current_use",
+        "replacement_ref": {
+          "node_ref": "c_run2_observation"
+        }
+      },
+      "additional_content": {
+        "node_id": "c_attributed_disputed_status",
+        "type": "AttributedEpistemicLabel",
+        "holder_ref": {
+          "participant_ref": "A"
+        },
+        "label": "disputed",
+        "target": {
+          "node_id": "c_measurement_target",
+          "type": "AlternativeTarget",
+          "selection": "unresolved",
+          "readings": [
+            {
+              "type": "MagnitudeOf",
+              "ref": {
+                "node_ref": "c_run2_observation"
+              }
+            },
+            {
+              "type": "BroaderMeasurementStatusOf",
+              "ref": {
+                "node_ref": "c_run2_observation"
+              }
+            }
+          ]
+        },
+        "condition": {
+          "type": "Pending",
+          "ref": {
+            "node_ref": "c_export2_evidence"
+          }
+        }
+      }
+    },
+    {
+      "id": "t8",
+      "speaker_ref": {
+        "participant_ref": "B"
+      },
+      "act": {
+        "type": "ResolveReference",
+        "expression": "the current claim",
+        "referent": {
+          "node_id": "c_current_claim_referent",
+          "type": "AlternativeSet",
+          "selection": "unresolved",
+          "readings": [
+            {
+              "type": "QualifiedClaim",
+              "base": {
+                "node_ref": "c_run2_observation"
+              },
+              "qualification": {
+                "node_ref": "c_incomplete_export_qualification"
+              }
+            },
+            {
+              "type": "QualifiedClaimWithOpenCausalQuestion",
+              "base": {
+                "node_ref": "c_run2_observation"
+              },
+              "qualification": {
+                "node_ref": "c_incomplete_export_qualification"
+              },
+              "open_question_ref": {
+                "node_ref": "c_unknown_causal_relation"
+              }
+            }
+          ]
+        },
+        "excludes": [
+          {
+            "turn_ref": "t1"
+          }
+        ],
+        "reporter_commitment": "not_endorsed"
+      }
+    }
+  ],
+  "unresolved_alternatives": [
+    {
+      "id": "alt_disputed_status",
+      "target_ref": {
+        "node_ref": "c_attributed_disputed_status"
+      },
+      "readings": [
+        "unresolved_pending_data",
+        "actively_contested"
+      ]
+    },
+    {
+      "id": "alt_other_run_coverage",
+      "target_ref": {
+        "node_ref": "c_run2_observation"
+      },
+      "readings": [
+        "other_runs_checked",
+        "other_run_results_not_established"
+      ]
+    },
+    {
+      "id": "alt_current_claim_scope",
+      "target_ref": {
+        "node_ref": "c_current_claim_referent"
+      },
+      "readings": [
+        "observation_plus_measurement_qualification",
+        "observation_plus_measurement_qualification_plus_open_causal_question"
+      ]
+    },
+    {
+      "id": "alt_measurement_target",
+      "target_ref": {
+        "node_ref": "c_measurement_target"
+      },
+      "readings": [
+        "magnitude_only",
+        "broader_measurement_status"
+      ]
+    }
+  ]
+}
