@@ -39,7 +39,7 @@ def validate_a(doc):
         req(n.get("speaker_id") is None or n["speaker_id"] in pids, "A: invalid node speaker")
     endpoints = nids | pids | tids
     uniq([e.get("id") for e in edges], "A edges")
-    relations = {"reports","attributed_to","does_not_endorse","does_not_verify","scoped_to","corrects","replaces_for_current_use","narrows_scope_to","removes_causal_commitment","leaves_causality_unknown","accepts","preserves_as_open","qualifies","supported_by","retains_historically","marks_superseded","current_replacement","attributes_status","pending_on","refers_to_current","excludes_from_current_reference"}
+    relations = {"reports","attributed_to","does_not_endorse","does_not_verify","scoped_to","corrects","replaces_for_current_use","narrows_scope_to","removes_causal_commitment","leaves_causality_unknown","accepts","preserves_as_open","qualifies","supported_by","retains_historically","marks_superseded","current_replacement","attributes_status","pending_on","refers_to_current","excludes_from_current_reference","magnitude_unresolved"}
     for e in edges:
         req(e.get("source_id") in endpoints and e.get("target_id") in endpoints, "A: undeclared edge endpoint")
         req(e.get("relation") in relations and e.get("asserted_at_turn") in tids, "A: invalid relation/turn")
@@ -106,6 +106,11 @@ def validate_c(doc):
     pids = uniq([x.get("id") for x in ps], "C participants")
     tids = uniq([x.get("id") for x in ts], "C turns")
     req(pids == {"A","B","C"} and tids == {f"t{i}" for i in range(1,9)}, "C: participant/turn mismatch")
+    for i, turn in enumerate(ts, 1):
+        req(turn.get("id") == f"t{i}" and isinstance(turn.get("act"), dict) and
+            isinstance(turn.get("speaker_ref"), dict) and
+            turn["speaker_ref"].get("participant_ref") in pids,
+            "C: invalid turn order, act, or speaker reference")
     nodes, nrefs, trefs, prefs, strings = set(), [], [], [], []
     walk(doc, nodes, nrefs, trefs, prefs, strings)
     req(set(nrefs) <= nodes and set(trefs) <= tids and set(prefs) <= pids, "C: unresolved typed reference")
