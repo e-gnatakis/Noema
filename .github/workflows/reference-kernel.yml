@@ -38,6 +38,8 @@ jobs:
         run: python experiments/provisional-representation/test_prototype.py -v
       - name: Run representation comparison experiment tests
         run: python experiments/representation-comparison/test_prototype.py -v
+      - name: Validate normalized B11 candidates A-C
+        run: python -m unittest discover -s experiments/validation -p "test_b11_candidate_abc.py" -v
       - name: Validate semantic translation benchmark
         run: |
           python experiments/semantic-translation-benchmark/evaluate.py
