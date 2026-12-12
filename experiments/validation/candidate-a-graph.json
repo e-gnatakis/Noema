@@ -75,7 +75,11 @@
       "id": "claim_2",
       "kind": "observation",
       "turn_id": "t3",
-      "speaker_id": "C"
+      "speaker_id": "C",
+      "attributes": {
+        "assertion_basis": "participant_assertion_only",
+        "independent_verification": "not_established"
+      }
     },
     {
       "id": "question_1",
@@ -99,7 +103,11 @@
       "id": "claim_3",
       "kind": "qualification",
       "turn_id": "t6",
-      "speaker_id": "C"
+      "speaker_id": "C",
+      "attributes": {
+        "qualification": "run_2_export_incomplete",
+        "consequence": "magnitude_unresolved"
+      }
     },
     {
       "id": "status_1",
@@ -295,6 +303,20 @@
       "source_id": "report_2",
       "relation": "does_not_endorse",
       "target_id": "claim_2",
+      "asserted_at_turn": "t8"
+    },
+    {
+      "id": "edge_23",
+      "source_id": "claim_3",
+      "relation": "magnitude_unresolved",
+      "target_id": "claim_2",
+      "asserted_at_turn": "t6"
+    },
+    {
+      "id": "edge_24",
+      "source_id": "report_2",
+      "relation": "does_not_endorse",
+      "target_id": "current_claim_ref_1",
       "asserted_at_turn": "t8"
     }
   ],
