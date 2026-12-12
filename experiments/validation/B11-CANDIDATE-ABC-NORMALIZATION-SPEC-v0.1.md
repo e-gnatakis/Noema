@@ -79,7 +79,7 @@ A normalized graph document contains:
 - edges;
 - alternatives.
 
-Each participant has a unique id and participant type. Each turn has a unique id, integer sequence, and speaker_id. Each node has a unique id, a declared node kind, and optional turn_id/speaker_id provenance. Each edge has a unique id, source_id, relation, target_id and asserted_at_turn. Each alternative record has an id, introduced_at_turn, target_id, a question, and at least two readings.
+Each participant has a unique id and participant type. Each turn has a unique id, integer sequence, and speaker_id. Each node has a unique id, a declared node kind, optional turn_id/speaker_id provenance, and an attributes object when claim-specific evidence or qualification metadata is needed. Each edge has a unique id, source_id, relation, target_id and asserted_at_turn. Each alternative record has an id, introduced_at_turn, target_id, a question, and at least two readings.
 
 ### 4.2 Required graph invariants
 
@@ -89,7 +89,7 @@ Each participant has a unique id and participant type. Each turn has a unique id
 4. Edge relations come from a closed, versioned relation vocabulary. Initial required relations include: reports, does_not_endorse, does_not_verify, asserts, corrects, replaces_for_current_use, narrows_scope_to, removes_causal_commitment, leaves_causality_unknown, accepts, preserves_as_open, qualifies, retains_historically, marks_superseded, attributes_status, refers_to_current, excludes_from_current_reference.
 5. The graph must contain explicit alternative records for all four readings in section 2.
 6. Alternative records are annotation possibilities, not assertions by a dialogue participant.
-7. No edge may imply that a participant's report or observation is independently verified unless evidence for that verification is supplied.
+7. Candidate A's run-2 observation node must state participant_assertion_only and independent_verification=not_established; its Turn 6 qualification must explicitly state magnitude_unresolved. No edge may imply independent verification unless evidence is supplied.
 
 ### 4.3 Semantic cautions
 
