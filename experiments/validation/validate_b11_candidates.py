@@ -48,7 +48,18 @@ def validate_a(doc):
     for a in alts:
         req(a.get("target_id") in nids and isinstance(a.get("readings"), list) and len(a["readings"]) >= 2, "A: invalid alternative target/readings")
     req({"claim_1","claim_2","question_1","claim_3","status_1","current_claim_ref_1"} <= nids, "A: required nodes missing")
+    claim2 = next(n for n in nodes if n["id"] == "claim_2")
+    claim3 = next(n for n in nodes if n["id"] == "claim_3")
+    req(claim2.get("attributes", {}).get("assertion_basis") == "participant_assertion_only" and
+        claim2.get("attributes", {}).get("independent_verification") == "not_established",
+        "A: participant assertion must remain distinct from independent verification")
+    req(claim3.get("attributes", {}).get("consequence") == "magnitude_unresolved" and
+        any(e["relation"] == "magnitude_unresolved" and e["source_id"] == "claim_3" for e in edges),
+        "A: Turn 6 magnitude qualification missing")
     req(any(e["relation"] == "does_not_verify" for e in edges), "A: evidence boundary missing")
+    req(any(e["relation"] == "does_not_endorse" and e["source_id"] == "report_2" and
+            e["target_id"] == "current_claim_ref_1" for e in edges),
+        "A: final report non-endorsement missing")
 
 def validate_b(doc):
     pids, tids = common(doc, "B", "noema.b11.drs/0.1")
