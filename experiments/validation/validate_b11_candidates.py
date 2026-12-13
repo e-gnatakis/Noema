@@ -1,7 +1,6 @@
 """Dependency-free, closed-shape validators for the normalized B11 A-C fixtures."""
 import json
 from pathlib import Path
-import re
 
 ROOT = Path(__file__).resolve().parent
 REQUIRED_ALTERNATIVES = {
@@ -147,9 +146,11 @@ def validate_a(doc):
     for n in nodes:
         exact_keys(n, {"id", "kind"}, {"turn_id", "speaker_id", "attributes"}, "A node")
         req(isinstance(n["kind"], str) and n["kind"], "A: node kind required")
-        req("turn_id" not in n or n["turn_id"] is None or n["turn_id"] in tids,
+        req("turn_id" not in n or n["turn_id"] is None or
+            (isinstance(n["turn_id"], str) and n["turn_id"] in tids),
             "A: invalid node turn")
-        req("speaker_id" not in n or n["speaker_id"] is None or n["speaker_id"] in pids,
+        req("speaker_id" not in n or n["speaker_id"] is None or
+            (isinstance(n["speaker_id"], str) and n["speaker_id"] in pids),
             "A: invalid node speaker")
         if "attributes" in n:
             req(isinstance(n["attributes"], dict), "A: node attributes must be an object")
@@ -291,9 +292,11 @@ def validate_b(doc):
     for i, u in enumerate(updates, 1):
         exact_keys(u, {"id", "turn_id", "speaker_id", "parent_update_id",
                        "introduced_referents", "conditions", "alternatives"}, label=f"B K{i}")
-        req(u["id"] == f"K{i}" and u["turn_id"] == f"t{i}" and u["turn_id"] in tids,
+        req(u["id"] == f"K{i}" and isinstance(u["turn_id"], str) and
+            u["turn_id"] == f"t{i}" and u["turn_id"] in tids,
             "B: update order mismatch")
-        req(u["speaker_id"] in pids and u["speaker_id"] == turn_speakers[u["turn_id"]] and
+        req(isinstance(u["speaker_id"], str) and u["speaker_id"] in pids and
+            u["speaker_id"] == turn_speakers[u["turn_id"]] and
             u["parent_update_id"] == (None if i == 1 else f"K{i-1}"),
             "B: invalid speaker/parent")
         introduced, conditions, alts = u["introduced_referents"], u["conditions"], u["alternatives"]
