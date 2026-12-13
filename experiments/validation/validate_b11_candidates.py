@@ -130,7 +130,7 @@ def validate_a_registry(registry):
         req(item["source_kinds"] and item["target_kinds"], f"A relation {item['id']}: empty endpoint kinds")
         req(isinstance(item["definition"], str) and item["definition"],
             f"A relation {item['id']}: definition required")
-        req(item["commitment_effect"] in A_EFFECTS,
+        req(isinstance(item["commitment_effect"], str) and item["commitment_effect"] in A_EFFECTS,
             f"A relation {item['id']}: unregistered commitment effect")
         req(item["direction"] == "source_to_target",
             f"A relation {item['id']}: invalid direction")
@@ -168,9 +168,11 @@ def validate_a(doc):
     endpoints = nids | pids | tids
     for e in edges:
         exact_keys(e, {"id", "source_id", "relation", "target_id", "asserted_at_turn"}, label="A edge")
-        req(e["source_id"] in endpoints and e["target_id"] in endpoints,
+        req(isinstance(e["source_id"], str) and isinstance(e["target_id"], str) and
+            e["source_id"] in endpoints and e["target_id"] in endpoints,
             "A: undeclared edge endpoint")
-        req(e["relation"] in registry and e["asserted_at_turn"] in tids,
+        req(isinstance(e["relation"], str) and e["relation"] in registry and
+            isinstance(e["asserted_at_turn"], str) and e["asserted_at_turn"] in tids,
             "A: invalid relation/turn")
     uniq([e["id"] for e in edges], "A edges")
     kinds = {n["id"]: n["kind"] for n in nodes}
@@ -192,7 +194,8 @@ def validate_a(doc):
     for a in alts:
         exact_keys(a, {"id", "introduced_at_turn", "target_id", "question", "readings"},
                    label="A alternative")
-        req(a["introduced_at_turn"] in tids and a["target_id"] in nids,
+        req(isinstance(a["introduced_at_turn"], str) and a["introduced_at_turn"] in tids and
+            isinstance(a["target_id"], str) and a["target_id"] in nids,
             f"A: unresolved alternative {a['id']} has invalid turn/target")
         req(isinstance(a["question"], str) and a["question"],
             f"A: alternative {a['id']} needs a question")
@@ -243,7 +246,7 @@ def validate_b_registry(registry):
             f"B predicate {pred['id']}: arity/signature mismatch")
         req(isinstance(pred["definition"], str) and pred["definition"],
             f"B predicate {pred['id']}: definition required")
-        req(pred["commitment_effect"] in B_EFFECTS,
+        req(isinstance(pred["commitment_effect"], str) and pred["commitment_effect"] in B_EFFECTS,
             f"B predicate {pred['id']}: unknown commitment effect")
         positions = []
         for arg in pred["signature"]:
@@ -259,7 +262,8 @@ def validate_b_registry(registry):
             elif arg["argument_type"] == "literal":
                 exact_keys(arg, {"position", "argument_type", "literal_type"},
                            label=f"B predicate {pred['id']} literal signature")
-                req(arg["literal_type"] in {"string", "number", "boolean", "null"},
+                req(isinstance(arg["literal_type"], str) and
+                    arg["literal_type"] in {"string", "number", "boolean", "null"},
                     f"B predicate {pred['id']}: invalid literal type")
             else:
                 req(False, f"B predicate {pred['id']}: invalid argument_type")
@@ -309,7 +313,8 @@ def validate_b(doc):
                 "B: duplicate condition")
             seen_conditions.add(cid)
             pred, args = c["predicate"], c["arguments"]
-            req(pred in signatures and isinstance(args, list), "B: unknown predicate/invalid arguments")
+            req(isinstance(pred, str) and pred in signatures and isinstance(args, list),
+                "B: unknown predicate/invalid arguments")
             spec = signatures[pred]
             req(len(args) == spec["arity"], f"B: wrong arity for {pred}")
             for arg, signature in zip(args, spec["signature"]):
@@ -333,7 +338,8 @@ def validate_b(doc):
         for a in alts:
             exact_keys(a, {"id", "target_referent_id", "question", "readings"},
                        label=f"B K{i} alternative")
-            req(a["id"] not in seen_alts and a["target_referent_id"] in accessible,
+            req(isinstance(a["id"], str) and a["id"] not in seen_alts and
+                isinstance(a["target_referent_id"], str) and a["target_referent_id"] in accessible,
                 "B: duplicate or inaccessible alternative")
             req(a["id"] in REQUIRED_ALTERNATIVES and
                 a["readings"] == REQUIRED_ALTERNATIVES[a["id"]],
@@ -376,10 +382,11 @@ def validate_c_registry(registry):
         req(isinstance(item["field_types"], dict) and
             set(item["field_types"]) == set(item["required_fields"]) | set(item["optional_fields"]),
             f"C type {item['id']}: field_types must describe every declared field")
-        req(all(value in {"string", "boolean", "integer", "number", "object", "array"}
+        req(all(isinstance(value, str) and value in
+                {"string", "boolean", "integer", "number", "object", "array"}
                 for value in item["field_types"].values()),
             f"C type {item['id']}: unsupported field type")
-        req(item["category"] in {"act", "node", "value"},
+        req(isinstance(item["category"], str) and item["category"] in {"act", "node", "value"},
             f"C type {item['id']}: invalid category")
         req((item["category"] == "node" and "node_id" in item["required_fields"]) or
             (item["category"] != "node" and "node_id" not in item["required_fields"]),
@@ -389,7 +396,8 @@ def validate_c_registry(registry):
         for constraint in item.get("reference_constraints", []):
             exact_keys(constraint, {"field", "namespace", "allowed_target_types"},
                        label=f"C type {item['id']} reference constraint")
-            req(constraint["namespace"] in {"node", "turn", "participant"},
+            req(isinstance(constraint["namespace"], str) and
+                constraint["namespace"] in {"node", "turn", "participant"},
                 f"C type {item['id']}: invalid reference namespace")
             strings(constraint["allowed_target_types"], "C allowed target types")
             req((constraint["namespace"] == "node" and constraint["allowed_target_types"]) or
@@ -403,7 +411,8 @@ def validate_c_registry(registry):
         for constraint in item.get("array_reference_constraints", []):
             exact_keys(constraint, {"field", "namespace", "allowed_target_types"},
                        label=f"C type {item['id']} array reference constraint")
-            req(constraint["namespace"] in {"node", "turn", "participant"},
+            req(isinstance(constraint["namespace"], str) and
+                constraint["namespace"] in {"node", "turn", "participant"},
                 f"C type {item['id']}: invalid array reference namespace")
             strings(constraint["allowed_target_types"], "C array allowed target types")
             req((constraint["namespace"] == "node" and constraint["allowed_target_types"]) or
@@ -509,7 +518,7 @@ def validate_c_objects(doc, types, pids, tids):
             return
         if "type" in value:
             type_id = value["type"]
-            req(type_id in types, f"C: unregistered AST type {type_id!r}")
+            req(isinstance(type_id, str) and type_id in types, f"C: unregistered AST type {type_id!r}")
             spec = types[type_id]
             required = {"type"} | set(spec["required_fields"])
             optional = set(spec["optional_fields"])
