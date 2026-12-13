@@ -1,35 +1,37 @@
 # NOEMA Research
 
-**Status:** Research programme under formation.
+**Status:** Research programme in formation; B11 is the current comparative representation study.
 
-This directory will contain literature reviews, research questions, hypotheses, experiment protocols, and results.
+Research is directed toward NOEMA's primary objective: reliable communication between heterogeneous artificial systems. Human-facing natural-language translation is a secondary research track.
 
-## Research areas
+## Primary research areas
 
-- Artificial agency and decision architectures
-- Identity, self-models, and continuity
-- Memory systems, provenance, and forgetting
-- Language evolution, semantics, pragmatics, and translation
-- Distributed systems and multi-agent cooperation
-- Cognitive science and theories of consciousness
-- Formal methods, verification, and safety
-- Privacy, security, and adversarial robustness
-- Resource-aware and heterogeneous computation
+- AI-to-AI semantic fidelity across models, providers, and architectures.
+- Dialogue representation, discourse state, context, pragmatics, and reference.
+- Attribution, stance, commitment, endorsement, and correction.
+- Ambiguity preservation, uncertainty, and competing interpretations.
+- Evidence provenance and the boundary between assertion and verification.
+- Representation design, serialization, formal semantics, and conformance.
+- Translation between NOEMA, natural languages, and existing machine formats.
+- Adversarial robustness, privacy, and secure communication.
+- Coordination utility and multi-agent communication.
+
+Research into cognition or consciousness, if pursued, is separate from the language's purpose and acceptance criteria. NOEMA does not assume that communication behaviour establishes subjective experience.
 
 ## Evidence discipline
 
 Each research document should identify:
 - the question being investigated;
-- relevant prior work;
+- relevant prior work and sources;
 - operational definitions;
 - hypotheses and competing explanations;
-- method and controls;
-- data and reproducibility information;
+- method, controls, and evaluation criteria;
+- data, model/provider versions, and reproducibility information;
 - results, including negative results;
 - limitations and interpretation boundaries.
 
-Do not treat simulated behaviour as direct evidence of subjective experience. Clearly distinguish functional capabilities from claims about phenomenal consciousness.
+Do not request private chain-of-thought, hidden prompts, private memory, or unpublished internal state by default. Prefer observable outputs, concise explanations, uncertainty, citations, test results, and verifiable external-action evidence.
 
-## Research register
+## Current study
 
-A structured research-question register will be added after the initial literature survey and terminology work. Avoid creating artificial certainty by assigning numerical confidence without a defensible method.
+The B11 four-candidate review is provisionally complete. It compares four specific encodings of the same synthetic dialogue. It does not establish a winning representation family or empirical cross-model performance. See the [public B11 packet](../experiments/public/NOEMA-B11-COMPLETE-INDEPENDENT-REVIEW-PACKET-v0.3.md) and [current status](../STATUS.md).
