@@ -88,7 +88,7 @@ Each participant has a unique id and participant type. Each turn has a unique id
 3. Every speaker_id resolves to A, B or C.
 4. Edge relations come from a closed, versioned relation vocabulary. Initial required relations include: reports, does_not_endorse, does_not_verify, asserts, corrects, replaces_for_current_use, narrows_scope_to, removes_causal_commitment, leaves_causality_unknown, accepts, preserves_as_open, qualifies, retains_historically, marks_superseded, attributes_status, refers_to_current, excludes_from_current_reference.
 5. The graph must contain explicit alternative records for all four readings in section 2.
-6. Alternative records are annotation possibilities, not assertions by a dialogue participant.
+6. Alternative records are annotation possibilities, not assertions by a dialogue participant. Their target node kinds are fixed by the alternative: disputed status → epistemic-status attribution; other-run coverage → observation; current-claim scope → discourse reference; measurement target → a distinct measurement-target node. The measurement-target alternative must not target the disputed-status node.
 7. Candidate A's run-2 observation node must state participant_assertion_only and independent_verification=not_established; its Turn 6 qualification must explicitly state magnitude_unresolved. No edge may imply independent verification unless evidence is supplied.
 
 ### 4.3 Semantic cautions
@@ -135,13 +135,13 @@ A string that resembles an identifier is not implicitly a referent. Conditions u
 5. A child update inherits accessible referents and conditions from its parent; it does not delete history.
 6. Negation is explicit and scoped. A condition meaning “not asserted across staging as a whole” must not be interpreted as a verified negative result for other runs.
 7. UPDATE and “+” are not executable operators until their semantics are defined. The normalized form uses explicit parent_update_id and delta arrays instead.
-8. All four B11 alternatives must be represented without selecting a reading.
+8. All four B11 alternatives must be represented without selecting a reading. The measurement-target alternative must point to a dedicated measurement-target referent, not the disputed-status referent.
 
 ### 5.4 Minimum predicate vocabulary
 
 The first encoder-review vocabulary must define, at minimum: speaker, asserts, reports, attributes, does_not_endorse, self_reports, corrects, scope, unknown_causal_relation, accepts, current_claim, supersedes_for_current_use, retains_in_history, qualifies, incomplete, unresolved, attributes_status, pending, excludes, and alternative_reading.
 
-Every predicate definition must state argument arity, argument types, whether it introduces a referent, and whether it changes commitment or only records attributed content.
+Every predicate definition must state argument arity, argument types, whether it introduces a referent, and whether it changes commitment or only records attributed content. A single predicate name must not be used with different arities unless the specification explicitly defines an overload set. In particular, distinguish a three-place report attribution from the two-place act of referring to a current discourse item.
 
 ## 6. Candidate C — Typed AST serialization
 
