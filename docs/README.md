@@ -1,24 +1,30 @@
 # NOEMA Documentation
 
-This documentation is being established alongside the research and specifications.
+This documentation supports the research and engineering of NOEMA as an AI-native communication language.
 
 ## Start here
 
 - [Project overview](../README.md)
+- [Current project status](../STATUS.md)
 - [Foundations](../FOUNDATIONS.md)
+- [Terminology](../foundations/TERMINOLOGY.md)
 - [Roadmap](../ROADMAP.md)
+- [Architecture decisions](../architecture/decisions/)
+- [Research programme](../research/README.md)
+- [Specifications](../specifications/README.md)
 - [Governance](../GOVERNANCE.md)
 - [Contributing](../CONTRIBUTING.md)
 - [Security policy](../SECURITY.md)
+- [Licensing status](../LICENSING.md)
 
 ## Documentation principles
 
 Every technical document should state:
-- status: proposed, hypothesis, experimental, or verified;
+- status and version;
 - scope and intended audience;
 - definitions and assumptions;
 - dependencies on other specifications;
 - known limitations and unresolved questions;
 - evidence, tests, or references supporting its claims.
 
-Specifications should be versioned and written so independent implementations can be tested for conformance. Research notes should distinguish literature findings from NOEMA's own hypotheses and results.
+A proposed document is not a normative specification. A valid serialization is not proof of correct meaning. A translation is not lossless unless that property is demonstrated.
