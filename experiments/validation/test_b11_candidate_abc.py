@@ -214,6 +214,14 @@ class B11CandidateABCValidationTests(unittest.TestCase):
         with self.assertRaises(CandidateValidationError):
             validate_b_registry(registry)
 
+    def test_c_rejects_wrong_optional_child_type(self):
+        doc = load_fixture("candidate-c-ast.json")
+        doc["turns"][0]["act"]["content"]["effect"]["scope"] = {
+            "type": "TestRun", "id": "staging"
+        }
+        with self.assertRaises(CandidateValidationError):
+            validate_c(doc)
+
 
 if __name__ == "__main__":
     unittest.main()
