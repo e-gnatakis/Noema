@@ -253,6 +253,7 @@ def validate_b_registry(registry):
             exact_keys(arg, {"position", "argument_type"},
                        {"allowed_referent_kinds", "literal_type"},
                        f"B predicate {pred['id']} signature")
+            req(type(arg["position"]) is int, f"B predicate {pred['id']}: position must be integer")
             positions.append(arg["position"])
             if arg["argument_type"] == "referent":
                 exact_keys(arg, {"position", "argument_type", "allowed_referent_kinds"},
@@ -396,6 +397,8 @@ def validate_c_registry(registry):
         for constraint in item.get("reference_constraints", []):
             exact_keys(constraint, {"field", "namespace", "allowed_target_types"},
                        label=f"C type {item['id']} reference constraint")
+            req(isinstance(constraint["field"], str) and constraint["field"],
+                f"C type {item['id']}: invalid reference constraint field")
             req(isinstance(constraint["namespace"], str) and
                 constraint["namespace"] in {"node", "turn", "participant"},
                 f"C type {item['id']}: invalid reference namespace")
@@ -406,11 +409,15 @@ def validate_c_registry(registry):
         for constraint in item.get("child_type_constraints", []):
             exact_keys(constraint, {"field", "allowed_types"},
                        label=f"C type {item['id']} child type constraint")
+            req(isinstance(constraint["field"], str) and constraint["field"],
+                f"C type {item['id']}: invalid child constraint field")
             strings(constraint["allowed_types"], "C child allowed types")
             req(constraint["allowed_types"], f"C type {item['id']}: empty child type constraint")
         for constraint in item.get("array_reference_constraints", []):
             exact_keys(constraint, {"field", "namespace", "allowed_target_types"},
                        label=f"C type {item['id']} array reference constraint")
+            req(isinstance(constraint["field"], str) and constraint["field"],
+                f"C type {item['id']}: invalid array reference field")
             req(isinstance(constraint["namespace"], str) and
                 constraint["namespace"] in {"node", "turn", "participant"},
                 f"C type {item['id']}: invalid array reference namespace")
@@ -449,6 +456,10 @@ def validate_c(doc):
     for p in ps:
         exact_keys(p, {"id", "type"}, label="C participant")
         req(p["type"] == "Participant", "C: invalid participant type")
+    for t in ts:
+        exact_keys(t, {"id", "speaker_ref", "act"}, {"additional_content"}, "C turn")
+    for a in alts:
+        exact_keys(a, {"id", "target_ref", "readings"}, label="C alternative")
     pids = uniq([x.get("id") for x in ps], "C participants")
     tids = uniq([x.get("id") for x in ts], "C turns")
     req(pids == {"A", "B", "C"} and tids == {f"t{i}" for i in range(1, 9)},
