@@ -31,9 +31,14 @@ The comparative scores remain provisional: A 9/14, B 10/14, C 11/14, D 8/14. The
 
 - The complete [B11 v0.3 review packet](experiments/public/NOEMA-B11-COMPLETE-INDEPENDENT-REVIEW-PACKET-v0.3.md) is published.
 - [PR #12](https://github.com/e-gnatakis/Noema/pull/12) adds the B11 Candidate D fixture and tests against the draft DialogueFrame 0.1 parser. Its tests passed in the observed CI matrix.
-- [PR #13](https://github.com/e-gnatakis/Noema/pull/13) adds normalized A–C fixtures, a first-pass normalization contract, validators, and positive/negative tests. Its added validator tests passed in the observed Python 3.10, 3.11, and 3.12 CI jobs.
+- [PR #13](https://github.com/e-gnatakis/Noema/pull/13) adds normalized A–C fixtures, a first-pass normalization contract, validators, and positive/negative tests.
+- [PR #15](https://github.com/e-gnatakis/Noema/pull/15) records a maintainer preflight that found and corrected mis-targeted measurement ambiguity alternatives, inconsistent DRS predicate arity, and missing endpoint/argument type checks. Its expanded validator tests passed in the observed Python 3.10, 3.11, and 3.12 CI jobs. This is not an independent external review.
 
 Both PRs are open drafts on a stacked branch sequence. Passing tests establish only the tested structural and fixture-specific invariants.
+
+## Current review findings
+
+The A–C preflight report is [B11-CANDIDATE-ABC-ENCODER-PREFLIGHT-REVIEW-v0.1.md](https://github.com/e-gnatakis/Noema/blob/review/b11-abc-encoder-preflight/experiments/validation/B11-CANDIDATE-ABC-ENCODER-PREFLIGHT-REVIEW-v0.1.md). It documents the corrected issues and the remaining formalization gaps. The candidates are not ready for blind reconstruction.
 
 ## Not yet demonstrated
 
