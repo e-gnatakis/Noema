@@ -43,10 +43,54 @@ def validate_a(doc):
     for e in edges:
         req(e.get("source_id") in endpoints and e.get("target_id") in endpoints, "A: undeclared edge endpoint")
         req(e.get("relation") in relations and e.get("asserted_at_turn") in tids, "A: invalid relation/turn")
+    kinds = {n["id"]: n["kind"] for n in nodes}
+    kinds.update({p: "participant" for p in pids})
+    kinds.update({t: "turn" for t in tids})
+    endpoint_rules = {
+        "reports": ({"report"}, {"proposition", "discourse_reference"}),
+        "attributed_to": ({"report"}, {"participant"}),
+        "does_not_endorse": ({"report"}, {"proposition", "observation", "discourse_reference"}),
+        "does_not_verify": ({"report"}, {"evidence_source"}),
+        "scoped_to": ({"observation"}, {"test_run"}),
+        "corrects": ({"correction_event"}, {"proposition"}),
+        "replaces_for_current_use": ({"correction_event"}, {"observation"}),
+        "narrows_scope_to": ({"correction_event"}, {"test_run"}),
+        "removes_causal_commitment": ({"correction_event"}, {"proposition"}),
+        "leaves_causality_unknown": ({"observation"}, {"causal_question"}),
+        "accepts": ({"acceptance_event"}, {"correction_event"}),
+        "preserves_as_open": ({"acceptance_event"}, {"causal_question"}),
+        "qualifies": ({"qualification"}, {"observation"}),
+        "supported_by": ({"qualification"}, {"evidence_source"}),
+        "retains_historically": ({"discourse_update"}, {"proposition"}),
+        "marks_superseded": ({"discourse_update"}, {"proposition"}),
+        "current_replacement": ({"discourse_update"}, {"observation"}),
+        "attributes_status": ({"epistemic_status_attribution"}, {"observation"}),
+        "pending_on": ({"epistemic_status_attribution"}, {"evidence_source"}),
+        "refers_to_current": ({"report"}, {"discourse_reference"}),
+        "excludes_from_current_reference": ({"report"}, {"proposition"}),
+        "magnitude_unresolved": ({"qualification"}, {"observation"}),
+    }
+    for e in edges:
+        source_kind, target_kind = kinds[e["source_id"]], kinds[e["target_id"]]
+        allowed = endpoint_rules[e["relation"]]
+        req(source_kind in allowed[0] and target_kind in allowed[1],
+            f"A: incompatible endpoint kinds for {e['relation']}")
     aid = uniq([x.get("id") for x in alts], "A alternatives")
     req(aid == REQUIRED, "A: four alternatives must appear exactly once")
+    node_kinds = {n["id"]: n["kind"] for n in nodes}
+    expected_alt_kinds = {
+        "alt_disputed_status": "epistemic_status_attribution",
+        "alt_other_run_coverage": "observation",
+        "alt_current_claim_scope": "discourse_reference",
+        "alt_measurement_target": "measurement_target",
+    }
     for a in alts:
-        req(a.get("target_id") in nids and isinstance(a.get("readings"), list) and len(a["readings"]) >= 2, "A: invalid alternative target/readings")
+        req(a.get("target_id") in nids and isinstance(a.get("readings"), list) and len(a["readings"]) >= 2,
+            "A: invalid alternative target/readings")
+        req(a.get("introduced_at_turn") in tids and isinstance(a.get("question"), str) and a["question"],
+            "A: alternative needs a declared turn and question")
+        req(node_kinds[a["target_id"]] == expected_alt_kinds[a["id"]],
+            f"A: {a['id']} targets the wrong semantic node kind")
     req({"claim_1","claim_2","question_1","claim_3","status_1","current_claim_ref_1"} <= nids, "A: required nodes missing")
     claim2 = next(n for n in nodes if n["id"] == "claim_2")
     claim3 = next(n for n in nodes if n["id"] == "claim_3")
@@ -66,7 +110,36 @@ def validate_b(doc):
     updates = doc.get("updates")
     req(isinstance(updates, list) and len(updates) == 8, "B: exactly eight updates required")
     seen_refs, seen_conditions, seen_alts = set(), set(), set()
-    predicates = {"asserts","causal_claim","reports","does_not_endorse","self_reports","scoped_to","corrects","unknown_causal_relation","not_independently_verified","accepts","current_claim","supersedes_for_current_use","retains_in_history","preserves_as_open","clarifies_report","incomplete","qualifies","unresolved_magnitude","attributes_status","pending","excludes"}
+    signatures = {
+        "asserts": (("participant",), ("proposition",)),
+        "causal_claim": (("policy",), ("metric",), ("environment",)),
+        "reports": (("participant",), ("proposition",), ("participant",)),
+        "refers_to_current": (("participant",), ("discourse_reference",)),
+        "does_not_endorse": (("participant",), ("proposition", "discourse_reference")),
+        "self_reports": (("participant",), ("literal",), ("literal",)),
+        "scoped_to": (("observation",), ("test_run",)),
+        "corrects": (("participant",), ("proposition",), ("proposition",)),
+        "unknown_causal_relation": (("policy",), ("observation",)),
+        "not_independently_verified": (("proposition",)),
+        "accepts": (("participant",), ("correction",)),
+        "current_claim": (("participant",), ("proposition",)),
+        "supersedes_for_current_use": (("proposition",), ("proposition",)),
+        "retains_in_history": (("proposition",)),
+        "preserves_as_open": (("causal_question",)),
+        "clarifies_report": (("participant",), ("report",), ("participant",)),
+        "incomplete": (("export",)),
+        "qualifies": (("proposition",), ("export",)),
+        "unresolved_magnitude": (("observation",)),
+        "attributes_status": (("participant",), ("epistemic_status",), ("literal",)),
+        "pending": (("epistemic_status",), ("export",)),
+        "excludes": (("discourse_reference",), ("proposition",)),
+    }
+    alt_target_kinds = {
+        "alt_disputed_status": "epistemic_status",
+        "alt_other_run_coverage": "observation",
+        "alt_current_claim_scope": "discourse_reference",
+        "alt_measurement_target": "measurement_target",
+    }
     for i, u in enumerate(updates, 1):
         req(u.get("id") == f"K{i}" and u.get("turn_id") == f"t{i}" and u.get("turn_id") in tids, "B: update order mismatch")
         req(u.get("speaker_id") in pids and u.get("parent_update_id") == (None if i == 1 else f"K{i-1}"), "B: invalid speaker/parent")
@@ -74,21 +147,35 @@ def validate_b(doc):
         req(all(isinstance(x, list) for x in (introduced, conditions, alts)), "B: malformed update arrays")
         new = uniq([r.get("id") for r in introduced], f"B K{i} referents")
         req(not (new & seen_refs), "B: referent redeclared")
+        req(all(isinstance(r.get("kind"), str) and r["kind"] for r in introduced),
+            "B: every referent needs a declared kind")
         accessible = seen_refs | new
+        kinds = {r["id"]: r["kind"] for prior in updates[:i] for r in prior["introduced_referents"]}
         for c in conditions:
             cid = c.get("id")
             req(isinstance(cid, str) and cid and cid not in seen_conditions, "B: duplicate condition")
             seen_conditions.add(cid)
-            req(c.get("predicate") in predicates and isinstance(c.get("arguments"), list), "B: unknown predicate/invalid arguments")
-            for arg in c["arguments"]:
+            pred = c.get("predicate")
+            args = c.get("arguments")
+            req(pred in signatures and isinstance(args, list), "B: unknown predicate/invalid arguments")
+            req(len(args) == len(signatures[pred]), f"B: wrong arity for {pred}")
+            for arg, allowed_kinds in zip(args, signatures[pred]):
                 req(isinstance(arg, dict) and len(arg) == 1, "B: argument must be typed")
                 if "referent_id" in arg:
-                    req(arg["referent_id"] in accessible, "B: inaccessible or undeclared referent")
+                    rid = arg["referent_id"]
+                    req(isinstance(rid, str) and rid in accessible, "B: inaccessible or undeclared referent")
+                    req(kinds.get(rid) in allowed_kinds, f"B: wrong referent type for {pred}")
                 else:
-                    req("literal" in arg, "B: argument must be referent_id or literal")
+                    literal = arg.get("literal")
+                    req("literal" in arg and (literal is None or isinstance(literal, (str, int, float, bool))),
+                        "B: literal must be a JSON scalar")
+                    req("literal" in allowed_kinds, f"B: literal not allowed for {pred} argument")
         for a in alts:
             req(a.get("id") not in seen_alts and a.get("target_referent_id") in accessible, "B: duplicate or inaccessible alternative")
             req(isinstance(a.get("readings"), list) and len(a["readings"]) >= 2, "B: alternatives collapsed")
+            req(kinds.get(a["target_referent_id"]) == alt_target_kinds.get(a["id"]),
+                f"B: {a['id']} targets the wrong semantic referent kind")
+            req(isinstance(a.get("question"), str) and a["question"], "B: alternative question required")
             seen_alts.add(a["id"])
         seen_refs |= new
     req(seen_alts == REQUIRED, "B: four alternatives missing/duplicated")
@@ -130,9 +217,26 @@ def validate_c(doc):
     req(not any(re.search(r"t[1-8]\.", s) for s in strings), "C: dotted path references forbidden")
     alt_ids = uniq([a.get("id") for a in alts], "C alternatives")
     req(alt_ids == REQUIRED, "C: four alternatives must appear exactly once")
+    node_types = {}
+    def collect_types(value):
+        if isinstance(value, dict):
+            if isinstance(value.get("node_id"), str):
+                node_types[value["node_id"]] = value.get("type")
+            for child in value.values(): collect_types(child)
+        elif isinstance(value, list):
+            for child in value: collect_types(child)
+    collect_types(doc)
+    expected_alt_types = {
+        "alt_disputed_status": "AttributedEpistemicLabel",
+        "alt_other_run_coverage": "RecordedObservation",
+        "alt_current_claim_scope": "AlternativeSet",
+        "alt_measurement_target": "AlternativeTarget",
+    }
     for a in alts:
         target = a.get("target_ref")
         req(isinstance(target, dict) and target.get("node_ref") in nodes, "C: alternative target unresolved")
+        req(node_types.get(target["node_ref"]) == expected_alt_types[a["id"]],
+            f"C: {a['id']} targets the wrong AST node type")
         req(isinstance(a.get("readings"), list) and len(a["readings"]) >= 2, "C: alternative readings collapsed")
     by_id = {t["id"]: t for t in ts}
     req(by_id["t3"]["act"]["replacement"]["evidence_status"] == "asserted_in_dialogue_not_independently_verified", "C: provenance missing")

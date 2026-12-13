@@ -461,6 +461,10 @@
         {
           "id": "r_status1",
           "kind": "epistemic_status"
+        },
+        {
+          "id": "r_measurement_target",
+          "kind": "measurement_target"
         }
       ],
       "conditions": [
@@ -525,7 +529,7 @@
         },
         {
           "id": "alt_measurement_target",
-          "target_referent_id": "r_status1",
+          "target_referent_id": "r_measurement_target",
           "question": "Target of measurement",
           "readings": [
             "magnitude_only",
@@ -548,7 +552,7 @@
       "conditions": [
         {
           "id": "c8_1",
-          "predicate": "reports",
+          "predicate": "refers_to_current",
           "arguments": [
             {
               "referent_id": "r_b"

@@ -148,6 +148,12 @@
       "kind": "discourse_reference",
       "turn_id": "t8",
       "speaker_id": "B"
+    },
+    {
+      "id": "measurement_target_1",
+      "kind": "measurement_target",
+      "turn_id": "t7",
+      "speaker_id": "A"
     }
   ],
   "edges": [
@@ -354,7 +360,7 @@
     {
       "id": "alt_measurement_target",
       "introduced_at_turn": "t7",
-      "target_id": "status_1",
+      "target_id": "measurement_target_1",
       "question": "Target of measurement",
       "readings": [
         "magnitude_only",
