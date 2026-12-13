@@ -65,14 +65,14 @@ It does **not** establish:
 
 The commitment-effect fields remain a closed vocabulary of labels, not executable semantic rules.
 
-## 4. Remaining work
+## 4. Validation evidence\n\n- GitHub Actions workflow: `B11 candidate validation`, run #6 (`49054841153`).\n- Tested commit: `43a9e4cb4e0295cb62fdc58a05d2db6794d308a7`.\n- Python matrix: 3.10, 3.11 and 3.12; all three jobs completed successfully.\n- Test count: 32 tests per runtime.\n- The first run exposed an incorrectly required optional `Decrease.scope` field in Candidate C. The registry was corrected to allow absence while enforcing the `Environment` child type when present; the corrected run passed.\n\n## 5. Remaining work
 
-1. Execute the full test suite in CI and inspect the resulting run on this exact branch head.
+1. The focused B11 test suite now passes in GitHub Actions on Python 3.10, 3.11 and 3.12 (32 tests per runtime) for commit `43a9e4cb4e0295cb62fdc58a05d2db6794d308a7`; retain this run as the current structural-validation evidence.
 2. Obtain a fresh independent review of the hardening commit, including the Candidate C type registry.
 3. Specify normative operational semantics for each candidate profile without conflating the three representation families.
 4. Define canonical serialization and implement round-trip tests if/when encoders and decoders are added.
 5. Keep blind C0/C1 reconstruction blocked until the independent reviewer confirms the written contract and implementation are aligned and the remaining semantic requirements are addressed.
 
-## 5. Status boundary
+## 6. Status boundary
 
 This is a structural-hardening milestone, not completion of B11 formalization. No candidate is selected. The four ambiguity alternatives remain open. No external telemetry or hidden model reasoning is required or collected.
