@@ -366,13 +366,19 @@ def validate_c_registry(registry):
         "C registry: types must be a non-empty array")
     ids = []
     for item in registry["types"]:
-        exact_keys(item, {"id", "required_fields", "optional_fields", "category", "description"},
+        exact_keys(item, {"id", "required_fields", "optional_fields", "category", "description", "field_types"},
                    {"reference_constraints", "child_type_constraints"}, label="C type entry")
         ids.append(item["id"])
         strings(item["required_fields"], f"C type {item['id']} required_fields")
         strings(item["optional_fields"], f"C type {item['id']} optional_fields")
         req(not (set(item["required_fields"]) & set(item["optional_fields"])),
             f"C type {item['id']}: required/optional fields overlap")
+        req(isinstance(item["field_types"], dict) and
+            set(item["field_types"]) == set(item["required_fields"]) | set(item["optional_fields"]),
+            f"C type {item['id']}: field_types must describe every declared field")
+        req(all(value in {"string", "boolean", "integer", "number", "object", "array"}
+                for value in item["field_types"].values()),
+            f"C type {item['id']}: unsupported field type")
         req(item["category"] in {"act", "node", "value"},
             f"C type {item['id']}: invalid category")
         req((item["category"] == "node" and "node_id" in item["required_fields"]) or
@@ -494,6 +500,19 @@ def validate_c_objects(doc, types, pids, tids):
             required = {"type"} | set(spec["required_fields"])
             optional = set(spec["optional_fields"])
             exact_keys(value, required, optional, f"C {type_id}")
+            for field, expected_type in spec["field_types"].items():
+                if field not in value:
+                    continue
+                actual = value[field]
+                valid = {
+                    "string": lambda x: isinstance(x, str),
+                    "boolean": lambda x: isinstance(x, bool),
+                    "integer": lambda x: type(x) is int,
+                    "number": lambda x: type(x) in (int, float),
+                    "object": lambda x: isinstance(x, dict),
+                    "array": lambda x: isinstance(x, list),
+                }[expected_type](actual)
+                req(valid, f"C {type_id}.{field}: expected {expected_type}")
             for constraint in spec.get("child_type_constraints", []):
                 child = value.get(constraint["field"])
                 allowed = set(constraint["allowed_types"])
