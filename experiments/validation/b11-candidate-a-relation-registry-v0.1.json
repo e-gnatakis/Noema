@@ -1,0 +1,274 @@
+{
+  "registry_id": "noema.b11.graph-relations/0.1",
+  "status": "proposed_b11_experimental_registry",
+  "scope": "Candidate A graph fixture only; not a universal NOEMA ontology or standardized graph vocabulary.",
+  "relations": [
+    {
+      "id": "reports",
+      "source_kinds": [
+        "report"
+      ],
+      "target_kinds": [
+        "proposition",
+        "discourse_reference"
+      ],
+      "definition": "Records the content represented by a report; does not itself endorse the content.",
+      "commitment_effect": "records_attribution",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "attributed_to",
+      "source_kinds": [
+        "report"
+      ],
+      "target_kinds": [
+        "participant"
+      ],
+      "definition": "Identifies the participant to whom the report content is attributed.",
+      "commitment_effect": "records_attribution",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "does_not_endorse",
+      "source_kinds": [
+        "report"
+      ],
+      "target_kinds": [
+        "proposition",
+        "observation",
+        "discourse_reference"
+      ],
+      "definition": "Records explicit non-endorsement by the reporting source.",
+      "commitment_effect": "records_non_endorsement",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "does_not_verify",
+      "source_kinds": [
+        "report"
+      ],
+      "target_kinds": [
+        "evidence_source"
+      ],
+      "definition": "Records that the report does not establish verification from the named evidence source.",
+      "commitment_effect": "records_evidence_boundary",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "scoped_to",
+      "source_kinds": [
+        "observation"
+      ],
+      "target_kinds": [
+        "test_run"
+      ],
+      "definition": "Restricts the represented observation to the identified test run.",
+      "commitment_effect": "none",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "corrects",
+      "source_kinds": [
+        "correction_event"
+      ],
+      "target_kinds": [
+        "proposition"
+      ],
+      "definition": "Identifies the proposition being corrected; does not imply the replacement is independently verified.",
+      "commitment_effect": "records_correction",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "replaces_for_current_use",
+      "source_kinds": [
+        "correction_event"
+      ],
+      "target_kinds": [
+        "observation"
+      ],
+      "definition": "Identifies the replacement used for current discourse after correction.",
+      "commitment_effect": "updates_current_discourse",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "narrows_scope_to",
+      "source_kinds": [
+        "correction_event"
+      ],
+      "target_kinds": [
+        "test_run"
+      ],
+      "definition": "Restricts the corrected claim's scope to the identified run.",
+      "commitment_effect": "updates_current_discourse",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "removes_causal_commitment",
+      "source_kinds": [
+        "correction_event"
+      ],
+      "target_kinds": [
+        "proposition"
+      ],
+      "definition": "Removes the causal commitment carried by the identified earlier proposition from the current replacement.",
+      "commitment_effect": "updates_commitment",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "leaves_causality_unknown",
+      "source_kinds": [
+        "observation"
+      ],
+      "target_kinds": [
+        "causal_question"
+      ],
+      "definition": "Keeps the causal relation open; does not assert either causation or non-causation.",
+      "commitment_effect": "preserves_open_question",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "accepts",
+      "source_kinds": [
+        "acceptance_event"
+      ],
+      "target_kinds": [
+        "correction_event"
+      ],
+      "definition": "Records acceptance of the identified correction.",
+      "commitment_effect": "records_acceptance",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "preserves_as_open",
+      "source_kinds": [
+        "acceptance_event"
+      ],
+      "target_kinds": [
+        "causal_question"
+      ],
+      "definition": "Preserves the identified causal question as unresolved/open.",
+      "commitment_effect": "preserves_open_question",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "qualifies",
+      "source_kinds": [
+        "qualification"
+      ],
+      "target_kinds": [
+        "observation"
+      ],
+      "definition": "Attaches a qualification to an observation without replacing the observation.",
+      "commitment_effect": "qualifies_claim",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "supported_by",
+      "source_kinds": [
+        "qualification"
+      ],
+      "target_kinds": [
+        "evidence_source"
+      ],
+      "definition": "Identifies the evidence source cited for the qualification; does not imply independent audit.",
+      "commitment_effect": "records_evidence_provenance",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "retains_historically",
+      "source_kinds": [
+        "discourse_update"
+      ],
+      "target_kinds": [
+        "proposition"
+      ],
+      "definition": "Retains an earlier proposition in the historical record.",
+      "commitment_effect": "preserves_history",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "marks_superseded",
+      "source_kinds": [
+        "discourse_update"
+      ],
+      "target_kinds": [
+        "proposition"
+      ],
+      "definition": "Marks an earlier proposition as superseded for current use, not erased or false.",
+      "commitment_effect": "updates_current_discourse",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "current_replacement",
+      "source_kinds": [
+        "discourse_update"
+      ],
+      "target_kinds": [
+        "observation"
+      ],
+      "definition": "Identifies the observation used as the current replacement.",
+      "commitment_effect": "updates_current_discourse",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "attributes_status",
+      "source_kinds": [
+        "epistemic_status_attribution"
+      ],
+      "target_kinds": [
+        "observation"
+      ],
+      "definition": "Attributes an epistemic status to an observation; does not make the status objective fact.",
+      "commitment_effect": "records_attribution",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "pending_on",
+      "source_kinds": [
+        "epistemic_status_attribution"
+      ],
+      "target_kinds": [
+        "evidence_source"
+      ],
+      "definition": "Records that the attributed status is pending on the named evidence source.",
+      "commitment_effect": "records_dependency",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "refers_to_current",
+      "source_kinds": [
+        "report"
+      ],
+      "target_kinds": [
+        "discourse_reference"
+      ],
+      "definition": "Identifies the discourse referent called current by the report; does not resolve its alternative scope readings.",
+      "commitment_effect": "records_reference",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "excludes_from_current_reference",
+      "source_kinds": [
+        "report"
+      ],
+      "target_kinds": [
+        "proposition"
+      ],
+      "definition": "Excludes the proposition from the report's current discourse referent; historical retention may still hold.",
+      "commitment_effect": "updates_discourse_reference",
+      "direction": "source_to_target"
+    },
+    {
+      "id": "magnitude_unresolved",
+      "source_kinds": [
+        "qualification"
+      ],
+      "target_kinds": [
+        "observation"
+      ],
+      "definition": "States that the magnitude associated with the observation remains unresolved; separate from Turn 7's target-of-measurement ambiguity.",
+      "commitment_effect": "qualifies_claim",
+      "direction": "source_to_target"
+    }
+  ]
+}
