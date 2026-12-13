@@ -433,6 +433,13 @@ def validate_c_objects(doc, types, pids, tids):
             return
         if not isinstance(value, dict):
             return
+        if context == "root":
+            exact_keys(value, {"schema_version", "case_id", "type", "participants",
+                               "turns", "unresolved_alternatives"}, label="C envelope")
+            for key, child in value.items():
+                if key != "type":
+                    visit(child, key)
+            return
         if "type" in value:
             type_id = value["type"]
             req(type_id in types, f"C: unregistered AST type {type_id!r}")
@@ -480,11 +487,13 @@ def validate_c_objects(doc, types, pids, tids):
             req(target in tids, f"C: unresolved turn reference {target}")
         elif key == "participant_ref":
             req(target in pids, f"C: unresolved participant reference {target}")
+    required_nodes = {
+        "c_initial_causal_claim", "c_run2_observation", "c_unknown_causal_relation",
+        "c_incomplete_export_qualification", "c_export2_evidence", "c_unresolved_magnitude",
+        "c_attributed_disputed_status", "c_measurement_target", "c_current_claim_referent",
+    }
+    req(required_nodes <= set(definitions), "C: required stable node IDs missing")
     node_types = {node_id: value["type"] for node_id, value in definitions.items()}
-    typed_expectations = [
-        ("c_unknown_causal_relation", "effect_ref", "c_run2_observation", "RecordedObservation"),
-        ("c_unresolved_magnitude", "target", None, "MagnitudeOf"),
-    ]
     # Contextual constraints for the B11 references that carry semantic type obligations.
     turn3_effect = definitions["c_unknown_causal_relation"].get("effect_ref", {})
     req(turn3_effect.get("node_ref") == "c_run2_observation" and
