@@ -28,7 +28,7 @@ The implementation remains dependency-free and uses Python's standard library.
 - Rejects unknown fields and missing required fields.
 - Validates the predicate registry itself, including exact entry shapes, unique predicate IDs, contiguous argument positions, argument types, closed commitment-effect vocabulary, and equality of declared arity with signature length for every registered predicate.
 - Uses the registry's declared arity directly during fixture validation.
-- Restricts referent kinds to kinds declared by the predicate vocabulary plus the dedicated B11 measurement-target kind.
+- Adds an explicit versioned referent-kind vocabulary and rejects undeclared referent kinds; predicate signatures must reference only kinds in that vocabulary.
 - Checks update speaker identity against the corresponding source turn.
 - Requires the four exact B11 alternatives and their exact reading labels.
 
