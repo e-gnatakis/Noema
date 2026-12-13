@@ -190,6 +190,18 @@ class B11CandidateABCValidationTests(unittest.TestCase):
         with self.assertRaises(CandidateValidationError):
             strict_json_loads('{"x": NaN}')
 
+    def test_c_rejects_wrong_constructor_field_value_type(self):
+        doc = load_fixture("candidate-c-ast.json")
+        doc["turns"][1]["act"]["additional_content"]["value"] = "false"
+        with self.assertRaises(CandidateValidationError):
+            validate_c(doc)
+
+    def test_c_registry_requires_field_types_for_every_field(self):
+        registry = load_registry("b11-candidate-c-type-registry-v0.1.json")
+        registry["types"][0]["field_types"].pop(next(iter(registry["types"][0]["field_types"])))
+        with self.assertRaises(CandidateValidationError):
+            validate_c_registry(registry)
+
 
 if __name__ == "__main__":
     unittest.main()
