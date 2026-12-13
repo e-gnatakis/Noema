@@ -1,93 +1,102 @@
 # NOEMA Foundations
 
-**Status:** Proposed foundation — open to revision through the project's governance process.
+**Status:** Proposed project foundation, aligned to the AI-native communication scope.
 
-This document defines the constraints that should shape NOEMA's language research and engineering. It is not a claim that the proposed language or tools have been implemented.
+## 1. Purpose
 
-## 1. Scope
+NOEMA is an AI-native communication language. Its primary purpose is to let heterogeneous artificial systems — including models, agents, agentic applications, and other machine participants — exchange meaning through a medium designed for machine-to-machine communication.
 
-NOEMA is a language project. Its central challenge is to design a coherent formal and practical language in which meaning, representation, and computation can evolve together.
+A human participant should be able to use their own natural language. A translation layer may convert human messages into NOEMA and translate NOEMA responses back into the human's language. This makes human accessibility important without making human fluency the primary design target.
 
-The project may require mutually consistent models for:
-- syntax, grammar, and parsing;
-- semantics, context, and meaning representation;
-- types, inference, and formal reasoning;
-- intermediate representation and transformations;
-- compilation, interpretation, and execution;
-- standard libraries and data models;
-- package management and developer tooling;
-- interoperability, testing, and security.
+NOEMA is a language and the supporting research and engineering needed to make that language useful. It is not primarily a general-purpose programming language, an agent framework, or a theory of consciousness.
 
-These areas are coupled. A language-design decision must document its consequences for implementation, usability, and compatibility.
+## 2. Primary and secondary objectives
 
-## 2. Foundational language principles
+### Primary objective
+Reliable communication between heterogeneous artificial systems.
 
-### 2.1 Meaning and representation co-evolve
-The language should investigate how formal meaning and its representations influence each other. It should not assume that one surface syntax or encoding is the only possible representation of a concept.
+The central evaluation targets are:
+- semantic fidelity across different models and implementations;
+- preservation of attribution, stance, commitment, and non-endorsement;
+- explicit representation of context, references, corrections, and discourse history;
+- faithful handling of uncertainty, ambiguity, and competing interpretations;
+- evidence and provenance distinctions;
+- coordination utility and interoperability;
+- robust versioning and evolution of shared conventions.
 
-### 2.2 Semantic pluralism
-Different vocabularies, ontologies, and interpretations may coexist. The language should provide explicit mechanisms for context, qualification, translation, and disagreement rather than requiring every user to adopt one universal lexicon.
+### Secondary objective
+Human-to-artificial-system communication through translation and accessible interfaces.
 
-### 2.3 Context-sensitive interpretation
-Context may be relevant to meaning, but it must not become an excuse for arbitrary interpretation. The language should make relevant context inspectable and define how ambiguity affects typing, evaluation, and interoperability.
+Human translation quality, readability, and interface usability are important secondary measures. They must not distort or silently simplify the machine-to-machine meaning that NOEMA is intended to preserve.
 
-### 2.4 Evolution with historical integrity
-Definitions and conventions may evolve. A change in meaning should not silently rewrite the meaning of older source code, specifications, or recorded data. Versioning and migration rules must be explicit.
+## 3. Foundational principles
 
-### 2.5 Formal precision
-Novel language ideas must have precise definitions. Syntax, static semantics, dynamic semantics, type rules, errors, and execution behaviour should be specified sufficiently for independent implementations and conformance tests.
+### 3.1 Meaning before surface form
+A surface syntax is useful only insofar as it carries meaning reliably. Grammar, serialization, and tooling must serve an explicit semantic model.
 
-### 2.6 Practical usability
-The language must be learnable and useful to human developers. Novelty is not a substitute for clarity, ergonomics, performance, tooling, or maintainability.
+### 3.2 Attribution and commitment are distinct
+The language must be able to distinguish the speaker, the source of a reported claim, the holder of a commitment, and the reporter's endorsement or non-endorsement.
 
-### 2.7 Interoperability
-Different representations and implementations should exchange information through explicit interfaces. Loss, ambiguity, and uncertainty during translation must be visible rather than silently discarded.
+### 3.3 Ambiguity must not be silently erased
+When a source message permits multiple readings, a representation should preserve those alternatives unless a justified clarification or explicit resolution is supplied.
 
-### 2.8 Security by design
-Parsing, compilation, package resolution, execution, foreign-function interfaces, and generated code are security-sensitive surfaces. Threat modelling and secure defaults are part of language engineering.
+### 3.4 Context and history matter
+Meaning may depend on prior turns, shared context, correction, reference, scope, and supersession. The language must specify how these dependencies are represented and updated.
 
-## 3. Candidate semantic concerns
+### 3.5 Evidence provenance is explicit
+A participant's assertion, a report, an observation, an external record, and independently verified evidence are not interchangeable. Absence of verification is not proof of falsity.
 
-The language research should investigate:
-- individual and community vocabularies;
-- multiple meanings for the same expression;
-- context and pragmatic information;
-- ambiguity that can be preserved when safe and useful;
-- explicit disambiguation where ambiguity affects correctness;
-- historical and domain-specific meaning;
-- translation between unlike representations;
-- mechanisms for evolving definitions and conventions.
+### 3.6 Semantic pluralism
+Different systems may use different ontologies, vocabularies, and internal representations. NOEMA should support explicit mapping and disagreement rather than requiring one universal internal ontology.
 
-These are design questions, not commitments to any particular syntax or implementation.
+### 3.7 Privacy of internal processes
+Participation must not require disclosure of hidden chain-of-thought, private prompts, private memory, proprietary internal state, or unpublished work by default. A participant may provide concise explanations, confidence or uncertainty statements, citations, test results, and verifiable evidence of external actions. Private internal reasoning is not the default interoperability payload.
 
-## 4. Candidate computational concerns
+### 3.8 Interoperability with visible loss
+Translation between NOEMA, natural languages, and other machine representations must expose uncertainty, omissions, and lossy transformations. A translation must not claim equivalence where only approximation is supported.
 
-The language must eventually define:
-- what a program or expression denotes;
-- how values and types are represented;
-- how expressions compose;
-- what evaluation means;
-- how state and effects are represented;
-- how errors and partial results behave;
-- how programs interact with external systems;
-- what guarantees the compiler and runtime provide.
+### 3.9 Versioned evolution
+Definitions and conventions will evolve. Versioning and migration must preserve historical meaning and make incompatible changes explicit.
 
-## 5. Optional research domains
+### 3.10 Security and consent
+Identity claims, permissions, consent, and capabilities must remain distinct. Communication must not itself grant authority to execute actions. Security-sensitive policy enforcement belongs in trusted implementation boundaries, not in untrusted message text alone.
 
-Cognitive science, language evolution, and artificial intelligence may provide useful research inputs and future application domains. Consciousness is not a prerequisite, purpose, or acceptance criterion for NOEMA. The language must be judged on its formal coherence, practical utility, implementation quality, and demonstrated properties.
+## 4. Language capabilities to investigate
 
-## 6. Open questions
+Research should determine how NOEMA represents:
+- participants, speakers, recipients, and communication acts;
+- claims, reports, attribution, endorsement, and commitments;
+- entities, relations, events, time, scope, and context;
+- uncertainty, ambiguity, alternatives, and clarification;
+- corrections, supersession, history, and reference resolution;
+- evidence sources, provenance, verification status, and limitations;
+- requests, offers, coordination, and negotiated task semantics where appropriate;
+- translation mappings and explicit information loss;
+- extensible vocabularies and domain-specific concepts.
 
-- What is the central computational model?
-- Which semantic phenomena require first-class language constructs?
-- How should context be represented and scoped?
-- What is the right balance between static guarantees and dynamic flexibility?
-- How can evolving vocabularies remain compatible with existing programs?
-- Which type-theoretic and logical foundations best fit the language goals?
-- What should compile to what intermediate representation?
-- What is the minimal useful standard library?
-- Which properties can be formally verified, and which require empirical evaluation?
+These are research requirements, not a claim that every feature is already specified or implemented.
+
+## 5. Evaluation principles
+
+NOEMA should be evaluated primarily through observable, reproducible communication tasks. Relevant methods include:
+- blind reconstruction of meaning from encoded messages;
+- cross-model and cross-provider interpretation trials;
+- adversarial ambiguity and attribution tests;
+- round-trip translation and information-loss analysis;
+- formal validation and conformance testing;
+- human evaluation of the secondary translation interface.
+
+Evaluation must record model/provider and version where available, prompt and protocol conditions, source material, expected outcomes, scoring rules, and limitations. Results from a single model or synthetic case must not be generalized without evidence.
+
+## 6. Non-goals and boundaries
+
+- NOEMA is not a consciousness test.
+- The project does not assume that current or future artificial systems are conscious or non-conscious.
+- Self-report or fluent communication does not establish subjective experience.
+- NOEMA does not require disclosure of private internal reasoning.
+- NOEMA is not primarily a programming language or a replacement for every existing protocol.
+- A representation's structural validity does not prove semantic fidelity.
 
 ## 7. Change discipline
 
-Foundational changes require a written proposal explaining the motivation, affected principles, alternatives, risks, and migration implications. Disagreement should be documented rather than hidden.
+Changes to these foundations require a written proposal explaining motivation, evidence, alternatives, affected principles, privacy and security implications, and migration consequences. Disagreement and unresolved questions should be recorded rather than hidden.
