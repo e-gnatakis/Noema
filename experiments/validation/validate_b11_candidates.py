@@ -113,7 +113,7 @@ def validate_b(doc):
     signatures = {
         "asserts": (("participant",), ("proposition",)),
         "causal_claim": (("policy",), ("metric",), ("environment",)),
-        "reports": (("participant",), ("report",), ("participant",)),
+        "reports": (("participant",), ("proposition",), ("participant",)),
         "refers_to_current": (("participant",), ("discourse_reference",)),
         "does_not_endorse": (("participant",), ("proposition", "discourse_reference")),
         "self_reports": (("participant",), ("literal",), ("literal",)),
