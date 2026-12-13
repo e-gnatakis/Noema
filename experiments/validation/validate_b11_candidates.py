@@ -155,6 +155,14 @@ def validate_a(doc):
             req(isinstance(n["attributes"], dict), "A: node attributes must be an object")
             allowed_attrs = {"assertion_basis", "independent_verification", "qualification", "consequence"}
             req(set(n["attributes"]) <= allowed_attrs, f"A node {n['id']}: unknown attributes")
+            allowed_values = {
+                "assertion_basis": {"participant_assertion_only"},
+                "independent_verification": {"not_established"},
+                "qualification": {"run_2_export_incomplete"},
+                "consequence": {"magnitude_unresolved"},
+            }
+            req(all(value in allowed_values[key] for key, value in n["attributes"].items()),
+                f"A node {n['id']}: invalid attribute value")
     nids = uniq([x.get("id") for x in nodes], "A nodes")
     registry = validate_a_registry(load_registry("b11-candidate-a-relation-registry-v0.1.json"))
     endpoints = nids | pids | tids
@@ -226,6 +234,7 @@ def validate_b_registry(registry):
     req(isinstance(registry["predicates"], list) and registry["predicates"],
         "B registry: predicates must be a non-empty array")
     ids = []
+    all_referent_kinds = set()
     for pred in registry["predicates"]:
         exact_keys(pred, {"id", "arity", "signature", "definition", "commitment_effect"},
                    label="B predicate")
@@ -269,6 +278,10 @@ def validate_b(doc):
     signatures = validate_b_registry(load_registry("b11-candidate-b-predicate-registry-v0.1.json"))
     seen_refs, seen_conditions, seen_alts = set(), set(), set()
     kinds = {}
+    registered_kinds = {
+        kind for predicate in signatures.values() for argument in predicate["signature"]
+        for kind in argument.get("allowed_referent_kinds", [])
+    }
     for i, u in enumerate(updates, 1):
         exact_keys(u, {"id", "turn_id", "speaker_id", "parent_update_id",
                        "introduced_referents", "conditions", "alternatives"}, label=f"B K{i}")
@@ -282,7 +295,8 @@ def validate_b(doc):
             f"B K{i}: malformed update arrays")
         for r in introduced:
             exact_keys(r, {"id", "kind"}, label=f"B K{i} referent")
-            req(isinstance(r["kind"], str) and r["kind"], "B: referent kind required")
+            req(isinstance(r["kind"], str) and r["kind"] in registered_kinds,
+                f"B: unregistered referent kind {r['kind']!r}")
         new = uniq([r.get("id") for r in introduced], f"B K{i} referents")
         req(not (new & seen_refs), "B: referent redeclared")
         kinds.update({r["id"]: r["kind"] for r in introduced})
@@ -360,6 +374,9 @@ def validate_c_registry(registry):
             f"C type {item['id']}: required/optional fields overlap")
         req(item["category"] in {"act", "node", "value"},
             f"C type {item['id']}: invalid category")
+        req((item["category"] == "node" and "node_id" in item["required_fields"]) or
+            (item["category"] != "node" and "node_id" not in item["required_fields"]),
+            f"C type {item['id']}: node_id requirement inconsistent with category")
         req(isinstance(item["description"], str) and item["description"],
             f"C type {item['id']}: description required")
         for constraint in item.get("reference_constraints", []):
@@ -377,6 +394,18 @@ def validate_c_registry(registry):
             strings(constraint["allowed_types"], "C child allowed types")
             req(constraint["allowed_types"], f"C type {item['id']}: empty child type constraint")
     uniq(ids, "C type IDs")
+    known = set(ids)
+    for item in registry["types"]:
+        for constraint in item.get("reference_constraints", []):
+            req(constraint["field"] in set(item["required_fields"]) | set(item["optional_fields"]),
+                f"C type {item['id']}: reference constraint names an undeclared field")
+            req(set(constraint["allowed_target_types"]) <= known,
+                f"C type {item['id']}: reference constraint names an unknown target type")
+        for constraint in item.get("child_type_constraints", []):
+            req(constraint["field"] in set(item["required_fields"]) | set(item["optional_fields"]),
+                f"C type {item['id']}: child constraint names an undeclared field")
+            req(set(constraint["allowed_types"]) <= known,
+                f"C type {item['id']}: child constraint names an unknown type")
     return {item["id"]: item for item in registry["types"]}
 
 
