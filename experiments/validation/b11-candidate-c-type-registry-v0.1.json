@@ -1,0 +1,334 @@
+{
+  "registry_id": "noema.b11.ast-types/0.1",
+  "status": "proposed_b11_experimental_registry",
+  "scope": "Candidate C B11 fixture only. This registry defines closed structural shapes and selected B11 reference obligations; it is not a universal AST type system or complete semantics.",
+  "types": [
+    {
+      "id": "Participant",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Dialogue participant declaration."
+    },
+    {
+      "id": "Assert",
+      "category": "act",
+      "required_fields": [
+        "content",
+        "commitment"
+      ],
+      "optional_fields": [],
+      "description": "Assertion act."
+    },
+    {
+      "id": "Report",
+      "category": "act",
+      "required_fields": [
+        "source_ref",
+        "content_ref",
+        "commitment",
+        "additional_content"
+      ],
+      "optional_fields": [],
+      "description": "Report act with separate commitment and self-report."
+    },
+    {
+      "id": "Correct",
+      "category": "act",
+      "required_fields": [
+        "target_ref",
+        "replacement",
+        "scope_operation",
+        "causal_commitment_operation"
+      ],
+      "optional_fields": [],
+      "description": "Correction act."
+    },
+    {
+      "id": "AcceptCorrection",
+      "category": "act",
+      "required_fields": [
+        "correction_ref",
+        "current_claim_ref",
+        "history_operation",
+        "preserve_open_question_ref"
+      ],
+      "optional_fields": [],
+      "description": "Acceptance of a correction."
+    },
+    {
+      "id": "ClarifyAttribution",
+      "category": "act",
+      "required_fields": [
+        "target_ref",
+        "reported_source_ref",
+        "endorsement",
+        "self_report"
+      ],
+      "optional_fields": [],
+      "description": "Attribution clarification."
+    },
+    {
+      "id": "Qualify",
+      "category": "act",
+      "required_fields": [
+        "target_ref",
+        "qualification",
+        "consequence"
+      ],
+      "optional_fields": [],
+      "description": "Evidence qualification act."
+    },
+    {
+      "id": "RetainHistoricalClaim",
+      "category": "act",
+      "required_fields": [
+        "claim_ref",
+        "status",
+        "replacement_ref"
+      ],
+      "optional_fields": [],
+      "description": "Historical retention and current supersession act."
+    },
+    {
+      "id": "ResolveReference",
+      "category": "act",
+      "required_fields": [
+        "expression",
+        "referent",
+        "excludes",
+        "reporter_commitment"
+      ],
+      "optional_fields": [],
+      "description": "Reference resolution with explicit ambiguity."
+    },
+    {
+      "id": "CausalClaim",
+      "category": "node",
+      "required_fields": [
+        "cause",
+        "effect"
+      ],
+      "optional_fields": [
+        "node_id"
+      ],
+      "description": "Initial causal proposition node."
+    },
+    {
+      "id": "RecordedObservation",
+      "category": "node",
+      "required_fields": [
+        "event",
+        "scope",
+        "source_of_assertion_ref",
+        "evidence_status"
+      ],
+      "optional_fields": [
+        "node_id"
+      ],
+      "description": "Run-scoped participant-asserted observation."
+    },
+    {
+      "id": "UnknownCausalRelation",
+      "category": "node",
+      "required_fields": [
+        "cause",
+        "effect_ref"
+      ],
+      "optional_fields": [
+        "node_id"
+      ],
+      "description": "Open causal question node."
+    },
+    {
+      "id": "IncompleteEvidence",
+      "category": "node",
+      "required_fields": [
+        "evidence",
+        "status"
+      ],
+      "optional_fields": [
+        "node_id"
+      ],
+      "description": "Incomplete evidence qualification node."
+    },
+    {
+      "id": "Export",
+      "category": "node",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [
+        "node_id"
+      ],
+      "description": "Evidence export node."
+    },
+    {
+      "id": "Unresolved",
+      "category": "node",
+      "required_fields": [
+        "target"
+      ],
+      "optional_fields": [
+        "node_id"
+      ],
+      "description": "Unresolved consequence node."
+    },
+    {
+      "id": "AttributedEpistemicLabel",
+      "category": "node",
+      "required_fields": [
+        "holder_ref",
+        "label",
+        "target",
+        "condition"
+      ],
+      "optional_fields": [
+        "node_id"
+      ],
+      "description": "Attributed epistemic label node."
+    },
+    {
+      "id": "AlternativeTarget",
+      "category": "node",
+      "required_fields": [
+        "selection",
+        "readings"
+      ],
+      "optional_fields": [
+        "node_id"
+      ],
+      "description": "Measurement target ambiguity node."
+    },
+    {
+      "id": "AlternativeSet",
+      "category": "node",
+      "required_fields": [
+        "selection",
+        "readings"
+      ],
+      "optional_fields": [
+        "node_id"
+      ],
+      "description": "Current claim scope alternative set."
+    },
+    {
+      "id": "Policy",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Policy value."
+    },
+    {
+      "id": "Decrease",
+      "category": "value",
+      "required_fields": [
+        "measure",
+        "scope"
+      ],
+      "optional_fields": [],
+      "description": "Decrease event value."
+    },
+    {
+      "id": "Metric",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Metric value."
+    },
+    {
+      "id": "Environment",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Environment value."
+    },
+    {
+      "id": "SelfReport",
+      "category": "value",
+      "required_fields": [
+        "holder_ref",
+        "property",
+        "value"
+      ],
+      "optional_fields": [],
+      "description": "Participant self-report value."
+    },
+    {
+      "id": "TestRun",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Test run value."
+    },
+    {
+      "id": "MagnitudeOf",
+      "category": "value",
+      "required_fields": [
+        "ref"
+      ],
+      "optional_fields": [],
+      "description": "Magnitude target value."
+    },
+    {
+      "id": "BroaderMeasurementStatusOf",
+      "category": "value",
+      "required_fields": [
+        "ref"
+      ],
+      "optional_fields": [],
+      "description": "Broader measurement-status target value."
+    },
+    {
+      "id": "Pending",
+      "category": "value",
+      "required_fields": [
+        "ref"
+      ],
+      "optional_fields": [],
+      "description": "Pending evidence condition."
+    },
+    {
+      "id": "QualifiedClaim",
+      "category": "value",
+      "required_fields": [
+        "base",
+        "qualification"
+      ],
+      "optional_fields": [],
+      "description": "Observation plus qualification reading."
+    },
+    {
+      "id": "QualifiedClaimWithOpenCausalQuestion",
+      "category": "value",
+      "required_fields": [
+        "base",
+        "qualification",
+        "open_question_ref"
+      ],
+      "optional_fields": [],
+      "description": "Observation plus qualification plus open causal question reading."
+    },
+    {
+      "id": "SupersedeForCurrentUse",
+      "category": "value",
+      "required_fields": [
+        "old_ref",
+        "new_ref",
+        "retain_old"
+      ],
+      "optional_fields": [],
+      "description": "Historical supersession operation."
+    }
+  ]
+}
