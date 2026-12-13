@@ -42,7 +42,13 @@
             "SupersedeForCurrentUse"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "correction_ref": "object",
+        "current_claim_ref": "object",
+        "history_operation": "object",
+        "preserve_open_question_ref": "object"
+      }
     },
     {
       "id": "AlternativeSet",
@@ -62,7 +68,12 @@
             "QualifiedClaimWithOpenCausalQuestion"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "node_id": "string",
+        "selection": "string",
+        "readings": "array"
+      }
     },
     {
       "id": "AlternativeTarget",
@@ -82,7 +93,12 @@
             "BroaderMeasurementStatusOf"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "node_id": "string",
+        "selection": "string",
+        "readings": "array"
+      }
     },
     {
       "id": "Assert",
@@ -106,7 +122,11 @@
             "Commitment"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "content": "object",
+        "commitment": "object"
+      }
     },
     {
       "id": "AttributedEpistemicLabel",
@@ -140,7 +160,14 @@
             "Pending"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "node_id": "string",
+        "holder_ref": "object",
+        "label": "string",
+        "target": "object",
+        "condition": "object"
+      }
     },
     {
       "id": "BroaderMeasurementStatusOf",
@@ -158,7 +185,10 @@
             "RecordedObservation"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "ref": "object"
+      }
     },
     {
       "id": "CausalClaim",
@@ -183,7 +213,12 @@
             "Decrease"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "node_id": "string",
+        "cause": "object",
+        "effect": "object"
+      }
     },
     {
       "id": "ClarifyAttribution",
@@ -215,7 +250,13 @@
             "SelfReport"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "target_ref": "object",
+        "reported_source_ref": "object",
+        "endorsement": "string",
+        "self_report": "object"
+      }
     },
     {
       "id": "Commitment",
@@ -232,7 +273,11 @@
           "namespace": "participant",
           "allowed_target_types": []
         }
-      ]
+      ],
+      "field_types": {
+        "holder_ref": "object",
+        "status": "string"
+      }
     },
     {
       "id": "Correct",
@@ -259,7 +304,13 @@
             "RecordedObservation"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "target_ref": "object",
+        "replacement": "object",
+        "scope_operation": "string",
+        "causal_commitment_operation": "string"
+      }
     },
     {
       "id": "Decrease",
@@ -283,7 +334,11 @@
             "Environment"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "measure": "object",
+        "scope": "object"
+      }
     },
     {
       "id": "Environment",
@@ -292,7 +347,10 @@
         "id"
       ],
       "optional_fields": [],
-      "description": "Environment value."
+      "description": "Environment value.",
+      "field_types": {
+        "id": "string"
+      }
     },
     {
       "id": "Export",
@@ -302,7 +360,11 @@
         "node_id"
       ],
       "optional_fields": [],
-      "description": "Evidence export node."
+      "description": "Evidence export node.",
+      "field_types": {
+        "node_id": "string",
+        "id": "string"
+      }
     },
     {
       "id": "IncompleteEvidence",
@@ -321,7 +383,12 @@
             "Export"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "node_id": "string",
+        "evidence": "object",
+        "status": "string"
+      }
     },
     {
       "id": "MagnitudeOf",
@@ -339,7 +406,10 @@
             "RecordedObservation"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "ref": "object"
+      }
     },
     {
       "id": "Metric",
@@ -348,7 +418,10 @@
         "id"
       ],
       "optional_fields": [],
-      "description": "Metric value."
+      "description": "Metric value.",
+      "field_types": {
+        "id": "string"
+      }
     },
     {
       "id": "Participant",
@@ -357,7 +430,10 @@
         "id"
       ],
       "optional_fields": [],
-      "description": "Dialogue participant declaration."
+      "description": "Dialogue participant declaration.",
+      "field_types": {
+        "id": "string"
+      }
     },
     {
       "id": "Pending",
@@ -375,7 +451,10 @@
             "Export"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "ref": "object"
+      }
     },
     {
       "id": "Policy",
@@ -384,7 +463,10 @@
         "id"
       ],
       "optional_fields": [],
-      "description": "Policy value."
+      "description": "Policy value.",
+      "field_types": {
+        "id": "string"
+      }
     },
     {
       "id": "QualifiedClaim",
@@ -410,7 +492,11 @@
             "IncompleteEvidence"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "base": "object",
+        "qualification": "object"
+      }
     },
     {
       "id": "QualifiedClaimWithOpenCausalQuestion",
@@ -444,7 +530,12 @@
             "UnknownCausalRelation"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "base": "object",
+        "qualification": "object",
+        "open_question_ref": "object"
+      }
     },
     {
       "id": "Qualify",
@@ -478,7 +569,12 @@
             "Unresolved"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "target_ref": "object",
+        "qualification": "object",
+        "consequence": "object"
+      }
     },
     {
       "id": "RecordedObservation",
@@ -512,7 +608,14 @@
             "TestRun"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "node_id": "string",
+        "event": "object",
+        "scope": "object",
+        "source_of_assertion_ref": "object",
+        "evidence_status": "string"
+      }
     },
     {
       "id": "Report",
@@ -550,7 +653,13 @@
             "Commitment"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "source_ref": "object",
+        "content_ref": "object",
+        "commitment": "object",
+        "additional_content": "object"
+      }
     },
     {
       "id": "ResolveReference",
@@ -570,7 +679,13 @@
             "AlternativeSet"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "expression": "string",
+        "referent": "object",
+        "excludes": "array",
+        "reporter_commitment": "string"
+      }
     },
     {
       "id": "RetainHistoricalClaim",
@@ -595,7 +710,12 @@
             "RecordedObservation"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "claim_ref": "object",
+        "status": "string",
+        "replacement_ref": "object"
+      }
     },
     {
       "id": "SelfReport",
@@ -613,7 +733,12 @@
           "namespace": "participant",
           "allowed_target_types": []
         }
-      ]
+      ],
+      "field_types": {
+        "holder_ref": "object",
+        "property": "string",
+        "value": "boolean"
+      }
     },
     {
       "id": "SupersedeForCurrentUse",
@@ -638,7 +763,12 @@
             "RecordedObservation"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "old_ref": "object",
+        "new_ref": "object",
+        "retain_old": "boolean"
+      }
     },
     {
       "id": "TestRun",
@@ -647,7 +777,10 @@
         "id"
       ],
       "optional_fields": [],
-      "description": "Test run value."
+      "description": "Test run value.",
+      "field_types": {
+        "id": "string"
+      }
     },
     {
       "id": "UnknownCausalRelation",
@@ -675,7 +808,12 @@
             "Policy"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "node_id": "string",
+        "cause": "object",
+        "effect_ref": "object"
+      }
     },
     {
       "id": "Unresolved",
@@ -693,7 +831,11 @@
             "MagnitudeOf"
           ]
         }
-      ]
+      ],
+      "field_types": {
+        "node_id": "string",
+        "target": "object"
+      }
     }
   ]
 }
