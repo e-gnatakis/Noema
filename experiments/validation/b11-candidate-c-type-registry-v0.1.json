@@ -316,10 +316,11 @@
       "id": "Decrease",
       "category": "value",
       "required_fields": [
-        "measure",
+        "measure"
+      ],
+      "optional_fields": [
         "scope"
       ],
-      "optional_fields": [],
       "description": "Decrease event value.",
       "child_type_constraints": [
         {
@@ -332,7 +333,8 @@
           "field": "scope",
           "allowed_types": [
             "Environment"
-          ]
+          ],
+          "optional": true
         }
       ],
       "field_types": {
