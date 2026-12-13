@@ -202,6 +202,18 @@ class B11CandidateABCValidationTests(unittest.TestCase):
         with self.assertRaises(CandidateValidationError):
             validate_c_registry(registry)
 
+    def test_b_rejects_unregistered_referent_kind(self):
+        doc = load_fixture("candidate-b-drs.json")
+        doc["updates"][0]["introduced_referents"][0]["kind"] = "unregistered_kind"
+        with self.assertRaises(CandidateValidationError):
+            validate_b(doc)
+
+    def test_b_registry_rejects_predicate_kind_missing_from_vocabulary(self):
+        registry = load_registry("b11-candidate-b-predicate-registry-v0.1.json")
+        registry["referent_kinds"].remove("participant")
+        with self.assertRaises(CandidateValidationError):
+            validate_b_registry(registry)
+
 
 if __name__ == "__main__":
     unittest.main()
