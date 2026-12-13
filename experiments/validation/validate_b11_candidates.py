@@ -352,7 +352,7 @@ def validate_c_registry(registry):
     ids = []
     for item in registry["types"]:
         exact_keys(item, {"id", "required_fields", "optional_fields", "category", "description"},
-                   label="C type entry")
+                   {"reference_constraints", "child_type_constraints"}, label="C type entry")
         ids.append(item["id"])
         strings(item["required_fields"], f"C type {item['id']} required_fields")
         strings(item["optional_fields"], f"C type {item['id']} optional_fields")
@@ -362,6 +362,20 @@ def validate_c_registry(registry):
             f"C type {item['id']}: invalid category")
         req(isinstance(item["description"], str) and item["description"],
             f"C type {item['id']}: description required")
+        for constraint in item.get("reference_constraints", []):
+            exact_keys(constraint, {"field", "namespace", "allowed_target_types"},
+                       label=f"C type {item['id']} reference constraint")
+            req(constraint["namespace"] in {"node", "turn", "participant"},
+                f"C type {item['id']}: invalid reference namespace")
+            strings(constraint["allowed_target_types"], "C allowed target types")
+            req((constraint["namespace"] == "node" and constraint["allowed_target_types"]) or
+                (constraint["namespace"] != "node" and not constraint["allowed_target_types"]),
+                f"C type {item['id']}: invalid allowed_target_types for namespace")
+        for constraint in item.get("child_type_constraints", []):
+            exact_keys(constraint, {"field", "allowed_types"},
+                       label=f"C type {item['id']} child type constraint")
+            strings(constraint["allowed_types"], "C child allowed types")
+            req(constraint["allowed_types"], f"C type {item['id']}: empty child type constraint")
     uniq(ids, "C type IDs")
     return {item["id"]: item for item in registry["types"]}
 
@@ -420,6 +434,7 @@ def validate_c_objects(doc, types, pids, tids):
     """Validate all typed objects, closed untyped wrappers, and contextual node-ref types."""
     definitions = {}
     refs = []
+    constrained_refs = []
 
     def visit(value, context="root"):
         if isinstance(value, list):
@@ -447,6 +462,24 @@ def validate_c_objects(doc, types, pids, tids):
             required = {"type"} | set(spec["required_fields"])
             optional = set(spec["optional_fields"])
             exact_keys(value, required, optional, f"C {type_id}")
+            for constraint in spec.get("child_type_constraints", []):
+                child = value.get(constraint["field"])
+                allowed = set(constraint["allowed_types"])
+                if isinstance(child, list):
+                    req(all(isinstance(x, dict) and x.get("type") in allowed for x in child),
+                        f"C {type_id}.{constraint['field']}: invalid child type")
+                else:
+                    req(isinstance(child, dict) and child.get("type") in allowed,
+                        f"C {type_id}.{constraint['field']}: invalid child type")
+            for constraint in spec.get("reference_constraints", []):
+                ref_value = value.get(constraint["field"])
+                expected_key = {"node": "node_ref", "turn": "turn_ref",
+                                "participant": "participant_ref"}[constraint["namespace"]]
+                req(isinstance(ref_value, dict) and set(ref_value) == {expected_key},
+                    f"C {type_id}.{constraint['field']}: wrong reference namespace")
+                constrained_refs.append((expected_key, ref_value[expected_key],
+                                          set(constraint["allowed_target_types"]),
+                                          f"{type_id}.{constraint['field']}"))
             if spec["category"] == "node":
                 req(isinstance(value.get("node_id"), str) and value["node_id"],
                     f"C {type_id}: stable node_id required")
@@ -494,17 +527,14 @@ def validate_c_objects(doc, types, pids, tids):
     }
     req(required_nodes <= set(definitions), "C: required stable node IDs missing")
     node_types = {node_id: value["type"] for node_id, value in definitions.items()}
-    # Contextual constraints for the B11 references that carry semantic type obligations.
-    turn3_effect = definitions["c_unknown_causal_relation"].get("effect_ref", {})
-    req(turn3_effect.get("node_ref") == "c_run2_observation" and
-        node_types.get(turn3_effect.get("node_ref")) == "RecordedObservation",
-        "C: UnknownCausalRelation.effect_ref must target RecordedObservation")
-    turn6_target = definitions["c_unresolved_magnitude"].get("target", {})
-    req(isinstance(turn6_target, dict) and turn6_target.get("type") == "MagnitudeOf",
-        "C: unresolved magnitude target must be MagnitudeOf")
-    magnitude_ref = turn6_target.get("ref", {})
-    req(magnitude_ref.get("node_ref") == "c_run2_observation",
-        "C: MagnitudeOf.ref must target the run-2 observation")
+    for key, target, allowed_types, label in constrained_refs:
+        if key == "node_ref":
+            req(target in definitions and node_types.get(target) in allowed_types,
+                f"C: {label} must target one of {sorted(allowed_types)}")
+        elif key == "turn_ref":
+            req(target in tids, f"C: {label} must target a declared turn")
+        else:
+            req(target in pids, f"C: {label} must target a declared participant")
     current = definitions["c_current_claim_referent"]
     readings = current.get("readings", [])
     req(len(readings) == 2 and
