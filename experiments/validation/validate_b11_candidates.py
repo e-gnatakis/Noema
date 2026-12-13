@@ -415,8 +415,10 @@ def validate_c_registry(registry):
                 (constraint["namespace"] != "node" and not constraint["allowed_target_types"]),
                 f"C type {item['id']}: invalid allowed_target_types for namespace")
         for constraint in item.get("child_type_constraints", []):
-            exact_keys(constraint, {"field", "allowed_types"},
+            exact_keys(constraint, {"field", "allowed_types"}, {"optional"},
                        label=f"C type {item['id']} child type constraint")
+            req("optional" not in constraint or isinstance(constraint["optional"], bool),
+                f"C type {item['id']}: child constraint optional must be boolean")
             req(isinstance(constraint["field"], str) and constraint["field"],
                 f"C type {item['id']}: invalid child constraint field")
             strings(constraint["allowed_types"], "C child allowed types")
@@ -556,6 +558,8 @@ def validate_c_objects(doc, types, pids, tids):
                 }[expected_type](actual)
                 req(valid, f"C {type_id}.{field}: expected {expected_type}")
             for constraint in spec.get("child_type_constraints", []):
+                if constraint.get("optional") and constraint["field"] not in value:
+                    continue
                 child = value.get(constraint["field"])
                 allowed = set(constraint["allowed_types"])
                 if isinstance(child, list):
