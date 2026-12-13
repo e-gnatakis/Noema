@@ -11,7 +11,6 @@
       "allowed_json_types": [
         "string",
         "number",
-        "integer",
         "boolean",
         "null"
       ]
@@ -24,11 +23,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         }
       ],
       "definition": "Records that a participant asserts a proposition.",
@@ -40,15 +45,24 @@
       "signature": [
         {
           "position": 1,
-          "kind": "policy"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "policy"
+          ]
         },
         {
           "position": 2,
-          "kind": "metric"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "metric"
+          ]
         },
         {
           "position": 3,
-          "kind": "environment"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "environment"
+          ]
         }
       ],
       "definition": "Records a causal claim connecting the policy, metric and environment in the source dialogue.",
@@ -60,15 +74,24 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         },
         {
           "position": 3,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         }
       ],
       "definition": "Records a participant reporting proposition content attributed to another participant.",
@@ -80,11 +103,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "discourse_reference"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "discourse_reference"
+          ]
         }
       ],
       "definition": "Records a participant's reference to a current discourse item without resolving its scope.",
@@ -96,11 +125,18 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "proposition_or_discourse_reference"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition",
+            "discourse_reference"
+          ]
         }
       ],
       "definition": "Records explicit non-endorsement by a participant.",
@@ -112,15 +148,20 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "literal:string"
+          "argument_type": "literal",
+          "literal_type": "string"
         },
         {
           "position": 3,
-          "kind": "literal:boolean"
+          "argument_type": "literal",
+          "literal_type": "boolean"
         }
       ],
       "definition": "Records a participant's self-report about a named property and its boolean value; not independent verification.",
@@ -132,11 +173,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "observation"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "observation"
+          ]
         },
         {
           "position": 2,
-          "kind": "test_run"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "test_run"
+          ]
         }
       ],
       "definition": "Restricts an observation to a particular test run.",
@@ -148,15 +195,24 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         },
         {
           "position": 3,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         }
       ],
       "definition": "Records a participant correcting an earlier proposition with a replacement proposition.",
@@ -168,11 +224,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "policy"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "policy"
+          ]
         },
         {
           "position": 2,
-          "kind": "observation"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "observation"
+          ]
         }
       ],
       "definition": "Records that the causal relation between policy and observation is left unknown.",
@@ -184,7 +246,10 @@
       "signature": [
         {
           "position": 1,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         }
       ],
       "definition": "Records absence of established independent verification; does not mean false.",
@@ -196,11 +261,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "correction"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "correction"
+          ]
         }
       ],
       "definition": "Records participant acceptance of a correction.",
@@ -212,11 +283,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         }
       ],
       "definition": "Records which proposition a participant treats as current.",
@@ -228,11 +305,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         },
         {
           "position": 2,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         }
       ],
       "definition": "Marks the second proposition as superseded by the first for current use while preserving history.",
@@ -244,7 +327,10 @@
       "signature": [
         {
           "position": 1,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         }
       ],
       "definition": "Preserves the proposition in historical discourse state.",
@@ -256,7 +342,10 @@
       "signature": [
         {
           "position": 1,
-          "kind": "causal_question"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "causal_question"
+          ]
         }
       ],
       "definition": "Preserves a causal question without resolving it.",
@@ -268,15 +357,24 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "report"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "report"
+          ]
         },
         {
           "position": 3,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         }
       ],
       "definition": "Clarifies the source and attribution of an earlier report.",
@@ -288,7 +386,10 @@
       "signature": [
         {
           "position": 1,
-          "kind": "export"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "export"
+          ]
         }
       ],
       "definition": "Marks an export as incomplete.",
@@ -300,11 +401,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         },
         {
           "position": 2,
-          "kind": "export"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "export"
+          ]
         }
       ],
       "definition": "Attaches an export-based qualification to a proposition.",
@@ -316,7 +423,10 @@
       "signature": [
         {
           "position": 1,
-          "kind": "observation"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "observation"
+          ]
         }
       ],
       "definition": "Records unresolved magnitude for the observation; distinct from the Turn 7 measurement-target ambiguity.",
@@ -328,15 +438,22 @@
       "signature": [
         {
           "position": 1,
-          "kind": "participant"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "participant"
+          ]
         },
         {
           "position": 2,
-          "kind": "epistemic_status"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "epistemic_status"
+          ]
         },
         {
           "position": 3,
-          "kind": "literal:string"
+          "argument_type": "literal",
+          "literal_type": "string"
         }
       ],
       "definition": "Attributes a status label to a participant's discourse; the label is not promoted to objective fact.",
@@ -348,11 +465,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "epistemic_status"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "epistemic_status"
+          ]
         },
         {
           "position": 2,
-          "kind": "export"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "export"
+          ]
         }
       ],
       "definition": "Records that an epistemic status is pending on an export.",
@@ -364,11 +487,17 @@
       "signature": [
         {
           "position": 1,
-          "kind": "discourse_reference"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "discourse_reference"
+          ]
         },
         {
           "position": 2,
-          "kind": "proposition"
+          "argument_type": "referent",
+          "allowed_referent_kinds": [
+            "proposition"
+          ]
         }
       ],
       "definition": "Excludes a proposition from the extension of a discourse reference.",
