@@ -221,8 +221,8 @@ def validate_a(doc):
 
 
 def validate_b_registry(registry):
-    exact_keys(registry, {"registry_id", "status", "scope", "argument_encoding", "predicates"},
-               label="B registry")
+    exact_keys(registry, {"registry_id", "status", "scope", "argument_encoding",
+                         "referent_kinds", "predicates"}, label="B registry")
     req(registry["registry_id"] == "noema.b11.drs-predicates/0.1" and
         registry["status"] == "proposed_b11_experimental_registry" and
         isinstance(registry["scope"], str) and registry["scope"],
@@ -235,6 +235,8 @@ def validate_b_registry(registry):
         enc["literal"]["required_key"] == "literal" and
         enc["literal"]["allowed_json_types"] == ["string", "number", "boolean", "null"],
         "B registry: unsupported argument encoding")
+    strings(registry["referent_kinds"], "B registry referent_kinds")
+    uniq(registry["referent_kinds"], "B registry referent kinds")
     req(isinstance(registry["predicates"], list) and registry["predicates"],
         "B registry: predicates must be a non-empty array")
     ids = []
@@ -272,7 +274,13 @@ def validate_b_registry(registry):
         req(positions == list(range(1, pred["arity"] + 1)),
             f"B predicate {pred['id']}: signature positions must be contiguous")
     uniq(ids, "B registry predicate IDs")
-    return {item["id"]: item for item in registry["predicates"]}
+    declared_kinds = set(registry["referent_kinds"])
+    used_kinds = {
+        kind for predicate in registry["predicates"] for argument in predicate["signature"]
+        for kind in argument.get("allowed_referent_kinds", [])
+    }
+    req(used_kinds <= declared_kinds, "B registry: predicate references undeclared referent kinds")
+    return {item["id"]: item for item in registry["predicates"]}, declared_kinds
 
 
 def validate_b(doc):
@@ -281,14 +289,11 @@ def validate_b(doc):
                label="B envelope")
     updates = doc["updates"]
     req(isinstance(updates, list) and len(updates) == 8, "B: exactly eight updates required")
-    signatures = validate_b_registry(load_registry("b11-candidate-b-predicate-registry-v0.1.json"))
+    signatures, registered_kinds = validate_b_registry(
+        load_registry("b11-candidate-b-predicate-registry-v0.1.json"))
     seen_refs, seen_conditions, seen_alts = set(), set(), set()
     kinds = {}
     turn_speakers = {turn["id"]: turn["speaker_id"] for turn in doc["turns"]}
-    registered_kinds = {
-        kind for predicate in signatures.values() for argument in predicate["signature"]
-        for kind in argument.get("allowed_referent_kinds", [])
-    } | {"measurement_target"}
     for i, u in enumerate(updates, 1):
         exact_keys(u, {"id", "turn_id", "speaker_id", "parent_update_id",
                        "introduced_referents", "conditions", "alternatives"}, label=f"B K{i}")
