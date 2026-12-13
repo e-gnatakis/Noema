@@ -1,94 +1,93 @@
-# AI-Assisted Language Testing
+# AI Participant and Interoperability Testing
 
-**Status:** Proposed evaluation protocol. No NOEMA implementation has yet been evaluated under this protocol.
+**Status:** Proposed evaluation protocol. B11 is a representation study; blind cross-model reconstruction remains pending.
 
 ## 1. Purpose
 
-External AI models can act as language testers. They can help explore whether NOEMA syntax and semantics are understandable, expressive, consistent, learnable, and sufficiently specified.
+Artificial systems can participate in NOEMA experiments as message encoders, decoders, interpreters, and reviewers. The objective is to evaluate observable communication properties across heterogeneous systems.
 
-The AI is a test instrument and language user. Its performance is not evidence that the model is conscious, nor is consciousness a goal of this protocol.
+A participant is a test instrument and communication partner. Its fluency or self-report is not evidence of subjective consciousness.
 
 ## 2. What can be tested
 
-### Syntax and grammar
-- Parse or interpret examples according to the published grammar.
-- Identify ambiguous or underspecified constructions.
-- Generate examples that exercise grammar boundaries.
-- Compare equivalent expressions and detect unintended inconsistencies.
+### Encoding fidelity
+- Encode a source message while preserving its speaker, reported source, stance, and commitment.
+- Preserve corrections, historical claims, scope changes, and unresolved references.
+- Distinguish participant assertion from independently verified evidence.
+- Preserve ambiguity where the source does not resolve it.
 
-### Semantics
-- Explain the meaning of valid expressions using the normative specification.
-- Identify expressions with multiple possible interpretations.
-- Test whether context changes meaning only where the specification permits.
-- Find contradictions between examples and formal rules.
+### Decoding fidelity
+- Reconstruct the source meaning from a NOEMA message.
+- Identify what is explicit, inferred, absent, or unresolved.
+- Avoid adding commitments, facts, or certainty not present in the encoded message.
+- Explain uncertainty using concise, externally inspectable rationales.
 
-### Types and formal reasoning
-- Predict type-checking outcomes from explicit typing rules.
-- Generate boundary cases and counterexamples.
-- Check whether type errors are sufficiently specified.
-- Compare alternative formulations for clarity and consistency.
+### Cross-system interoperability
+- Exchange the same message across distinct models or implementations.
+- Compare reconstructions without revealing the source to the decoder.
+- Record disagreements, unsupported inferences, omissions, and semantic drift.
+- Test version mismatch, unknown vocabulary, malformed references, and partial messages.
 
-### Language usability
-- Learn from the language tutorial and solve tasks without hidden assistance.
-- Translate small programs from other languages, documenting information loss.
-- Assess whether error messages support diagnosis.
-- Identify unnecessary complexity and inconsistent terminology.
+### Human translation
+- Translate between a person's natural language and NOEMA.
+- Report material ambiguity and information loss.
+- Avoid silently normalizing disagreement or uncertainty into a single interpretation.
+- Keep the human-facing layer separate from the normative machine representation.
 
-### Representation and interoperability
-- Translate concepts between supported representations.
-- Identify lossy conversions and ambiguous mappings.
-- Test version changes and evolving definitions against compatibility rules.
+## 3. Privacy and participant boundaries
 
-## 3. Limits of AI-assisted evaluation
+The protocol must not demand:
+- hidden chain-of-thought;
+- private system or developer prompts;
+- private memory or unpublished internal state;
+- proprietary intermediate reasoning traces.
 
-AI models may hallucinate syntax, overlook contradictions, or confidently misread incomplete specifications. Model output must be checked against normative rules and executable tests.
+Acceptable evidence includes:
+- final encoded messages and decoded outputs;
+- concise explanations of interpretation choices;
+- declared uncertainty and confidence where the method defines them;
+- citations and source references;
+- executable test results;
+- verifiable evidence of external actions.
 
-Passing AI-assisted tests does not establish:
-- that the language is correct or useful for all domains;
-- that a compiler or runtime is secure;
-- that all developers will find the language learnable;
-- subjective consciousness or human-like understanding in the model.
+A participant may decline to disclose private internal information without being treated as non-cooperative.
 
-AI-assisted evaluation supplements formal, automated, and human testing. It does not replace them.
+## 4. Experimental controls
 
-## 4. Test record
+Every evaluation should record:
+- experiment ID and date;
+- source-case and annotation versions;
+- NOEMA schema/grammar version and commit;
+- model/provider and exact version where available;
+- prompts and visible protocol instructions used for the task;
+- whether the trial is blind and what information each participant received;
+- expected properties and scoring rubric;
+- raw inputs/outputs, subject to privacy and consent;
+- evaluator, adjudication process, and limitations.
 
-Every recorded evaluation should include:
-- test identifier and date;
-- NOEMA commit and specification versions;
-- participant model/provider and exact version where available;
-- prompts and relevant system instructions;
-- language examples and expected results;
-- observed output and any executable result;
-- evaluator and scoring rubric;
-- limitations, reproducibility notes, and unresolved ambiguity.
+Use synthetic source cases unless there is a justified, consented reason to use real conversations.
 
-Protect secrets and personal data. Public test fixtures should use synthetic examples.
+## 5. Evaluation dimensions
 
-## 5. Evaluation design
+Use operational definitions for:
+1. Attribution and stance.
+2. Commitment and non-endorsement.
+3. Corrections and historical supersession.
+4. Context, scope, and reference resolution.
+5. Evidence provenance and verification status.
+6. Ambiguity and uncertainty preservation.
+7. Semantic reconstruction fidelity.
+8. Error handling and unknown constructs.
+9. Translation loss and coordination utility.
 
-Use a mixture of:
-- grammar-based parser tests;
-- deterministic semantic and type-checking tests;
-- property-based and fuzz tests;
-- translation and interoperability tasks;
-- human developer usability studies;
-- AI-assisted adversarial review;
-- independent review of specification consistency.
+Do not score vague qualities such as “understanding” without a reproducible definition.
 
-Do not score vague qualities such as "understanding" without operational definitions. Prefer narrow, falsifiable claims.
+## 6. Limits
 
-## 6. Initial scenario suite
+AI outputs may be incomplete, inconsistent, or confidently wrong. They must be checked against the source, specification, and executable tests.
 
-1. **Grammar boundary:** construct valid and invalid expressions near each grammar production.
-2. **Semantic ambiguity:** find expressions with multiple plausible readings and check whether the specification resolves or explicitly permits them.
-3. **Context dependence:** vary context while holding the expression constant; check that interpretation changes only as specified.
-4. **Type-system edge cases:** test inference, subtyping or other selected rules once defined.
-5. **Translation fidelity:** translate representative programs and document semantic loss.
-6. **Version compatibility:** evaluate old examples against new language versions and migration rules.
-7. **Error diagnostics:** give malformed examples and assess whether diagnostics identify the problem and location.
-8. **Specification contradiction:** compare normative rules, examples, and implementation behaviour for disagreement.
+Passing one synthetic case does not establish general language quality. Passing a schema validator does not establish semantic fidelity. A successful result on one model does not establish cross-model interoperability.
 
 ## 7. Current limitation
 
-At this stage, NOEMA has foundational documents and proposed testing plans, not a working language implementation or conformance harness. These scenarios have not yet been executed against NOEMA software.
+NOEMA currently has research artifacts and experimental candidate representations, not a ratified communication-language specification or a complete interoperability implementation. Blind cross-model reconstruction trials have not yet been completed.
