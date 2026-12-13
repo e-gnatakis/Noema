@@ -278,16 +278,17 @@ def validate_b(doc):
     signatures = validate_b_registry(load_registry("b11-candidate-b-predicate-registry-v0.1.json"))
     seen_refs, seen_conditions, seen_alts = set(), set(), set()
     kinds = {}
+    turn_speakers = {turn["id"]: turn["speaker_id"] for turn in doc["turns"]}
     registered_kinds = {
         kind for predicate in signatures.values() for argument in predicate["signature"]
         for kind in argument.get("allowed_referent_kinds", [])
-    }
+    } | {"measurement_target"}
     for i, u in enumerate(updates, 1):
         exact_keys(u, {"id", "turn_id", "speaker_id", "parent_update_id",
                        "introduced_referents", "conditions", "alternatives"}, label=f"B K{i}")
         req(u["id"] == f"K{i}" and u["turn_id"] == f"t{i}" and u["turn_id"] in tids,
             "B: update order mismatch")
-        req(u["speaker_id"] in pids and
+        req(u["speaker_id"] in pids and u["speaker_id"] == turn_speakers[u["turn_id"]] and
             u["parent_update_id"] == (None if i == 1 else f"K{i-1}"),
             "B: invalid speaker/parent")
         introduced, conditions, alts = u["introduced_referents"], u["conditions"], u["alternatives"]
@@ -423,6 +424,8 @@ def validate_c(doc):
     tids = uniq([x.get("id") for x in ts], "C turns")
     req(pids == {"A", "B", "C"} and tids == {f"t{i}" for i in range(1, 9)},
         "C: participant/turn mismatch")
+    for i, turn in enumerate(ts, 1):
+        req(turn.get("id") == f"t{i}", "C: turns must be ordered t1 through t8")
     types = validate_c_registry(load_registry(C_REGISTRY_FILE))
     definitions = validate_c_objects(doc, types, pids, tids)
     req(set(definitions) >= {
