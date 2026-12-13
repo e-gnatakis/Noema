@@ -1,0 +1,378 @@
+{
+  "registry_id": "noema.b11.drs-predicates/0.1",
+  "status": "proposed_b11_experimental_registry",
+  "scope": "Candidate B DRS fixture only. Signatures constrain argument referent kinds or literal values; they do not by themselves define a complete DRS logic.",
+  "argument_encoding": {
+    "referent": {
+      "required_key": "referent_id"
+    },
+    "literal": {
+      "required_key": "literal",
+      "allowed_json_types": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "predicates": [
+    {
+      "id": "asserts",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "proposition"
+        }
+      ],
+      "definition": "Records that a participant asserts a proposition.",
+      "commitment_effect": "records_attribution"
+    },
+    {
+      "id": "causal_claim",
+      "arity": 3,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "policy"
+        },
+        {
+          "position": 2,
+          "kind": "metric"
+        },
+        {
+          "position": 3,
+          "kind": "environment"
+        }
+      ],
+      "definition": "Records a causal claim connecting the policy, metric and environment in the source dialogue.",
+      "commitment_effect": "records_commitment"
+    },
+    {
+      "id": "reports",
+      "arity": 3,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "proposition"
+        },
+        {
+          "position": 3,
+          "kind": "participant"
+        }
+      ],
+      "definition": "Records a participant reporting proposition content attributed to another participant.",
+      "commitment_effect": "records_attribution"
+    },
+    {
+      "id": "refers_to_current",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "discourse_reference"
+        }
+      ],
+      "definition": "Records a participant's reference to a current discourse item without resolving its scope.",
+      "commitment_effect": "records_reference"
+    },
+    {
+      "id": "does_not_endorse",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "proposition_or_discourse_reference"
+        }
+      ],
+      "definition": "Records explicit non-endorsement by a participant.",
+      "commitment_effect": "records_non_endorsement"
+    },
+    {
+      "id": "self_reports",
+      "arity": 3,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "literal:string"
+        },
+        {
+          "position": 3,
+          "kind": "literal:boolean"
+        }
+      ],
+      "definition": "Records a participant's self-report about a named property and its boolean value; not independent verification.",
+      "commitment_effect": "records_self_report"
+    },
+    {
+      "id": "scoped_to",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "observation"
+        },
+        {
+          "position": 2,
+          "kind": "test_run"
+        }
+      ],
+      "definition": "Restricts an observation to a particular test run.",
+      "commitment_effect": "none"
+    },
+    {
+      "id": "corrects",
+      "arity": 3,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "proposition"
+        },
+        {
+          "position": 3,
+          "kind": "proposition"
+        }
+      ],
+      "definition": "Records a participant correcting an earlier proposition with a replacement proposition.",
+      "commitment_effect": "records_correction"
+    },
+    {
+      "id": "unknown_causal_relation",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "policy"
+        },
+        {
+          "position": 2,
+          "kind": "observation"
+        }
+      ],
+      "definition": "Records that the causal relation between policy and observation is left unknown.",
+      "commitment_effect": "preserves_open_question"
+    },
+    {
+      "id": "not_independently_verified",
+      "arity": 1,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "proposition"
+        }
+      ],
+      "definition": "Records absence of established independent verification; does not mean false.",
+      "commitment_effect": "records_evidence_boundary"
+    },
+    {
+      "id": "accepts",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "correction"
+        }
+      ],
+      "definition": "Records participant acceptance of a correction.",
+      "commitment_effect": "records_acceptance"
+    },
+    {
+      "id": "current_claim",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "proposition"
+        }
+      ],
+      "definition": "Records which proposition a participant treats as current.",
+      "commitment_effect": "updates_current_discourse"
+    },
+    {
+      "id": "supersedes_for_current_use",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "proposition"
+        },
+        {
+          "position": 2,
+          "kind": "proposition"
+        }
+      ],
+      "definition": "Marks the second proposition as superseded by the first for current use while preserving history.",
+      "commitment_effect": "updates_current_discourse"
+    },
+    {
+      "id": "retains_in_history",
+      "arity": 1,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "proposition"
+        }
+      ],
+      "definition": "Preserves the proposition in historical discourse state.",
+      "commitment_effect": "preserves_history"
+    },
+    {
+      "id": "preserves_as_open",
+      "arity": 1,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "causal_question"
+        }
+      ],
+      "definition": "Preserves a causal question without resolving it.",
+      "commitment_effect": "preserves_open_question"
+    },
+    {
+      "id": "clarifies_report",
+      "arity": 3,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "report"
+        },
+        {
+          "position": 3,
+          "kind": "participant"
+        }
+      ],
+      "definition": "Clarifies the source and attribution of an earlier report.",
+      "commitment_effect": "records_attribution"
+    },
+    {
+      "id": "incomplete",
+      "arity": 1,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "export"
+        }
+      ],
+      "definition": "Marks an export as incomplete.",
+      "commitment_effect": "records_evidence_status"
+    },
+    {
+      "id": "qualifies",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "proposition"
+        },
+        {
+          "position": 2,
+          "kind": "export"
+        }
+      ],
+      "definition": "Attaches an export-based qualification to a proposition.",
+      "commitment_effect": "qualifies_claim"
+    },
+    {
+      "id": "unresolved_magnitude",
+      "arity": 1,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "observation"
+        }
+      ],
+      "definition": "Records unresolved magnitude for the observation; distinct from the Turn 7 measurement-target ambiguity.",
+      "commitment_effect": "qualifies_claim"
+    },
+    {
+      "id": "attributes_status",
+      "arity": 3,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "participant"
+        },
+        {
+          "position": 2,
+          "kind": "epistemic_status"
+        },
+        {
+          "position": 3,
+          "kind": "literal:string"
+        }
+      ],
+      "definition": "Attributes a status label to a participant's discourse; the label is not promoted to objective fact.",
+      "commitment_effect": "records_attribution"
+    },
+    {
+      "id": "pending",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "epistemic_status"
+        },
+        {
+          "position": 2,
+          "kind": "export"
+        }
+      ],
+      "definition": "Records that an epistemic status is pending on an export.",
+      "commitment_effect": "records_dependency"
+    },
+    {
+      "id": "excludes",
+      "arity": 2,
+      "signature": [
+        {
+          "position": 1,
+          "kind": "discourse_reference"
+        },
+        {
+          "position": 2,
+          "kind": "proposition"
+        }
+      ],
+      "definition": "Excludes a proposition from the extension of a discourse reference.",
+      "commitment_effect": "updates_discourse_reference"
+    }
+  ]
+}
