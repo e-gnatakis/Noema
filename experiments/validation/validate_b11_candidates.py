@@ -43,6 +43,38 @@ def validate_a(doc):
     for e in edges:
         req(e.get("source_id") in endpoints and e.get("target_id") in endpoints, "A: undeclared edge endpoint")
         req(e.get("relation") in relations and e.get("asserted_at_turn") in tids, "A: invalid relation/turn")
+    kinds = {n["id"]: n["kind"] for n in nodes}
+    kinds.update({p: "participant" for p in pids})
+    kinds.update({t: "turn" for t in tids})
+    endpoint_rules = {
+        "reports": ({"report"}, {"proposition", "discourse_reference"}),
+        "attributed_to": ({"report"}, {"participant"}),
+        "does_not_endorse": ({"report"}, {"proposition", "discourse_reference"}),
+        "does_not_verify": ({"report"}, {"evidence_source"}),
+        "scoped_to": ({"observation"}, {"test_run"}),
+        "corrects": ({"correction_event"}, {"proposition"}),
+        "replaces_for_current_use": ({"correction_event"}, {"observation"}),
+        "narrows_scope_to": ({"correction_event"}, {"test_run"}),
+        "removes_causal_commitment": ({"correction_event"}, {"proposition"}),
+        "leaves_causality_unknown": ({"observation"}, {"causal_question"}),
+        "accepts": ({"acceptance_event"}, {"correction_event"}),
+        "preserves_as_open": ({"acceptance_event"}, {"causal_question"}),
+        "qualifies": ({"qualification"}, {"observation"}),
+        "supported_by": ({"qualification"}, {"evidence_source"}),
+        "retains_historically": ({"discourse_update"}, {"proposition"}),
+        "marks_superseded": ({"discourse_update"}, {"proposition"}),
+        "current_replacement": ({"discourse_update"}, {"observation"}),
+        "attributes_status": ({"epistemic_status_attribution"}, {"observation"}),
+        "pending_on": ({"epistemic_status_attribution"}, {"evidence_source"}),
+        "refers_to_current": ({"report"}, {"discourse_reference"}),
+        "excludes_from_current_reference": ({"report"}, {"proposition"}),
+        "magnitude_unresolved": ({"qualification"}, {"observation"}),
+    }
+    for e in edges:
+        source_kind, target_kind = kinds[e["source_id"]], kinds[e["target_id"]]
+        allowed = endpoint_rules[e["relation"]]
+        req(source_kind in allowed[0] and target_kind in allowed[1],
+            f"A: incompatible endpoint kinds for {e['relation']}")
     aid = uniq([x.get("id") for x in alts], "A alternatives")
     req(aid == REQUIRED, "A: four alternatives must appear exactly once")
     node_kinds = {n["id"]: n["kind"] for n in nodes}
