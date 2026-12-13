@@ -685,7 +685,14 @@
         "referent": "object",
         "excludes": "array",
         "reporter_commitment": "string"
-      }
+      },
+      "array_reference_constraints": [
+        {
+          "field": "excludes",
+          "namespace": "turn",
+          "allowed_target_types": []
+        }
+      ]
     },
     {
       "id": "RetainHistoricalClaim",
