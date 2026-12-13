@@ -367,7 +367,7 @@ def validate_c_registry(registry):
     ids = []
     for item in registry["types"]:
         exact_keys(item, {"id", "required_fields", "optional_fields", "category", "description", "field_types"},
-                   {"reference_constraints", "child_type_constraints"}, label="C type entry")
+                   {"reference_constraints", "child_type_constraints", "array_reference_constraints"}, label="C type entry")
         ids.append(item["id"])
         strings(item["required_fields"], f"C type {item['id']} required_fields")
         strings(item["optional_fields"], f"C type {item['id']} optional_fields")
@@ -400,6 +400,15 @@ def validate_c_registry(registry):
                        label=f"C type {item['id']} child type constraint")
             strings(constraint["allowed_types"], "C child allowed types")
             req(constraint["allowed_types"], f"C type {item['id']}: empty child type constraint")
+        for constraint in item.get("array_reference_constraints", []):
+            exact_keys(constraint, {"field", "namespace", "allowed_target_types"},
+                       label=f"C type {item['id']} array reference constraint")
+            req(constraint["namespace"] in {"node", "turn", "participant"},
+                f"C type {item['id']}: invalid array reference namespace")
+            strings(constraint["allowed_target_types"], "C array allowed target types")
+            req((constraint["namespace"] == "node" and constraint["allowed_target_types"]) or
+                (constraint["namespace"] != "node" and not constraint["allowed_target_types"]),
+                f"C type {item['id']}: invalid array target types")
     uniq(ids, "C type IDs")
     known = set(ids)
     for item in registry["types"]:
@@ -413,6 +422,11 @@ def validate_c_registry(registry):
                 f"C type {item['id']}: child constraint names an undeclared field")
             req(set(constraint["allowed_types"]) <= known,
                 f"C type {item['id']}: child constraint names an unknown type")
+        for constraint in item.get("array_reference_constraints", []):
+            req(constraint["field"] in set(item["required_fields"]) | set(item["optional_fields"]),
+                f"C type {item['id']}: array reference constraint names an undeclared field")
+            req(set(constraint["allowed_target_types"]) <= known,
+                f"C type {item['id']}: array reference constraint names an unknown type")
     return {item["id"]: item for item in registry["types"]}
 
 
@@ -531,6 +545,17 @@ def validate_c_objects(doc, types, pids, tids):
                 constrained_refs.append((expected_key, ref_value[expected_key],
                                           set(constraint["allowed_target_types"]),
                                           f"{type_id}.{constraint['field']}"))
+            for constraint in spec.get("array_reference_constraints", []):
+                ref_values = value.get(constraint["field"])
+                expected_key = {"node": "node_ref", "turn": "turn_ref",
+                                "participant": "participant_ref"}[constraint["namespace"]]
+                req(isinstance(ref_values, list), f"C {type_id}.{constraint['field']}: expected array")
+                for ref_value in ref_values:
+                    req(isinstance(ref_value, dict) and set(ref_value) == {expected_key},
+                        f"C {type_id}.{constraint['field']}: wrong reference namespace")
+                    constrained_refs.append((expected_key, ref_value[expected_key],
+                                              set(constraint["allowed_target_types"]),
+                                              f"{type_id}.{constraint['field']}[]"))
             if spec["category"] == "node":
                 req(isinstance(value.get("node_id"), str) and value["node_id"],
                     f"C {type_id}: stable node_id required")
