@@ -49,7 +49,7 @@ def validate_a(doc):
     endpoint_rules = {
         "reports": ({"report"}, {"proposition", "discourse_reference"}),
         "attributed_to": ({"report"}, {"participant"}),
-        "does_not_endorse": ({"report"}, {"proposition", "discourse_reference"}),
+        "does_not_endorse": ({"report"}, {"proposition", "observation", "discourse_reference"}),
         "does_not_verify": ({"report"}, {"evidence_source"}),
         "scoped_to": ({"observation"}, {"test_run"}),
         "corrects": ({"correction_event"}, {"proposition"}),
@@ -112,7 +112,7 @@ def validate_b(doc):
     seen_refs, seen_conditions, seen_alts = set(), set(), set()
     signatures = {
         "asserts": (("participant",), ("proposition",)),
-        "causal_claim": (("participant",), ("policy",), ("proposition",)),
+        "causal_claim": (("policy",), ("metric",), ("environment",)),
         "reports": (("participant",), ("report",), ("participant",)),
         "refers_to_current": (("participant",), ("discourse_reference",)),
         "does_not_endorse": (("participant",), ("proposition", "discourse_reference")),
