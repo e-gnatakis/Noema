@@ -52,7 +52,7 @@ Four specific candidate encodings were examined:
 
 These are individual experimental encodings, not canonical implementations of their respective representation families. No winner has been selected.
 
-The complete [B11 v0.3 independent-review packet](experiments/public/NOEMA-B11-COMPLETE-INDEPENDENT-REVIEW-PACKET-v0.3.md) is public. Candidate D's B11 fixture has been run through its draft Python reference parser in [PR #12](https://github.com/e-gnatakis/Noema/pull/12). Normalized A–C fixtures and first-pass validators are under review in [PR #13](https://github.com/e-gnatakis/Noema/pull/13).
+The complete [B11 v0.3 independent-review packet](experiments/public/NOEMA-B11-COMPLETE-INDEPENDENT-REVIEW-PACKET-v0.3.md) is public. Candidate D's B11 fixture has been run through its draft Python reference parser in [PR #12](https://github.com/e-gnatakis/Noema/pull/12). Normalized A–C fixtures and first-pass validators are under review in [PR #13](https://github.com/e-gnatakis/Noema/pull/13), with a follow-up [encoder preflight and stricter negative tests in PR #15](https://github.com/e-gnatakis/Noema/pull/15).
 
 Passing structural validators does not demonstrate semantic fidelity. Blind cross-model reconstruction has not yet been completed; see [STATUS.md](STATUS.md).
 
