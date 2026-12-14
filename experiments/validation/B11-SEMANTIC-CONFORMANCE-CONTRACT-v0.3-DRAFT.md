@@ -148,7 +148,7 @@ A correction event has a stable identity and typed context:
 
 `CorrectionEvent(id, participant, target_context_id, old_version_ref, proposed_replacement_ref, source_turn)`
 
-`target_context_id` is a stable, non-empty identifier for the proposition/discourse slot being corrected. It is not free text and is not inferred from nearby content. For the B11 correction case, the canonical context key is `B11:claim-C`; the participant is the correcting speaker identified by the source turn.
+`target_context_id` is a stable, non-empty identifier for the proposition/discourse slot being corrected. It is not free text and is not inferred from nearby content. For the B11 correction case, `B11:correction-context-1` is an opaque stable identifier for the single correction-target discourse slot under test. It does not encode the correcting speaker's identity or add a proposition-level interpretation; the participant is separately identified by the source turn.
 
 Three facts remain separate:
 1. the correction event occurred;
