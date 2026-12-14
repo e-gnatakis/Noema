@@ -42,7 +42,7 @@ For each of the 12 cases in §9, report:
 - whether the contract gives a deterministic projection/rejection rule;
 - any missing schema field, registry signature, type, or semantic operation.
 
-Pay particular attention to #2 (co-presence and multiple explicit targets), #6 (sequential corrections), and #11 (G6 versus the legal magnitude-only reading).
+Pay particular attention to #2 (co-presence and multiple explicit targets), #6 (sequential corrections), and #11: verify that MAG2 is a stable typed MeasurementAspect distinct from G6, that the magnitude_only reading targets MAG2, and that the validator can reject any G6 alias/target/child mutation without rejecting the legal reading.
 
 ## Candidate-specific and migration checks
 
