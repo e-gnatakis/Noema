@@ -23,6 +23,7 @@ The following identities are distinct and stable:
 | ID | Entity | Meaning |
 |---|---|---|
 | O2 | Run-2 observation | Recorded reduction scoped to staging run 2; asserted by C in the dialogue; independent verification is not established. |
+| MAG2 | Run-2 magnitude aspect | A typed aspect of O2, with its own stable identity; it is the target of the legal T7 magnitude-only reading. |
 | E2 | Run-2 export | Incomplete, as stated in Turn 6. |
 | G6 | Magnitude qualification | A distinct qualification object: the magnitude of O2 is unresolved because E2 is incomplete. |
 | M7 | Measurement mention/referent | The Turn-7 use of “measurement”; its occurrence is anchored in the O2 discourse context, while its precise target remains ambiguous. |
@@ -34,14 +35,14 @@ The following identities are distinct and stable:
 
 G6 is a qualification object with its own stable identity. It is not the magnitude itself, not M7, and not a reading in T7.
 
-The legal `magnitude_only` reading means that M7's target is the magnitude aspect/property of O2. It may refer to O2 and its magnitude aspect. It must not identify, contain, replace, or alias G6. G6 remains independently linked to O2 and E2.
+The legal `magnitude_only` reading means that M7's target is the distinct typed aspect MAG2, where `aspect_of(MAG2,O2)`. MAG2 has its own stable identity and type `MeasurementAspect`. It is not G6. A validator must require the T7 reading to reference MAG2 (or an equivalent typed reference to that exact identity), and must reject any reading that references, contains, aliases, or substitutes G6. G6 remains independently linked to O2 and E2.
 
 A semantic projection must therefore preserve all of the following separately:
 
 - G6's identity;
 - G6's qualification of O2;
 - G6's evidence dependency on E2;
-- T7's `magnitude_only` reading as a possible interpretation of M7;
+- MAG2 as the target of T7's `magnitude_only` reading;
 - the fact that neither T7 reading is selected.
 
 ## 3. Canonical status-attribution record
@@ -62,7 +63,7 @@ Candidate encodings may differ, but their projection must produce exactly this r
 
 The old A edge targeting O2 and the old C target of T7 are non-conformant. The old B three-argument predicate is non-conformant because it omits M7.
 
-For Candidate A, the holder and label fields must be schema-validated at explicit JSON pointers. A binary edge without both fields is invalid. An implementation must not silently switch between a four-place relation and a binary relation with attributes.
+For Candidate A, the holder and label fields must be schema-validated at these JSON Pointer templates, where `i` is the unique array index for the node whose `id` is S7: `/nodes/i/attributes/holder_id` and `/nodes/i/attributes/label`. The validator must first establish that exactly one node has `id=S7`; a missing or duplicate S7 node is invalid. A binary edge without both fields is invalid. An implementation must not silently switch between a four-place relation and a binary relation with attributes.
 
 ## 4. Measurement mention: context is not target scope
 
@@ -78,7 +79,7 @@ This means only that the ambiguous Turn-7 noun “measurement” occurs in the d
 
 The two T7 readings are:
 
-1. `magnitude_only`: target is the magnitude aspect of O2; it is not G6.
+1. `magnitude_only`: target is MAG2, a distinct `MeasurementAspect` with `aspect_of(MAG2,O2)`; it is not G6.
 2. `broader_measurement_status`: target scope is broader than magnitude alone; the oracle does not reduce it to O2's magnitude qualification.
 
 No rule may infer a selected target merely from `occurs_in_context`, `has_target`, or referent co-presence.
@@ -91,9 +92,11 @@ The attributed condition is:
 
 It records the condition attributed with A's use of “disputed”. It is not an objective fact and it does not select a D7 reading.
 
+Candidate B's canonical condition has exactly three roles: `status_condition(S7, pending_on, E2)`. Candidate A/C must project the same subject, condition kind and evidence target without adding an implicit selection role.
+
 Normative rule:
 
-> A status condition, including `pending_on(S7, E2)`, MUST NOT create, imply, or update a selected-reading field in D7. D7 remains unresolved unless the source dialogue contains an explicit disambiguating act and the representation records that act as provenance.
+> A status condition, including `status_condition(S7, pending_on, E2)`, MUST NOT create, imply, or update a selected-reading field in D7. D7 remains unresolved unless the source dialogue contains an explicit disambiguating act and the representation records that act as provenance.
 
 D7 must preserve exactly:
 
@@ -123,14 +126,15 @@ The Turn-6 fact must not be encoded twice as two independent semantic facts.
 
 Canonical representation:
 
-- G6 is a node/object of kind `MagnitudeUnresolvedQualification`;
+- MAG2 is a node/object of kind `MeasurementAspect`, with `aspect_of(MAG2, O2)`;
+- G6 is a separate node/object of kind `MagnitudeUnresolvedQualification`;
 - `qualifies(G6, O2)`;
 - `supported_by(G6, E2)`;
 - E2 is marked incomplete.
 
 The magnitude-unresolved meaning is supplied by G6's declared type. A separate `magnitude_unresolved(G6, O2)` edge is redundant and MUST NOT be required as a second independent fact. If retained temporarily for compatibility, it is a derived alias only: it must be generated from G6's type and `qualifies` relation, never independently authored or allowed to contradict them.
 
-The legal T7 `magnitude_only` reading refers to the magnitude aspect of O2, not to G6. This is the operational boundary that prevents the Turn-6 qualification from being absorbed into Turn-7 ambiguity.
+The legal T7 `magnitude_only` reading targets MAG2, not G6. MAG2 and G6 must have distinct IDs and types. This is the operational boundary that prevents the Turn-6 qualification from being absorbed into Turn-7 ambiguity.
 
 ## 8. Correction and current-use semantics across A, B and C
 
@@ -176,7 +180,7 @@ Each negative mutation must remain structurally valid wherever the candidate sch
 | 8 | Assertion plus `not_independently_verified` entails falsehood or negative telemetry. | Assertion and absence of established independent verification coexist without a truth-value inference. |
 | 9 | Supersession deletes or falsifies historical content. | The old proposition remains in H and is excluded only from the current-use reference. |
 | 10 | Removing a causal commitment entails a negative causal fact. | The commitment is removed from the current replacement while Q remains open and no non-causation fact is added. |
-| 11 | G6 is used as a T7 reading, target, child, alias or replacement for the `magnitude_only` reading. | G6 remains a distinct qualification linked to O2/E2; `magnitude_only` refers to O2's magnitude aspect and T7 remains unselected. |
+| 11 | G6 is used as a T7 reading, target, child, alias or replacement for the `magnitude_only` reading; or MAG2 and G6 share an ID/type. | MAG2 is a distinct MeasurementAspect linked to O2; G6 is a distinct qualification linked to O2/E2; `magnitude_only` targets MAG2 and T7 remains unselected. |
 | 12 | C's `ResolveReference` is interpreted as resolved despite `selection="unresolved"`. | The same constructor with explicit unresolved selection projects to unresolved; the selection field governs. |
 
 The semantic test layer must inspect projected facts and forbidden entailments. Checking for expected strings or object presence alone is insufficient.
@@ -185,10 +189,11 @@ The semantic test layer must inspect projected facts and forbidden entailments. 
 
 ### A — Graph
 
-Required distinct nodes: O2, E2, G6, M7, T7, S7 and D7.
+Required distinct nodes: O2, MAG2, E2, G6, M7, T7, S7 and D7.
 
 Required links/fields:
 
+- `aspect_of(MAG2,O2)`;
 - `qualifies(G6,O2)`, `supported_by(G6,E2)`, and E2 incomplete;
 - `occurs_in_context(M7,O2)`;
 - `has_target(M7,T7)`;
@@ -206,7 +211,7 @@ K7 may introduce M7, T7, S7 and D7 together. Their co-presence has no semantic e
 
 Required explicit predicates/roles:
 
-- four-role `attributes_status(A,S7,M7,"disputed")`;
+- four-role `attributes_status(A,S7,M7,"disputed")` and three-role `status_condition(S7,pending_on,E2)`;
 - `occurs_in_context(M7,O2)`;
 - `has_target(M7,T7)`;
 - `status_condition(S7,pending_on,E2)`;
@@ -216,7 +221,7 @@ The registry must define the exact arity, argument types and roles for every pre
 
 ### C — Typed AST
 
-Candidate C must define a registered `Measurement` node type for M7, distinct from an `AlternativeTarget` node T7. M7 has an explicit contextual anchor to O2 and a reference to T7. S7 is an `AttributedEpistemicLabel` with holder A, target M7 and literal label “disputed”. D7 belongs to S7.
+Candidate C must define a registered `Measurement` node type for M7 and a registered `MeasurementAspect` node type for MAG2, distinct from an `AlternativeTarget` node T7. MAG2 has an explicit `aspect_of` reference to O2. M7 has an explicit contextual anchor to O2 and a reference to T7. S7 is an `AttributedEpistemicLabel` with holder A, target M7 and literal label “disputed”. D7 belongs to S7.
 
 The registry must type-check these references. A prose instruction cannot compensate for a registry that lacks the `Measurement` type.
 
