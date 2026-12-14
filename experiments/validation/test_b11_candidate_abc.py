@@ -222,6 +222,26 @@ class B11CandidateABCValidationTests(unittest.TestCase):
         with self.assertRaises(CandidateValidationError):
             validate_c(doc)
 
+    def test_graph_rejects_unregistered_node_kind(self):
+        doc = load_fixture("candidate-a-graph.json")
+        doc["nodes"][0]["kind"] = "unregistered_semantic_kind"
+        with self.assertRaises(CandidateValidationError):
+            validate_a(doc)
+
+    def test_a_registry_rejects_unregistered_endpoint_kind(self):
+        registry = load_registry("b11-candidate-a-relation-registry-v0.1.json")
+        registry["relations"][0]["source_kinds"].append("unregistered_semantic_kind")
+        with self.assertRaises(CandidateValidationError):
+            validate_a_registry(registry)
+
+    def test_b_registry_rejects_non_array_predicate_signature(self):
+        registry = load_registry("b11-candidate-b-predicate-registry-v0.1.json")
+        for malformed in (None, {"position": 1}):
+            candidate = deepcopy(registry)
+            candidate["predicates"][0]["signature"] = malformed
+            with self.assertRaises(CandidateValidationError):
+                validate_b_registry(candidate)
+
 
 if __name__ == "__main__":
     unittest.main()
