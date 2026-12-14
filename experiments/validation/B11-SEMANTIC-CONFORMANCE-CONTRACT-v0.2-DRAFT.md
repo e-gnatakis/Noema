@@ -63,7 +63,7 @@ Candidate encodings may differ, but their projection must produce exactly this r
 
 The old A edge targeting O2 and the old C target of T7 are non-conformant. The old B three-argument predicate is non-conformant because it omits M7.
 
-For Candidate A, the holder and label fields must be schema-validated at these JSON Pointer templates, where `i` is the unique array index for the node whose `id` is S7: `/nodes/i/attributes/holder_id` and `/nodes/i/attributes/label`. The validator must first establish that exactly one node has `id=S7`; a missing or duplicate S7 node is invalid. A binary edge without both fields is invalid. An implementation must not silently switch between a four-place relation and a binary relation with attributes.
+For Candidate A, the holder and label fields must be schema-validated at these JSON Pointer templates, where `i` is the unique array index for the node whose `id` is S7: `/nodes/{i}/attributes/holder_id` and `/nodes/{i}/attributes/label`, where `{i}` is replaced by the decimal array index (not a literal token) before applying RFC 6901 JSON Pointer. The validator must first establish that exactly one node has `id=S7`; a missing or duplicate S7 node is invalid. A binary edge without both fields is invalid. An implementation must not silently switch between a four-place relation and a binary relation with attributes.
 
 ## 4. Measurement mention: context is not target scope
 
