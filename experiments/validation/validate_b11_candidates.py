@@ -27,6 +27,12 @@ B_EFFECTS = {
     "qualifies_claim", "records_dependency", "updates_discourse_reference",
 }
 C_REGISTRY_FILE = "b11-candidate-c-type-registry-v0.1.json"
+A_NODE_KINDS = {
+    "acceptance_event", "causal_question", "correction_event", "discourse_reference",
+    "discourse_update", "epistemic_status_attribution", "evidence_source",
+    "measurement_target", "observation", "proposition", "qualification", "report",
+    "test_run",
+}
 
 
 class CandidateValidationError(ValueError):
@@ -134,6 +140,13 @@ def validate_a_registry(registry):
         req(item["direction"] == "source_to_target",
             f"A relation {item['id']}: invalid direction")
     uniq(ids, "A registry relation IDs")
+    declared_endpoint_kinds = {
+        kind for item in registry["relations"]
+        for kind in item["source_kinds"] + item["target_kinds"]
+    }
+    allowed_endpoint_kinds = A_NODE_KINDS | {"participant", "turn"}
+    req(declared_endpoint_kinds <= allowed_endpoint_kinds,
+        "A registry: relation declares an unregistered endpoint kind")
     return {item["id"]: item for item in registry["relations"]}
 
 
@@ -145,7 +158,8 @@ def validate_a(doc):
     req(all(isinstance(x, list) for x in (nodes, edges, alts)), "A: invalid arrays")
     for n in nodes:
         exact_keys(n, {"id", "kind"}, {"turn_id", "speaker_id", "attributes"}, "A node")
-        req(isinstance(n["kind"], str) and n["kind"], "A: node kind required")
+        req(isinstance(n["kind"], str) and n["kind"] in A_NODE_KINDS,
+            f"A: unregistered node kind {n.get('kind')!r}")
         req("turn_id" not in n or n["turn_id"] is None or
             (isinstance(n["turn_id"], str) and n["turn_id"] in tids),
             "A: invalid node turn")
@@ -245,6 +259,8 @@ def validate_b_registry(registry):
         exact_keys(pred, {"id", "arity", "signature", "definition", "commitment_effect"},
                    label="B predicate")
         ids.append(pred["id"])
+        req(isinstance(pred["signature"], list),
+            f"B predicate {pred['id']}: signature must be an array")
         req(type(pred["arity"]) is int and pred["arity"] == len(pred["signature"]),
             f"B predicate {pred['id']}: arity/signature mismatch")
         req(isinstance(pred["definition"], str) and pred["definition"],
