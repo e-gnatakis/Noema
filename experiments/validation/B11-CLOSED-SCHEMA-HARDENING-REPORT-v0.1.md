@@ -67,11 +67,20 @@ The commitment-effect fields remain a closed vocabulary of labels, not executabl
 
 ## 4. Validation evidence\n\n- GitHub Actions workflow: `B11 candidate validation`, run #6 (`49054841153`).\n- Tested commit: `43a9e4cb4e0295cb62fdc58a05d2db6794d308a7`.\n- Python matrix: 3.10, 3.11 and 3.12; all three jobs completed successfully.\n- Test count: 32 tests per runtime.\n- The first run exposed an incorrectly required optional `Decrease.scope` field in Candidate C. The registry was corrected to allow absence while enforcing the `Environment` child type when present; the corrected run passed.\n\n## 5. Remaining work
 
-1. Obtain a fresh independent review of the hardening commit, including the Candidate C type registry.
+1. Complete CI for the follow-up Candidate A/B validator corrections and obtain a fresh independent review of the resulting head, including the Candidate C type registry.
 3. Specify normative operational semantics for each candidate profile without conflating the three representation families.
 4. Define canonical serialization and implement round-trip tests if/when encoders and decoders are added.
 5. Keep blind C0/C1 reconstruction blocked until the independent reviewer confirms the written contract and implementation are aligned and the remaining semantic requirements are addressed.
 
-## 6. Status boundary
+## 6. Follow-up review corrections
+
+A source-level comparison of two independent review reports and direct maintainer verification identified two remaining structural gaps:
+
+- Candidate A accepted any non-empty node-kind string, even when the kind was not part of the B11 vocabulary. It now rejects unregistered node kinds and rejects relation registries that introduce undeclared endpoint kinds. The explicit vocabulary includes `measurement_target`, which is required by the Turn 7 ambiguity target.
+- Candidate B could raise an ordinary Python `TypeError` for a malformed non-array predicate signature because `len()` was evaluated before validating the signature shape. It now rejects non-array signatures with `CandidateValidationError`.
+
+Three negative tests were added for these cases. The expanded suite has 35 tests; the new commit must pass the Python 3.10/3.11/3.12 workflow before the follow-up can be considered validated.
+
+## 7. Status boundary
 
 This is a structural-hardening milestone, not completion of B11 formalization. No candidate is selected. The four ambiguity alternatives remain open. No external telemetry or hidden model reasoning is required or collected.
