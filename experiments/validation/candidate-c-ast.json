@@ -47,7 +47,8 @@
           "holder_ref": {
             "participant_ref": "A"
           },
-          "status": "asserted"
+          "status": "asserted",
+          "type": "Commitment"
         }
       }
     },
@@ -68,7 +69,8 @@
           "holder_ref": {
             "participant_ref": "B"
           },
-          "status": "not_endorsed"
+          "status": "not_endorsed",
+          "type": "Commitment"
         },
         "additional_content": {
           "type": "SelfReport",

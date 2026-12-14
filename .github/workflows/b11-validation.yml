@@ -1,0 +1,32 @@
+name: B11 candidate validation
+
+on:
+  push:
+    branches:
+      - hardening/b11-closed-schemas-v0.1
+  pull_request:
+    paths:
+      - "experiments/validation/**"
+      - ".github/workflows/b11-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-b11-candidates:
+    name: Python ${{ matrix.python-version }} B11 A-C validators
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run B11 Candidate A-C tests
+        working-directory: experiments/validation
+        run: python -m unittest -v test_b11_candidate_abc.py

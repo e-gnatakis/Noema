@@ -503,5 +503,23 @@
       "definition": "Excludes a proposition from the extension of a discourse reference.",
       "commitment_effect": "updates_discourse_reference"
     }
+  ],
+  "referent_kinds": [
+    "causal_question",
+    "correction",
+    "discourse_reference",
+    "environment",
+    "epistemic_status",
+    "evidence_source",
+    "export",
+    "measurement_target",
+    "metric",
+    "observation",
+    "participant",
+    "policy",
+    "proposition",
+    "qualification",
+    "report",
+    "test_run"
   ]
 }

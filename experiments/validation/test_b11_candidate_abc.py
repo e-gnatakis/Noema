@@ -1,8 +1,9 @@
 import json
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
-from validate_b11_candidates import CandidateValidationError, load_fixture, validate_a, validate_b, validate_c
+from validate_b11_candidates import (CandidateValidationError, load_fixture, load_registry, strict_json_loads, validate_a, validate_a_registry, validate_b, validate_b_registry, validate_c, validate_c_registry)
 
 
 class B11CandidateABCValidationTests(unittest.TestCase):
@@ -98,6 +99,148 @@ class B11CandidateABCValidationTests(unittest.TestCase):
         doc["turns"][3]["act"]["current_claim_ref"] = {"node_ref": "missing_node"}
         with self.assertRaises(CandidateValidationError):
             validate_c(doc)
+
+    def test_a_rejects_unknown_top_level_field(self):
+        doc = load_fixture("candidate-a-graph.json")
+        doc["unexpected"] = True
+        with self.assertRaises(CandidateValidationError):
+            validate_a(doc)
+
+    def test_a_rejects_unknown_nested_node_field(self):
+        doc = load_fixture("candidate-a-graph.json")
+        doc["nodes"][0]["unexpected"] = "not allowed"
+        with self.assertRaises(CandidateValidationError):
+            validate_a(doc)
+
+    def test_a_rejects_missing_required_edge_field(self):
+        doc = load_fixture("candidate-a-graph.json")
+        del doc["edges"][0]["asserted_at_turn"]
+        with self.assertRaises(CandidateValidationError):
+            validate_a(doc)
+
+    def test_a_registry_rejects_unknown_fields_and_duplicate_ids(self):
+        registry = load_registry("b11-candidate-a-relation-registry-v0.1.json")
+        unknown = deepcopy(registry)
+        unknown["unexpected"] = True
+        with self.assertRaises(CandidateValidationError):
+            validate_a_registry(unknown)
+        duplicate = deepcopy(registry)
+        duplicate["relations"].append(deepcopy(duplicate["relations"][0]))
+        with self.assertRaises(CandidateValidationError):
+            validate_a_registry(duplicate)
+
+    def test_b_registry_checks_declared_arity_for_every_predicate(self):
+        registry = load_registry("b11-candidate-b-predicate-registry-v0.1.json")
+        registry["predicates"][-1]["arity"] += 1
+        with self.assertRaises(CandidateValidationError):
+            validate_b_registry(registry)
+
+    def test_b_rejects_unknown_nested_condition_field(self):
+        doc = load_fixture("candidate-b-drs.json")
+        doc["updates"][0]["conditions"][0]["unexpected"] = "not allowed"
+        with self.assertRaises(CandidateValidationError):
+            validate_b(doc)
+
+    def test_b_rejects_non_contract_alternative_readings(self):
+        doc = load_fixture("candidate-b-drs.json")
+        doc["updates"][2]["alternatives"][0]["readings"] = [
+            "other_runs_checked", "other_runs_not_checked"
+        ]
+        with self.assertRaises(CandidateValidationError):
+            validate_b(doc)
+
+    def test_c_rejects_unknown_top_level_and_nested_fields(self):
+        doc = load_fixture("candidate-c-ast.json")
+        doc["unexpected"] = True
+        with self.assertRaises(CandidateValidationError):
+            validate_c(doc)
+        doc = load_fixture("candidate-c-ast.json")
+        doc["turns"][0]["act"]["content"]["unexpected"] = "not allowed"
+        with self.assertRaises(CandidateValidationError):
+            validate_c(doc)
+
+    def test_c_rejects_missing_required_typed_node_field(self):
+        doc = load_fixture("candidate-c-ast.json")
+        del doc["turns"][2]["act"]["replacement"]["evidence_status"]
+        with self.assertRaises(CandidateValidationError):
+            validate_c(doc)
+
+    def test_c_rejects_wrong_existing_node_reference_type(self):
+        doc = load_fixture("candidate-c-ast.json")
+        doc["turns"][2]["additional_content"]["effect_ref"]["node_ref"] = (
+            "c_incomplete_export_qualification"
+        )
+        with self.assertRaises(CandidateValidationError):
+            validate_c(doc)
+
+    def test_c_registry_rejects_unknown_type_and_duplicate_ids(self):
+        registry = load_registry("b11-candidate-c-type-registry-v0.1.json")
+        unknown = deepcopy(registry)
+        unknown["types"][0]["unexpected"] = True
+        with self.assertRaises(CandidateValidationError):
+            validate_c_registry(unknown)
+        duplicate = deepcopy(registry)
+        duplicate["types"].append(deepcopy(duplicate["types"][0]))
+        with self.assertRaises(CandidateValidationError):
+            validate_c_registry(duplicate)
+
+    def test_strict_json_loader_rejects_duplicate_keys_and_nan(self):
+        with self.assertRaises(CandidateValidationError):
+            strict_json_loads('{"x": 1, "x": 2}')
+        with self.assertRaises(CandidateValidationError):
+            strict_json_loads('{"x": NaN}')
+
+    def test_c_rejects_wrong_constructor_field_value_type(self):
+        doc = load_fixture("candidate-c-ast.json")
+        doc["turns"][1]["act"]["additional_content"]["value"] = "false"
+        with self.assertRaises(CandidateValidationError):
+            validate_c(doc)
+
+    def test_c_registry_requires_field_types_for_every_field(self):
+        registry = load_registry("b11-candidate-c-type-registry-v0.1.json")
+        registry["types"][0]["field_types"].pop(next(iter(registry["types"][0]["field_types"])))
+        with self.assertRaises(CandidateValidationError):
+            validate_c_registry(registry)
+
+    def test_b_rejects_unregistered_referent_kind(self):
+        doc = load_fixture("candidate-b-drs.json")
+        doc["updates"][0]["introduced_referents"][0]["kind"] = "unregistered_kind"
+        with self.assertRaises(CandidateValidationError):
+            validate_b(doc)
+
+    def test_b_registry_rejects_predicate_kind_missing_from_vocabulary(self):
+        registry = load_registry("b11-candidate-b-predicate-registry-v0.1.json")
+        registry["referent_kinds"].remove("participant")
+        with self.assertRaises(CandidateValidationError):
+            validate_b_registry(registry)
+
+    def test_c_rejects_wrong_optional_child_type(self):
+        doc = load_fixture("candidate-c-ast.json")
+        doc["turns"][0]["act"]["content"]["effect"]["scope"] = {
+            "type": "TestRun", "id": "staging"
+        }
+        with self.assertRaises(CandidateValidationError):
+            validate_c(doc)
+
+    def test_graph_rejects_unregistered_node_kind(self):
+        doc = load_fixture("candidate-a-graph.json")
+        doc["nodes"][0]["kind"] = "unregistered_semantic_kind"
+        with self.assertRaises(CandidateValidationError):
+            validate_a(doc)
+
+    def test_a_registry_rejects_unregistered_endpoint_kind(self):
+        registry = load_registry("b11-candidate-a-relation-registry-v0.1.json")
+        registry["relations"][0]["source_kinds"].append("unregistered_semantic_kind")
+        with self.assertRaises(CandidateValidationError):
+            validate_a_registry(registry)
+
+    def test_b_registry_rejects_non_array_predicate_signature(self):
+        registry = load_registry("b11-candidate-b-predicate-registry-v0.1.json")
+        for malformed in (None, {"position": 1}):
+            candidate = deepcopy(registry)
+            candidate["predicates"][0]["signature"] = malformed
+            with self.assertRaises(CandidateValidationError):
+                validate_b_registry(candidate)
 
 
 if __name__ == "__main__":

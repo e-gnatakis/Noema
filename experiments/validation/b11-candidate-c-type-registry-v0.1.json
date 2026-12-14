@@ -1,0 +1,850 @@
+{
+  "registry_id": "noema.b11.ast-types/0.1",
+  "status": "proposed_b11_experimental_registry",
+  "scope": "Candidate C B11 fixture only. This registry defines closed structural shapes and selected B11 reference obligations; it is not a universal AST type system or complete semantics.",
+  "types": [
+    {
+      "id": "AcceptCorrection",
+      "category": "act",
+      "required_fields": [
+        "correction_ref",
+        "current_claim_ref",
+        "history_operation",
+        "preserve_open_question_ref"
+      ],
+      "optional_fields": [],
+      "description": "Acceptance of a correction.",
+      "reference_constraints": [
+        {
+          "field": "correction_ref",
+          "namespace": "turn",
+          "allowed_target_types": []
+        },
+        {
+          "field": "current_claim_ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "RecordedObservation"
+          ]
+        },
+        {
+          "field": "preserve_open_question_ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "UnknownCausalRelation"
+          ]
+        }
+      ],
+      "child_type_constraints": [
+        {
+          "field": "history_operation",
+          "allowed_types": [
+            "SupersedeForCurrentUse"
+          ]
+        }
+      ],
+      "field_types": {
+        "correction_ref": "object",
+        "current_claim_ref": "object",
+        "history_operation": "object",
+        "preserve_open_question_ref": "object"
+      }
+    },
+    {
+      "id": "AlternativeSet",
+      "category": "node",
+      "required_fields": [
+        "selection",
+        "readings",
+        "node_id"
+      ],
+      "optional_fields": [],
+      "description": "Current claim scope alternative set.",
+      "child_type_constraints": [
+        {
+          "field": "readings",
+          "allowed_types": [
+            "QualifiedClaim",
+            "QualifiedClaimWithOpenCausalQuestion"
+          ]
+        }
+      ],
+      "field_types": {
+        "node_id": "string",
+        "selection": "string",
+        "readings": "array"
+      }
+    },
+    {
+      "id": "AlternativeTarget",
+      "category": "node",
+      "required_fields": [
+        "selection",
+        "readings",
+        "node_id"
+      ],
+      "optional_fields": [],
+      "description": "Measurement target ambiguity node.",
+      "child_type_constraints": [
+        {
+          "field": "readings",
+          "allowed_types": [
+            "MagnitudeOf",
+            "BroaderMeasurementStatusOf"
+          ]
+        }
+      ],
+      "field_types": {
+        "node_id": "string",
+        "selection": "string",
+        "readings": "array"
+      }
+    },
+    {
+      "id": "Assert",
+      "category": "act",
+      "required_fields": [
+        "content",
+        "commitment"
+      ],
+      "optional_fields": [],
+      "description": "Assertion act.",
+      "child_type_constraints": [
+        {
+          "field": "content",
+          "allowed_types": [
+            "CausalClaim"
+          ]
+        },
+        {
+          "field": "commitment",
+          "allowed_types": [
+            "Commitment"
+          ]
+        }
+      ],
+      "field_types": {
+        "content": "object",
+        "commitment": "object"
+      }
+    },
+    {
+      "id": "AttributedEpistemicLabel",
+      "category": "node",
+      "required_fields": [
+        "holder_ref",
+        "label",
+        "target",
+        "condition",
+        "node_id"
+      ],
+      "optional_fields": [],
+      "description": "Attributed epistemic label node.",
+      "reference_constraints": [
+        {
+          "field": "holder_ref",
+          "namespace": "participant",
+          "allowed_target_types": []
+        }
+      ],
+      "child_type_constraints": [
+        {
+          "field": "target",
+          "allowed_types": [
+            "AlternativeTarget"
+          ]
+        },
+        {
+          "field": "condition",
+          "allowed_types": [
+            "Pending"
+          ]
+        }
+      ],
+      "field_types": {
+        "node_id": "string",
+        "holder_ref": "object",
+        "label": "string",
+        "target": "object",
+        "condition": "object"
+      }
+    },
+    {
+      "id": "BroaderMeasurementStatusOf",
+      "category": "value",
+      "required_fields": [
+        "ref"
+      ],
+      "optional_fields": [],
+      "description": "Broader measurement-status target value.",
+      "reference_constraints": [
+        {
+          "field": "ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "RecordedObservation"
+          ]
+        }
+      ],
+      "field_types": {
+        "ref": "object"
+      }
+    },
+    {
+      "id": "CausalClaim",
+      "category": "node",
+      "required_fields": [
+        "cause",
+        "effect",
+        "node_id"
+      ],
+      "optional_fields": [],
+      "description": "Initial causal proposition node.",
+      "child_type_constraints": [
+        {
+          "field": "cause",
+          "allowed_types": [
+            "Policy"
+          ]
+        },
+        {
+          "field": "effect",
+          "allowed_types": [
+            "Decrease"
+          ]
+        }
+      ],
+      "field_types": {
+        "node_id": "string",
+        "cause": "object",
+        "effect": "object"
+      }
+    },
+    {
+      "id": "ClarifyAttribution",
+      "category": "act",
+      "required_fields": [
+        "target_ref",
+        "reported_source_ref",
+        "endorsement",
+        "self_report"
+      ],
+      "optional_fields": [],
+      "description": "Attribution clarification.",
+      "reference_constraints": [
+        {
+          "field": "target_ref",
+          "namespace": "turn",
+          "allowed_target_types": []
+        },
+        {
+          "field": "reported_source_ref",
+          "namespace": "participant",
+          "allowed_target_types": []
+        }
+      ],
+      "child_type_constraints": [
+        {
+          "field": "self_report",
+          "allowed_types": [
+            "SelfReport"
+          ]
+        }
+      ],
+      "field_types": {
+        "target_ref": "object",
+        "reported_source_ref": "object",
+        "endorsement": "string",
+        "self_report": "object"
+      }
+    },
+    {
+      "id": "Commitment",
+      "category": "value",
+      "required_fields": [
+        "holder_ref",
+        "status"
+      ],
+      "optional_fields": [],
+      "description": "Commitment holder and status.",
+      "reference_constraints": [
+        {
+          "field": "holder_ref",
+          "namespace": "participant",
+          "allowed_target_types": []
+        }
+      ],
+      "field_types": {
+        "holder_ref": "object",
+        "status": "string"
+      }
+    },
+    {
+      "id": "Correct",
+      "category": "act",
+      "required_fields": [
+        "target_ref",
+        "replacement",
+        "scope_operation",
+        "causal_commitment_operation"
+      ],
+      "optional_fields": [],
+      "description": "Correction act.",
+      "reference_constraints": [
+        {
+          "field": "target_ref",
+          "namespace": "turn",
+          "allowed_target_types": []
+        }
+      ],
+      "child_type_constraints": [
+        {
+          "field": "replacement",
+          "allowed_types": [
+            "RecordedObservation"
+          ]
+        }
+      ],
+      "field_types": {
+        "target_ref": "object",
+        "replacement": "object",
+        "scope_operation": "string",
+        "causal_commitment_operation": "string"
+      }
+    },
+    {
+      "id": "Decrease",
+      "category": "value",
+      "required_fields": [
+        "measure"
+      ],
+      "optional_fields": [
+        "scope"
+      ],
+      "description": "Decrease event value.",
+      "child_type_constraints": [
+        {
+          "field": "measure",
+          "allowed_types": [
+            "Metric"
+          ]
+        },
+        {
+          "field": "scope",
+          "allowed_types": [
+            "Environment"
+          ],
+          "optional": true
+        }
+      ],
+      "field_types": {
+        "measure": "object",
+        "scope": "object"
+      }
+    },
+    {
+      "id": "Environment",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Environment value.",
+      "field_types": {
+        "id": "string"
+      }
+    },
+    {
+      "id": "Export",
+      "category": "node",
+      "required_fields": [
+        "id",
+        "node_id"
+      ],
+      "optional_fields": [],
+      "description": "Evidence export node.",
+      "field_types": {
+        "node_id": "string",
+        "id": "string"
+      }
+    },
+    {
+      "id": "IncompleteEvidence",
+      "category": "node",
+      "required_fields": [
+        "evidence",
+        "status",
+        "node_id"
+      ],
+      "optional_fields": [],
+      "description": "Incomplete evidence qualification node.",
+      "child_type_constraints": [
+        {
+          "field": "evidence",
+          "allowed_types": [
+            "Export"
+          ]
+        }
+      ],
+      "field_types": {
+        "node_id": "string",
+        "evidence": "object",
+        "status": "string"
+      }
+    },
+    {
+      "id": "MagnitudeOf",
+      "category": "value",
+      "required_fields": [
+        "ref"
+      ],
+      "optional_fields": [],
+      "description": "Magnitude target value.",
+      "reference_constraints": [
+        {
+          "field": "ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "RecordedObservation"
+          ]
+        }
+      ],
+      "field_types": {
+        "ref": "object"
+      }
+    },
+    {
+      "id": "Metric",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Metric value.",
+      "field_types": {
+        "id": "string"
+      }
+    },
+    {
+      "id": "Participant",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Dialogue participant declaration.",
+      "field_types": {
+        "id": "string"
+      }
+    },
+    {
+      "id": "Pending",
+      "category": "value",
+      "required_fields": [
+        "ref"
+      ],
+      "optional_fields": [],
+      "description": "Pending evidence condition.",
+      "reference_constraints": [
+        {
+          "field": "ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "Export"
+          ]
+        }
+      ],
+      "field_types": {
+        "ref": "object"
+      }
+    },
+    {
+      "id": "Policy",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Policy value.",
+      "field_types": {
+        "id": "string"
+      }
+    },
+    {
+      "id": "QualifiedClaim",
+      "category": "value",
+      "required_fields": [
+        "base",
+        "qualification"
+      ],
+      "optional_fields": [],
+      "description": "Observation plus qualification reading.",
+      "reference_constraints": [
+        {
+          "field": "base",
+          "namespace": "node",
+          "allowed_target_types": [
+            "RecordedObservation"
+          ]
+        },
+        {
+          "field": "qualification",
+          "namespace": "node",
+          "allowed_target_types": [
+            "IncompleteEvidence"
+          ]
+        }
+      ],
+      "field_types": {
+        "base": "object",
+        "qualification": "object"
+      }
+    },
+    {
+      "id": "QualifiedClaimWithOpenCausalQuestion",
+      "category": "value",
+      "required_fields": [
+        "base",
+        "qualification",
+        "open_question_ref"
+      ],
+      "optional_fields": [],
+      "description": "Observation plus qualification plus open causal question reading.",
+      "reference_constraints": [
+        {
+          "field": "base",
+          "namespace": "node",
+          "allowed_target_types": [
+            "RecordedObservation"
+          ]
+        },
+        {
+          "field": "qualification",
+          "namespace": "node",
+          "allowed_target_types": [
+            "IncompleteEvidence"
+          ]
+        },
+        {
+          "field": "open_question_ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "UnknownCausalRelation"
+          ]
+        }
+      ],
+      "field_types": {
+        "base": "object",
+        "qualification": "object",
+        "open_question_ref": "object"
+      }
+    },
+    {
+      "id": "Qualify",
+      "category": "act",
+      "required_fields": [
+        "target_ref",
+        "qualification",
+        "consequence"
+      ],
+      "optional_fields": [],
+      "description": "Evidence qualification act.",
+      "reference_constraints": [
+        {
+          "field": "target_ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "RecordedObservation"
+          ]
+        }
+      ],
+      "child_type_constraints": [
+        {
+          "field": "qualification",
+          "allowed_types": [
+            "IncompleteEvidence"
+          ]
+        },
+        {
+          "field": "consequence",
+          "allowed_types": [
+            "Unresolved"
+          ]
+        }
+      ],
+      "field_types": {
+        "target_ref": "object",
+        "qualification": "object",
+        "consequence": "object"
+      }
+    },
+    {
+      "id": "RecordedObservation",
+      "category": "node",
+      "required_fields": [
+        "event",
+        "scope",
+        "source_of_assertion_ref",
+        "evidence_status",
+        "node_id"
+      ],
+      "optional_fields": [],
+      "description": "Run-scoped participant-asserted observation.",
+      "reference_constraints": [
+        {
+          "field": "source_of_assertion_ref",
+          "namespace": "participant",
+          "allowed_target_types": []
+        }
+      ],
+      "child_type_constraints": [
+        {
+          "field": "event",
+          "allowed_types": [
+            "Decrease"
+          ]
+        },
+        {
+          "field": "scope",
+          "allowed_types": [
+            "TestRun"
+          ]
+        }
+      ],
+      "field_types": {
+        "node_id": "string",
+        "event": "object",
+        "scope": "object",
+        "source_of_assertion_ref": "object",
+        "evidence_status": "string"
+      }
+    },
+    {
+      "id": "Report",
+      "category": "act",
+      "required_fields": [
+        "source_ref",
+        "content_ref",
+        "commitment",
+        "additional_content"
+      ],
+      "optional_fields": [],
+      "description": "Report act with separate commitment and self-report.",
+      "reference_constraints": [
+        {
+          "field": "source_ref",
+          "namespace": "participant",
+          "allowed_target_types": []
+        },
+        {
+          "field": "content_ref",
+          "namespace": "turn",
+          "allowed_target_types": []
+        }
+      ],
+      "child_type_constraints": [
+        {
+          "field": "additional_content",
+          "allowed_types": [
+            "SelfReport"
+          ]
+        },
+        {
+          "field": "commitment",
+          "allowed_types": [
+            "Commitment"
+          ]
+        }
+      ],
+      "field_types": {
+        "source_ref": "object",
+        "content_ref": "object",
+        "commitment": "object",
+        "additional_content": "object"
+      }
+    },
+    {
+      "id": "ResolveReference",
+      "category": "act",
+      "required_fields": [
+        "expression",
+        "referent",
+        "excludes",
+        "reporter_commitment"
+      ],
+      "optional_fields": [],
+      "description": "Reference resolution with explicit ambiguity.",
+      "child_type_constraints": [
+        {
+          "field": "referent",
+          "allowed_types": [
+            "AlternativeSet"
+          ]
+        }
+      ],
+      "field_types": {
+        "expression": "string",
+        "referent": "object",
+        "excludes": "array",
+        "reporter_commitment": "string"
+      },
+      "array_reference_constraints": [
+        {
+          "field": "excludes",
+          "namespace": "turn",
+          "allowed_target_types": []
+        }
+      ]
+    },
+    {
+      "id": "RetainHistoricalClaim",
+      "category": "act",
+      "required_fields": [
+        "claim_ref",
+        "status",
+        "replacement_ref"
+      ],
+      "optional_fields": [],
+      "description": "Historical retention and current supersession act.",
+      "reference_constraints": [
+        {
+          "field": "claim_ref",
+          "namespace": "turn",
+          "allowed_target_types": []
+        },
+        {
+          "field": "replacement_ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "RecordedObservation"
+          ]
+        }
+      ],
+      "field_types": {
+        "claim_ref": "object",
+        "status": "string",
+        "replacement_ref": "object"
+      }
+    },
+    {
+      "id": "SelfReport",
+      "category": "value",
+      "required_fields": [
+        "holder_ref",
+        "property",
+        "value"
+      ],
+      "optional_fields": [],
+      "description": "Participant self-report value.",
+      "reference_constraints": [
+        {
+          "field": "holder_ref",
+          "namespace": "participant",
+          "allowed_target_types": []
+        }
+      ],
+      "field_types": {
+        "holder_ref": "object",
+        "property": "string",
+        "value": "boolean"
+      }
+    },
+    {
+      "id": "SupersedeForCurrentUse",
+      "category": "value",
+      "required_fields": [
+        "old_ref",
+        "new_ref",
+        "retain_old"
+      ],
+      "optional_fields": [],
+      "description": "Historical supersession operation.",
+      "reference_constraints": [
+        {
+          "field": "old_ref",
+          "namespace": "turn",
+          "allowed_target_types": []
+        },
+        {
+          "field": "new_ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "RecordedObservation"
+          ]
+        }
+      ],
+      "field_types": {
+        "old_ref": "object",
+        "new_ref": "object",
+        "retain_old": "boolean"
+      }
+    },
+    {
+      "id": "TestRun",
+      "category": "value",
+      "required_fields": [
+        "id"
+      ],
+      "optional_fields": [],
+      "description": "Test run value.",
+      "field_types": {
+        "id": "string"
+      }
+    },
+    {
+      "id": "UnknownCausalRelation",
+      "category": "node",
+      "required_fields": [
+        "cause",
+        "effect_ref",
+        "node_id"
+      ],
+      "optional_fields": [],
+      "description": "Open causal question node.",
+      "reference_constraints": [
+        {
+          "field": "effect_ref",
+          "namespace": "node",
+          "allowed_target_types": [
+            "RecordedObservation"
+          ]
+        }
+      ],
+      "child_type_constraints": [
+        {
+          "field": "cause",
+          "allowed_types": [
+            "Policy"
+          ]
+        }
+      ],
+      "field_types": {
+        "node_id": "string",
+        "cause": "object",
+        "effect_ref": "object"
+      }
+    },
+    {
+      "id": "Unresolved",
+      "category": "node",
+      "required_fields": [
+        "target",
+        "node_id"
+      ],
+      "optional_fields": [],
+      "description": "Unresolved consequence node.",
+      "child_type_constraints": [
+        {
+          "field": "target",
+          "allowed_types": [
+            "MagnitudeOf"
+          ]
+        }
+      ],
+      "field_types": {
+        "node_id": "string",
+        "target": "object"
+      }
+    }
+  ]
+}
