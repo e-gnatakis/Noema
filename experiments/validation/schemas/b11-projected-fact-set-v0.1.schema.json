@@ -1669,28 +1669,12 @@
           "enum": [
             "RUN2"
           ]
-        },
-        "asserted_by": {
-          "type": "string",
-          "enum": [
-            "A",
-            "B",
-            "C"
-          ]
-        },
-        "source_turn": {
-          "type": "string",
-          "enum": [
-            "t3"
-          ]
         }
       },
       "required": [
         "id",
         "type",
-        "run_ref",
-        "asserted_by",
-        "source_turn"
+        "run_ref"
       ],
       "additionalProperties": false
     },
@@ -2508,24 +2492,11 @@
                   "other_runs_checked",
                   "other_run_results_not_established"
                 ]
-              },
-              "included_fact_refs": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "enum": [
-                    "P2",
-                    "O2",
-                    "RUN2"
-                  ]
-                },
-                "minItems": 0
               }
             },
             "required": [
               "reading_id",
-              "reading_label",
-              "included_fact_refs"
+              "reading_label"
             ],
             "additionalProperties": false
           },
