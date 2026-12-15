@@ -465,6 +465,15 @@ Required constructors include:
 - `Observation`: exactly `id`, `type`, `run_ref`;
 - `Export`: exactly `id`, `type`, `run_ref`, `introduced_by`, `source_turn`, `completeness`.
 
+The core speech-act constructors are also closed:
+- `Assert` at t3: exactly `content_ref=P2` and an assertion commitment held by C; the act's enclosing turn supplies speaker C and source turn t3.
+- `Correct` at t3: exactly `target_ref=claim_1`, `replacement_ref=claim_2`, `scope_operation="narrow"`, and `causal_commitment_operation="remove_from_replacement"`. This records a proposal, not adoption.
+- `AcceptCorrection` at t4: exactly `correction_ref=B11:corr:1`, `current_claim_ref=claim_2`, and `preserve_open_question_ref=Q1`. It has no embedded `history_operation` and does not itself stand in for the CurrentUseUpdate node.
+- `Report` at t2 and `ClarifyAttribution` at t5: retain reporter/source distinction, non-endorsement, and the self-report that telemetry was not checked.
+- `Qualify` at t6: links P2 to the incomplete E2 and G6 qualification without merging P2, O2, E2, or G6.
+- `RetainHistoricalClaim` at t7: preserves claim_1 and marks it superseded for current use without deletion.
+- `ResolveReference` at t8: points to CR8, excludes claim_1, and records B's non-endorsement of the current referent; it does not select a CR8 reading.
+
 The selection fields belong to all four alternative-set objects only. Child reading records MUST NOT contain selection fields. In this B11 source case, `ResolveReference` identifies CR8 as unresolved; it does not resolve a reading. Resolved selection is outside v0.3.2 scope and requires a later contract revision with an explicit disambiguation act.
 
 ### 5.4 Required positive-fact coverage matrix
