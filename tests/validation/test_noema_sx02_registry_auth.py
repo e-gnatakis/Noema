@@ -91,8 +91,9 @@ class HistoricalRegistryAuthTests(unittest.TestCase):
             self.verify(self.signed_history(sequence=99))
 
     def test_later_revocation_does_not_erase_historical_validity(self):
+        first_hash = self.registry_head()
         self.revoke_key()
-        result = self.verify(self.signed_history(sequence=1, snapshot_hash=self.registry_head()))
+        result = self.verify(self.signed_history(sequence=1, snapshot_hash=first_hash))
         self.assertTrue(result["authenticated"])
 
     def test_revoked_key_fails_against_later_snapshot(self):
