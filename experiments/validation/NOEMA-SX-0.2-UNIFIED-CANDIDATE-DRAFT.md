@@ -219,6 +219,12 @@ RETRACT withdraws the speaker's own commitment. It does not rewrite history or a
 
 DENY with `proposition_false` asserts falsity. A different denial mode, such as rejection without a truth claim, would require a separately defined mode. Non-endorsement remains REPORT metadata, not DENY.
 
+### 6.5 Assertion and local commitment
+
+An ASSERT act creates an item authored by the speaker and adds that item to that speaker's local commitment store. An OPEN act creates an unresolved item but does not add it as an asserted commitment. ADOPT adds an already-defined item to the adopting participant's local commitment store. SUPERSEDE and RETRACT operate only on items currently in the speaker's local commitment store.
+
+This rule gives the state transitions an executable meaning: a participant can supersede an item they previously asserted, or one they explicitly adopted, without implying that any other participant shares that commitment.
+
 ### 6.4 Shared context
 
 This candidate deliberately does not define a one-agent `store shared` operation. A participant may propose a shared update, but consensus requires a future, explicit multi-party protocol. Until that protocol is specified, local state is the only normative commitment-store transition.
@@ -493,7 +499,7 @@ The structural grammar above is not sufficient to validate an act. The following
 | SUPERSEDE | `speaker`, `op`, `from`, `to`, `store`, `retain` | none | `store = local`; both items resolve; `from ≠ to`; `retain = from`. |
 | RETRACT | `speaker`, `op`, `item`, `store` | none | `store = local`; item must resolve; speaker must own the commitment being withdrawn. |
 | DENY | `speaker`, `op`, `target`, `mode` | none | target must resolve; this candidate permits only `mode = proposition_false`. |
-| ASK | `speaker`, `op`, `to`, `request` | `constraints` | recipient must be a different declared participant; request operation and arguments must be lexicon/schema-valid. |
+| ASK | `speaker`, `op`, `to`, `request` | `constraints`, `in_reply_to`, `about` | recipient must be a different declared participant; request operation and arguments must be lexicon/schema-valid. `in_reply_to` is permitted only for a clarification/follow-up ASK and must reference an earlier ASK in the same context; `about` identifies the item being clarified. |
 | REPLY | `speaker`, `op`, `to`, `in_reply_to`, `status` | `quotes` | recipient must be a different declared participant; `in_reply_to` must resolve to an ASK addressed to this speaker; status ∈ {complete,partial,unable}. |
 
 ### Nested record schemas
