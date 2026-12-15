@@ -1,0 +1,79 @@
+# NOEMA Language Baselines 0.1
+
+**Status:** Experimental paired corpus; semantic targets require independent audit before blind model trials.  
+**Corpus:** `noema-language-baselines-0.1.json`  
+**Paired NOEMA fixtures:** `noema-language-pilot-0.1.json`
+
+## Purpose
+
+This corpus creates a controlled comparison between three representations of the same eight semantic cases:
+
+1. Concise controlled English.
+2. Compact typed JSON.
+3. The exact NOEMA-SX/0.2 frame from the pilot corpus.
+
+Each case includes a source-independent gold semantic record. The JSON baseline is intentionally the same semantic record, serialized as compact JSON; it is not allowed to omit distinctions merely to make JSON look smaller. The English encoding is concise but must preserve every distinction in the gold record. The NOEMA frame is referenced by stable case ID, not rewritten.
+
+## Pairing and fairness
+
+- Every baseline case must map one-to-one to a pilot NOEMA case.
+- The gold record is the scoring target, not a decoder prompt.
+- All encodings must express the same facts, attribution, stance, uncertainty, alternatives, and state scope.
+- Do not award extra credit for details absent from the gold record.
+- Do not treat omission as equivalent to unknown, false, or not applicable.
+- Do not treat reporting as endorsement or transfer of authorship.
+- Preserve unresolved alternatives without selecting a preferred reading.
+- Local commitment changes must not be interpreted as global consensus.
+
+The pairings were authored by the project maintainer and are not yet independently audited. Before blind evaluation, a separate pass must check each English and JSON record against its NOEMA frame, especially the scope of relations and the distinction between absent, unknown, false, and explicitly unasserted values.
+
+## Reproducible size measurement
+
+Run:
+
+```bash
+python tools/noema_language_metrics.py
+```
+
+The script reports UTF-8 byte lengths for:
+
+- Controlled English: exact stored UTF-8 text.
+- JSON: compact serialization with UTF-8 non-ASCII characters, recursively sorted keys, and no optional whitespace.
+- NOEMA: exact stored SX/0.2 frame.
+
+The metric is representation size only. It is not a model token count, monetary cost, latency measurement, or semantic-quality score. JSON key ordering and whitespace are fixed so repeated runs are comparable.
+
+Token counts must be measured separately with named tokenizer implementations and versions. Do not compare token counts across different tokenizers as if they were the same unit. Latency requires a named parser/runtime, hardware, and measurement procedure.
+
+## Blind reconstruction protocol
+
+For each trial, give a decoder exactly one representation (English, JSON, or NOEMA), plus the same output-schema instructions. Do not show the gold record, source encoding, or other representations. Ask for structured reconstruction only; do not request private chain-of-thought.
+
+Score the reconstruction against the gold record:
+
+- exact semantic-field match;
+- field-level precision/recall;
+- attribution and authorship;
+- endorsement/stance;
+- verification and uncertainty;
+- preservation of every unresolved alternative;
+- relation direction and argument roles;
+- local versus shared state scope;
+- unsupported additions and contradictions.
+
+Randomize representation order and trial identifiers. Keep model, version, system/developer instructions where known, prompt, decoding parameters, and raw structured outputs. Run repeated trials and more than one model before making cross-system claims.
+
+## Decision criteria
+
+A representation can be better on one dimension and worse on another. Report a profile rather than a single unqualified winner. In particular:
+
+- semantic fidelity is a hard constraint, not something traded away for shorter output;
+- size comparisons are meaningful only after semantic equivalence is audited;
+- robustness requires controlled mutations and counterexamples;
+- no claim of AI-to-AI interoperability follows from a single model decoding its own preferred format.
+
+## Current evidence and limitations
+
+The corpus now contains eight paired cases and has automated checks for one-to-one mapping, stable NOEMA references, and equality of JSON baseline and gold records. The byte-metrics utility is implemented and covered by tests.
+
+No blind reconstruction has yet been run. No model token counts, monetary cost, or latency results are claimed. No independent audit of the semantic pairings has yet been completed. The eight cases are a small targeted pilot, not a representative sample of all AI communication.
