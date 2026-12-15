@@ -53,7 +53,7 @@ class AuthTests(unittest.TestCase):
             verify_authenticated_history(self.history(), self.registry, None)
     def test_unknown_participant_rejected(self):
         with self.assertRaisesRegex(ParticipantAuthError, "unknown participant"):
-            verify_authenticated_history(self.history(self.signed(make_event("e1", "ghost"))),
+            verify_authenticated_history(self.history(self.signed(make_event("e1", "ghost"), signer="alice")),
                                           self.registry, self.policy)
     def test_actor_substitution_invalidates_signature(self):
         event = self.signed(make_event("e1", "alice"))
