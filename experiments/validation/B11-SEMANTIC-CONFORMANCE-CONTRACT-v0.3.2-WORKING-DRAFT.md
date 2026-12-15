@@ -368,37 +368,31 @@ For current-use:
 - a distinct `adopts_correction` edge connects the update to B11:corr:1;
 - correction proposal and update are not the same node or edge.
 
-The A relation registry v0.3.2 must add closed signatures for the canonical relations that are not present in the legacy registry. At minimum:
-- `describes(P2,O2)`;
-- `recorded_in(O2,RUN2)`;
-- `asserts(C,P2)`;
-- `not_independently_verified(P2)`;
-- `incomplete(E2)`;
-- `aspect_of(MAG2,O2)`;
-- `qualifies(G6,P2)`;
-- `magnitude_of(G6,O2)`;
-- `supported_by(G6,E2)`;
-- `causal_question_about(Q1,new_routing_policy,O2)`;
-- `reaffirmed_open(Q1,t4)`;
-- `adopted_at(B11:update:1,t4)`;
-- `adopts_correction(B11:update:1,B11:corr:1)`;
-- `refers_to_current(B,B11:current:8,t8)`;
-- `excludes(B11:current:8,claim_1)`;
-- `alternative_set_owner(T7,M7)`, `alternative_set_owner(D7,S7)`, `alternative_set_owner(B11:scope:3,O2)`, and `alternative_set_owner(B11:current:8,B)`.
+The A relation registry v0.3.2 must define the following canonical carrier mappings. “Edge” means a registered directed graph relation; “attribute” means a closed typed field on the named node.
 
-The relation registry must declare source kind, target kind, direction, role semantics, and whether the relation projects a canonical fact. The adapter may derive a canonical role from a carrier's declared type/field only where the mapping is explicitly stated in the registry; speaker identity or co-presence alone is not sufficient.
+| Canonical fact/object | Candidate A carrier |
+|---|---|
+| `describes(P2,O2)` | Edge P2→O2, relation `describes`. |
+| `recorded_in(O2,RUN2)` | Edge O2→RUN2, relation `recorded_in`. |
+| `asserts(C,P2,t3)` | Edge C→P2 plus P2 assertion-turn field t3; projection requires both. |
+| `not_independently_verified(P2)` | P2 attribute `independent_verification="not_established"`; not a unary graph edge. |
+| `incomplete(E2,t6)` | E2 attribute `completeness="incomplete"` and source turn t6. |
+| `aspect_of(MAG2,O2)` | Edge MAG2→O2, relation `aspect_of`. |
+| `qualifies(G6,P2)` | Edge G6→P2, relation `qualifies`. |
+| `magnitude_of(G6,O2)` | Edge G6→O2, relation `magnitude_of`. |
+| `supported_by(G6,E2)` | Edge G6→E2, relation `supported_by`. |
+| Q1 open causal question | Q1 node with `status="open"`, cause_ref, effect_ref, introduced_at=t3, reaffirmed_at=t4. |
+| `adopted_at(B11:update:1,t4)` | CurrentUseUpdate node's `source_turn=t4`. |
+| `adopts_correction(B11:update:1,B11:corr:1)` | Edge B11:update:1→B11:corr:1, relation `adopts_correction`. |
+| `reports(B11:report:1,B,A,claim_1,t2)` | ReportEvent node with exactly reporter, source, content_ref, source_turn fields. |
+| `does_not_endorse(B,claim_1)` | Explicit edge B→claim_1, relation `does_not_endorse`. |
+| `self_reports_not_checked(B,telemetry,t5)` | SelfReport node with holder B, property telemetry_checked, value false, source_turn t5. |
+| `refers_to_current(B,B11:current:8,t8)` | Edge B→B11:current:8, relation `refers_to_current`. |
+| `excludes(B11:current:8,claim_1)` | Edge B11:current:8→claim_1, relation `excludes`. |
+| `does_not_endorse(B,B11:current:8)` | Explicit edge B→B11:current:8, relation `does_not_endorse`. |
+| Alternative-set ownership | Explicit owner edges for T7→M7, D7→S7, B11:scope:3→O2, and B11:current:8→B. |
 
-The following relation/attribute mappings are mandatory:
-- `describes(P2,O2)`, `recorded_in(O2,RUN2)`, `aspect_of(MAG2,O2)`;
-- `asserts(C,P2)` and the P2 attribute `independent_verification="not_established"`, which projects `not_independently_verified(P2)`;
-- E2 attribute `completeness="incomplete"`;
-- `qualifies(G6,P2)`, `magnitude_of(G6,O2)`, and `supported_by(G6,E2)`;
-- Q1 node with `status="open"`, plus `causal_question_about(Q1,new_routing_policy,O2)` and `reaffirmed_open(Q1,t4)`;
-- explicit report/non-endorsement records for B's t2 report and B's t5 clarification;
-- `refers_to_current(B,B11:current:8,t8)`, `excludes(B11:current:8,claim_1)`, and `does_not_endorse(B,B11:current:8)`;
-- explicit owner edges for T7, D7, S3, and CR8.
-
-The graph relation registry must declare source kind, target kind, direction, role semantics, and whether the relation projects a canonical fact. The adapter may derive a canonical role from a carrier's declared type/field only where the mapping is explicitly stated in the registry; speaker identity or co-presence alone is not sufficient.
+Every edge relation has a closed source kind, target kind, direction, role definition, and projection rule. Node attributes have closed names and value types. The adapter may derive a canonical role from a carrier's declared type/field only where the mapping is explicitly stated above or in the versioned registry; speaker identity or co-presence alone is not sufficient.
 
 A graph adapter MUST NOT infer missing nodes/edges from co-presence or English labels.
 
