@@ -72,7 +72,7 @@ The canonical model is a typed collection of objects plus a finite set of facts.
 
 ### 3.1 Version and current-use records
 
-A `ClaimVersion` record has exactly:
+A `Proposition` record has exactly `id`, `type="Proposition"`, `predicate`, and its closed role/value payload. P1 is the proposition content of claim_1; P2 is the proposition content of claim_2. P2 is about O2, but P2 and O2 are distinct objects.\n\nA `ClaimVersion` record has exactly:
 
 - `id`: `claim_1` or `claim_2`;
 - `type`: `ClaimVersion`;
@@ -82,7 +82,7 @@ A `ClaimVersion` record has exactly:
 
 For this case:
 - `claim_1` refers to A's initial broad claim, introduced by A at t1.
-- `claim_2` refers to O2, introduced by C at t3.
+- `claim_2` refers to P2, introduced by C at t3; P2 describes O2. P2 is not O2.
 
 A `CorrectionEvent` record has exactly:
 
@@ -367,7 +367,7 @@ Required signatures include:
 - `initial_current/3(participant, target_context_id, version_ref)`;
 - `does_not_endorse/2(holder, target_ref)`;
 - `reports/5(report_id, reporter, source, content_ref, source_turn)`;
-- `open_causal_question/2(question_id, status)`;
+- `open_causal_question/2(question_id, status)`;\n- `asserts/3(participant, proposition, source_turn)`;\n- `describes/2(proposition, observation)`;\n- `not_independently_verified/1(proposition)`;\n- `incomplete/2(export, source_turn)`;\n- `qualifies/2(qualification, proposition)`;\n- `magnitude_of/2(qualification, observation)`;\n- `supported_by/2(qualification, export)`;
 - `retained_in_history/1(version_ref)`.
 
 Every argument position has an exact type (declared referent ID, enum literal, string, or explicit null). The BMS7 predicate contains exactly five arguments and preserves the same five fields as the object form. Reading-level predicates cannot carry `chosen` or any selection flag.
