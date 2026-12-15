@@ -7,6 +7,8 @@
 - Updated blind trial generation and byte metrics to validate the independent target and require JSON input to be structurally distinct from it.
 - Re-measured UTF-8 totals after English corrections: controlled English **1,708 bytes**, compact JSON **2,705 bytes**, NOEMA-SX/0.2 **2,940 bytes**. NOEMA remains 8.7% larger than JSON and 72.1% larger than controlled English on this eight-case pilot.
 - CI now runs the byte metrics as well as tests and cross-language vectors. Latest successful run [49638933078](https://github.com/e-gnatakis/Noema/actions/runs/49638933078): **200 tests passed** on Python 3.12; measured totals reproduced in CI.
+- Published the exact output contract in `experiments/language/NOEMA-SEMANTIC-TARGET-0.1.md`; blind decoder instructions now specify the required root fields, record variants, and preservation rules. The target validator rejects unsupported root/record fields.
+- Final CI after the closed-schema change: **201 tests passed** on Python 3.12 in [run 49639427374](https://github.com/e-gnatakis/Noema/actions/runs/49639427374).
 - No blind model decoding has been run yet. The pilot is internally audited, not independently validated or representative of general AI communication.
 
 # NOEMA Project Status
