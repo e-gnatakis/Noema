@@ -70,10 +70,10 @@ The following status reflects commits on `research/noema-sx-02-unified-candidate
 
 | Finding | Current status | Evidence / remaining work |
 |---|---|---|
-| A1 malformed import act boundary | **Repaired in draft** | The c2 observation act now closes before c3 begins. Still needs an executable full-frame fixture. |
-| A2 grammar/schema gap | **Partially repaired** | Closed field inventories were added for top-level operations and selected nested records. EBNF remains a permissive sketch; relation/predicate/role-map schemas and lexical registry are not executable. |
-| A3 validator undercoverage | **Partially repaired** | Validator now enforces closed top-level operation fields, duplicate/unknown fields, item authorship, local adoption/supersession/retraction, report stance enums, ASK/REPLY correlation, and a subset of nested quote/qualification constraints. It still does not validate lexical closure, full relation/role-map semantics, or every cross-frame reference. |
-| A4 test evidence | **Partially repaired** | Test suite expanded to 14 cases. A prototype equivalent passed 14/14 locally, but the exact latest GitHub-checked-in files have not yet been executed together in a verified runtime. Do not report the repository suite as passing. |
+| A1 malformed import act boundary | **Repaired and exercised** | The complete NOEMA-001 import is now a checked-in fixture parsed and validated in CI. |
+| A2 grammar/schema gap | **Partially repaired** | Closed top-level operation fields and an executable initial registry now exist. Predicate/relation role schemas and role-map alternatives are checked for the supplied `net_ops_02` registry. The EBNF remains a permissive sketch and the registry is illustrative, not complete. |
+| A3 validator undercoverage | **Partially repaired** | In addition to top-level and reference checks, an optional lexical pass validates declared predicate/function names, relation names, role names, required roles, nested predicate terms, alternatives, and role-map alternatives against a supplied registry. It does not yet validate every semantic position, all cross-frame references, quote payload/source equivalence, or complete qualification semantics. |
+| A4 test evidence | **Partially repaired; CI verified** | GitHub Actions on Python 3.12 passed 38 tests, including the complete NOEMA-001 import fixture with the `net_ops_02` registry. This is bounded executable evidence, not full conformance. |
 | A5 quotation category ambiguity | **Repaired in draft; implementation partial** | QUOTE was removed from the top-level operation list. `quote` is defined as an inert nested record, with explicit non-execution and no-state-mutation rules. Validator checks selected nested quote invariants. |
 
 ### Additional implementation constraints discovered
@@ -82,7 +82,7 @@ The following status reflects commits on `research/noema-sx-02-unified-candidate
 2. **Clarification ASK:** the response example uses `in_reply_to` and `about` on a follow-up ASK. The operation schema now marks these as optional clarification fields, but cross-frame parent-ASK resolution is not yet implemented.
 3. **Backward-reference enforcement:** the specification requires backward references, but the validator's current reference pass still needs explicit definition-position checks for every item/act reference.
 4. **Semantic commitment rule:** ASSERT adds its item to the speaker's local commitment store; OPEN does not. This rule was added to make SUPERSEDE/RETRACT transitions operationally well-defined. It must be independently reviewed rather than treated as settled doctrine.
-5. **Lexicon completeness:** `net_ops_02` is only an illustrative registry identifier in the example; a complete machine-readable lexicon artifact is still required before lexical closure can be tested.
+5. **Lexicon completeness:** `lexicons/net_ops_02.json` now supplies a machine-readable experimental registry. Its coverage is deliberately limited to the vocabulary and signatures needed by the current NOEMA-001 import fixture; it is not a complete language lexicon, and lexical validation is opt-in through the validator API/CLI.
 
-**Current gate:** continue implementation and test repair. Do not merge or freeze for Stage B yet.
+**Current gate:** the first lexical/role-schema slice and full import fixture are executable and CI-tested. Continue expanding the registry, validating all semantic positions, and implementing relation/qualification/quote semantics. Do not merge or freeze for Stage B yet.
 
