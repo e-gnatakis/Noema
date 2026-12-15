@@ -1274,9 +1274,6 @@
             "$ref": "#/$defs/fact_supported_by"
           },
           {
-            "$ref": "#/$defs/fact_magnitude_status"
-          },
-          {
             "$ref": "#/$defs/fact_open_causal_question"
           },
           {
@@ -3154,53 +3151,6 @@
               "required": [
                 "qualification",
                 "export"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "predicate",
-            "arguments"
-          ]
-        }
-      ]
-    },
-    "fact_magnitude_status": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/factRecordBase"
-        },
-        {
-          "properties": {
-            "predicate": {
-              "const": "magnitude_status"
-            },
-            "arguments": {
-              "type": "object",
-              "properties": {
-                "observation": {
-                  "type": "string",
-                  "enum": [
-                    "O2"
-                  ]
-                },
-                "status": {
-                  "type": "string",
-                  "enum": [
-                    "unresolved"
-                  ]
-                },
-                "qualification": {
-                  "type": "string",
-                  "enum": [
-                    "G6"
-                  ]
-                }
-              },
-              "required": [
-                "observation",
-                "status",
-                "qualification"
               ],
               "additionalProperties": false
             }
