@@ -107,13 +107,18 @@ def check_quote(node: Any, known_acts: set[str]) -> None:
                 walk(part)
     walk(f["body"])
 
-def check_qualification(node: Any, authors: dict[str, str]) -> None:
+def check_qualification(node: Any, authors: dict[str, str],
+                       definition_positions: dict[str, int], position: int) -> None:
     if tag(node) != "qualify":
         raise ValidationError("REPORT qualify field must be a qualify record")
     f = field_map(node, {"by","to","direction","type","modifies"},
                   {"by","to","direction","type","modifies"}, "qualification")
-    if scalar(f["by"], "qualify.by") not in authors or scalar(f["to"], "qualify.to") not in authors:
+    by, to = scalar(f["by"], "qualify.by"), scalar(f["to"], "qualify.to")
+    if by not in authors or to not in authors:
         raise ValidationError("qualification references undefined item")
+    if any(ref in definition_positions and definition_positions[ref] >= position
+           for ref in (by, to)):
+        raise ValidationError("forward reference in qualification")
     if scalar(f["direction"], "qualify.direction") != "qualifier_to_host":
         raise ValidationError("invalid qualification direction")
     if scalar(f["type"], "qualify.type") not in {
@@ -166,6 +171,8 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
     for position, act in enumerate(acts):
         if len(act) < 2 or not isinstance(act[1],str) or not IDENT.fullmatch(act[1]):
             raise ValidationError("invalid act identifier")
+        if any(not isinstance(part, list) for part in act[2:]):
+            raise ValidationError("act fields must be parenthesized records")
         aid = act[1]
         if aid in act_index:
             raise ValidationError(f"duplicate act ID: {aid}")
@@ -203,7 +210,7 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
                 raise ValidationError("invalid REPORT verification state")
             pending.append((item,author,"report",position))
             if "qualify" in f:
-                check_qualification(f["qualify"],authors)
+                check_qualification(f["qualify"], authors, definition_positions, position)
         elif operation == "ADOPT":
             item=scalar(f["item"],"item")
             if scalar(f["store"],"store")!="local":
@@ -258,7 +265,7 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
                 if tag(f["quotes"])!="quotes" or len(f["quotes"])<2:
                     raise ValidationError("quotes field must contain at least one quote")
                 for q in f["quotes"][1:]:
-                    check_quote(q,set(act_index)|set(external.get("acts",{})))
+                    check_quote(q,(set(act_index)-{aid})|set(external.get("acts",{})))
 
     for ref, owner, kind, ref_position in pending:
         if kind=="ask_about":
