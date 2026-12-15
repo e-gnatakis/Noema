@@ -68,6 +68,12 @@ For every representation record:
 
 Use multiple models and repeated trials only after the blind protocol is fixed. Keep model identity, version, prompt, decoding settings, and trial outputs. Do not expose private chain-of-thought; request structured outputs and concise justifications instead.
 
+## Paired baselines
+
+The eight cases now have matched controlled-English and compact-JSON representations in [NOEMA-LANGUAGE-BASELINES/0.1](NOEMA-LANGUAGE-BASELINES-0.1.md). Each pair carries a gold semantic record and references the exact NOEMA fixture by case ID. The baseline corpus includes explicit fairness rules and a blind reconstruction protocol.
+
+The utility `tools/noema_language_metrics.py` measures reproducible UTF-8 byte lengths for the three stored encodings. It deliberately does not invent tokenizer counts or latency estimates. Tokenizer-specific measurement and blind reconstruction remain future experimental steps.
+
 ## Decision rule
 
 NOEMA should be retained, simplified, or redesigned according to measured results. A case where JSON or controlled English performs better is a valid result, not a failed experiment. No claim of compactness, clarity, semantic superiority, or cross-model interoperability is justified by the current fixture tests.
