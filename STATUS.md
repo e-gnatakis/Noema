@@ -49,6 +49,17 @@ A language-first experimental slice has now been added in `experiments/language/
 - The initial CI run caught unclosed fixture boundaries. Those were corrected; the subsequent run passed **176 tests** on Python 3.12.
 - This is structural and lexical acceptance evidence only. It does **not** yet establish that independent AI systems understand NOEMA, that it is more compact, or that it outperforms English or JSON.
 
+## Language-first pilot and paired baselines (2026-12-15)
+
+The experimental `NOEMA-LANGUAGE-PILOT/0.1` now has eight executable SX/0.2 messages, each accepted by the parser, frame validator, and `net_ops_02` lexical/role validator.
+
+- Paired controlled-English and compact-JSON encodings plus source-independent gold semantic records: [NOEMA-LANGUAGE-BASELINES/0.1](experiments/language/NOEMA-LANGUAGE-BASELINES-0.1.md) and `experiments/language/noema-language-baselines-0.1.json`.
+- Stable one-to-one pairing checks, JSON/gold equality checks, reproducible UTF-8 byte metrics, and a tested metrics CLI: `tools/noema_language_metrics.py`.
+- First byte-size result over eight cases: controlled English **1,743 bytes**, compact canonical JSON **2,705 bytes**, NOEMA-SX/0.2 **2,940 bytes**. In this corpus, NOEMA is **8.7% larger than JSON** and **68.7% larger than controlled English**. This is a genuine initial compactness disadvantage, not evidence of model token cost or semantic quality.
+- The paired corpus is maintainer-authored and requires independent semantic audit before blind trials. The JSON baseline is a direct serialization of the gold semantic record; English is concise controlled prose.
+- Automated evidence: **181 tests passed** in GitHub Actions on Python 3.12 (run [49636618463](https://github.com/e-gnatakis/Noema/actions/runs/49636618463)); log records `Ran 181 tests in 0.093s`. The job also runs the shared canonicalization vectors in Node.js 22.
+- Not yet done: independent audit of semantic pairings, blind reconstruction, repeated trials across models, tokenizer-specific token counts, and measured latency.
+
 ## B11 study
 
 B11 compares four specific candidate encodings of one synthetic eight-turn dialogue involving three speakers. It tests preservation of attribution, stance, non-endorsement, correction, discourse history, causal scope, evidence status, and unresolved ambiguity.
