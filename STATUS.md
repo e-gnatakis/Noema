@@ -1,3 +1,12 @@
+## Blind trial execution and scoring harness (2026-12-15)
+
+- Added `tools/noema_language_evaluate.py` and six focused tests. The evaluator consumes a separate answer key plus decoder-response JSONL and produces per-trial structural scores and per-model/prompt/representation aggregates.
+- It rejects duplicate, unknown, and missing trial IDs; malformed prediction metadata; invalid prompt hashes; non-UTC timestamps; invalid JSON; and outputs that fail `NOEMA-SEMANTIC-TARGET/0.1` validation.
+- Each result preserves the raw decoder response, model ID/version, prompt version/hash, decoding settings, timestamp, case/repetition, and detailed score. It does not request or score private reasoning.
+- Published `experiments/language/NOEMA-BLIND-TRIAL-EVALUATION-0.1.md` with packet-generation, isolated-decoding, response-capture, evaluation, and interpretation procedures.
+- GitHub Actions run [49647609556](https://github.com/e-gnatakis/Noema/actions/runs/49647609556) passed **207 Python tests** on Python 3.12; the log records `Ran 207 tests in 0.202s`. The same run reproduced the byte metrics and verified the Python/Node.js 22 signing vector.
+- This is evaluator infrastructure only. **No model decoding has been run**; independent decoder execution and actual prediction capture remain the next experimental gate.
+
 ## Language semantic audit and independent target (2026-12-15)
 
 - Completed a maintainer-side, case-by-case audit of all eight language pilot examples. Corrected four English pairings: removed the unsupported expansion of `hf` (P01), removed an unsupported “new” claim about `rp_new` (P02), explicitly named the `status` relation (P04), and removed the unencoded “export” detail (P05).
