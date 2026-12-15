@@ -85,6 +85,7 @@ def plan_context_merge(
             })
 
     commitment_divergences = []
+    commitment_coverage_gaps = []
     commitment_observations = []
     for source, registry in ((left_source, left), (right_source, right)):
         for owner, refs in sorted(registry["commitments"].items()):
@@ -96,9 +97,17 @@ def plan_context_merge(
 
     owners = sorted(set(left["commitments"]) | set(right["commitments"]))
     for owner in owners:
+        left_has = owner in left["commitments"]
+        right_has = owner in right["commitments"]
         lrefs = left["commitments"].get(owner)
         rrefs = right["commitments"].get(owner)
-        if lrefs is not None and rrefs is not None and set(lrefs) != set(rrefs):
+        if left_has != right_has:
+            commitment_coverage_gaps.append({
+                "participant": owner,
+                "observed_in": [left_source if left_has else right_source],
+                "missing_from": [right_source if left_has else left_source],
+            })
+        elif set(lrefs) != set(rrefs):
             commitment_divergences.append({
                 "participant": owner,
                 "left_items": list(lrefs),
@@ -108,7 +117,7 @@ def plan_context_merge(
     has_collisions = bool(
         item_analysis["identity_collision"] or act_id_collisions
         or item_analysis["shared_same_origin_divergent_history"]
-        or commitment_divergences
+        or commitment_divergences or commitment_coverage_gaps
     )
     return {
         "schema": "NOEMA-CONTEXT-MERGE-PLAN/0.1",
@@ -130,4 +139,5 @@ def plan_context_merge(
         "act_id_collisions": act_id_collisions,
         "commitment_observations": commitment_observations,
         "commitment_divergences": commitment_divergences,
+        "commitment_coverage_gaps": commitment_coverage_gaps,
     }
