@@ -16,6 +16,11 @@ class BlindLanguageTrialTests(unittest.TestCase):
         self.assertEqual(len(packets), 24)
         self.assertEqual(len(key), 24)
         self.assertEqual(metadata["trial_count"], 24)
+        self.assertTrue(all(entry["gold"]["profile"] == "NOEMA-SEMANTIC-TARGET/0.1" for entry in key))
+        self.assertTrue(all(
+            BASELINES_CASE["json_baseline"] != BASELINES_CASE["gold"]
+            for BASELINES_CASE in BASELINES["cases"]
+        ))
         self.assertEqual(len({packet["trial_id"] for packet in packets}), 24)
         for packet in packets:
             self.assertEqual(set(packet), {"trial_id", "instruction", "message"})
