@@ -1,0 +1,74 @@
+{
+  "profile": "NOEMA-LANGUAGE-PILOT/0.1",
+  "status": "experimental",
+  "purpose": "Executable semantic slice for evaluating NOEMA-SX/0.2; not a complete language specification.",
+  "cases": [
+    {
+      "id": "P01_assertion_with_scope",
+      "frame": "(frame (profile NOEMA-SX/0.2) (context pilot) (message p01)\n  (participants a) (lexicon net_ops_02)\n  (acts\n    (act a1 (speaker a) (op ASSERT) (item #i1) (author a)\n      (body (pred reduce (theme hf) (scope stg)))))",
+      "checks": [
+        "ASSERT creates an authored item",
+        "predicate reduce has explicit theme and scope roles"
+      ]
+    },
+    {
+      "id": "P02_unknown_causal_value",
+      "frame": "(frame (profile NOEMA-SX/0.2) (context pilot) (message p02)\n  (participants a) (lexicon net_ops_02)\n  (acts\n    (act a1 (speaker a) (op ASSERT) (item #i1) (author a)\n      (body (pred obs (event (pred reduce (theme hf))) (scope r2)))\n    )\n    (act a2 (speaker a) (op OPEN) (item #i2) (author a)\n      (body (rel cause (agent rp_new) (effect #i1) (value unknown)))))",
+      "checks": [
+        "observed event is distinct from causal claim",
+        "unknown causal value is not false"
+      ]
+    },
+    {
+      "id": "P03_report_without_endorsement",
+      "frame": "(frame (profile NOEMA-SX/0.2) (context pilot) (message p03)\n  (participants a b) (lexicon net_ops_02)\n  (acts\n    (act a1 (speaker a) (op ASSERT) (item #i1) (author a)\n      (body (pred reduce (theme hf))))\n    (act b1 (speaker b) (op REPORT) (item #i1) (author a)\n      (reporter b) (endorse no) (verify unverified)))",
+      "checks": [
+        "original authorship remains a",
+        "reporter b does not endorse the item",
+        "verification status remains unverified"
+      ]
+    },
+    {
+      "id": "P04_unresolved_alternatives_and_role_maps",
+      "frame": "(frame (profile NOEMA-SX/0.2) (context pilot) (message p04)\n  (participants a) (lexicon net_ops_02)\n  (acts\n    (act a1 (speaker a) (op OPEN) (item #i1) (author a)\n      (body (rel status (value (alt pending_data contested))\n        (role_map (alt\n          (map (subject dispute) (object (pred measure (theme r2))))\n          (map (subject (pred measure (theme r2))) (object dispute)))))))",
+      "checks": [
+        "both value alternatives are retained",
+        "both role assignments are retained",
+        "no preferred alternative is encoded"
+      ]
+    },
+    {
+      "id": "P05_incomplete_export_and_unknown_magnitude",
+      "frame": "(frame (profile NOEMA-SX/0.2) (context pilot) (message p05)\n  (participants a) (lexicon net_ops_02)\n  (acts\n    (act a1 (speaker a) (op ASSERT) (item #i1) (author a)\n      (body (pred obs (event (pred reduce (theme hf))) (scope r2)))\n    )\n    (act a2 (speaker a) (op ASSERT) (item #i2) (author a)\n      (body (pred exp (run r2)) (complete no)\n        (rel magnitude (theme #i1) (value unknown)))))",
+      "checks": [
+        "incomplete export is explicit",
+        "unknown magnitude does not negate the observed event"
+      ]
+    },
+    {
+      "id": "P06_local_commitment_transition",
+      "frame": "(frame (profile NOEMA-SX/0.2) (context pilot) (message p06)\n  (participants a b) (lexicon net_ops_02)\n  (acts\n    (act a1 (speaker a) (op ASSERT) (item #i1) (author a) (body (pred reduce (theme hf))))\n    (act b1 (speaker b) (op ASSERT) (item #i2) (author b) (body (pred obs (event (pred reduce (theme hf))))))\n    (act a2 (speaker a) (op ADOPT) (item #i2) (store local))\n    (act a3 (speaker a) (op SUPERSEDE) (from #i1) (to #i2) (store local) (retain #i1)))",
+      "checks": [
+        "ADOPT affects only a's local commitment store",
+        "SUPERSEDE preserves the old item",
+        "no shared consensus is implied"
+      ]
+    },
+    {
+      "id": "P07_explicit_request_reply_correlation",
+      "frame": "(frame (profile NOEMA-SX/0.2) (context pilot) (message p07)\n  (participants a b) (lexicon net_ops_02)\n  (acts\n    (act q1 (speaker a) (op ASK) (to b) (request (operation clarify)))\n    (act r1 (speaker b) (op REPLY) (to a) (in_reply_to q1) (status complete)))",
+      "checks": [
+        "reply explicitly references request q1",
+        "recipient and speaker roles remain explicit"
+      ]
+    },
+    {
+      "id": "P08_qualification_with_unknown_type",
+      "frame": "(frame (profile NOEMA-SX/0.2) (context pilot) (message p08)\n  (participants a b) (lexicon net_ops_02)\n  (acts\n    (act a1 (speaker a) (op ASSERT) (item #host) (author a) (body (pred reduce (theme hf))))\n    (act a2 (speaker a) (op ASSERT) (item #qual) (author a) (body (pred exp (run r2))))\n    (act b1 (speaker b) (op REPORT) (item #host) (author a)\n      (reporter b) (endorse no) (verify unverified)\n      (qualify (by #qual) (to #host) (direction qualifier_to_host)\n        (type not_asserted) (modifies not_asserted))))",
+      "checks": [
+        "qualification direction is explicit",
+        "unknown qualification semantics are not guessed"
+      ]
+    }
+  ]
+}
