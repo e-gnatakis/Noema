@@ -40,6 +40,15 @@ class AuthTests(unittest.TestCase):
         return unsigned
     def history(self, *events):
         return {"schema": "NOEMA-CONTEXT-EVENTS/0.1", "context": "ctx", "events": list(events)}
+    def test_policy_cannot_require_unregistered_participant(self):
+        self.policy["required_participants"] = ["alice", "ghost"]
+        with self.assertRaisesRegex(ParticipantAuthError, "policy references unknown"):
+            verify_authenticated_history(self.history(), self.registry, self.policy)
+    def test_malformed_actor_type_rejected(self):
+        event = make_event("e1", "alice")
+        event["actor"] = ["alice"]
+        with self.assertRaisesRegex(ParticipantAuthError, "actor must be"):
+            verify_authenticated_history(self.history(event), self.registry, self.policy)
     def test_valid_signed_event(self):
         result = verify_authenticated_history(self.history(self.signed(make_event("e1", "alice"))),
                                               self.registry, self.policy)
