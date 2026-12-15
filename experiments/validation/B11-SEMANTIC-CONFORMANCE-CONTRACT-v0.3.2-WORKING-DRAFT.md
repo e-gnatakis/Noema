@@ -305,13 +305,13 @@ The frozen plural-gold packet identifies two additional unresolved alternatives.
 - `B11:R8:observation_plus_qualification` — current referent contains claim_2/O2 plus the incomplete-export/magnitude qualification;
 - `B11:R8:plus_open_causal_question` — the same bundle also includes Q1.
 
-Both sets are unresolved in the source case. S3 is introduced at t3 and CR8 at t8. The required Turn-8 facts are `refers_to_current(B,B11:current:8,t8)`, `excludes(B11:current:8,claim_1)`, and `does_not_endorse(B,B11:current:8)`. Each set has exactly two stable reading records. The reading record schema is closed: `reading_id`, `reading_label`, and a closed `included_fact_refs` array. The array contains only the canonical fact/object references specified by the reading label. No reading is selected by co-presence or by the order of the array.
+Both sets are unresolved in the source case. S3 is introduced at t3 and CR8 at t8. The required Turn-8 facts are `refers_to_current(B,B11:current:8,t8)`, `excludes(B11:current:8,claim_1)`, and `does_not_endorse(B,B11:current:8)`. Each set has exactly two stable reading records. S3 readings have exactly `reading_id` and `reading_label`; their distinct labels preserve the two scope interpretations. CR8 readings have exactly `reading_id`, `reading_label`, and a closed `included_fact_refs` array. That array contains only the canonical fact/object references specified by the reading label. No reading is selected by co-presence or by the order of the array.
 
 The exact `included_fact_refs` arrays are:
 - `B11:R8:observation_plus_qualification`: [`claim_2`, `P2`, `O2`, `E2`, `G6`].
 - `B11:R8:plus_open_causal_question`: [`claim_2`, `P2`, `O2`, `E2`, `G6`, `Q1`].
 
-For S3, the two readings are mutually exclusive interpretations of what the Turn-3 scope wording establishes. They are not claims that the other-run outcomes are positive or negative. Their labels and exact reference payloads must be normalized in the canonical fixture before implementation; this subsection is a proposal requiring source-level confirmation.
+For S3, the two readings are mutually exclusive interpretations of what the Turn-3 scope wording establishes. They are not claims that the other-run outcomes are positive or negative. The S3 labels are source-grounded in the frozen plural-gold packet. Their exact interpretation and the CR8 reference payloads must still be confirmed against both annotations before implementation.
 
 ## 4. Canonical projected-fact format
 
