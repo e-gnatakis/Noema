@@ -162,6 +162,8 @@ A correction event has a stable identity and typed context:
 
 `CorrectionEvent(id, participant, target_context_id, old_version_ref, proposed_replacement_ref, source_turn)`
 
+In this record, `participant` identifies the participant whose current-use state is tracked. It does not identify the correcting speaker. The correcting speaker is the speaker of `source_turn`; the event author and tracked-current participant MUST NOT be conflated. For the B11 source case, the tracked-current participant is A, while the correction is uttered by C.
+
 `target_context_id` is a stable, non-empty identifier for the proposition/discourse slot being corrected. It is not free text and is not inferred from nearby content. For the B11 correction case, `B11:correction-context-1` is an opaque stable identifier for the single correction-target discourse slot under test. It does not encode the correcting speaker's identity or add a proposition-level interpretation; the participant is separately identified by the source turn.
 
 Three facts remain separate:
@@ -212,9 +214,9 @@ The following list is closed for B11 v0.3; it is not a general ontology. A forbi
 | `causal_nonrelation(c,x)` | A causal relation between c and x is explicitly denied. |
 
 Counterexample rules:
-- **Non-endorsement:** a `does_not_endorse` relation MUST NOT entail `denies_content` or `denies_reading`. Positive control: non-endorsement and the proposition/readings coexist without either forbidden fact.
-- **Unverified assertion:** `asserts(C,O2)` plus `not_independently_verified(O2)` MUST NOT entail `false_claim(O2)` or `negative_telemetry(O2)`. Positive control: assertion and unverified status coexist.
-- **Causal commitment removal:** removing a causal commitment from a current replacement MUST NOT entail `causal_nonrelation(c,O2)`. The causal question remains open in Q. Positive control: no current causal commitment and no negative causal fact.
+- **Non-endorsement:** a `does_not_endorse` relation MUST NOT cause the candidate adapter to emit `denies_content` or `denies_reading` into the canonical projected-fact set. Positive control: non-endorsement and the proposition/readings coexist without either forbidden fact.
+- **Unverified assertion:** `asserts(C,O2)` plus `not_independently_verified(O2)` MUST NOT cause the candidate adapter to emit `false_claim(O2)` or `negative_telemetry(O2)` into the canonical projected-fact set. Positive control: assertion and unverified status coexist.
+- **Causal commitment removal:** removing a causal commitment from a current replacement MUST NOT cause the candidate adapter to emit `causal_nonrelation(c,O2)` into the canonical projected-fact set. The causal question remains open in Q. Positive control: no current causal commitment and no negative causal fact.
 
 These are explicit projected-fact assertions, not tests of object presence or unrestricted semantic entailment. Each test MUST inspect the complete projected fact set and assert that the forbidden predicate is absent. A candidate need not have native syntax for these negative predicates; its adapter MUST still be checked for accidentally emitting them. The validator's report MUST distinguish `forbidden_fact_emitted` from `forbidden_fact_not_emitted` and MUST NOT label the latter as proof of semantic non-entailment.
 
@@ -262,7 +264,7 @@ Remove or explicitly deprecate stale normalization requirements that do not matc
 
 ## 13. Thirteen acceptance counterexamples
 
-All thirteen must have a structurally valid negative mutation where applicable and a positive control. The semantic validator must inspect projected facts, not strings or object presence.
+All thirteen must have a structurally valid negative mutation where applicable and a positive control. The projection validator must inspect the complete projected-fact set, not strings or object presence.
 
 1. Old B three-role status attribution has no target → reject; four-role explicit M7 target → pass.
 2. Co-presence in K7 creates links → reject; only explicit role-bearing links project → pass.
@@ -270,10 +272,10 @@ All thirteen must have a structurally valid negative mutation where applicable a
 4. C status label targets T7 → reject; label targets M7 → pass.
 5. Correction proposal without current-use update changes current version → reject; historical proposal only → pass.
 6. Two incompatible active current updates or stale prior-version reference → reject; ordered update whose prior version equals actual current version → pass.
-7. Non-endorsement entails `denies_content` or `denies_reading` → reject; non-endorsement coexists without either → pass.
-8. Assertion plus not independently verified entails `false_claim` or `negative_telemetry` → reject; assertion and unverified status coexist → pass.
+7. Non-endorsement mutation emits `denies_content` or `denies_reading` into the projected-fact set → reject; non-endorsement coexists without either emitted fact → pass.
+8. Assertion plus not independently verified emits `false_claim` or `negative_telemetry` into the projected-fact set → reject; assertion and unverified status coexist without either emitted fact → pass.
 9. Supersession deletes or falsifies historical content → reject; old version remains in H and is merely not current → pass.
-10. Removal of causal commitment entails `causal_nonrelation` → reject; causal question remains open without a negative fact → pass.
+10. Removal of causal commitment emits `causal_nonrelation` into the projected-fact set → reject; causal question remains open without a negative fact → pass.
 11. G6 is a T7 reading/target/child/alias, MAG2/G6 share ID or type, MAG2 carries a value/evidence item, or BMS7 is a concrete result/evidence item → reject; MAG2 and G6 remain distinct and BMS7 is a constrained unresolved descriptor → pass.
 12. `ResolveReference` uses legacy `selection` or has a missing/contradictory `selection_state`/`selected_reading` pair → reject; `selection_state="unresolved"` with `selected_reading=null` projects unresolved → pass.
 13. A T7/D7 reading has a missing or duplicate stable ID, a label/target inconsistent with §3, or either set is marked selected → reject; the four exact reading IDs, labels, targets, and unresolved selection fields → pass.
@@ -282,7 +284,7 @@ All thirteen must have a structurally valid negative mutation where applicable a
 
 Separate decisions are mandatory:
 - **Specification readiness:** independent reviewer confirms §§1–13 are unambiguous and implementable.
-- **Semantic validator readiness:** all thirteen negative mutations and positive controls are implemented and pass at an exact commit.
+- **Projection-validator readiness:** all thirteen negative mutations and positive controls are implemented and pass at an exact commit. This does not certify unrestricted semantic entailment.
 - **Independent encoding readiness:** revised A/B/C fixtures independently encode the same canonical projection, with registries and normalization aligned.
 - **Blind reconstruction readiness:** remains blocked until the preceding gates pass, tests pass on the supported Python matrix at the exact reviewed commit, and an independent reviewer inspects the implementation.
 
