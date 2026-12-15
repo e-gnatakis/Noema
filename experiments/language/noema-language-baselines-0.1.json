@@ -239,7 +239,10 @@
                 }
               ]
             },
-            "preferred_alternative": null
+            "preferred_alternative": null,
+            "proposition": {
+              "relation": "status"
+            }
           }
         ]
       },
