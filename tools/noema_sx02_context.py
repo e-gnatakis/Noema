@@ -63,7 +63,8 @@ def validate_context_registry(registry: dict | None, frame_context: str,
             raise ContextIntegrityError(f"imported item {item} provenance disagrees with source act")
 
     for owner, refs in commitments.items():
-        if owner not in participants or not isinstance(refs, list) or len(refs) != len(set(refs)):
+        if (owner not in participants or not isinstance(refs, list)
+                or any(not isinstance(ref, str) for ref in refs) or len(refs) != len(set(refs))):
             raise ContextIntegrityError("invalid participant-local commitment list")
         if any(ref not in items for ref in refs):
             raise ContextIntegrityError(f"commitment store for {owner} references unknown item")
@@ -82,6 +83,8 @@ def validate_context_registry(registry: dict | None, frame_context: str,
         actor, source_act = event.get("actor"), event.get("source_act")
         if actor not in participants or source_act not in acts or acts[source_act]["speaker"] != actor:
             raise ContextIntegrityError("history event has invalid actor/source provenance")
+        if _field(acts[source_act]["record"], "item") != item:
+            raise ContextIntegrityError("history event source act does not identify its item")
         version = event.get("version")
         if kind == "create":
             if versions[item] or version != items[item]["version"] or actor != items[item]["author"]:
@@ -91,7 +94,8 @@ def validate_context_registry(registry: dict | None, frame_context: str,
             versions[item].add(version)
         elif kind == "revise":
             previous = event.get("previous")
-            if previous not in versions[item] or not isinstance(version, str) or version in versions[item]:
+            if (previous not in versions[item] or not isinstance(version, str)
+                    or not IDENT.fullmatch(version) or version in versions[item]):
                 raise ContextIntegrityError("revision must link a known prior version and add a new version")
             versions[item].add(version)
         elif kind == "retract":
@@ -101,14 +105,17 @@ def validate_context_registry(registry: dict | None, frame_context: str,
             alternatives = event.get("alternatives")
             if not isinstance(alternatives, list) or len(alternatives) < 2:
                 raise ContextIntegrityError("conflict must preserve at least two alternatives")
-            if len({(a.get("version"), a.get("source_act")) for a in alternatives if isinstance(a, dict)}) != len(alternatives):
+            if any(not isinstance(a, dict) for a in alternatives):
+                raise ContextIntegrityError("conflict alternatives must be records")
+            identities = [(a.get("version"), a.get("source_act")) for a in alternatives]
+            if any(identities[i] == identities[j] for i in range(len(identities)) for j in range(i)):
                 raise ContextIntegrityError("conflict alternatives must be distinct records")
             for alternative in alternatives:
-                if not isinstance(alternative, dict) or alternative.get("version") not in versions[item]:
+                if alternative.get("version") not in versions[item]:
                     raise ContextIntegrityError("conflict alternative must reference a known preserved version")
                 aid = alternative.get("source_act")
-                if aid not in acts:
-                    raise ContextIntegrityError("conflict alternative lacks a known source act")
+                if aid not in acts or _field(acts[aid]["record"], "item") != item:
+                    raise ContextIntegrityError("conflict alternative lacks a matching source act")
     if any(not versions[item] for item in items):
         raise ContextIntegrityError("every imported item requires an origin event")
     return "versioned_append_only"
