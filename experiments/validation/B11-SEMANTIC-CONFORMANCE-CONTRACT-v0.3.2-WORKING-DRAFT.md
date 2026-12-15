@@ -28,6 +28,8 @@ All identifiers are case-local and unique across object kinds. A single ID canno
 |---|---|---|
 | A, B, C | Participant | The three dialogue participants. |
 | t1–t8 | Turn | The eight source turns. |
+| RUN2 | TestRun | The staging Run-2 context. |
+| B11:claim-slot:staging-reduction | TargetContext | Case-local discourse slot for the claim corrected from claim_1 to claim_2. The ID is assigned by this contract; its identity is grounded in the explicit correction/reference chain, not inferred from co-presence. |
 | P1 | Proposition | The content of A's initial broad causal-reduction claim. |
 | P2 | Proposition | C's narrower proposition that a reduction was recorded in Run 2. |
 | claim_1 | ClaimVersion | A's initial broad staging-reduction claim; content_ref=P1. |
@@ -316,7 +318,9 @@ A candidate adapter MUST return a `ProjectedFactSet` with:
 - `case_id="B11"`;
 - a closed `objects` array containing canonical objects;
 - a closed `facts` array containing canonical facts;
-- a separate `provenance` array mapping each canonical fact ID to one or more source carrier IDs and source turn(s).
+- a separate `provenance` array mapping each canonical fact ID to one or more source carrier IDs and source origin(s).
+
+A canonical fact's `source_turn` is a declared turn ID when the fact is directly grounded in an utterance. For dataset-level annotation facts, `source_turn` is null and a non-empty `source_annotation_id` is mandatory in the provenance record. Null is not allowed for ordinary utterance-grounded facts.
 
 Every canonical fact record has exactly:
 ```json
@@ -337,7 +341,7 @@ The predicate determines the exact required argument-key set, value types, and r
 
 Fact identity is the tuple (predicate, ordered role/value sequence), including all stable object IDs. Two facts with the same words but different IDs are not equal. Two facts with the same IDs but different role assignments are not equal. The canonical set is sorted by `fact_id` only for serialization; sorting does not create semantic order.
 
-The `provenance` trace is not part of cross-candidate semantic equality because candidate-local node IDs differ. It is mandatory for auditability and MUST resolve to actual carrier objects. The canonical `source_turn` is part of semantic equality.
+The `provenance` trace is not part of cross-candidate semantic equality because candidate-local node IDs differ. It is mandatory for auditability and MUST resolve to actual carrier objects. Canonical source origin (turn ID or source-annotation ID) is part of semantic equality.
 
 ## 5. Candidate projection requirements
 
