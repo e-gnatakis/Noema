@@ -75,7 +75,7 @@ def _verify_threshold(context, event, authorities, threshold, label):
             raise GovernanceError(f"invalid authority signature: {key_id}") from exc
         valid += 1
     if valid < threshold:
-        raise GovernanceError(f"{label} threshold not met")
+        raise GovernanceError(f"{event.get('event_id')} lacks {label} threshold")
 
 
 def _hash_event(context, event):
