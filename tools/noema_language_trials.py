@@ -13,6 +13,8 @@ import secrets
 from pathlib import Path
 from typing import Any
 
+from tools.noema_language_target import validate_target
+
 REPRESENTATIONS = ("controlled_english", "json_compact_canonical", "noema_sx_0_2")
 INSTRUCTION = (
     "Reconstruct the complete meaning of the message as a JSON object. "
@@ -50,8 +52,12 @@ def build_trials(pilot: dict[str, Any], baselines: dict[str, Any], repeats: int 
         baseline = by_id[case_id]
         if baseline.get("noema_case_id") != case_id:
             raise ValueError(f"{case_id}: NOEMA fixture reference mismatch")
-        if baseline.get("json_baseline") != baseline.get("gold"):
-            raise ValueError(f"{case_id}: JSON baseline differs from gold record")
+        try:
+            validate_target(baseline.get("gold"))
+        except ValueError as error:
+            raise ValueError(f"{case_id}: invalid representation-independent target: {error}") from error
+        if baseline.get("json_baseline") == baseline.get("gold"):
+            raise ValueError(f"{case_id}: JSON input must not be identical to the semantic target")
         if not isinstance(baseline.get("english"), str) or not baseline["english"]:
             raise ValueError(f"{case_id}: missing controlled-English encoding")
         if not isinstance(pilot_case.get("frame"), str) or not pilot_case["frame"]:
