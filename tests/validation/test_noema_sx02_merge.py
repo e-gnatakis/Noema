@@ -67,8 +67,9 @@ class ContextMergeTests(unittest.TestCase):
     def test_disjoint_items_are_reported_without_flattening_histories(self):
         left, right = registry(), disjoint_registry()
         plan = plan_context_merge(left, right, ["a", "b", "c"], "alpha", "beta")
-        self.assertEqual(plan["status"], "non_destructive_plan")
+        self.assertEqual(plan["status"], "requires_explicit_resolution")
         self.assertEqual(len(plan["items"]["disjoint"]), 2)
+        self.assertTrue(plan["commitment_coverage_gaps"])
         self.assertEqual([x["id"] for x in plan["sources"]], ["alpha", "beta"])
         self.assertEqual(plan["sources"][0]["events"], left["events"])
         self.assertEqual(plan["sources"][1]["events"], right["events"])
