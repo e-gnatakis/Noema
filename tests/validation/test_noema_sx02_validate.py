@@ -236,7 +236,7 @@ class ValidatorTests(unittest.TestCase):
             (act ask1 (speaker a) (op ASK) (to b) (request (operation inspect)))
             (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1) (status partial)
               (quotes (quote (of_act source1) (fidelity partial) (executes no)
-                (body (speaker a) (op ASSERT) (body x)))))))
+                (body (speaker a) (op ASSERT) (item #i) (author a)))))))
         """
         self.assertEqual(validate(parse(frame))["acts"], 3)
 
@@ -267,6 +267,37 @@ class ValidatorTests(unittest.TestCase):
         registry = {"context":"n001","items":{},"acts":{"prior1":{"speaker":"a","operation":"ASSERT"}}}
         with self.assertRaisesRegex(ValidationError, "payload unavailable"):
             validate(parse(frame), context_registry=registry)
+
+
+    def test_external_quote_accepts_exact_context_record(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act ask1 (speaker a) (op ASK) (to b) (request (operation inspect)))
+            (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1) (status complete)
+              (quotes (quote (of_act prior1) (fidelity faithful) (executes no)
+                (body (speaker a) (op ASSERT) (item #i) (author a) (body x)))))))
+        """
+        registry = {"context":"n001","items":{"#i":"a"},
+          "acts":{"prior1":{"speaker":"a","operation":"ASSERT",
+            "record":[["speaker","a"],["op","ASSERT"],["item","#i"],["author","a"],["body","x"]]}},
+          "commitments":{}}
+        self.assertEqual(validate(parse(frame), context_registry=registry)["acts"], 2)
+
+    def test_partial_quote_must_preserve_source_identity_metadata(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act source1 (speaker a) (op ASSERT) (item #i) (author a) (body x))
+            (act ask1 (speaker a) (op ASK) (to b) (request (operation inspect)))
+            (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1) (status partial)
+              (quotes (quote (of_act source1) (fidelity partial) (executes no)
+                (body (speaker a) (op ASSERT) (body x)))))))
+        """
+        with self.assertRaisesRegex(ValidationError, "preserve source item"):
+            validate(parse(frame))
 
     def test_executable_quote_rejected(self):
         frame = """
