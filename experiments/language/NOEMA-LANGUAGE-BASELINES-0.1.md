@@ -45,6 +45,20 @@ The metric is representation size only. It is not a model token count, monetary 
 
 Token counts must be measured separately with named tokenizer implementations and versions. Do not compare token counts across different tokenizers as if they were the same unit. Latency requires a named parser/runtime, hardware, and measurement procedure.
 
+## First byte-size result
+
+The first reproducible run over the eight paired cases produced:
+
+| Representation | Total UTF-8 bytes | Mean per case |
+|---|---:|---:|
+| Controlled English | 1,743 | 217.9 |
+| Compact canonical JSON | 2,705 | 338.1 |
+| NOEMA-SX/0.2 | 2,940 | 367.5 |
+
+For this corpus, NOEMA is **8.7% larger than the JSON baseline** and **68.7% larger than controlled English** by UTF-8 byte count. JSON is 55.2% larger than controlled English.
+
+This is a real initial disadvantage for NOEMA's compactness, not a result to hide. It does not yet establish token cost: tokenizer segmentation may differ, and semantic equivalence still needs independent audit. It also does not measure reconstruction accuracy or latency. The current syntax is visibly explicit and repetitive; subsequent optimization should target repeated structural overhead only if blind decoding confirms that its semantic distinctions remain recoverable.
+
 ## Blind reconstruction protocol
 
 For each trial, give a decoder exactly one representation (English, JSON, or NOEMA), plus the same output-schema instructions. Do not show the gold record, source encoding, or other representations. Ask for structured reconstruction only; do not request private chain-of-thought.
