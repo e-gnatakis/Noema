@@ -101,8 +101,17 @@ class ParticipantResolutionTests(unittest.TestCase):
     def test_acceptance_cannot_precede_proposal(self):
         base, a, b = conflict_branches()
         bad = acceptance("accept-a", parents=["rev-a"])
-        with self.assertRaisesRegex(ConcurrentHistoryError, "unknown resolution proposal"):
+        with self.assertRaisesRegex(ConcurrentHistoryError, "must descend from its resolution proposal"):
             merge_concurrent_histories(history(base, a, b, proposal(), bad), history(base))
+
+    def test_defer_acceptance_does_not_resolve_conflict(self):
+        base, a, b = conflict_branches()
+        r = proposal(decision="defer", selected=[])
+        aa = acceptance("defer-a", actor="a", decision="defer")
+        ab = acceptance("defer-b", actor="b", decision="defer", parents=["resolve-1", "defer-a"])
+        result = merge_concurrent_histories(history(base, a, b, r, aa, ab), history(base))
+        self.assertEqual(result["resolutions"][0]["status"], "accepted")
+        self.assertEqual(len(result["unresolved_concurrent_mutations"]), 1)
 
     def test_resolution_preserves_original_event_records(self):
         base, a, b = conflict_branches()
