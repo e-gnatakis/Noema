@@ -393,7 +393,7 @@ Import notes:
   (participants a b c)
   (lexicon net_ops_02)
   (acts
-    (act act_c01 (speaker c) (op REPLY)
+    (act act_c_reply_01 (speaker c) (op REPLY)
       (to b) (in_reply_to act_b03) (status complete)
       (quotes
         (quote (of_act act_a01) (fidelity faithful) (executes no)
@@ -428,7 +428,7 @@ Import notes:
             (endorse no) (verify unverified)
             (qualify (by #c4) (direction qualifier_to_host)
               (type not_asserted) (modifies not_asserted)))))
-    (act act_c02 (speaker c) (op ASK)
+    (act act_c_clarify_02 (speaker c) (op ASK)
       (to b) (in_reply_to act_b03)
       (about #c5)
       (request (operation clarify) (field role_map))
@@ -442,21 +442,23 @@ The response quotes source acts as non-binding records. It does not re-execute t
 The following grammar is a compact structural sketch. It must be translated into an executable parser grammar and tested before the profile is considered implementable.
 
 ```ebnf
-frame       = "(", "frame", profile, context, message, participants, lexicon, acts, ")" ;
-profile     = "(", "profile", atom, ")" ;
-context     = "(", "context", atom, ")" ;
-message     = "(", "message", atom, ")" ;
-participants= "(", "participants", atom, { atom }, ")" ;
-lexicon     = "(", "lexicon", atom, ")" ;
-acts        = "(", "acts", act, { act }, ")" ;
-act         = "(", "act", atom, speaker, operation, { field }, ")" ;
-speaker     = "(", "speaker", atom, ")" ;
-operation   = "(", "op", atom, ")" ;
-field       = list ;
-list        = "(", atom, { value }, ")" ;
-value       = atom | list ;
-atom        = identifier ;
-identifier  = letter, { letter | digit | "_" | "-" | "#" } ;
+frame        = "(", "frame", profile, context, message, participants, lexicon, acts, ")" ;
+profile      = "(", "profile", identifier, ")" ;
+context      = "(", "context", identifier, ")" ;
+message      = "(", "message", identifier, ")" ;
+participants = "(", "participants", identifier, { identifier }, ")" ;
+lexicon      = "(", "lexicon", identifier, ")" ;
+acts         = "(", "acts", act, { act }, ")" ;
+act          = "(", "act", act_id, speaker, operation, { field }, ")" ;
+act_id       = identifier ;
+speaker      = "(", "speaker", identifier, ")" ;
+operation    = "(", "op", identifier, ")" ;
+field        = "(", identifier, { value }, ")" ;
+value        = item_id | identifier | field ;
+item_id      = "#", identifier ;
+identifier   = letter, { letter | digit | "_" | "-" } ;
+letter       = "A"…"Z" | "a"…"z" ;
+digit        = "0"…"9" ;
 ```
 
 This grammar is intentionally permissive at the structural layer. A second semantic validation pass must enforce operation-specific required fields, allowed fields, role schemas, reference integrity, author immutability, act-ID uniqueness, item-ID uniqueness, request correlation, and lexicon closure. The sketch is not yet a complete normative EBNF and does not settle string escaping or Unicode normalization.
