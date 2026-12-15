@@ -245,7 +245,7 @@ Before implementation, prepare a migration table mapping every canonical record 
 
 Remove or explicitly deprecate stale normalization requirements that do not match the versioned registries. Update A/B/C registries, fixtures and candidate semantics only after v0.3 acceptance. Keep v0.1/v0.2 immutable and mark them superseded only after acceptance. Structural validation, reference validation, type validation and semantic conformance must be separately reported.
 
-## 13. Twelve acceptance counterexamples
+## 13. Thirteen acceptance counterexamples
 
 All thirteen must have a structurally valid negative mutation where applicable and a positive control. The semantic validator must inspect projected facts, not strings or object presence.
 
