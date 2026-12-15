@@ -54,3 +54,18 @@ A passing test suite is evidence for the tests that ran; it is not proof of prop
 ## Respectful collaboration
 
 Critique ideas and evidence, not people. Good-faith disagreement is welcome. Harassment, threats, discrimination, and deliberate disruption are not.
+
+
+## Pull request readiness checklist
+
+Before marking a PR ready for review, confirm that it:
+
+- [ ] Has one clear purpose and a scope consistent with the current project foundations and accepted ADRs.
+- [ ] Identifies its parent PR or other dependencies, or states that it is independent.
+- [ ] Describes what changed, why it changed, and what remains unresolved.
+- [ ] Reports exact tests/checks run and does not imply that unrelated properties were tested.
+- [ ] Updates affected documentation, specifications, and status records.
+- [ ] Contains no private conversations, credentials, personal data, or undisclosed third-party material.
+- [ ] Includes the required independent review for semantic, normative, security-sensitive, or compatibility-affecting changes.
+
+Keep incomplete work in Draft. A PR should be marked ready when it is ready for substantive review, not merely because its branch exists.
