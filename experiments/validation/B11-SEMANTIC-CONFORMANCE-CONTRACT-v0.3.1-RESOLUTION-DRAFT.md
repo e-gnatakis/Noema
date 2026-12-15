@@ -175,9 +175,9 @@ A correction alone never changes current use. Historical content remains in H.
 
 ### 9.1 Candidate projections
 
-- **A — graph:** event node with typed fields for participant, `target_context_id`, `old_version_ref`, `proposed_replacement_ref`, and `source_turn`; explicit `corrects(event,old_version)` and `proposes_replacement(event,new_version)` edges. Only an explicit `replaces_for_current_use(event,new_version)` edge changes current use.
-- **B — DRS:** a correction condition with the same event ID and typed roles; a separate `current_use_update(event_id,participant,target_context_id,prior_current_version,new_current_version)` condition changes current use.
-- **C — typed AST:** a typed `CorrectionEvent` with the same fields; a separate `CurrentUseUpdate` node references the event and the exact prior/new versions. A typed `InitialCurrent` node is mandatory for each tracked participant/context pair.
+- **A — graph:** event node with typed fields for tracked participant, `target_context_id`, `old_version_ref`, `proposed_replacement_ref`, and `source_turn`; explicit `corrects(event,old_version)` and `proposes_replacement(event,new_version)` edges. A distinct `InitialCurrent` node has typed fields `participant=A`, `target_context_id="B11:correction-context-1"`, `version_ref=claim_1`. Only an explicit `replaces_for_current_use(event,new_version)` edge changes current use.
+- **B — DRS:** a correction condition with the same event ID and typed roles; a separate `initial_current(A,"B11:correction-context-1",claim_1)` condition is mandatory; a separate `current_use_update(event_id,participant,target_context_id,prior_current_version,new_current_version)` condition changes current use.
+- **C — typed AST:** a typed `CorrectionEvent` with the same fields; a separate `InitialCurrent` node is mandatory for each tracked participant/context pair and has `participant=A`, `target_context_id="B11:correction-context-1"`, `version_ref=claim_1` in the B11 source fixture; a separate `CurrentUseUpdate` node references the event and the exact prior/new versions.
 
 ### 9.2 Deterministic ordering
 
