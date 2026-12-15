@@ -29,7 +29,7 @@ This is a separate experimental implementation track; it is not the B11 semantic
 - Quote fidelity: same-frame source acts are indexed with their complete parsed field records. `faithful` quotations must exactly match the source payload; `partial` and `uncertain` quotations must be ordered, unchanged subsets and must preserve source speaker plus any available operation/item/author identity metadata. Imported quote sources require a complete context-registry `record` payload; metadata-only records fail closed.
 - End-to-end fixture: the complete NOEMA-001 import example is parsed and checked against the validator plus `net_ops_02`.
 - Automated evidence: **80 tests passed** in GitHub Actions on Python 3.12 for commit `9e630743fb7450cbfe6f359de6099256a3f22c13`, including ten new concurrent-history tests covering divergent revisions, causal ordering, ID collisions, malformed parent graphs, replay deduplication, concurrent retractions, commitment non-merging, and input immutability.
-- Explicit gaps: the registry is illustrative rather than complete; lexical checking is opt-in and limited to body expressions; complete semantic-position closure, full cross-frame state/commitment synchronization, complete qualification semantics, the full conformance corpus, and cross-model interoperability remain unimplemented or unverified. The versioned context envelope is an experimental import contract, not yet a canonical NOEMA serialization or cryptographic authenticity mechanism. The merge planner is diagnostic only; it does not produce a merged registry, infer causal order, or implement a distributed conflict-resolution protocol.
+- Explicit gaps: the registry is illustrative rather than complete; lexical checking is opt-in and limited to body expressions; complete semantic-position closure, full cross-frame state/commitment synchronization, complete qualification semantics, the full conformance corpus, and cross-model interoperability remain unimplemented or unverified. The event and resolution envelopes are experimental, not canonical NOEMA serialization. Resolution participants are asserted rather than authenticated; the required-participant set is not independently authoritative. No cryptographic authenticity, authorization, consensus, automatic item-state projection, or commitment reconciliation is implemented.
 
 A passing test suite establishes only the properties exercised by those tests. The candidate remains unratified and the branch is not merged into main.
 
@@ -81,8 +81,8 @@ These PRs are draft research checkpoints. Passing tests establish only the struc
 
 ## Immediate next work
 
-1. Extend context merge from diagnostic analysis to a separately specified, explicit merge operation with stable event identity and causal/concurrency semantics.
-2. Define safe ID collision handling and explicit, participant-controlled commitment reconciliation without silently unioning state.
-3. Add adversarial tests for concurrent revisions, retractions, replayed events, duplicate IDs, and partial imports.
-4. Continue implementing the B11 semantic-conformance contract and its executable positive, negative, and counterexample tests.
-5. Freeze candidate encodings, source cases, annotations, and the comparison rubric before blind cross-system reconstruction.
+1. Add authenticated participant identities, authorization rules, and a verifiable source for the required-participant set; the current resolution records are assertions only.
+2. Define explicit participant-controlled commitment reconciliation without silently unioning state.
+3. Specify semantic projection rules for selected events while preserving the complete immutable conflict history.
+4. Add adversarial tests for partial imports, malformed resolution payload types, authorization failures, and incompatible event payloads.
+5. Continue implementing the B11 semantic-conformance contract and its executable positive, negative, and counterexample tests.
