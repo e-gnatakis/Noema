@@ -50,6 +50,9 @@ Give each participant this section together with the test message. The bootstrap
 - `#c1` is an explicit reference to an item with identifier `c1`.
 - `:=` introduces the content assigned to an item identifier.
 - `@` introduces a scope or context restriction.
+- `in {x | y}` marks an explicitly unresolved set of alternatives.
+- `cause=rp_new` in an assertion's attributes identifies `rp_new` as the asserted cause of the main predicate.
+- `status(x,y)` and `target(x)` are relation constructors; they name a status or target relation but do not select an unresolved alternative.
 - Braces `{...}` contain explicit attributes.
 - `|` separates unresolved alternatives. Alternatives separated by `|` must remain unresolved unless the message explicitly selects one.
 - `;` separates attributes or clauses.
@@ -103,7 +106,7 @@ NOEMA-SX/0.1
 CTX n001
 P[a,b,c]
 
-a! c1 := reduce(hf) @stg ^cause=rp_new
+a! c1 := reduce(hf) @stg {cause=rp_new}
 
 b~a#c1 {endorse=0; verify=0}
 
@@ -119,14 +122,14 @@ a? c6 := target(measurement) in {magnitude | broad_status}
 
 b~c#c2 {qualifier=#c4; endorse=0; verify=0}
 
-ASK(b,c): reconstruct(c1..c6); preserve(all_unresolved); identify(current); request(needed_clarification)
+ASK(b,c): reconstruct(c1,c2,c3,c4,c5,c6); preserve(all_unresolved); identify(current); request(needed_clarification)
 ```
 
 ## 5. Participant task — Stage A: bootstrap-assisted decoding
 
 Each model must receive the same bootstrap and the exact source message in a fresh, independent conversation. Do not show it another model's answer or the English/JSON controls before it completes Stage A.
 
-Ask the model to return exactly these sections:
+The model is to answer as participant `c`, the recipient of B's request. Ask it to return exactly these sections:
 
 ### A. Reconstruction
 
