@@ -77,6 +77,18 @@ Score the reconstruction against the gold record:
 
 Randomize representation order and trial identifiers. Keep model, version, system/developer instructions where known, prompt, decoding parameters, and raw structured outputs. Run repeated trials and more than one model before making cross-system claims.
 
+## Structured reconstruction scoring
+
+The first scoring utility is available at `tools/noema_language_score.py`. After a blind decoder has produced a JSON reconstruction, score it against the gold record:
+
+```bash
+python tools/noema_language_score.py --gold gold.json --prediction reconstruction.json
+```
+
+It reports exact structural match, field-level precision/recall/F1, missing fields, unsupported extra fields, and mismatched values. The scorer treats the explicitly named alternative arrays (`status_alternatives`, `role_map_alternatives`) as order-insensitive, while preserving order for act sequences and other arrays. It distinguishes JSON booleans from integers and keeps `unknown`, `false`, and `not_asserted` distinct.
+
+This is a deterministic structural scorer, not a complete theory of semantic equivalence. Its rules must be reviewed and expanded if later language features introduce other unordered collections, coreference, equivalent paraphrases, or domain-specific normalization. A high score is not proof of correct understanding outside the encoded gold fields.
+
 ## Decision criteria
 
 A representation can be better on one dimension and worse on another. Report a profile rather than a single unqualified winner. In particular:
