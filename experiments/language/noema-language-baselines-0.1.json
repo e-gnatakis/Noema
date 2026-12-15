@@ -283,13 +283,15 @@
               }
             },
             "complete": false,
-            "relation": {
-              "name": "magnitude",
-              "roles": {
-                "theme": "i1",
-                "value": "unknown"
+            "relations": [
+              {
+                "name": "magnitude",
+                "roles": {
+                  "theme": "i1",
+                  "value": "unknown"
+                }
               }
-            }
+            ]
           }
         ]
       },
@@ -325,13 +327,15 @@
               }
             },
             "complete": false,
-            "relation": {
-              "name": "magnitude",
-              "roles": {
-                "theme": "i1",
-                "value": "unknown"
+            "relations": [
+              {
+                "name": "magnitude",
+                "roles": {
+                  "theme": "i1",
+                  "value": "unknown"
+                }
               }
-            }
+            ]
           }
         ]
       }
