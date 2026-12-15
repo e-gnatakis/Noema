@@ -116,7 +116,7 @@ class ValidatorTests(unittest.TestCase):
             (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1)
               (status complete)
               (quotes (quote stray (of_act ask1) (fidelity faithful)
-                (executes no) (body (request clarify)))))))))
+                (executes no) (body (request clarify)))))))
         """
         with self.assertRaisesRegex(ValidationError, "quote fields must be parenthesized"):
             validate(parse(frame))
