@@ -89,6 +89,28 @@ It reports exact structural match, field-level precision/recall/F1, missing fiel
 
 This is a deterministic structural scorer, not a complete theory of semantic equivalence. Its rules must be reviewed and expanded if later language features introduce other unordered collections, coreference, equivalent paraphrases, or domain-specific normalization. A high score is not proof of correct understanding outside the encoded gold fields.
 
+## Blind trial packet generator
+
+Generate isolated decoder packets and a separate answer key:
+
+```bash
+python tools/noema_language_trials.py --repeats 3 --seed 20261215 --output-dir /tmp/noema-blind-run
+```
+
+The generator creates:
+
+- `decoder_packets.jsonl`: trial ID, common instruction, and exactly one message. It contains no gold record, case ID, or representation label.
+- `answer_key.json`: separate mapping from trial ID to case, repetition, representation, and gold record. Never provide this file to a decoder.
+- `trial_metadata.json`: seed, corpus size, repetition count, and protocol metadata.
+
+The default seed is randomly generated and recorded; pass an explicit seed to reproduce the same shuffled trial order. Eight cases × three representations × three repetitions produce 72 packets. The generator prepares files only: it does not call models or claim that a blind evaluation has run.
+
+## Important fairness limitation: JSON copy-through
+
+The current JSON baseline is serialized directly from the gold record, with the same field names and structure used by the scorer. Therefore a JSON-condition decoder can largely copy the input into its output. This is a legitimate identity/copy-through control and an upper bound for structural reconstruction, but it is **not** an equal semantic-decoding challenge. Do not interpret a JSON score near 100% as evidence that JSON was semantically understood.
+
+Before drawing comparative conclusions, redesign the common target representation so that it is independent of every input encoding, or report JSON explicitly as a copy-through control rather than a peer decoding condition. The English and NOEMA pairings also need an independent semantic audit. The trial generator is useful for packet isolation and repeatability; it does not repair these benchmark-design limitations.
+
 ## Decision criteria
 
 A representation can be better on one dimension and worse on another. Report a profile rather than a single unqualified winner. In particular:
