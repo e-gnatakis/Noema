@@ -15,6 +15,19 @@ This page reports work supported by repository artifacts and test evidence. A do
 - Semantic validator for the contract: **not implemented**
 - Blind cross-model reconstruction: **not started**
 
+
+## NOEMA-SX/0.2 experimental candidate (PR #28)
+
+This is a separate experimental implementation track; it is not the B11 semantic-conformance contract and does not ratify the language.
+
+- Minimal S-expression parser: implemented with malformed-input and trailing-input tests.
+- Preflight validator: implements closed top-level operation field schemas, identifier and participant checks, item authorship and duplicate-definition checks, backward-reference checks for supported operations, ASK/REPLY correlation, local commitment transitions, and a bounded quote/qualification subset.
+- Context registry: supports imported item/act metadata and local commitment state.
+- Automated evidence: **23 tests passed** in GitHub Actions on Python 3.12 for the current research branch.
+- Explicit gaps: complete lexical-registry closure, relation/role schemas, full nested quote-to-source fidelity, complete qualification semantics, resource limits, the full conformance corpus, and cross-model interoperability remain unimplemented or unverified.
+
+A passing test suite establishes only the properties exercised by those tests. The candidate remains unratified and the branch is not merged into main.
+
 ## B11 study
 
 B11 compares four specific candidate encodings of one synthetic eight-turn dialogue involving three speakers. It tests preservation of attribution, stance, non-endorsement, correction, discourse history, causal scope, evidence status, and unresolved ambiguity.
