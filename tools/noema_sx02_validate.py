@@ -150,7 +150,7 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
         raise ValidationError("context registry belongs to a different context")
     authors = dict(external.get("items", {}))
     act_index = dict(external.get("acts", {}))
-    definitions, asks, replies, pending = {}, {}, {}, []
+    definitions, definition_positions, asks, replies, pending = {}, {}, {}, {}, []
     commitments = {p:set(external.get("commitments",{}).get(p,set())) for p in participants}
     schemas = {
       "ASSERT": ({"speaker","op","item","author","body"},set()),
@@ -190,6 +190,7 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
             if tag(f["body"]) != "body" or len(f["body"]) < 2:
                 raise ValidationError(f"{operation} body must be non-empty")
             authors[item], definitions[item] = author, aid
+            definition_positions[item] = position
             if operation == "ASSERT":
                 commitments[speaker].add(item)
         elif operation == "REPORT":
@@ -200,19 +201,19 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
                 raise ValidationError("invalid REPORT endorsement")
             if scalar(f["verify"],"verify") not in {"verified","unverified","not_asserted"}:
                 raise ValidationError("invalid REPORT verification state")
-            pending.append((item,author,"report"))
+            pending.append((item,author,"report",position))
             if "qualify" in f:
                 check_qualification(f["qualify"],authors)
         elif operation == "ADOPT":
             item=scalar(f["item"],"item")
             if scalar(f["store"],"store")!="local":
                 raise ValidationError("only local ADOPT is defined")
-            pending.append((item,"","adopt")); commitments[speaker].add(item)
+            pending.append((item,"","adopt",position)); commitments[speaker].add(item)
         elif operation == "SUPERSEDE":
             old,new=scalar(f["from"],"from"),scalar(f["to"],"to")
             if old==new or scalar(f["store"],"store")!="local" or scalar(f["retain"],"retain")!=old:
                 raise ValidationError("invalid SUPERSEDE transition")
-            pending.extend(((old,"","supersede"),(new,"","supersede")))
+            pending.extend(((old,"","supersede",position),(new,"","supersede",position)))
             if old not in commitments[speaker]:
                 raise ValidationError("SUPERSEDE source is not in speaker's local commitment store")
             commitments[speaker].discard(old); commitments[speaker].add(new)
@@ -220,7 +221,7 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
             item=scalar(f["item"],"item")
             if scalar(f["store"],"store")!="local":
                 raise ValidationError("only local RETRACT is defined")
-            pending.append((item,speaker,"retract"))
+            pending.append((item,speaker,"retract",position))
             if item not in commitments[speaker]:
                 raise ValidationError("RETRACT target is not in speaker's local commitment store")
             commitments[speaker].remove(item)
@@ -228,7 +229,7 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
             target=scalar(f["target"],"target")
             if scalar(f["mode"],"mode")!="proposition_false":
                 raise ValidationError("unsupported DENY mode")
-            pending.append((target,"","deny"))
+            pending.append((target,"","deny",position))
         elif operation == "ASK":
             to=scalar(f["to"],"to")
             if to not in participants or to==speaker:
@@ -237,7 +238,7 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
                 raise ValidationError("ASK requires a non-empty request record")
             asks[aid]=(speaker,to,position)
             if "about" in f:
-                pending.append((scalar(f["about"],"about"),"","ask_about"))
+                pending.append((scalar(f["about"],"about"),"","ask_about",position))
             if "in_reply_to" in f:
                 parent=scalar(f["in_reply_to"],"in_reply_to")
                 if parent not in asks:
@@ -252,17 +253,19 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
             if scalar(f["status"],"status") not in {"complete","partial","unable"}:
                 raise ValidationError("invalid REPLY status")
             replies[aid]=(target,speaker,to,position)
-            pending.append((target,aid,"reply"))
+            pending.append((target,aid,"reply",position))
             if "quotes" in f:
                 if tag(f["quotes"])!="quotes" or len(f["quotes"])<2:
                     raise ValidationError("quotes field must contain at least one quote")
                 for q in f["quotes"][1:]:
                     check_quote(q,set(act_index)|set(external.get("acts",{})))
 
-    for ref, owner, kind in pending:
+    for ref, owner, kind, ref_position in pending:
         if kind=="ask_about":
             if ref not in authors:
                 raise ValidationError(f"clarification references undefined item: {ref}")
+            if ref in definition_positions and definition_positions[ref] >= ref_position:
+                raise ValidationError(f"forward reference to item: {ref}")
             continue
         if kind=="reply":
             if ref not in asks:
@@ -276,6 +279,8 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
             continue
         if ref not in authors:
             raise ValidationError(f"reference to undefined item: {ref}")
+        if ref in definition_positions and definition_positions[ref] >= ref_position:
+            raise ValidationError(f"forward reference to item: {ref}")
         if owner and authors[ref]!=owner:
             raise ValidationError(f"author mismatch for {ref}")
         if kind=="retract" and definitions.get(ref) in act_index:
