@@ -102,6 +102,7 @@ def _check_value(value, entries, path, expected=None):
                 raise LexiconValidationError(f"{path}: alt requires at least two alternatives")
             for index, item in enumerate(value[1:]):
                 _check_value(item, entries, f"{path}.alt[{index}]", expected)
+            return
         else:
             raise LexiconValidationError(f"{path}: unsupported semantic constructor: {kind}")
         actual = {"term"}
