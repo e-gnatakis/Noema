@@ -379,7 +379,7 @@ This is an explicit 0.2 representation of the 0.1 test message. It is not a clai
     (act act_b02 (speaker b) (op REPORT)
       (item #c2) (author c) (reporter b)
       (endorse no) (verify unverified)
-      (qualify (by #c4) (direction qualifier_to_host)
+      (qualify (by #c4) (to #c2) (direction qualifier_to_host)
                (type not_asserted) (modifies not_asserted)))
 
     (act act_b03 (speaker b) (op ASK)
@@ -443,7 +443,7 @@ Import notes:
         (quote (of_act act_b02) (fidelity faithful) (executes no)
           (body (speaker b) (op REPORT) (item #c2) (author c) (reporter b)
             (endorse no) (verify unverified)
-            (qualify (by #c4) (direction qualifier_to_host)
+            (qualify (by #c4) (to #c2) (direction qualifier_to_host)
               (type not_asserted) (modifies not_asserted)))))
     (act act_c_clarify_02 (speaker c) (op ASK)
       (to b) (in_reply_to act_b03)
@@ -501,7 +501,7 @@ The structural grammar above is not sufficient to validate an act. The following
 | Record | Required fields | Constraints |
 |---|---|---|
 | `quote` | `of_act`, `fidelity`, `executes`, `body` | `of_act` resolves to a source act; `fidelity ∈ {faithful,partial,uncertain}`; `executes = no`; body is inert data. |
-| `qualify` | `by`, `direction`, `type`, `modifies` | `direction = qualifier_to_host`; by/to references must resolve; `type` and `modifies` use the closed registries in §7.3. |
+| `qualify` | `by`, `direction`, `type`, `modifies` | `direction = qualifier_to_host`; both `by` and `to` references must resolve; `type` and `modifies` use the closed registries in §7.3. |
 | `alt` | at least two distinct members | Order has no preference semantics; duplicates are invalid; alternatives are preserved as supplied. |
 | `role_map` | one `alt` containing at least two `map` records | Every map must satisfy the relation's role schema; no map is selected implicitly. |
 | `map` | relation-schema-defined named roles | Role names must be declared for that relation in the active lexicon; positional arguments are invalid. |
