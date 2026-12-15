@@ -202,7 +202,6 @@ aspect_of(MAG2,O2)
 qualifies(G6,P2)
 magnitude_of(G6,O2)
 supported_by(G6,E2)
-magnitude_status(O2,"unresolved",G6)
 ```
 
 MAG2 is a closed object with exactly `id`, `type`, and `aspect_kind`:
@@ -422,7 +421,6 @@ Required signatures include:
 - `qualifies/2(qualification, proposition)`;
 - `magnitude_of/2(qualification, observation)`;
 - `supported_by/2(qualification, export)`;
-- `magnitude_status/3(observation, status, qualification)`;
 - `causal_question_about/3(question, cause, effect)`;
 - `reaffirmed_open/2(question, source_turn)`;
 - `adopted_at/2(update, source_turn)`;
