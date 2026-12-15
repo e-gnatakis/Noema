@@ -56,8 +56,9 @@ The experimental `NOEMA-LANGUAGE-PILOT/0.1` now has eight executable SX/0.2 mess
 - Paired controlled-English and compact-JSON encodings plus source-independent gold semantic records: [NOEMA-LANGUAGE-BASELINES/0.1](experiments/language/NOEMA-LANGUAGE-BASELINES-0.1.md) and `experiments/language/noema-language-baselines-0.1.json`.
 - Stable one-to-one pairing checks, JSON/gold equality checks, reproducible UTF-8 byte metrics, and a tested metrics CLI: `tools/noema_language_metrics.py`.
 - First byte-size result over eight cases: controlled English **1,743 bytes**, compact canonical JSON **2,705 bytes**, NOEMA-SX/0.2 **2,940 bytes**. In this corpus, NOEMA is **8.7% larger than JSON** and **68.7% larger than controlled English**. This is a genuine initial compactness disadvantage, not evidence of model token cost or semantic quality.
+- A deterministic structured reconstruction scorer in `tools/noema_language_score.py` reports exact match, field-level precision/recall/F1, missing fields, extra fields, and mismatched values. Explicit alternative arrays are order-insensitive; ordered act sequences are not. Six tests cover exact match, alternatives, unknown-vs-false, omissions/additions, sequence order, and JSON type distinctions.
 - The paired corpus is maintainer-authored and requires independent semantic audit before blind trials. The JSON baseline is a direct serialization of the gold semantic record; English is concise controlled prose.
-- Automated evidence: **181 tests passed** in GitHub Actions on Python 3.12 (run [49636618463](https://github.com/e-gnatakis/Noema/actions/runs/49636618463)); log records `Ran 181 tests in 0.093s`. The job also runs the shared canonicalization vectors in Node.js 22.
+- Automated evidence: **187 tests passed** in GitHub Actions on Python 3.12 (run [49636971356](https://github.com/e-gnatakis/Noema/actions/runs/49636971356)); log records `Ran 187 tests in 0.179s`. The job also runs the shared canonicalization vectors in Node.js 22.
 - Not yet done: independent audit of semantic pairings, blind reconstruction, repeated trials across models, tokenizer-specific token counts, and measured latency.
 
 ## B11 study
