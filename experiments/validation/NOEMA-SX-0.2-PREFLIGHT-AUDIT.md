@@ -54,3 +54,11 @@ The unified candidate correctly leaves the c2 qualification type and attachment 
 ## Gate recommendation
 
 Do not merge PR #28 or launch Stage B decoding yet. First repair A1, make the schema/grammar/validator contract internally consistent (A2–A3), execute an expanded test suite (A4), and then freeze a candidate hash for independent decoding.
+
+### A5 — QUOTE is simultaneously described as an operation and as an inert nested record
+
+Section 4.1 lists `QUOTE` alongside top-level speech-act operations. Section 7.2 instead defines `(quote ...)` as an embedded data object with `executes no`, and section 11 nests such objects under `(quotes ...)` inside a REPLY. The validator rejects QUOTE as an unsupported top-level operation and does not validate nested quote records.
+
+This is not just implementation incompleteness: the semantic category is ambiguous. A quotation can be (a) a communicative act performed by a speaker, and (b) an inert representation of the quoted source content. These should be separate layers.
+
+**Required repair:** define a top-level act such as `REPORT` or `QUOTE_ACT` that contains one or more inert `quoted_record` values; reserve `quote` for the non-executable embedded record. Specify whether the quote act itself makes any fidelity/endorsement claim, and ensure the embedded record cannot mutate source authorship or execute its embedded operation.
