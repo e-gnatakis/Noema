@@ -8,7 +8,6 @@ from __future__ import annotations
 import base64
 import binascii
 import hashlib
-import json
 from copy import deepcopy
 
 from tools.noema_sx02_auth import signing_bytes, ParticipantAuthError
@@ -39,18 +38,6 @@ def _decode(value, size, label):
 
 def _unsigned(event):
     return {k: v for k, v in event.items() if k != "auth"}
-
-
-def _event_digest(context, event):
-    auth = event.get("auth")
-    if not isinstance(auth, dict):
-        raise RegistryLifecycleError("lifecycle event requires authority signature")
-    try:
-        signed = signing_bytes(context, _unsigned(event))
-    except ParticipantAuthError as exc:
-        raise RegistryLifecycleError(str(exc)) from exc
-    signature = _decode(auth.get("signature"), 64, "authority signature")
-    return hashlib.sha256(signed + signature).hexdigest()
 
 
 def possession_bytes(context, event):
@@ -114,12 +101,14 @@ def derive_registry(history, context, authority_key_id, authority_public_key):
         if not isinstance(eid, str) or not eid or eid in seen:
             raise RegistryLifecycleError("event IDs must be unique non-empty strings")
         seen.add(eid)
-        if event.get("seq") != expected_seq:
+        sequence = event.get("seq")
+        if not isinstance(sequence, int) or isinstance(sequence, bool) or sequence != expected_seq:
             raise RegistryLifecycleError("registry sequence must be contiguous from 1")
         if event.get("previous_hash") != previous:
             raise RegistryLifecycleError(f"broken predecessor hash at event {eid}")
-        if event.get("kind") not in EVENT_KINDS:
-            raise RegistryLifecycleError(f"unknown lifecycle event kind: {event.get('kind')}")
+        kind = event.get("kind")
+        if not isinstance(kind, str) or kind not in EVENT_KINDS:
+            raise RegistryLifecycleError(f"unknown lifecycle event kind: {kind}")
         auth = event.get("auth")
         if (not isinstance(auth, dict) or set(auth) != {"alg", "key_id", "signature"}
                 or auth.get("alg") != "Ed25519" or auth.get("key_id") != authority_key_id):
@@ -150,6 +139,8 @@ def _apply_transition(state, event, context):
         if pid in participants:
             raise RegistryLifecycleError(f"participant already registered: {pid}")
         key_id = payload.get("key_id")
+        if not isinstance(key_id, str) or not key_id:
+            raise RegistryLifecycleError("key_id must be non-empty")
         public = _decode(payload.get("public_key"), 32, "participant public key")
         _verify_possession(context, event, public, payload)
         participants[pid] = {"status": "active", "keys": {
@@ -169,6 +160,8 @@ def _apply_transition(state, event, context):
         _verify_possession(context, event, public, payload)
         if kind == "key.rotate":
             old_id = payload.get("old_key_id")
+            if not isinstance(old_id, str) or not old_id:
+                raise RegistryLifecycleError("old_key_id must be non-empty")
             old = participant["keys"].get(old_id)
             if old is None or old["status"] != "active":
                 raise RegistryLifecycleError("rotation requires an active old key")
@@ -183,6 +176,8 @@ def _apply_transition(state, event, context):
 
     if kind == "key.revoke":
         key_id = payload.get("key_id")
+        if not isinstance(key_id, str) or not key_id:
+            raise RegistryLifecycleError("key_id must be non-empty")
         key = participant["keys"].get(key_id)
         if key is None or key["status"] != "active":
             raise RegistryLifecycleError("only an active known key can be revoked")
