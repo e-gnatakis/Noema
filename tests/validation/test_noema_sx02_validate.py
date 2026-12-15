@@ -269,6 +269,49 @@ class ValidatorTests(unittest.TestCase):
             validate(parse(frame), context_registry=registry)
 
 
+
+    def test_reply_can_resolve_ask_from_context_registry(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m2)
+          (participants a b) (lexicon l1)
+          (acts
+            (act reply2 (speaker b) (op REPLY) (to a)
+              (in_reply_to prior_ask) (status complete))))
+        """
+        registry = {"context":"n001","items":{},
+          "acts":{"prior_ask":{"speaker":"a","operation":"ASK",
+            "record":[["speaker","a"],["op","ASK"],["to","b"],["request",["operation","clarify"]]]}},
+          "commitments":{}}
+        self.assertEqual(validate(parse(frame), context_registry=registry)["acts"], 1)
+
+    def test_clarification_ask_can_resolve_parent_from_context_registry(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m2)
+          (participants a b) (lexicon l1)
+          (acts
+            (act clarify2 (speaker b) (op ASK) (to a)
+              (request (operation clarify)) (in_reply_to prior_ask))))
+        """
+        registry = {"context":"n001","items":{},
+          "acts":{"prior_ask":{"speaker":"a","operation":"ASK",
+            "record":[["speaker","a"],["op","ASK"],["to","b"],["request",["operation","clarify"]]]}},
+          "commitments":{}}
+        self.assertEqual(validate(parse(frame), context_registry=registry)["acts"], 1)
+
+    def test_context_ask_without_complete_record_rejected(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m2)
+          (participants a b) (lexicon l1)
+          (acts
+            (act reply2 (speaker b) (op REPLY) (to a)
+              (in_reply_to prior_ask) (status complete))))
+        """
+        registry = {"context":"n001","items":{},
+          "acts":{"prior_ask":{"speaker":"a","operation":"ASK"}},
+          "commitments":{}}
+        with self.assertRaisesRegex(ValidationError, "lacks a complete source record"):
+            validate(parse(frame), context_registry=registry)
+
     def test_external_quote_accepts_exact_context_record(self):
         frame = """
         (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
