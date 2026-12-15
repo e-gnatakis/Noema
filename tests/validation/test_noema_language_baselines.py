@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -36,6 +38,27 @@ class LanguageBaselineTests(unittest.TestCase):
         broken["cases"][0]["noema_case_id"] = "P99_wrong"
         with self.assertRaisesRegex(ValueError, "different NOEMA fixture"):
             measure_baselines(PILOT, broken)
+
+
+    def test_utf8_byte_measurements_are_stable_and_cli_runs(self):
+        rows = measure_baselines(PILOT, BASELINES)
+        totals = {
+            key: sum(row["utf8_bytes"][key] for row in rows)
+            for key in ("controlled_english", "json_compact_canonical", "noema_sx_0_2")
+        }
+        self.assertEqual(totals, {
+            "controlled_english": 1743,
+            "json_compact_canonical": 2705,
+            "noema_sx_0_2": 2940,
+        })
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools/noema_language_metrics.py")],
+            check=True, capture_output=True, text=True,
+        )
+        output = json.loads(result.stdout)
+        self.assertEqual(output["unit"], "UTF-8 bytes")
+        self.assertEqual(len(output["cases"]), 8)
+        self.assertIn("tokenizer", output["token_counts"])
 
 
 if __name__ == "__main__":
