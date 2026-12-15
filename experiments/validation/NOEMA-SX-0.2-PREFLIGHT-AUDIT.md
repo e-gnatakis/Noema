@@ -1,6 +1,6 @@
 # NOEMA-SX/0.2 Unified Candidate — Preflight Audit
 
-**Status:** Research audit of PR #28 draft; no ratification or conformance claim.
+**Status:** Living research audit of PR #28 branch; no ratification or full conformance claim.
 **Scope:** Static review of the checked-in unified candidate, its examples, its initial validator/tests, and the Gemini Stage A.2 proposal.
 
 ## Findings requiring repair before independent Stage B decoding
@@ -62,3 +62,27 @@ Section 4.1 lists `QUOTE` alongside top-level speech-act operations. Section 7.2
 This is not just implementation incompleteness: the semantic category is ambiguous. A quotation can be (a) a communicative act performed by a speaker, and (b) an inert representation of the quoted source content. These should be separate layers.
 
 **Required repair:** define a top-level act such as `REPORT` or `QUOTE_ACT` that contains one or more inert `quoted_record` values; reserve `quote` for the non-executable embedded record. Specify whether the quote act itself makes any fidelity/endorsement claim, and ensure the embedded record cannot mutate source authorship or execute its embedded operation.
+
+
+## Repair status after validator implementation pass
+
+The following status reflects commits on `research/noema-sx-02-unified-candidate` after the original audit findings:
+
+| Finding | Current status | Evidence / remaining work |
+|---|---|---|
+| A1 malformed import act boundary | **Repaired in draft** | The c2 observation act now closes before c3 begins. Still needs an executable full-frame fixture. |
+| A2 grammar/schema gap | **Partially repaired** | Closed field inventories were added for top-level operations and selected nested records. EBNF remains a permissive sketch; relation/predicate/role-map schemas and lexical registry are not executable. |
+| A3 validator undercoverage | **Partially repaired** | Validator now enforces closed top-level operation fields, duplicate/unknown fields, item authorship, local adoption/supersession/retraction, report stance enums, ASK/REPLY correlation, and a subset of nested quote/qualification constraints. It still does not validate lexical closure, full relation/role-map semantics, or every cross-frame reference. |
+| A4 test evidence | **Partially repaired** | Test suite expanded to 14 cases. A prototype equivalent passed 14/14 locally, but the exact latest GitHub-checked-in files have not yet been executed together in a verified runtime. Do not report the repository suite as passing. |
+| A5 quotation category ambiguity | **Repaired in draft; implementation partial** | QUOTE was removed from the top-level operation list. `quote` is defined as an inert nested record, with explicit non-execution and no-state-mutation rules. Validator checks selected nested quote invariants. |
+
+### Additional implementation constraints discovered
+
+1. **Context-spanning references:** the response frame quotes source acts and answers an ASK from an earlier message in the same context. The validator needs an explicit, typed context registry to validate those references; a single-frame-only lookup is insufficient.
+2. **Clarification ASK:** the response example uses `in_reply_to` and `about` on a follow-up ASK. The operation schema now marks these as optional clarification fields, but cross-frame parent-ASK resolution is not yet implemented.
+3. **Backward-reference enforcement:** the specification requires backward references, but the validator's current reference pass still needs explicit definition-position checks for every item/act reference.
+4. **Semantic commitment rule:** ASSERT adds its item to the speaker's local commitment store; OPEN does not. This rule was added to make SUPERSEDE/RETRACT transitions operationally well-defined. It must be independently reviewed rather than treated as settled doctrine.
+5. **Lexicon completeness:** `net_ops_02` is only an illustrative registry identifier in the example; a complete machine-readable lexicon artifact is still required before lexical closure can be tested.
+
+**Current gate:** continue implementation and test repair. Do not merge or freeze for Stage B yet.
+
