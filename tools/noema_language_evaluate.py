@@ -7,7 +7,6 @@ never requests or scores private chain-of-thought.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 from collections import defaultdict
@@ -84,15 +83,21 @@ def evaluate(answer_key: dict[str, Any], predictions: list[dict[str, Any]]) -> d
         if not isinstance(row["raw_output"], str) or not row["raw_output"].strip():
             raise ValueError(f"{trial_id}: raw_output must be the non-empty raw decoder response")
         try:
-            datetime.fromisoformat(row["timestamp_utc"].replace("Z", "+00:00"))
+            timestamp = datetime.fromisoformat(row["timestamp_utc"].replace("Z", "+00:00"))
+            if timestamp.tzinfo is None or timestamp.utcoffset().total_seconds() != 0:
+                raise ValueError("timestamp must include an explicit UTC offset")
         except ValueError as error:
-            raise ValueError(f"{trial_id}: timestamp_utc must be ISO 8601") from error
+            raise ValueError(f"{trial_id}: timestamp_utc must be ISO 8601 UTC") from error
         try:
             output = json.loads(row["raw_output"])
         except json.JSONDecodeError as error:
             raise ValueError(f"{trial_id}: raw_output is not valid JSON: {error}") from error
         if not isinstance(output, dict):
             raise ValueError(f"{trial_id}: decoded output must be a JSON object")
+        try:
+            validate_target(output)
+        except ValueError as error:
+            raise ValueError(f"{trial_id}: decoded output violates the semantic target schema: {error}") from error
         prediction_by_id[trial_id] = {**row, "_decoded_output": output}
 
     missing_ids = sorted(set(key_by_id) - set(prediction_by_id))
