@@ -221,3 +221,78 @@ def merge_authenticated_histories(left: dict, right: dict, registry: dict, polic
     verify_authenticated_history(left, registry, policy)
     verify_authenticated_history(right, registry, policy)
     return merge_concurrent_histories(left, right)
+
+
+def verify_authenticated_history_with_lifecycle(
+    history: dict, registry_history: dict, policy: dict,
+    authority_key_id: str, authority_public_key: bytes,
+) -> dict:
+    """Verify each event against the exact registry snapshot it names.
+
+    Every event must include a signed registry_ref object with exactly
+    {sequence, hash}, plus the trusted policy_version. The registry history
+    and trust anchor are supplied independently of the event history.
+    """
+    from tools.noema_sx02_registry import derive_registry, RegistryLifecycleError
+
+    if not isinstance(history, dict) or history.get("schema") != "NOEMA-CONTEXT-EVENTS/0.1":
+        raise ParticipantAuthError("history must use NOEMA-CONTEXT-EVENTS/0.1")
+    context = history.get("context")
+    try:
+        derived = derive_registry(registry_history, context, authority_key_id, authority_public_key)
+    except RegistryLifecycleError as exc:
+        raise ParticipantAuthError(f"registry lifecycle verification failed: {exc}") from exc
+
+    events = history.get("events")
+    if not isinstance(events, list):
+        raise ParticipantAuthError("history events must be a list")
+    ids = set()
+    verified = []
+    for event in events:
+        if not isinstance(event, dict):
+            raise ParticipantAuthError("events must be objects")
+        event_id = event.get("event_id")
+        if not isinstance(event_id, str) or not event_id or event_id in ids:
+            raise ParticipantAuthError("event IDs must be unique non-empty strings")
+        ids.add(event_id)
+
+        reference = event.get("registry_ref")
+        if not isinstance(reference, dict) or set(reference) != {"sequence", "hash"}:
+            raise ParticipantAuthError(f"event {event_id} requires exact registry_ref")
+        sequence = reference.get("sequence")
+        if not isinstance(sequence, int) or isinstance(sequence, bool):
+            raise ParticipantAuthError(f"event {event_id} registry sequence must be an integer")
+        expected_hash = derived["snapshot_hashes"].get(sequence)
+        if expected_hash is None or reference.get("hash") != expected_hash:
+            raise ParticipantAuthError(f"event {event_id} registry snapshot reference mismatch")
+        if policy.get("policy_version") != event.get("policy_version"):
+            raise ParticipantAuthError(f"event {event_id} policy version mismatch")
+
+        snapshot = derived["snapshots"][sequence]
+        single = dict(history)
+        single["events"] = [event]
+        result = verify_authenticated_history(single, snapshot, policy)
+        verified.extend(result["verified_events"])
+
+    return {
+        "schema": "NOEMA-AUTHENTICATION-RESULT/0.2",
+        "context": context,
+        "registry_history_head": derived["head_hash"],
+        "latest_registry_version": derived["latest_version"],
+        "policy_version": policy.get("policy_version") if isinstance(policy, dict) else None,
+        "verified_events": verified,
+        "authenticated": True,
+    }
+
+
+def merge_authenticated_histories_with_lifecycle(
+    left: dict, right: dict, registry_history: dict, policy: dict,
+    authority_key_id: str, authority_public_key: bytes,
+) -> dict:
+    """Authenticate both histories against referenced historical registry snapshots before merge."""
+    verify_authenticated_history_with_lifecycle(
+        left, registry_history, policy, authority_key_id, authority_public_key)
+    verify_authenticated_history_with_lifecycle(
+        right, registry_history, policy, authority_key_id, authority_public_key)
+    from tools.noema_sx02_concurrent import merge_concurrent_histories
+    return merge_concurrent_histories(left, right)
