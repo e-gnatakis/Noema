@@ -14,19 +14,28 @@
     {
       "id": "P01_assertion_with_scope",
       "noema_case_id": "P01_assertion_with_scope",
-      "english": "Participant a asserts that high-frequency (hf) activity is reduced within scope stg.",
+      "english": "Participant a asserts that hf is reduced within scope stg.",
       "gold": {
-        "speech_act": "assert",
-        "speaker": "a",
-        "item": "i1",
-        "author": "a",
-        "proposition": {
-          "predicate": "reduce",
-          "roles": {
-            "theme": "hf",
-            "scope": "stg"
+        "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": "a1",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "proposition": {
+              "predicate": "reduce",
+              "roles": {
+                "theme": "hf",
+                "scope": "stg"
+              }
+            }
           }
-        }
+        ]
       },
       "json_baseline": {
         "speech_act": "assert",
@@ -45,11 +54,16 @@
     {
       "id": "P02_unknown_causal_value",
       "noema_case_id": "P02_unknown_causal_value",
-      "english": "Participant a observes a reduction of hf in scope r2. Whether the new process rp_new caused that reduction is unknown; the causal claim is not established as true or false.",
+      "english": "Participant a observes hf reduction in scope r2. Whether process rp_new caused that reduction is unknown; the causal claim is not established as true or false.",
       "gold": {
-        "acts": [
+        "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
           {
-            "speech_act": "assert",
+            "type": "assertion",
+            "act_id": "a1",
             "speaker": "a",
             "item": "i1",
             "author": "a",
@@ -67,7 +81,8 @@
             }
           },
           {
-            "speech_act": "open",
+            "type": "open_item",
+            "act_id": "a2",
             "speaker": "a",
             "item": "i2",
             "author": "a",
@@ -124,9 +139,15 @@
       "noema_case_id": "P03_report_without_endorsement",
       "english": "Participant a authored item i1: hf is reduced. Participant b reports item i1, does not endorse it, and marks its verification status as unverified. Reporting does not transfer authorship.",
       "gold": {
-        "acts": [
+        "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
           {
-            "speech_act": "assert",
+            "type": "assertion",
+            "act_id": "a1",
             "speaker": "a",
             "item": "i1",
             "author": "a",
@@ -138,7 +159,8 @@
             }
           },
           {
-            "speech_act": "report",
+            "type": "report",
+            "act_id": "b1",
             "speaker": "b",
             "item": "i1",
             "author": "a",
@@ -177,40 +199,49 @@
     {
       "id": "P04_unresolved_alternatives_and_role_maps",
       "noema_case_id": "P04_unresolved_alternatives_and_role_maps",
-      "english": "Participant a opens item i1 with status alternatives pending_data and contested. The relation between dispute and measuring r2 has two unresolved role assignments: dispute is the subject and measuring r2 is the object; or measuring r2 is the subject and dispute is the object. Neither reading is preferred.",
+      "english": "Participant a opens item i1 with status alternatives pending_data and contested. The status relation between dispute and measuring r2 has two unresolved role assignments: dispute is the subject and measuring r2 is the object; or measuring r2 is the subject and dispute is the object. Neither reading is preferred.",
       "gold": {
-        "speech_act": "open",
-        "speaker": "a",
-        "item": "i1",
-        "author": "a",
-        "status_alternatives": [
-          "pending_data",
-          "contested"
+        "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
         ],
-        "relation": {
-          "name": "status",
-          "role_map_alternatives": [
-            {
-              "subject": "dispute",
-              "object": {
-                "predicate": "measure",
-                "roles": {
-                  "theme": "r2"
+        "records": [
+          {
+            "type": "open_item",
+            "act_id": "a1",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "status_alternatives": [
+              "pending_data",
+              "contested"
+            ],
+            "relation": {
+              "name": "status",
+              "role_map_alternatives": [
+                {
+                  "subject": "dispute",
+                  "object": {
+                    "predicate": "measure",
+                    "roles": {
+                      "theme": "r2"
+                    }
+                  }
+                },
+                {
+                  "subject": {
+                    "predicate": "measure",
+                    "roles": {
+                      "theme": "r2"
+                    }
+                  },
+                  "object": "dispute"
                 }
-              }
+              ]
             },
-            {
-              "subject": {
-                "predicate": "measure",
-                "roles": {
-                  "theme": "r2"
-                }
-              },
-              "object": "dispute"
-            }
-          ]
-        },
-        "preferred_alternative": null
+            "preferred_alternative": null
+          }
+        ]
       },
       "json_baseline": {
         "speech_act": "open",
@@ -250,11 +281,16 @@
     {
       "id": "P05_incomplete_export_and_unknown_magnitude",
       "noema_case_id": "P05_incomplete_export_and_unknown_magnitude",
-      "english": "Participant a asserts that hf was observed to decrease in scope r2. A separate export experiment ran in r2 but is marked incomplete. The magnitude of the observed decrease is unknown; incompleteness of the export does not negate the observation.",
+      "english": "Participant a asserts that hf was observed to decrease in scope r2. A separate experiment ran in r2 but is marked incomplete. The magnitude of the observed decrease is unknown; incompleteness of the experiment does not negate the observation.",
       "gold": {
-        "acts": [
+        "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
           {
-            "speech_act": "assert",
+            "type": "assertion",
+            "act_id": "a1",
             "speaker": "a",
             "item": "i1",
             "author": "a",
@@ -272,7 +308,8 @@
             }
           },
           {
-            "speech_act": "assert",
+            "type": "assertion",
+            "act_id": "a2",
             "speaker": "a",
             "item": "i2",
             "author": "a",
@@ -345,9 +382,15 @@
       "noema_case_id": "P06_local_commitment_transition",
       "english": "Participant a asserts item i1: hf is reduced. Participant b asserts item i2: an observation of hf reduction. Participant a then adopts item i2 in a's own local commitment store and locally supersedes i1 with i2 while retaining i1. No shared consensus or change to b's commitment store is implied.",
       "gold": {
-        "acts": [
+        "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
           {
-            "speech_act": "assert",
+            "type": "assertion",
+            "act_id": "a1",
             "speaker": "a",
             "item": "i1",
             "author": "a",
@@ -359,7 +402,8 @@
             }
           },
           {
-            "speech_act": "assert",
+            "type": "assertion",
+            "act_id": "b1",
             "speaker": "b",
             "item": "i2",
             "author": "b",
@@ -376,21 +420,22 @@
             }
           },
           {
-            "speech_act": "adopt",
+            "type": "adopt",
+            "act_id": "a2",
             "speaker": "a",
             "item": "i2",
             "store": "local"
           },
           {
-            "speech_act": "supersede",
+            "type": "supersede",
+            "act_id": "a3",
             "speaker": "a",
             "from": "i1",
             "to": "i2",
             "store": "local",
             "retain": "i1"
           }
-        ],
-        "scope_of_state_change": "participant_a_only"
+        ]
       },
       "json_baseline": {
         "acts": [
@@ -446,10 +491,15 @@
       "noema_case_id": "P07_explicit_request_reply_correlation",
       "english": "Participant a sends participant b a request q1 to clarify. Participant b replies to a, explicitly referencing q1, and marks the reply status complete.",
       "gold": {
-        "acts": [
+        "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
           {
-            "speech_act": "ask",
-            "id": "q1",
+            "type": "request",
+            "act_id": "q1",
             "speaker": "a",
             "recipient": "b",
             "request": {
@@ -457,7 +507,8 @@
             }
           },
           {
-            "speech_act": "reply",
+            "type": "reply",
+            "act_id": "r1",
             "speaker": "b",
             "recipient": "a",
             "in_reply_to": "q1",
@@ -491,9 +542,15 @@
       "noema_case_id": "P08_qualification_with_unknown_type",
       "english": "Participant a asserts item host: hf is reduced, and item qual: an experiment ran in r2. Participant b reports host without endorsing it and marks it unverified. The report states that qual qualifies host in the qualifier-to-host direction, but does not assert the qualification type or what it modifies.",
       "gold": {
-        "acts": [
+        "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
           {
-            "speech_act": "assert",
+            "type": "assertion",
+            "act_id": "a1",
             "speaker": "a",
             "item": "host",
             "author": "a",
@@ -505,7 +562,8 @@
             }
           },
           {
-            "speech_act": "assert",
+            "type": "assertion",
+            "act_id": "a2",
             "speaker": "a",
             "item": "qual",
             "author": "a",
@@ -517,7 +575,8 @@
             }
           },
           {
-            "speech_act": "report",
+            "type": "report",
+            "act_id": "b1",
             "speaker": "b",
             "item": "host",
             "author": "a",
