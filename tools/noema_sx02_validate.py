@@ -112,6 +112,12 @@ def _ordered_subsequence(candidate: list, source: list) -> bool:
         cursor += 1
     return True
 
+def _record_scalar(record: list, field_name: str) -> str | None:
+    for field in record:
+        if tag(field) == field_name:
+            return scalar(field, field_name)
+    return None
+
 def check_quote(node: Any, known_acts: dict[str, Any]) -> None:
     if tag(node) != "quote":
         raise ValidationError("quotes field may contain only quote records")
@@ -204,6 +210,18 @@ def validate(tree: Any, context_registry: dict | None = None,
     authors = dict(external.get("items", {}))
     act_index = dict(external.get("acts", {}))
     definitions, definition_positions, asks, replies, pending = {}, {}, {}, {}, []
+    for external_id, metadata in act_index.items():
+        if isinstance(metadata, dict) and metadata.get("operation") == "ASK":
+            record = metadata.get("record")
+            if not isinstance(record, list):
+                raise ValidationError(f"context registry ASK {external_id} lacks a complete source record")
+            source_speaker = _record_scalar(record, "speaker")
+            recipient = _record_scalar(record, "to")
+            if source_speaker != metadata.get("speaker") or source_speaker not in participants:
+                raise ValidationError(f"context registry ASK {external_id} has inconsistent speaker metadata")
+            if recipient not in participants or recipient == source_speaker:
+                raise ValidationError(f"context registry ASK {external_id} has invalid recipient")
+            asks[external_id] = (source_speaker, recipient, -1)
     commitments = {p:set(external.get("commitments",{}).get(p,set())) for p in participants}
     schemas = {
       "ASSERT": ({"speaker","op","item","author","body"},set()),
