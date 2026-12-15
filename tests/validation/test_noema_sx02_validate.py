@@ -209,9 +209,65 @@ class ValidatorTests(unittest.TestCase):
             (act x2 (speaker a) (op ASK) (to b) (request (operation inspect)))
             (act x3 (speaker b) (op REPLY) (to a) (in_reply_to x2) (status complete)
               (quotes (quote (of_act x1) (fidelity faithful) (executes no)
-                (body (speaker a) (op ASSERT) (item #i) (author a) x))))))
+                (body (speaker a) (op ASSERT) (item #i) (author a) (body x)))))))
         """
         self.assertEqual(validate(parse(frame))["acts"], 3)
+
+    def test_faithful_quote_must_match_source_payload_exactly(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act source1 (speaker a) (op ASSERT) (item #i) (author a) (body x))
+            (act ask1 (speaker a) (op ASK) (to b) (request (operation inspect)))
+            (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1) (status complete)
+              (quotes (quote (of_act source1) (fidelity faithful) (executes no)
+                (body (speaker a) (op ASSERT) (item #i) (author a) (body altered)))))) )
+        """
+        with self.assertRaisesRegex(ValidationError, "does not exactly match source act"):
+            validate(parse(frame))
+
+    def test_partial_quote_may_omit_but_not_alter_source_fields(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act source1 (speaker a) (op ASSERT) (item #i) (author a) (body x))
+            (act ask1 (speaker a) (op ASK) (to b) (request (operation inspect)))
+            (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1) (status partial)
+              (quotes (quote (of_act source1) (fidelity partial) (executes no)
+                (body (speaker a) (op ASSERT) (body x)))))))
+        """
+        self.assertEqual(validate(parse(frame))["acts"], 3)
+
+    def test_partial_quote_rejects_invented_source_field(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act source1 (speaker a) (op ASSERT) (item #i) (author a) (body x))
+            (act ask1 (speaker a) (op ASK) (to b) (request (operation inspect)))
+            (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1) (status partial)
+              (quotes (quote (of_act source1) (fidelity partial) (executes no)
+                (body (speaker a) (op ASSERT) (item #invented)))))))
+        """
+        with self.assertRaisesRegex(ValidationError, "altered, invented"):
+            validate(parse(frame))
+
+    def test_external_quote_requires_verifiable_source_payload(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act ask1 (speaker a) (op ASK) (to b) (request (operation inspect)))
+            (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1) (status complete)
+              (quotes (quote (of_act prior1) (fidelity faithful) (executes no)
+                (body (speaker a) (op ASSERT) (item #i) (author a) (body x)))))))
+        """
+        registry = {"context":"n001","items":{},"acts":{"prior1":{"speaker":"a","operation":"ASSERT"}}}
+        with self.assertRaisesRegex(ValidationError, "payload unavailable"):
+            validate(parse(frame), context_registry=registry)
+
     def test_executable_quote_rejected(self):
         frame = """
         (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
