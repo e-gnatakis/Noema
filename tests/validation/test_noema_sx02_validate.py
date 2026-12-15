@@ -27,6 +27,23 @@ class ParserTests(unittest.TestCase):
     def test_unclosed_list_rejected(self):
         with self.assertRaises(ParseError):
             parse("(frame (profile NOEMA-SX/0.2)")
+
+    def test_source_character_limit_enforced(self):
+        with self.assertRaisesRegex(ParseError, "character limit"):
+            parse("(x)", max_source_chars=2)
+
+    def test_token_limit_enforced(self):
+        with self.assertRaisesRegex(ParseError, "token limit"):
+            parse("(x y)", max_tokens=3)
+
+    def test_nesting_depth_limit_enforced(self):
+        with self.assertRaisesRegex(ParseError, "nesting depth"):
+            parse("((((x))))", max_depth=2)
+
+    def test_non_text_source_rejected(self):
+        with self.assertRaisesRegex(ParseError, "source must be text"):
+            parse(None)
+
     def test_trailing_input_rejected(self):
         with self.assertRaises(ParseError):
             parse("(frame) (frame)")
