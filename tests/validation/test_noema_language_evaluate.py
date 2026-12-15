@@ -68,6 +68,13 @@ class BlindLanguageEvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not valid JSON"):
             evaluate(self.answer_key, rows)
 
+    def test_different_decoding_settings_are_not_aggregated(self):
+        rows = self._predictions()
+        rows[0]["decoding"] = {"temperature": 1}
+        result = evaluate(self.answer_key, rows)
+        self.assertEqual(len(result["summaries"]), 4)
+        self.assertEqual(sorted(row["trial_count"] for row in result["summaries"]), [1, 7, 8, 8])
+
     def test_prediction_metadata_and_schema_are_required(self):
         rows = self._predictions()
         del rows[0]["model_version"]
