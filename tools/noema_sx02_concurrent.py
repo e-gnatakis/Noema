@@ -197,8 +197,10 @@ def merge_concurrent_histories(left: dict, right: dict) -> dict[str, Any]:
     contested = [p for p in resolutions if p["status"] == "contested"]
     resolved_pairs = set()
     for proposal in accepted:
+        if proposal["decision"] == "defer":
+            continue
         if not any(set(proposal["conflict_event_ids"]) & set(other["conflict_event_ids"])
-                   and proposal["status"] == "contested" for other in resolutions):
+                   and other["status"] == "contested" for other in resolutions):
             ids = proposal["conflict_event_ids"]
             resolved_pairs.update(frozenset(pair) for i, a in enumerate(ids) for pair in ids[i+1:])
     unresolved = [c for c in conflicts if frozenset(c["events"]) not in resolved_pairs]
