@@ -149,7 +149,7 @@ The profile distinguishes an enclosing communicative act from an embedded quoted
 - `fidelity faithful` is a claim made by the enclosing speaker, not cryptographic proof or independent verification.
 - If the source record is incomplete, the quote must preserve that incompleteness rather than filling missing fields.
 
-This resolves the category ambiguity at the specification level. The current Python validator still does not validate nested quote records; that remains an explicit implementation gap.
+This resolves the category ambiguity at the specification level. The experimental Python validator checks quote field closure, source-act existence, fidelity labels, executes=no, and rejects nested live act forms. It does not yet verify that the quoted payload faithfully matches the referenced source act or that quoted speaker/author metadata matches the source record. This is a bounded preflight subset, not full quote conformance.
 
 ## 5. Epistemic and uncertainty model
 
@@ -522,7 +522,7 @@ The structural grammar above is not sufficient to validate an act. The following
 6. A frame's top-level field order is fixed as shown in §3. Top-level act order is transmission order and does not create implicit reply correlation.
 7. Every operation and nested record is closed-world. Unknown fields are rejected; there is no extension-field escape hatch in this candidate.
 
-**Implementation status:** These schemas are now the target contract for the validator. The checked-in validator does not yet enforce this complete contract. In particular, it does not yet validate the full field allowlists, nested records, role maps, lexicon membership, or all ordering/recipient constraints.
+**Implementation status:** These schemas are the target contract for the validator. The experimental validator on the PR #28 research branch enforces closed top-level operation schemas, duplicate-field rejection, supported reference ordering, authorship checks, ASK/REPLY correlation, local commitment transitions, and a bounded quote/qualification subset. It does not yet enforce complete lexical-registry closure, relation and role-map schemas, quote payload/source equivalence, all qualification semantics, or the full conformance corpus. The validator is not a ratified implementation.
 
 ## 13. Semantic validation rules
 
