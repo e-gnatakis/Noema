@@ -70,6 +70,42 @@ class ValidatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, "forward reference"):
             validate(parse(frame))
 
+
+    def test_quote_cannot_reference_its_own_reply_act(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act ask1 (speaker a) (op ASK) (to b) (request (operation clarify)))
+            (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1)
+              (status complete)
+              (quotes (quote (of_act reply1) (fidelity faithful)
+                (executes no) (body (status complete))))))
+        """
+        with self.assertRaisesRegex(ValidationError, "unknown source act"):
+            validate(parse(frame))
+
+    def test_qualification_cannot_forward_reference_item(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act a1 (speaker a) (op ASSERT) (item #host) (author a) (body x))
+            (act r1 (speaker b) (op REPORT) (item #host) (author a)
+              (reporter b) (endorse no) (verify unverified)
+              (qualify (by #later) (to #host)
+                (direction qualifier_to_host) (type evidence_limit) (modifies evidence)))
+            (act a2 (speaker a) (op ASSERT) (item #later) (author a) (body y))))
+        """
+        with self.assertRaisesRegex(ValidationError, "forward reference in qualification"):
+            validate(parse(frame))
+
+    def test_stray_atom_in_act_rejected(self):
+        bad = VALID.replace("(body (pred reduce (theme hf))))",
+                            "(body (pred reduce (theme hf))) stray)")
+        with self.assertRaisesRegex(ValidationError, "act fields must be parenthesized"):
+            validate(parse(bad))
+
     def test_report_author_mismatch_rejected(self):
         bad = VALID.replace("(author a) (reporter b)", "(author c) (reporter b)")
         with self.assertRaisesRegex(ValidationError, "author mismatch"):
