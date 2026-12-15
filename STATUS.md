@@ -82,7 +82,7 @@ These PRs are draft research checkpoints. Passing tests establish only the struc
 
 ## Immediate next work
 
-1. Implement the experimental [participant-authentication design contract](experiments/validation/NOEMA-PARTICIPANT-AUTH-0.1.md): trusted context registry and policy, Ed25519 verification, deterministic signed-byte representation, and adversarial tests. The document is a design contract only; current resolution records remain assertions.
+1. Harden and integrate the experimental [participant-authentication implementation](experiments/validation/NOEMA-PARTICIPANT-AUTH-0.1.md): authenticate registry/policy lifecycle, define historical key-validity semantics, publish cross-language signing vectors, and ensure resolution evaluation cannot count unauthenticated acceptance events.
 2. Define explicit participant-controlled commitment reconciliation without silently unioning state.
 3. Specify semantic projection rules for selected events while preserving the complete immutable conflict history.
 4. Add adversarial tests for partial imports, malformed resolution payload types, authorization failures, and incompatible event payloads.
