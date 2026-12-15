@@ -137,6 +137,10 @@ def check_quote(node: Any, known_acts: dict[str, Any]) -> None:
         raise ValidationError("source act has no verifiable speaker field")
     if not quoted_fields or quoted_fields[0] != source_fields[0]:
         raise ValidationError("quote must preserve the original source speaker")
+    for identity_tag in ("speaker", "op", "item", "author"):
+        original = next((field for field in source_fields if tag(field) == identity_tag), None)
+        if original is not None and original not in quoted_fields:
+            raise ValidationError(f"quote must preserve source {identity_tag} metadata")
     if fidelity == "faithful":
         if quoted_fields != source_fields:
             raise ValidationError("faithful quote payload does not exactly match source act")
