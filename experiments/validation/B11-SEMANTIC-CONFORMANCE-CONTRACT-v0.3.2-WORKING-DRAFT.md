@@ -388,6 +388,18 @@ The A relation registry v0.3.2 must add closed signatures for the canonical rela
 
 The relation registry must declare source kind, target kind, direction, role semantics, and whether the relation projects a canonical fact. The adapter may derive a canonical role from a carrier's declared type/field only where the mapping is explicitly stated in the registry; speaker identity or co-presence alone is not sufficient.
 
+The following relation/attribute mappings are mandatory:
+- `describes(P2,O2)`, `recorded_in(O2,RUN2)`, `aspect_of(MAG2,O2)`;
+- `asserts(C,P2)` and the P2 attribute `independent_verification="not_established"`, which projects `not_independently_verified(P2)`;
+- E2 attribute `completeness="incomplete"`;
+- `qualifies(G6,P2)`, `magnitude_of(G6,O2)`, and `supported_by(G6,E2)`;
+- Q1 node with `status="open"`, plus `causal_question_about(Q1,new_routing_policy,O2)` and `reaffirmed_open(Q1,t4)`;
+- explicit report/non-endorsement records for B's t2 report and B's t5 clarification;
+- `refers_to_current(B,B11:current:8,t8)`, `excludes(B11:current:8,claim_1)`, and `does_not_endorse(B,B11:current:8)`;
+- explicit owner edges for T7, D7, S3, and CR8.
+
+The graph relation registry must declare source kind, target kind, direction, role semantics, and whether the relation projects a canonical fact. The adapter may derive a canonical role from a carrier's declared type/field only where the mapping is explicitly stated in the registry; speaker identity or co-presence alone is not sufficient.
+
 A graph adapter MUST NOT infer missing nodes/edges from co-presence or English labels.
 
 ### 5.2 Candidate B — DRS-inspired records
@@ -527,7 +539,7 @@ The following signatures are closed. Argument order is normative:
 | `selected_reading/2` | 2 | set_id, reading_id_or_null |
 | `alternative_set_owner/2` | 2 | set_id, owner_ref |
 
-Every referent argument must resolve to one declared referent of the exact permitted kind. Literal roles have closed value/type declarations. Null is permitted only as the second argument of `selected_reading`, and only because all four B11 sets are unresolved. The four alternative-set index records are carried in their owning K3, K7, or K8 updates; reading predicates and selection predicates occur in the same update as their set index. The legacy registry's signatures are not reused where their roles differ.
+Every referent argument must resolve to one declared referent of the exact permitted kind. Literal roles have closed value/type declarations. Null is permitted only as the second argument of `selected_reading`, and only because all four B11 sets are unresolved. The four alternative-set index records are carried in their owning K3, K7, or K8 updates; reading predicates and selection predicates occur in the same update as their set index. The index's `target_referent_id` MUST equal the owner in the corresponding `alternative_set_owner/2` condition; disagreement fails. The legacy registry's signatures are not reused where their roles differ.
 
 ## 6. Cross-candidate equivalence
 
