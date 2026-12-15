@@ -121,6 +121,41 @@ class AuthTests(unittest.TestCase):
         right = self.history(self.signed(make_event("e2", "bob")))
         merged = merge_authenticated_histories(left, right, self.registry, self.policy)
         self.assertEqual({e["event_id"] for e in merged["events"]}, {"e1", "e2"})
+    def resolution_fixture(self, unsigned_bob_accept=False):
+        base = make_event("base", "alice", payload={"v": 0})
+        base["item"] = "#claim"
+        rev_a = make_event("rev-a", "alice", "revise", {"v": 1}, ["base"])
+        rev_b = make_event("rev-b", "bob", "revise", {"v": 2}, ["base"])
+        for event in (rev_a, rev_b):
+            event["item"] = "#claim"
+        resolution = {"schema": "NOEMA-CONFLICT-RESOLUTION/0.1",
+                      "conflict_event_ids": ["rev-a", "rev-b"],
+                      "decision": "preserve_all",
+                      "selected_event_ids": ["rev-a", "rev-b"],
+                      "required_participants": ["alice", "bob"]}
+        proposal = make_event("resolve-1", "alice", "resolve",
+                              {"resolution": resolution}, ["rev-a", "rev-b"])
+        proposal["item"] = "#claim"
+        accept_a = make_event("accept-a", "alice", "accept_resolution",
+                              {"resolution_event_id": "resolve-1", "decision": "preserve_all"},
+                              ["resolve-1"])
+        accept_a["item"] = "#claim"
+        accept_b = make_event("accept-b", "bob", "accept_resolution",
+                              {"resolution_event_id": "resolve-1", "decision": "preserve_all"},
+                              ["resolve-1", "accept-a"])
+        accept_b["item"] = "#claim"
+        events = [self.signed(e) for e in (base, rev_a, rev_b, proposal, accept_a)]
+        events.append(accept_b if unsigned_bob_accept else self.signed(accept_b))
+        return self.history(*events), self.history(self.signed(base))
+    def test_authenticated_resolution_requires_and_counts_signed_acceptances(self):
+        left, right = self.resolution_fixture()
+        merged = merge_authenticated_histories(left, right, self.registry, self.policy)
+        self.assertEqual(merged["resolutions"][0]["status"], "accepted")
+        self.assertEqual(merged["unresolved_concurrent_mutations"], [])
+    def test_unsigned_resolution_acceptance_cannot_be_counted(self):
+        left, right = self.resolution_fixture(unsigned_bob_accept=True)
+        with self.assertRaisesRegex(ParticipantAuthError, "requires exact auth envelope"):
+            merge_authenticated_histories(left, right, self.registry, self.policy)
     def test_float_is_rejected_by_canonical_profile(self):
         with self.assertRaisesRegex(ParticipantAuthError, "floating-point"):
             signing_bytes("ctx", {"value": 1.25})
