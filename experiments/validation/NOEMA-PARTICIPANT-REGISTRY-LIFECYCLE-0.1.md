@@ -106,4 +106,16 @@ Implemented transitions:
 
 The current test suite covers these transitions, historical snapshot preservation, wrong trust roots, payload tampering, broken predecessor links, cross-context replay, sequence gaps, and malformed event/key identifiers. The full NOEMA-SX/0.2 CI suite passed 127 tests on Python 3.12 at commit bed19c141a30578f7e99520cc07dbea80d3bba71.
 
-Not yet implemented: authority-root rotation, threshold/multi-authority governance, automatic comparison/detection of competing valid history branches, policy-history lifecycle, and binding each authenticated NOEMA event to a registry-history digest and sequence. The current authentication verifier still consumes a caller-supplied registry snapshot. These are explicit next gates, not implied capabilities.
+Not yet implemented: authority-root rotation, threshold/multi-authority governance, automatic comparison/detection of competing valid history branches, and policy-history lifecycle. The new lifecycle-bound authentication API requires each signed NOEMA event to carry an exact registry sequence/hash reference and policy version; it reconstructs that snapshot before verifying the event. The older snapshot-input API remains available for compatibility. These remaining gaps are explicit and are not implied capabilities.
+
+
+## 13. Historical event binding implementation
+
+The authentication module now exposes verify_authenticated_history_with_lifecycle and merge_authenticated_histories_with_lifecycle. Each event must sign:
+- registry_ref.sequence: the exact lifecycle snapshot sequence;
+- registry_ref.hash: the corresponding predecessor-chain digest;
+- policy_version: the trusted context policy version used for authorization.
+
+The verifier derives the registry history from the externally pinned authority key, checks the referenced sequence/hash pair, then verifies the event against that exact snapshot. It rejects missing references, unknown sequences, mismatched hashes, and policy-version mismatches. This makes revocation prospective by default: a signature remains verifiable against a pre-revocation snapshot, while the revoked key fails against a later snapshot.
+
+Seven dedicated tests cover valid binding, wrong hash, unknown sequence, pre-revocation historical verification, post-revocation rejection, policy-version mismatch, and missing registry reference. The complete CI suite passed 134 tests on Python 3.12 at commit b5d0a004453ed59c72573ad55d44532370240d73.
