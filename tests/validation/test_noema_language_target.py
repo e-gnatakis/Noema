@@ -22,6 +22,17 @@ class SemanticTargetValidationTests(unittest.TestCase):
             with self.subTest(case=case["id"]):
                 self.assertNotEqual(case["gold"], case["json_baseline"])
 
+
+    def test_unsupported_target_fields_are_rejected(self):
+        target = copy.deepcopy(BASELINES["cases"][0]["gold"])
+        target["unreviewed_extra"] = True
+        with self.assertRaisesRegex(ValueError, "unsupported root fields"):
+            validate_target(target)
+        target = copy.deepcopy(BASELINES["cases"][0]["gold"])
+        target["records"][0]["unreviewed_extra"] = True
+        with self.assertRaisesRegex(ValueError, "unsupported fields"):
+            validate_target(target)
+
     def test_duplicate_item_definition_is_rejected(self):
         target = copy.deepcopy(BASELINES["cases"][0]["gold"])
         target["records"].append(copy.deepcopy(target["records"][0]))
