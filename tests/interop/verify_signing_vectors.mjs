@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
+const boundaries = JSON.parse(readFileSync(
+  join(here, "vectors", "noema-canonicalization-boundaries-0.1.json"), "utf8"));
 const vector = JSON.parse(readFileSync(
   join(here, "vectors", "noema-participant-auth-0.1.json"), "utf8"));
 
@@ -32,6 +34,18 @@ function canonical(value) {
   const keys = Object.keys(value).sort();
   return "{" + keys.map(key => canonical(key) + ":" + canonical(value[key])).join(",") + "}";
 }
+
+for (const testCase of boundaries.accepted) {
+  assert.equal(canonical(testCase.value), testCase.canonical,
+    `canonical boundary mismatch: ${testCase.name}`);
+}
+for (const testCase of boundaries.rejected) {
+  assert.throws(() => canonical(testCase.value),
+    `expected canonical rejection: ${testCase.name}`);
+}
+assert.throws(() => canonical([undefined]), "undefined array entries are not JSON values");
+assert.throws(() => canonical({ "𐀀": "astral", "\ud800": "lone surrogate key" }),
+  "lone surrogate object keys are rejected");
 
 const envelope = {
   profile: vector.profile,
