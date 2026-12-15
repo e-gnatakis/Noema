@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-labelledby="title desc">
+  <title id="title">NOEMA — LANGUAGE AND FOUNDATIONS</title>
+  <desc id="desc">An original Aegean blue, island white and Cycladic gold illustration for the NOEMA project, featuring language AND foundations imagery.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10243A"/><stop offset="1" stop-color="#164B83"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="900" height="180" rx="18" fill="url(#bg)"/><rect width="900" height="180" rx="18" fill="url(#grid)"/>
+  <g fill="none" stroke="#D4AD55" stroke-width="2" opacity=".8"><path d="M30 24h52M30 24v52M870 156h-52M870 156v-52"/></g>
+  <g transform="translate(0 0)">
+  <g transform="translate(610 90)" stroke="#E8F0F7" stroke-width="3" fill="none" stroke-linejoin="round">
+    <path d="M-50 54Q-58 5-33-36Q-5-67 26-42Q51-18 37 15Q30 34 8 45L-4 60Z" fill="#E8F0F7" fill-opacity=".08"/>
+    <path d="M-18-27Q-2-42 17-28M-25-3Q-7-12 9-5M8 8l17 5M-7 31l22 4" stroke="#D4AD55"/>
+    <path d="M-72 65H76M-55 76H60" stroke="#D4AD55"/>
+    <path d="M-88-54h22v22M88 54H66V32" opacity=".7"/>
+  </g>
+  <g transform="translate(790 90)" fill="none" stroke="#D4AD55" stroke-width="2" opacity=".8"><path d="M-28-30h56v12h-44v12h32v12h-20v12h32v12h-56v-12h12v-12h-12v-12h12v-12h-12z"/></g></g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#FFFFFF">
+    <text x="54" y="82" font-size="29" font-weight="650" letter-spacing="2">LANGUAGE AND FOUNDATIONS</text>
+    <path d="M55 103H330" stroke="#D4AD55" stroke-width="3" stroke-linecap="round"/>
+    <text x="55" y="130" font-size="13" letter-spacing="2" fill="#DCEAF5">NOEMA · MEANING IN MOTION</text>
+  </g>
+</svg>
