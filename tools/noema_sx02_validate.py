@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from tools.noema_sx02_lexicon import validate_lexicon
+from tools.noema_sx02_context import ContextIntegrityError, validate_context_registry
 from typing import Any
 
 TOKEN = re.compile(r"\s*(\(|\)|[^\s()]+)")
@@ -204,6 +205,10 @@ def validate(tree: Any, context_registry: dict | None = None,
     if not acts or any(tag(a) != "act" for a in acts):
         raise ValidationError("(acts ...) must contain only act forms")
 
+    try:
+        context_integrity = validate_context_registry(context_registry, context, participants)
+    except ContextIntegrityError as error:
+        raise ValidationError(str(error)) from error
     external = context_registry or {}
     if external and external.get("context") != context:
         raise ValidationError("context registry belongs to a different context")
@@ -365,6 +370,7 @@ def validate(tree: Any, context_registry: dict | None = None,
     return {"profile":"NOEMA-SX/0.2","context":context,"message":message,
             "lexicon":lexicon,"participants":len(participants),"acts":len(acts),
             "items_defined":len(definitions),
+            "context_integrity":context_integrity,
             "lexicon_validation": lexical_result or "not_run: supply a registry to enable lexical closure",
             "validator_scope":"closed top-level schemas; nested quote/qualification subset; lexical and relation-role checks run when registry supplied"}
 
