@@ -6,13 +6,13 @@ from typing import Any
 PROFILE = "NOEMA-SEMANTIC-TARGET/0.1"
 ROOT_FIELDS = {"profile", "participants", "records"}
 ALLOWED = {
-    "assertion": {"act_id", "speaker", "item", "author", "proposition", "complete", "relations"},
-    "open_item": {"act_id", "speaker", "item", "author", "proposition", "status_alternatives", "relation", "preferred_alternative"},
-    "report": {"act_id", "speaker", "item", "author", "reporter", "endorsement", "verification", "qualification"},
-    "adopt": {"act_id", "speaker", "item", "store"},
-    "supersede": {"act_id", "speaker", "from", "to", "store", "retain"},
-    "request": {"act_id", "speaker", "recipient", "request"},
-    "reply": {"act_id", "speaker", "recipient", "in_reply_to", "status"},
+    "assertion": {"type", "act_id", "speaker", "item", "author", "proposition", "complete", "relations"},
+    "open_item": {"type", "act_id", "speaker", "item", "author", "proposition", "status_alternatives", "relation", "preferred_alternative"},
+    "report": {"type", "act_id", "speaker", "item", "author", "reporter", "endorsement", "verification", "qualification"},
+    "adopt": {"type", "act_id", "speaker", "item", "store"},
+    "supersede": {"type", "act_id", "speaker", "from", "to", "store", "retain"},
+    "request": {"type", "act_id", "speaker", "recipient", "request"},
+    "reply": {"type", "act_id", "speaker", "recipient", "in_reply_to", "status"},
 }
 REQUIRED = {
     "assertion": {"act_id", "speaker", "item", "author", "proposition"},
