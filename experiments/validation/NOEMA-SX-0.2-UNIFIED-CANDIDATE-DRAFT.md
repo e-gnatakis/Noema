@@ -501,7 +501,7 @@ The structural grammar above is not sufficient to validate an act. The following
 | Record | Required fields | Constraints |
 |---|---|---|
 | `quote` | `of_act`, `fidelity`, `executes`, `body` | `of_act` resolves to a source act; `fidelity ∈ {faithful,partial,uncertain}`; `executes = no`; body is inert data. |
-| `qualify` | `by`, `direction`, `type`, `modifies` | `direction = qualifier_to_host`; both `by` and `to` references must resolve; `type` and `modifies` use the closed registries in §7.3. |
+| `qualify` | `by`, `to`, `direction`, `type`, `modifies` | `direction = qualifier_to_host`; both `by` and `to` references must resolve; `type` and `modifies` use the closed registries in §7.3. |
 | `alt` | at least two distinct members | Order has no preference semantics; duplicates are invalid; alternatives are preserved as supplied. |
 | `role_map` | one `alt` containing at least two `map` records | Every map must satisfy the relation's role schema; no map is selected implicitly. |
 | `map` | relation-schema-defined named roles | Role names must be declared for that relation in the active lexicon; positional arguments are invalid. |
