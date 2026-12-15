@@ -243,6 +243,12 @@ def verify_authenticated_history_with_lifecycle(
     except RegistryLifecycleError as exc:
         raise ParticipantAuthError(f"registry lifecycle verification failed: {exc}") from exc
 
+    if not isinstance(policy, dict):
+        raise ParticipantAuthError("trusted policy is required")
+    policy_version = policy.get("policy_version")
+    if not isinstance(policy_version, int) or isinstance(policy_version, bool) or policy_version < 1:
+        raise ParticipantAuthError("trusted policy version must be a positive integer")
+
     events = history.get("events")
     if not isinstance(events, list):
         raise ParticipantAuthError("history events must be a list")
@@ -265,7 +271,9 @@ def verify_authenticated_history_with_lifecycle(
         expected_hash = derived["snapshot_hashes"].get(sequence)
         if expected_hash is None or reference.get("hash") != expected_hash:
             raise ParticipantAuthError(f"event {event_id} registry snapshot reference mismatch")
-        if policy.get("policy_version") != event.get("policy_version"):
+        event_policy_version = event.get("policy_version")
+        if (not isinstance(event_policy_version, int) or isinstance(event_policy_version, bool)
+                or event_policy_version != policy_version):
             raise ParticipantAuthError(f"event {event_id} policy version mismatch")
 
         snapshot = derived["snapshots"][sequence]
@@ -279,7 +287,7 @@ def verify_authenticated_history_with_lifecycle(
         "context": context,
         "registry_history_head": derived["head_hash"],
         "latest_registry_version": derived["latest_version"],
-        "policy_version": policy.get("policy_version") if isinstance(policy, dict) else None,
+        "policy_version": policy_version,
         "verified_events": verified,
         "authenticated": True,
     }
