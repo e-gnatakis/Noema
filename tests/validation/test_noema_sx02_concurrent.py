@@ -65,7 +65,8 @@ class ConcurrentHistoryTests(unittest.TestCase):
         self.assertNotIn("commitments", result)
 
     def test_inputs_not_mutated(self):
-        base = event("base", [])\n        left, right = history(base), history(copy.deepcopy(base), event("branch", ["base"], "revise"))
+        base = event("base", [])
+        left, right = history(base), history(copy.deepcopy(base), event("branch", ["base"], "revise"))
         before_left, before_right = copy.deepcopy(left), copy.deepcopy(right)
         merge_concurrent_histories(left, right)
         self.assertEqual(left, before_left)
