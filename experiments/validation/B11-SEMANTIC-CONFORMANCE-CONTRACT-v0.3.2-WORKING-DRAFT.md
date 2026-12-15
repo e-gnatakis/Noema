@@ -369,6 +369,26 @@ For current-use:
 - a distinct `adopts_correction` edge connects the update to B11:corr:1;
 - correction proposal and update are not the same node or edge.
 
+The A relation registry v0.3.2 must add closed signatures for the canonical relations that are not present in the legacy registry. At minimum:
+- `describes(P2,O2)`;
+- `recorded_in(O2,RUN2)`;
+- `asserts(C,P2)`;
+- `not_independently_verified(P2)`;
+- `incomplete(E2)`;
+- `aspect_of(MAG2,O2)`;
+- `qualifies(G6,P2)`;
+- `magnitude_of(G6,O2)`;
+- `supported_by(G6,E2)`;
+- `causal_question_about(Q1,new_routing_policy,O2)`;
+- `reaffirmed_open(Q1,t4)`;
+- `adopted_at(B11:update:1,t4)`;
+- `adopts_correction(B11:update:1,B11:corr:1)`;
+- `refers_to_current(B,B11:current:8,t8)`;
+- `excludes(B11:current:8,claim_1)`;
+- `alternative_set_owner(T7,M7)`, `alternative_set_owner(D7,S7)`, `alternative_set_owner(B11:scope:3,O2)`, and `alternative_set_owner(B11:current:8,B)`.
+
+The relation registry must declare source kind, target kind, direction, role semantics, and whether the relation projects a canonical fact. The adapter may derive a canonical role from a carrier's declared type/field only where the mapping is explicitly stated in the registry; speaker identity or co-presence alone is not sufficient.
+
 A graph adapter MUST NOT infer missing nodes/edges from co-presence or English labels.
 
 ### 5.2 Candidate B — DRS-inspired records
@@ -418,12 +438,13 @@ Every argument position has an exact type (declared referent ID, enum literal, s
 The Candidate C document retains its typed-AST envelope: `schema_version`, `case_id`, `type="Dialogue"`, `participants`, `turns`, and `unresolved_alternatives`. Acts remain attached to their source turns; typed nodes and value constructors remain nested where the AST grammar requires them. Every constructor has a closed field list and every reference is type-checked. The four alternative-set constructors are distinct: `MeasurementTargetAlternatives`, `DisputedStatusAlternatives`, `ScopeAlternatives`, and `CurrentReferentAlternatives`. Their set objects carry `selection_state="unresolved"` and `selected_reading=null`; child reading records have no selection fields. New constructors must not flatten the turn/act hierarchy into a graph or DRS update chain.
 
 Required constructors include:
-- `AttributedEpistemicLabel` (S7): exactly `id`, `holder`, `target_ref`, `label`, `status_condition_ref`;
-- `StatusCondition` (SC7): exactly `id`, `status_ref`, `condition_kind`, `evidence_ref`;
+- `MeasurementMention` (M7): exactly `id`, `anchor_ref`, `source_turn`;
+- `AttributedEpistemicLabel` (S7): exactly `id`, `holder`, `target_ref`, `label`, `status_condition_ref`, `source_turn`;
+- `StatusCondition` (SC7): exactly `id`, `status_ref`, `condition_kind`, `evidence_ref`, `source_turn`;
 - `BroaderMeasurementScopeDescriptor` (BMS7): exact five-field object in §3.6;
-- `MeasurementTargetAlternatives` (T7): exactly `id`, `owner_ref`, `selection_state`, `selected_reading`, `readings`;
+- `MeasurementTargetAlternatives` (T7): exactly `id`, `owner_ref`, `selection_state`, `selected_reading`, `readings`, `source_turn`;
 - `MeasurementTargetReading`: exactly `reading_id`, `reading_label`, `target_ref`;
-- `DisputedStatusAlternatives` (D7): exactly `id`, `owner_ref`, `selection_state`, `selected_reading`, `readings`;
+- `DisputedStatusAlternatives` (D7): exactly `id`, `owner_ref`, `selection_state`, `selected_reading`, `readings`, `source_turn`;
 - `DisputedStatusReading`: exactly `reading_id`, `reading_label`;
 - `ScopeAlternatives` (B11:scope:3): exactly `id`, `owner_ref`, `source_turn`, `selection_state`, `selected_reading`, `readings`; child `ScopeReading` has exactly `reading_id`, `reading_label`;
 - `CurrentReferentAlternatives` (B11:current:8): exactly `id`, `owner_ref`, `source_turn`, `selection_state`, `selected_reading`, `readings`; child `CurrentReferentReading` has exactly `reading_id`, `reading_label`, `included_fact_refs`;
