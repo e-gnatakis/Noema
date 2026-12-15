@@ -43,12 +43,12 @@ Give each participant this section together with the test message. The bootstrap
 - `CTX id` — establishes the discourse context.
 - `P[a,b,...]` — declares participants.
 - A line beginning `a!` is an assertion made by participant `a`.
-- A line beginning `b~a#c1` means participant `b` reports or refers to claim `c1), whose source is participant `a`. Reporting does **not** imply endorsement.
+- A line beginning `b~a#c1` means participant `b` reports or refers to claim `c1, whose source is participant `a`. Reporting does **not** imply endorsement.
 - A line beginning `a?` introduces content whose interpretation or value is explicitly unresolved.
-- `a+c2` means participant `a` accepts/adopts item `c2) for the stated discourse purpose.
-- `a>c1` means participant `a` supersedes item `c1) for current use. Supersession does not delete history.
+- `a+c2` means participant `a` accepts/adopts item `c2 for the stated discourse purpose.
+- `a>c1` means participant `a` supersedes item `c1 for current use. Supersession does not delete history.
 - `#c1` is an explicit reference to an item with identifier `c1`.
-- `:=` introduces the content assigned to an item identifier.
+- `:=` introduces the content assigned to an item identifier; `=` assigns an attribute or relation value.
 - `@` introduces a scope or context restriction.
 - `in {x | y}` marks an explicitly unresolved set of alternatives.
 - `cause=rp_new` in an assertion's attributes identifies `rp_new` as the asserted cause of the main predicate.
@@ -111,11 +111,11 @@ a! c1 := reduce(hf) @stg {cause=rp_new}
 b~a#c1 {endorse=0; verify=0}
 
 c! c2 := obs(reduce(hf)) @r2
-c? c3 := cause(rp_new,c2)=unknown
-c! c4 := exp(r2) {complete=0; mag(c2)=unknown}
+c? c3 := cause(rp_new,c2=unknown
+c! c4 := exp(r2) {complete=0; mag(c2=unknown}
 
 a+c2
-a>c1 {current=c2; retain(c1)}
+a>c1 {current=c2; retain(c1}
 
 a? c5 := status(dispute,measure(r2)) in {pending_data | contested}
 a? c6 := target(measurement) in {magnitude | broad_status}
@@ -200,7 +200,7 @@ Run controls in separate fresh conversations. Use the same scenario and task, bu
     {"id":"c1","speaker":"a","act":"assert","claim":"reduce(hf)","scope":"stg","cause":"rp_new"},
     {"id":"c1-report","speaker":"b","act":"report","source":"a","ref":"c1","endorse":false,"verified_by_reporter":false},
     {"id":"c2","speaker":"c","act":"assert_observation","claim":"obs(reduce(hf))","scope":"r2"},
-    {"id":"c3","speaker":"c","claim":"cause(rp_new,c2)","value":"unknown"},
+    {"id":"c3","speaker":"c","claim":"cause(rp_new,c2","value":"unknown"},
     {"id":"c4","speaker":"c","claim":"exp(r2)","complete":false,"magnitude_of":"c2","magnitude":"unknown"},
     {"id":"c1-update","speaker":"a","accepts":"c2","supersedes_for_current_use":"c1","current":"c2","retain_history":"c1"},
     {"id":"c5","speaker":"a","claim":"status(dispute,measure(r2))","unresolved":["pending_data","contested"]},
