@@ -1241,3137 +1241,94 @@
       "items": {
         "oneOf": [
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "causal_reduction_claim"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "proposition_ref": {
-                    "type": "string",
-                    "enum": [
-                      "P1"
-                    ]
-                  },
-                  "policy_literal": {
-                    "type": "string",
-                    "enum": [
-                      "new_routing_policy"
-                    ]
-                  },
-                  "metric_literal": {
-                    "type": "string",
-                    "enum": [
-                      "failed_handshakes"
-                    ]
-                  },
-                  "scope_literal": {
-                    "type": "string",
-                    "enum": [
-                      "staging"
-                    ]
-                  }
-                },
-                "required": [
-                  "proposition_ref",
-                  "policy_literal",
-                  "metric_literal",
-                  "scope_literal"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_causal_reduction_claim"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "recorded_reduction"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "proposition_ref": {
-                    "type": "string",
-                    "enum": [
-                      "P2"
-                    ]
-                  },
-                  "observation_ref": {
-                    "type": "string",
-                    "enum": [
-                      "O2"
-                    ]
-                  }
-                },
-                "required": [
-                  "proposition_ref",
-                  "observation_ref"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_recorded_reduction"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "asserts"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "participant": {
-                    "type": "string",
-                    "enum": [
-                      "A",
-                      "B",
-                      "C"
-                    ]
-                  },
-                  "proposition": {
-                    "type": "string",
-                    "enum": [
-                      "P1",
-                      "P2"
-                    ]
-                  },
-                  "source_turn": {
-                    "type": "string",
-                    "enum": [
-                      "t1",
-                      "t2",
-                      "t3",
-                      "t4",
-                      "t5",
-                      "t6",
-                      "t7",
-                      "t8"
-                    ]
-                  }
-                },
-                "required": [
-                  "participant",
-                  "proposition",
-                  "source_turn"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_asserts"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "describes"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "proposition": {
-                    "type": "string",
-                    "enum": [
-                      "P1",
-                      "P2"
-                    ]
-                  },
-                  "observation": {
-                    "type": "string",
-                    "enum": [
-                      "O2"
-                    ]
-                  }
-                },
-                "required": [
-                  "proposition",
-                  "observation"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_describes"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "recorded_in"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "observation": {
-                    "type": "string",
-                    "enum": [
-                      "O2"
-                    ]
-                  },
-                  "run": {
-                    "type": "string",
-                    "enum": [
-                      "RUN2"
-                    ]
-                  }
-                },
-                "required": [
-                  "observation",
-                  "run"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_recorded_in"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "not_independently_verified"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "proposition": {
-                    "type": "string",
-                    "enum": [
-                      "P1",
-                      "P2"
-                    ]
-                  }
-                },
-                "required": [
-                  "proposition"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_not_independently_verified"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "incomplete"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "export": {
-                    "type": "string",
-                    "enum": [
-                      "E2"
-                    ]
-                  },
-                  "source_turn": {
-                    "type": "string",
-                    "enum": [
-                      "t6"
-                    ]
-                  }
-                },
-                "required": [
-                  "export",
-                  "source_turn"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_incomplete"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "aspect_of"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "aspect": {
-                    "type": "string",
-                    "enum": [
-                      "MAG2"
-                    ]
-                  },
-                  "observation": {
-                    "type": "string",
-                    "enum": [
-                      "O2"
-                    ]
-                  }
-                },
-                "required": [
-                  "aspect",
-                  "observation"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_aspect_of"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "qualifies"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "qualification": {
-                    "type": "string",
-                    "enum": [
-                      "G6"
-                    ]
-                  },
-                  "proposition": {
-                    "type": "string",
-                    "enum": [
-                      "P1",
-                      "P2"
-                    ]
-                  }
-                },
-                "required": [
-                  "qualification",
-                  "proposition"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_qualifies"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "magnitude_of"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "qualification": {
-                    "type": "string",
-                    "enum": [
-                      "G6"
-                    ]
-                  },
-                  "observation": {
-                    "type": "string",
-                    "enum": [
-                      "O2"
-                    ]
-                  }
-                },
-                "required": [
-                  "qualification",
-                  "observation"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_magnitude_of"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "supported_by"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "qualification": {
-                    "type": "string",
-                    "enum": [
-                      "G6"
-                    ]
-                  },
-                  "export": {
-                    "type": "string",
-                    "enum": [
-                      "E2"
-                    ]
-                  }
-                },
-                "required": [
-                  "qualification",
-                  "export"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_supported_by"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "magnitude_status"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "observation": {
-                    "type": "string",
-                    "enum": [
-                      "O2"
-                    ]
-                  },
-                  "status": {
-                    "type": "string",
-                    "enum": [
-                      "unresolved"
-                    ]
-                  },
-                  "qualification": {
-                    "type": "string",
-                    "enum": [
-                      "G6"
-                    ]
-                  }
-                },
-                "required": [
-                  "observation",
-                  "status",
-                  "qualification"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_magnitude_status"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "open_causal_question"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "question": {
-                    "type": "string",
-                    "enum": [
-                      "Q1"
-                    ]
-                  },
-                  "status": {
-                    "type": "string",
-                    "enum": [
-                      "open"
-                    ]
-                  }
-                },
-                "required": [
-                  "question",
-                  "status"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_open_causal_question"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "causal_question_about"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "question": {
-                    "type": "string",
-                    "enum": [
-                      "Q1"
-                    ]
-                  },
-                  "cause": {
-                    "type": "string",
-                    "enum": [
-                      "new_routing_policy"
-                    ]
-                  },
-                  "effect": {
-                    "type": "string",
-                    "enum": [
-                      "O2"
-                    ]
-                  }
-                },
-                "required": [
-                  "question",
-                  "cause",
-                  "effect"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_causal_question_about"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "reaffirmed_open"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "question": {
-                    "type": "string",
-                    "enum": [
-                      "Q1"
-                    ]
-                  },
-                  "source_turn": {
-                    "type": "string",
-                    "enum": [
-                      "t4"
-                    ]
-                  }
-                },
-                "required": [
-                  "question",
-                  "source_turn"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_reaffirmed_open"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "occurs_in_context"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "mention": {
-                    "type": "string",
-                    "enum": [
-                      "M7"
-                    ]
-                  },
-                  "context": {
-                    "type": "string",
-                    "enum": [
-                      "O2"
-                    ]
-                  }
-                },
-                "required": [
-                  "mention",
-                  "context"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_occurs_in_context"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "has_target"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "mention": {
-                    "type": "string",
-                    "enum": [
-                      "M7"
-                    ]
-                  },
-                  "alternative_set": {
-                    "type": "string",
-                    "enum": [
-                      "T7"
-                    ]
-                  }
-                },
-                "required": [
-                  "mention",
-                  "alternative_set"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_has_target"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "status_attribution"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "holder": {
-                    "type": "string",
-                    "enum": [
-                      "A"
-                    ]
-                  },
-                  "status_id": {
-                    "type": "string",
-                    "enum": [
-                      "S7"
-                    ]
-                  },
-                  "target": {
-                    "type": "string",
-                    "enum": [
-                      "M7"
-                    ]
-                  },
-                  "label": {
-                    "type": "string",
-                    "enum": [
-                      "disputed"
-                    ]
-                  }
-                },
-                "required": [
-                  "holder",
-                  "status_id",
-                  "target",
-                  "label"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_status_attribution"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "status_condition"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "enum": [
-                      "SC7"
-                    ]
-                  },
-                  "status_ref": {
-                    "type": "string",
-                    "enum": [
-                      "S7"
-                    ]
-                  },
-                  "condition_kind": {
-                    "type": "string",
-                    "enum": [
-                      "pending_on"
-                    ]
-                  },
-                  "evidence_ref": {
-                    "type": "string",
-                    "enum": [
-                      "E2"
-                    ]
-                  }
-                },
-                "required": [
-                  "id",
-                  "status_ref",
-                  "condition_kind",
-                  "evidence_ref"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_status_condition"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "alternative_set_owner"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "set_id": {
-                    "type": "string",
-                    "enum": [
-                      "T7",
-                      "D7",
-                      "B11:scope:3",
-                      "B11:current:8"
-                    ]
-                  },
-                  "owner_ref": {
-                    "type": "string",
-                    "enum": [
-                      "M7",
-                      "S7",
-                      "O2",
-                      "B"
-                    ]
-                  }
-                },
-                "required": [
-                  "set_id",
-                  "owner_ref"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_alternative_set_owner"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "does_not_endorse"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "participant": {
-                    "type": "string",
-                    "enum": [
-                      "B"
-                    ]
-                  },
-                  "target": {
-                    "type": "string",
-                    "enum": [
-                      "claim_1",
-                      "B11:current:8"
-                    ]
-                  }
-                },
-                "required": [
-                  "participant",
-                  "target"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_does_not_endorse"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "reports"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "report_id": {
-                    "type": "string",
-                    "enum": [
-                      "B11:report:1"
-                    ]
-                  },
-                  "reporter": {
-                    "type": "string",
-                    "enum": [
-                      "B"
-                    ]
-                  },
-                  "source": {
-                    "type": "string",
-                    "enum": [
-                      "A"
-                    ]
-                  },
-                  "content_ref": {
-                    "type": "string",
-                    "enum": [
-                      "claim_1"
-                    ]
-                  },
-                  "source_turn": {
-                    "type": "string",
-                    "enum": [
-                      "t2"
-                    ]
-                  }
-                },
-                "required": [
-                  "report_id",
-                  "reporter",
-                  "source",
-                  "content_ref",
-                  "source_turn"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_reports"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "self_reports_not_checked"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "participant": {
-                    "type": "string",
-                    "enum": [
-                      "B"
-                    ]
-                  },
-                  "domain": {
-                    "type": "string",
-                    "enum": [
-                      "telemetry"
-                    ]
-                  },
-                  "source_turn": {
-                    "type": "string",
-                    "enum": [
-                      "t2",
-                      "t5"
-                    ]
-                  }
-                },
-                "required": [
-                  "participant",
-                  "domain",
-                  "source_turn"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_self_reports_not_checked"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "initial_current"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "participant": {
-                    "type": "string",
-                    "enum": [
-                      "A"
-                    ]
-                  },
-                  "target_context_id": {
-                    "type": "string",
-                    "enum": [
-                      "B11:claim-slot:staging-reduction"
-                    ]
-                  },
-                  "version_ref": {
-                    "type": "string",
-                    "enum": [
-                      "claim_1"
-                    ]
-                  }
-                },
-                "required": [
-                  "participant",
-                  "target_context_id",
-                  "version_ref"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_initial_current"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "current_use_update"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "update_id": {
-                    "type": "string",
-                    "enum": [
-                      "B11:update:1"
-                    ]
-                  },
-                  "participant": {
-                    "type": "string",
-                    "enum": [
-                      "A"
-                    ]
-                  },
-                  "target_context_id": {
-                    "type": "string",
-                    "enum": [
-                      "B11:claim-slot:staging-reduction"
-                    ]
-                  },
-                  "prior_version_ref": {
-                    "type": "string",
-                    "enum": [
-                      "claim_1"
-                    ]
-                  },
-                  "new_version_ref": {
-                    "type": "string",
-                    "enum": [
-                      "claim_2"
-                    ]
-                  }
-                },
-                "required": [
-                  "update_id",
-                  "participant",
-                  "target_context_id",
-                  "prior_version_ref",
-                  "new_version_ref"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_current_use_update"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "adopted_at"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "update_id": {
-                    "type": "string",
-                    "enum": [
-                      "B11:update:1"
-                    ]
-                  },
-                  "source_turn": {
-                    "type": "string",
-                    "enum": [
-                      "t4"
-                    ]
-                  }
-                },
-                "required": [
-                  "update_id",
-                  "source_turn"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_adopted_at"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "adopts_correction"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "update_id": {
-                    "type": "string",
-                    "enum": [
-                      "B11:update:1"
-                    ]
-                  },
-                  "correction_ref": {
-                    "type": "string",
-                    "enum": [
-                      "B11:corr:1"
-                    ]
-                  }
-                },
-                "required": [
-                  "update_id",
-                  "correction_ref"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_adopts_correction"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "retained_in_history"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "version_ref": {
-                    "type": "string",
-                    "enum": [
-                      "claim_1"
-                    ]
-                  }
-                },
-                "required": [
-                  "version_ref"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_retained_in_history"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "refers_to_current"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "participant": {
-                    "type": "string",
-                    "enum": [
-                      "B"
-                    ]
-                  },
-                  "current_referent_set": {
-                    "type": "string",
-                    "enum": [
-                      "B11:current:8"
-                    ]
-                  },
-                  "source_turn": {
-                    "type": "string",
-                    "enum": [
-                      "t8"
-                    ]
-                  }
-                },
-                "required": [
-                  "participant",
-                  "current_referent_set",
-                  "source_turn"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_refers_to_current"
           },
           {
-            "type": "object",
-            "properties": {
-              "fact_id": {
-                "type": "string",
-                "pattern": "^B11:fact:[a-z0-9:_-]+$"
-              },
-              "predicate": {
-                "type": "string",
-                "enum": [
-                  "excludes"
-                ]
-              },
-              "arguments": {
-                "type": "object",
-                "properties": {
-                  "current_referent_set": {
-                    "type": "string",
-                    "enum": [
-                      "B11:current:8"
-                    ]
-                  },
-                  "excluded_version_ref": {
-                    "type": "string",
-                    "enum": [
-                      "claim_1"
-                    ]
-                  }
-                },
-                "required": [
-                  "current_referent_set",
-                  "excluded_version_ref"
-                ],
-                "additionalProperties": false
-              },
-              "source": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "turn"
-                        ]
-                      },
-                      "turn_id": {
-                        "type": "string",
-                        "enum": [
-                          "t1",
-                          "t2",
-                          "t3",
-                          "t4",
-                          "t5",
-                          "t6",
-                          "t7",
-                          "t8"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "turn_id"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "annotation"
-                        ]
-                      },
-                      "annotation_id": {
-                        "type": "string",
-                        "enum": [
-                          "B11:plural-gold-v0.1",
-                          "B11:evidence-boundary-v0.1"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "annotation_id"
-                    ],
-                    "additionalProperties": false
-                  }
-                ]
-              }
-            },
-            "required": [
-              "fact_id",
-              "predicate",
-              "arguments",
-              "source"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/fact_excludes"
           }
         ]
       },
@@ -5687,6 +2644,1421 @@
         "source_turn"
       ],
       "additionalProperties": false
+    },
+    "sourceOrigin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "turn"
+              ]
+            },
+            "turn_id": {
+              "type": "string",
+              "enum": [
+                "t1",
+                "t2",
+                "t3",
+                "t4",
+                "t5",
+                "t6",
+                "t7",
+                "t8"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "turn_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "annotation"
+              ]
+            },
+            "annotation_id": {
+              "type": "string",
+              "enum": [
+                "B11:plural-gold-v0.1",
+                "B11:evidence-boundary-v0.1"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "annotation_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "factRecordBase": {
+      "type": "object",
+      "properties": {
+        "fact_id": {
+          "type": "string",
+          "pattern": "^B11:fact:[a-z0-9:_-]+$"
+        },
+        "predicate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "source": {
+          "$ref": "#/$defs/sourceOrigin"
+        }
+      },
+      "required": [
+        "fact_id",
+        "predicate",
+        "arguments",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "fact_causal_reduction_claim": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "causal_reduction_claim"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "proposition_ref": {
+                  "type": "string",
+                  "enum": [
+                    "P1"
+                  ]
+                },
+                "policy_literal": {
+                  "type": "string",
+                  "enum": [
+                    "new_routing_policy"
+                  ]
+                },
+                "metric_literal": {
+                  "type": "string",
+                  "enum": [
+                    "failed_handshakes"
+                  ]
+                },
+                "scope_literal": {
+                  "type": "string",
+                  "enum": [
+                    "staging"
+                  ]
+                }
+              },
+              "required": [
+                "proposition_ref",
+                "policy_literal",
+                "metric_literal",
+                "scope_literal"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_recorded_reduction": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "recorded_reduction"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "proposition_ref": {
+                  "type": "string",
+                  "enum": [
+                    "P2"
+                  ]
+                },
+                "observation_ref": {
+                  "type": "string",
+                  "enum": [
+                    "O2"
+                  ]
+                }
+              },
+              "required": [
+                "proposition_ref",
+                "observation_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_asserts": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "asserts"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "participant": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                "proposition": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2"
+                  ]
+                },
+                "source_turn": {
+                  "type": "string",
+                  "enum": [
+                    "t1",
+                    "t2",
+                    "t3",
+                    "t4",
+                    "t5",
+                    "t6",
+                    "t7",
+                    "t8"
+                  ]
+                }
+              },
+              "required": [
+                "participant",
+                "proposition",
+                "source_turn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_describes": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "describes"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "proposition": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2"
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "enum": [
+                    "O2"
+                  ]
+                }
+              },
+              "required": [
+                "proposition",
+                "observation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_recorded_in": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "recorded_in"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "observation": {
+                  "type": "string",
+                  "enum": [
+                    "O2"
+                  ]
+                },
+                "run": {
+                  "type": "string",
+                  "enum": [
+                    "RUN2"
+                  ]
+                }
+              },
+              "required": [
+                "observation",
+                "run"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_not_independently_verified": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "not_independently_verified"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "proposition": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2"
+                  ]
+                }
+              },
+              "required": [
+                "proposition"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_incomplete": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "incomplete"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "export": {
+                  "type": "string",
+                  "enum": [
+                    "E2"
+                  ]
+                },
+                "source_turn": {
+                  "type": "string",
+                  "enum": [
+                    "t6"
+                  ]
+                }
+              },
+              "required": [
+                "export",
+                "source_turn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_aspect_of": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "aspect_of"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "aspect": {
+                  "type": "string",
+                  "enum": [
+                    "MAG2"
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "enum": [
+                    "O2"
+                  ]
+                }
+              },
+              "required": [
+                "aspect",
+                "observation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_qualifies": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "qualifies"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "qualification": {
+                  "type": "string",
+                  "enum": [
+                    "G6"
+                  ]
+                },
+                "proposition": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2"
+                  ]
+                }
+              },
+              "required": [
+                "qualification",
+                "proposition"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_magnitude_of": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "magnitude_of"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "qualification": {
+                  "type": "string",
+                  "enum": [
+                    "G6"
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "enum": [
+                    "O2"
+                  ]
+                }
+              },
+              "required": [
+                "qualification",
+                "observation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_supported_by": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "supported_by"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "qualification": {
+                  "type": "string",
+                  "enum": [
+                    "G6"
+                  ]
+                },
+                "export": {
+                  "type": "string",
+                  "enum": [
+                    "E2"
+                  ]
+                }
+              },
+              "required": [
+                "qualification",
+                "export"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_magnitude_status": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "magnitude_status"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "observation": {
+                  "type": "string",
+                  "enum": [
+                    "O2"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "unresolved"
+                  ]
+                },
+                "qualification": {
+                  "type": "string",
+                  "enum": [
+                    "G6"
+                  ]
+                }
+              },
+              "required": [
+                "observation",
+                "status",
+                "qualification"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_open_causal_question": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "open_causal_question"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "enum": [
+                    "Q1"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "open"
+                  ]
+                }
+              },
+              "required": [
+                "question",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_causal_question_about": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "causal_question_about"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "enum": [
+                    "Q1"
+                  ]
+                },
+                "cause": {
+                  "type": "string",
+                  "enum": [
+                    "new_routing_policy"
+                  ]
+                },
+                "effect": {
+                  "type": "string",
+                  "enum": [
+                    "O2"
+                  ]
+                }
+              },
+              "required": [
+                "question",
+                "cause",
+                "effect"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_reaffirmed_open": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "reaffirmed_open"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "enum": [
+                    "Q1"
+                  ]
+                },
+                "source_turn": {
+                  "type": "string",
+                  "enum": [
+                    "t4"
+                  ]
+                }
+              },
+              "required": [
+                "question",
+                "source_turn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_occurs_in_context": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "occurs_in_context"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "mention": {
+                  "type": "string",
+                  "enum": [
+                    "M7"
+                  ]
+                },
+                "context": {
+                  "type": "string",
+                  "enum": [
+                    "O2"
+                  ]
+                }
+              },
+              "required": [
+                "mention",
+                "context"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_has_target": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "has_target"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "mention": {
+                  "type": "string",
+                  "enum": [
+                    "M7"
+                  ]
+                },
+                "alternative_set": {
+                  "type": "string",
+                  "enum": [
+                    "T7"
+                  ]
+                }
+              },
+              "required": [
+                "mention",
+                "alternative_set"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_status_attribution": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "status_attribution"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "holder": {
+                  "type": "string",
+                  "enum": [
+                    "A"
+                  ]
+                },
+                "status_id": {
+                  "type": "string",
+                  "enum": [
+                    "S7"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "M7"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "disputed"
+                  ]
+                }
+              },
+              "required": [
+                "holder",
+                "status_id",
+                "target",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_status_condition": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "status_condition"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "SC7"
+                  ]
+                },
+                "status_ref": {
+                  "type": "string",
+                  "enum": [
+                    "S7"
+                  ]
+                },
+                "condition_kind": {
+                  "type": "string",
+                  "enum": [
+                    "pending_on"
+                  ]
+                },
+                "evidence_ref": {
+                  "type": "string",
+                  "enum": [
+                    "E2"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "status_ref",
+                "condition_kind",
+                "evidence_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_alternative_set_owner": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "alternative_set_owner"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "set_id": {
+                  "type": "string",
+                  "enum": [
+                    "T7",
+                    "D7",
+                    "B11:scope:3",
+                    "B11:current:8"
+                  ]
+                },
+                "owner_ref": {
+                  "type": "string",
+                  "enum": [
+                    "M7",
+                    "S7",
+                    "O2",
+                    "B"
+                  ]
+                }
+              },
+              "required": [
+                "set_id",
+                "owner_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_does_not_endorse": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "does_not_endorse"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "participant": {
+                  "type": "string",
+                  "enum": [
+                    "B"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "claim_1",
+                    "B11:current:8"
+                  ]
+                }
+              },
+              "required": [
+                "participant",
+                "target"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_reports": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "reports"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "report_id": {
+                  "type": "string",
+                  "enum": [
+                    "B11:report:1"
+                  ]
+                },
+                "reporter": {
+                  "type": "string",
+                  "enum": [
+                    "B"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "A"
+                  ]
+                },
+                "content_ref": {
+                  "type": "string",
+                  "enum": [
+                    "claim_1"
+                  ]
+                },
+                "source_turn": {
+                  "type": "string",
+                  "enum": [
+                    "t2"
+                  ]
+                }
+              },
+              "required": [
+                "report_id",
+                "reporter",
+                "source",
+                "content_ref",
+                "source_turn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_self_reports_not_checked": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "self_reports_not_checked"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "participant": {
+                  "type": "string",
+                  "enum": [
+                    "B"
+                  ]
+                },
+                "domain": {
+                  "type": "string",
+                  "enum": [
+                    "telemetry"
+                  ]
+                },
+                "source_turn": {
+                  "type": "string",
+                  "enum": [
+                    "t2",
+                    "t5"
+                  ]
+                }
+              },
+              "required": [
+                "participant",
+                "domain",
+                "source_turn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_initial_current": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "initial_current"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "participant": {
+                  "type": "string",
+                  "enum": [
+                    "A"
+                  ]
+                },
+                "target_context_id": {
+                  "type": "string",
+                  "enum": [
+                    "B11:claim-slot:staging-reduction"
+                  ]
+                },
+                "version_ref": {
+                  "type": "string",
+                  "enum": [
+                    "claim_1"
+                  ]
+                }
+              },
+              "required": [
+                "participant",
+                "target_context_id",
+                "version_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_current_use_update": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "current_use_update"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "update_id": {
+                  "type": "string",
+                  "enum": [
+                    "B11:update:1"
+                  ]
+                },
+                "participant": {
+                  "type": "string",
+                  "enum": [
+                    "A"
+                  ]
+                },
+                "target_context_id": {
+                  "type": "string",
+                  "enum": [
+                    "B11:claim-slot:staging-reduction"
+                  ]
+                },
+                "prior_version_ref": {
+                  "type": "string",
+                  "enum": [
+                    "claim_1"
+                  ]
+                },
+                "new_version_ref": {
+                  "type": "string",
+                  "enum": [
+                    "claim_2"
+                  ]
+                }
+              },
+              "required": [
+                "update_id",
+                "participant",
+                "target_context_id",
+                "prior_version_ref",
+                "new_version_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_adopted_at": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "adopted_at"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "update_id": {
+                  "type": "string",
+                  "enum": [
+                    "B11:update:1"
+                  ]
+                },
+                "source_turn": {
+                  "type": "string",
+                  "enum": [
+                    "t4"
+                  ]
+                }
+              },
+              "required": [
+                "update_id",
+                "source_turn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_adopts_correction": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "adopts_correction"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "update_id": {
+                  "type": "string",
+                  "enum": [
+                    "B11:update:1"
+                  ]
+                },
+                "correction_ref": {
+                  "type": "string",
+                  "enum": [
+                    "B11:corr:1"
+                  ]
+                }
+              },
+              "required": [
+                "update_id",
+                "correction_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_retained_in_history": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "retained_in_history"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "version_ref": {
+                  "type": "string",
+                  "enum": [
+                    "claim_1"
+                  ]
+                }
+              },
+              "required": [
+                "version_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_refers_to_current": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "refers_to_current"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "participant": {
+                  "type": "string",
+                  "enum": [
+                    "B"
+                  ]
+                },
+                "current_referent_set": {
+                  "type": "string",
+                  "enum": [
+                    "B11:current:8"
+                  ]
+                },
+                "source_turn": {
+                  "type": "string",
+                  "enum": [
+                    "t8"
+                  ]
+                }
+              },
+              "required": [
+                "participant",
+                "current_referent_set",
+                "source_turn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "fact_excludes": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/factRecordBase"
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "excludes"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "current_referent_set": {
+                  "type": "string",
+                  "enum": [
+                    "B11:current:8"
+                  ]
+                },
+                "excluded_version_ref": {
+                  "type": "string",
+                  "enum": [
+                    "claim_1"
+                  ]
+                }
+              },
+              "required": [
+                "current_referent_set",
+                "excluded_version_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "predicate",
+            "arguments"
+          ]
+        }
+      ]
     }
   }
 }
