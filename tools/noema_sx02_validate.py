@@ -9,7 +9,7 @@ import re
 import sys
 from typing import Any
 
-TOKEN = re.compile(r"\\s*(\\(|\\)|[^\\s()]+)")
+TOKEN = re.compile(r"\s*(\(|\)|[^\s()]+)")
 IDENT = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 ITEM = re.compile(r"^#[A-Za-z][A-Za-z0-9_-]*$")
 
