@@ -61,6 +61,16 @@ The experimental `NOEMA-LANGUAGE-PILOT/0.1` now has eight executable SX/0.2 mess
 - Automated evidence: **187 tests passed** in GitHub Actions on Python 3.12 (run [49636971356](https://github.com/e-gnatakis/Noema/actions/runs/49636971356)); log records `Ran 187 tests in 0.179s`. The job also runs the shared canonicalization vectors in Node.js 22.
 - Not yet done: independent audit of semantic pairings, blind reconstruction, repeated trials across models, tokenizer-specific token counts, and measured latency.
 
+## Blind language trial infrastructure (2026-12-15)
+
+- Added `tools/noema_language_trials.py` to generate randomized decoder packets and a separate answer key.
+- Decoder packets contain only trial ID, common instructions, and one input message; they exclude gold records, case IDs, and representation labels. The answer key is a separate file and must never be supplied to decoders.
+- Supports repeated trials and recorded random seeds for reproducibility. Eight cases × three representations × three repetitions produce 72 packets.
+- Added six tests for packet isolation, complete case/representation coverage, repeat counts, deterministic shuffling, invalid pairings, and separate output files.
+- **Methodological issue identified and documented:** the JSON baseline is currently the gold record serialized directly. It therefore acts as a copy-through control / structural upper bound, not an equal semantic-decoding challenge. Do not interpret a high JSON score as equivalent evidence of understanding. A common target independent of all input encodings is needed before comparative conclusions.
+- No model trials have been run; the generator prepares files only.
+- Automated evidence: **193 tests passed** on Python 3.12 in GitHub Actions (run [49637605965](https://github.com/e-gnatakis/Noema/actions/runs/49637605965)); log records `Ran 193 tests in 0.144s`. Node.js 22 canonicalization vectors remain part of the same workflow.
+
 ## B11 study
 
 B11 compares four specific candidate encodings of one synthetic eight-turn dialogue involving three speakers. It tests preservation of attribution, stance, non-endorsement, correction, discourse history, causal scope, evidence status, and unresolved ambiguity.
