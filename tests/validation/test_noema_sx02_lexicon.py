@@ -84,7 +84,7 @@ class LexiconTests(unittest.TestCase):
               (body (rel status (value (alt pending_data contested))
                 (role_map (alt
                   (map (subject dispute) (object (pred measure (theme r2))))
-                  (map (subject (pred measure (theme r2))) (object dispute))))))
+                  (map (subject (pred measure (theme r2))) (object dispute)))))))
             (act act_a05 (speaker a) (op OPEN) (item #c6) (author a)
               (body (rel target (arg measurement) (arg_role underspecified)
                 (value (alt magnitude broad_status)))))
