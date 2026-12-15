@@ -400,6 +400,10 @@ A graph adapter MUST NOT infer missing nodes/edges from co-presence or English l
 
 The Candidate B document retains its DRS update-chain envelope: `schema_version`, `case_id`, `candidate`, `participants`, `turns`, and `updates`. Each update has exactly `id`, `turn_id`, `speaker_id`, `parent_update_id`, `introduced_referents`, `conditions`, and `alternatives`. The update IDs are exactly K1–K8 in source-turn order; K1 has a null parent and each later update points to the immediately preceding update. The speaker and turn must match the turn registry. Referent IDs are unique across the full chain; conditions and alternatives retain their update-local provenance. K7 is therefore a Candidate B local discourse-update ID, not a component of the canonical comparison state. Each alternative index record has exactly `id`, `target_referent_id`, and `question`. Reading records are declared by typed DRS conditions, not inlined as strings in the index. The selection predicates `selection_state/2` and `selected_reading/2` are mandatory for all four sets; they are `unresolved` and null respectively in this source case. Reading records use the closed set-specific signatures below. Each predicate has a closed signature; no overloaded arities are allowed.
 
+The DRS referent-kind vocabulary is closed to:
+`participant`, `proposition`, `claim_version`, `observation`, `test_run`, `export`, `measurement_aspect`, `magnitude_unresolved_qualification`, `measurement_mention`, `measurement_target_alternatives`, `broader_measurement_scope_descriptor`, `attributed_status`, `disputed_status_alternatives`, `status_condition`, `open_causal_question`, `correction_event`, `current_use_update`, `report_event`, `self_report`, `target_context`, `scope_alternatives`, and `current_referent_alternatives`.
+A referent's `kind` is exactly one of these values. Predicate signatures below constrain which kinds may occupy each referent role; literals are not referents.
+
 Required signatures include:
 - `causal_reduction_claim/4(proposition_ref, policy_literal, metric_literal, scope_literal)`;
 - `recorded_reduction/2(proposition_ref, observation_ref)`;
