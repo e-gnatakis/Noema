@@ -480,6 +480,44 @@ digit        = "0"…"9" ;
 
 This grammar is intentionally permissive at the structural layer. A second semantic validation pass must enforce operation-specific required fields, allowed fields, role schemas, reference integrity, author immutability, act-ID uniqueness, item-ID uniqueness, request correlation, and lexicon closure. The sketch is not yet a complete normative EBNF and does not settle string escaping or Unicode normalization.
 
+## 12.1 Closed top-level operation field schemas (candidate)
+
+The structural grammar above is not sufficient to validate an act. The following field contract is the required semantic layer. Unless a field is explicitly marked optional, it occurs exactly once. Duplicate fields are invalid. Fields not listed for an operation are invalid.
+
+| Operation | Required fields | Optional fields | Field constraints |
+|---|---|---|---|
+| ASSERT | `speaker`, `op`, `item`, `author`, `body` | none | `author = speaker`; `item` is newly defined in this frame. |
+| OPEN | `speaker`, `op`, `item`, `author`, `body` | none | `author = speaker`; `item` is newly defined in this frame. An OPEN does not itself assert a candidate value. |
+| REPORT | `speaker`, `op`, `item`, `author`, `reporter`, `endorse`, `verify` | `qualify` | `reporter = speaker`; `item` must already resolve; `author` must equal the immutable item's author; `endorse ∈ {yes,no}`; `verify ∈ {verified,unverified,not_asserted}`. |
+| ADOPT | `speaker`, `op`, `item`, `store` | none | `store = local`; item must resolve. |
+| SUPERSEDE | `speaker`, `op`, `from`, `to`, `store`, `retain` | none | `store = local`; both items resolve; `from ≠ to`; `retain = from`. |
+| RETRACT | `speaker`, `op`, `item`, `store` | none | `store = local`; item must resolve; speaker must own the commitment being withdrawn. |
+| DENY | `speaker`, `op`, `target`, `mode` | none | target must resolve; this candidate permits only `mode = proposition_false`. |
+| ASK | `speaker`, `op`, `to`, `request` | `constraints` | recipient must be a different declared participant; request operation and arguments must be lexicon/schema-valid. |
+| REPLY | `speaker`, `op`, `to`, `in_reply_to`, `status` | `quotes` | recipient must be a different declared participant; `in_reply_to` must resolve to an ASK addressed to this speaker; status ∈ {complete,partial,unable}. |
+
+### Nested record schemas
+
+| Record | Required fields | Constraints |
+|---|---|---|
+| `quote` | `of_act`, `fidelity`, `executes`, `body` | `of_act` resolves to a source act; `fidelity ∈ {faithful,partial,uncertain}`; `executes = no`; body is inert data. |
+| `qualify` | `by`, `direction`, `type`, `modifies` | `direction = qualifier_to_host`; by/to references must resolve; `type` and `modifies` use the closed registries in §7.3. |
+| `alt` | at least two distinct members | Order has no preference semantics; duplicates are invalid; alternatives are preserved as supplied. |
+| `role_map` | one `alt` containing at least two `map` records | Every map must satisfy the relation's role schema; no map is selected implicitly. |
+| `map` | relation-schema-defined named roles | Role names must be declared for that relation in the active lexicon; positional arguments are invalid. |
+
+### Reference and ordering rules
+
+1. Act IDs and item IDs are separate namespaces. Both are unique within a context.
+2. This candidate uses **backward references only**: a REPORT, ADOPT, SUPERSEDE, RETRACT, DENY, qualification, quote, or REPLY may reference only an act/item already defined in the same context or an explicitly imported context registry.
+3. Item definitions are immutable. REPORT cannot redefine an item.
+4. An ASK must precede its REPLY. The recipient of the ASK must equal the speaker of the REPLY, and the ASK's `to` must equal the REPLY's `speaker`.
+5. A quote's `of_act` must identify the exact source act being represented. The quoted body cannot introduce new live act or item definitions.
+6. A frame's top-level field order is fixed as shown in §3. Top-level act order is transmission order and does not create implicit reply correlation.
+7. Every operation and nested record is closed-world. Unknown fields are rejected; there is no extension-field escape hatch in this candidate.
+
+**Implementation status:** These schemas are now the target contract for the validator. The checked-in validator does not yet enforce this complete contract. In particular, it does not yet validate the full field allowlists, nested records, role maps, lexicon membership, or all ordering/recipient constraints.
+
 ## 13. Semantic validation rules
 
 A conforming validator must reject at least:
