@@ -1,0 +1,104 @@
+{
+  "profile": "NOEMA-SX/0.2",
+  "registry_id": "net_ops_02",
+  "registry_version": "0.1.0",
+  "status": "experimental",
+  "entries": {
+    "concepts": [
+      "hf",
+      "rp_new",
+      "stg",
+      "r2",
+      "measurement",
+      "dispute"
+    ],
+    "functions": {
+      "reduce": {
+        "roles": {
+          "theme": "required",
+          "scope": "optional"
+        }
+      },
+      "obs": {
+        "roles": {
+          "event": "required",
+          "scope": "optional"
+        }
+      },
+      "exp": {
+        "roles": {
+          "run": "required"
+        }
+      },
+      "measure": {
+        "roles": {
+          "theme": "required"
+        }
+      },
+      "mag": {
+        "roles": {
+          "theme": "required"
+        }
+      }
+    },
+    "relations": {
+      "cause": {
+        "roles": {
+          "agent": "required",
+          "effect": "required",
+          "value": "optional"
+        }
+      },
+      "status": {
+        "roles": {
+          "subject": "required",
+          "object": "required",
+          "value": "optional"
+        }
+      },
+      "target": {
+        "roles": {
+          "arg": "required",
+          "arg_role": "optional",
+          "value": "optional"
+        }
+      },
+      "magnitude": {
+        "roles": {
+          "theme": "required",
+          "value": "required"
+        }
+      }
+    },
+    "values": [
+      "pending_data",
+      "contested",
+      "unknown",
+      "magnitude",
+      "broad_status",
+      "true",
+      "false"
+    ],
+    "scopes": [
+      "stg",
+      "r2"
+    ],
+    "builtins": [
+      "underspecified",
+      "unverified",
+      "not_asserted",
+      "local",
+      "yes",
+      "no",
+      "faithful",
+      "partial",
+      "uncertain",
+      "verified",
+      "complete",
+      "incomplete",
+      "exhaustive",
+      "not_exhaustive",
+      "proposition_false"
+    ]
+  }
+}
