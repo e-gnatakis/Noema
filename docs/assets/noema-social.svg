@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">NOEMA — An evolving language</title>
+  <desc id="desc">Aegean blue field with a gold geometric network and the words Meaning, Representation, Computation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10243A"/><stop offset="1" stop-color="#164B83"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D99A"/><stop offset="1" stop-color="#D4AD55"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <g fill="none" stroke="#B8D0E6" stroke-opacity=".4" stroke-width="2">
+    <path d="M790 110 960 205 1090 105M790 110 825 420 1010 500 1090 105M960 205 1010 500M825 420 960 205"/>
+  </g>
+  <g fill="#10243A" stroke="url(#gold)" stroke-width="4">
+    <circle cx="790" cy="110" r="10"/><circle cx="960" cy="205" r="10"/><circle cx="1090" cy="105" r="10"/><circle cx="825" cy="420" r="10"/><circle cx="1010" cy="500" r="10"/>
+  </g>
+  <g transform="translate(960 330)" fill="none" stroke="url(#gold)" stroke-width="5">
+    <circle r="82"/><circle r="56" stroke-opacity=".55"/>
+    <path d="M-46 0H46M0 -46V46M-33 -33L33 33M33 -33L-33 33" stroke-linecap="round"/>
+    <circle r="17" fill="#D4AD55" stroke="#F0D99A"/>
+  </g>
+  <g fill="#fff" font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="100" y="270" font-size="108" font-weight="700" letter-spacing="12">NOEMA</text>
+    <text x="108" y="335" font-size="26" letter-spacing="6" fill="#DCEAF5">AN EVOLVING LANGUAGE</text>
+    <path d="M108 385H475" stroke="#D4AD55" stroke-width="4" stroke-linecap="round"/>
+    <text x="108" y="445" font-size="24" fill="#E8F0F7">Meaning · Representation · Computation</text>
+  </g>
+</svg>

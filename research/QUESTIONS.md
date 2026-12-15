@@ -21,6 +21,32 @@ Questions are grouped to keep the research programme explicit. Each should event
 - How can meaning changes be versioned and translated diachronically?
 - When should ambiguity be preserved, and when should the system require clarification?
 - What formal tools can represent context, pragmatics, and disagreement?
+- Can a language's representational structures make some relations easier to express, inspect, or reason about than others?
+- How can NOEMA represent a participant-supplied distinction before it has a stable lexical label?
+- How can articulation both preserve and transform the distinction being expressed?
+- What information is lost or introduced when the same situation is represented sequentially, graphically, cyclically, or mathematically?
+- How can experiments distinguish a genuine improvement in task performance from mere familiarity with a notation?
+- Which graph families expose the limits of a ring-plus-chords notation compared with general directed-graph encodings?
+- Which translation operations preserve node identity, edge direction, multiplicity, ordering, and uncertainty, and which require explicit loss reports?
+
+## Productive language evolution and self-dialogue
+- What distinction should NOEMA make between a new expression, a new sense, a new concept, and a new representation?
+- How can a concept exist in a participant's model before it has a stable lexical expression?
+- How can morphological productivity be constrained without reducing word formation to a fixed list of affix substitutions?
+- How can NOEMA distinguish coinage, local use, adoption, adaptation, diffusion, and conventionalization?
+- Which category-theoretic or categorial-grammar ideas are useful for formal composition, and which semantic problems do they leave open?
+- Does the University of Crete course ΓΛΩΦ205, “Mathematical Methods for Linguistics,” correspond to the user's remembered study, or was the remembered work a separate research project/publication?
+- What exact historical work or research programme does the user's phrase “mathematical glossology” refer to?
+- Does John Grote's posthumous “On Glossology” (1872, 1874) correspond to the user's remembered reference, or is it a separate but relevant precursor?
+- How did Grote define phone, noem, phonism, noematism, and the proposed noematicon, and what limitations did his model acknowledge?
+- When should an entity coin a new expression rather than adapt an existing one?
+- How can a new expression record its construction, intended meaning, scope, provenance, and uncertainty?
+- How can entities independently adopt, adapt, contest, or reject expressions without a central authority?
+- What minimal NOEMA structure supports self-dialogue across separate operation windows?
+- How should a later operation challenge earlier claims while preserving historical interpretations?
+- Which records are private to an entity, and what explicit authorization is needed before sharing them?
+- Which capabilities belong to the language specification, and which belong to a persistent runtime?
+- How can we measure whether NOEMA records improve continuity, critique, and conceptual precision compared with plain-text notes?
 
 ## Memory and continuity
 - How should event records, retained memory, interpretation, and personal significance be represented separately?

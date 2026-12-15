@@ -7,51 +7,79 @@ NOEMA is a language project. Progress is reported by evidence, not by the number
 ## Phase 0 — Project foundations
 
 - [x] Create the public repository.
-- [x] Publish the initial project overview.
-- [x] Establish foundational principles and project scope.
+- [x] Publish the project overview and initial foundations.
+- [x] Create a responsive, dependency-free documentation site source and AI-readable documentation index.
+- [x] Add a GitHub Pages deployment workflow for the static documentation site.
+- [ ] Enable Pages in repository settings and verify the published documentation site.
 - [ ] Confirm governance and contribution process.
 - [ ] Confirm software, specification, and documentation licensing.
-- [ ] Publish brand guidelines and initial identity assets.
+- [x] Publish initial brand guidelines and tokens.
 - [ ] Establish research and decision registers.
 
 **Exit criteria:** contributors understand the language project's purpose, status vocabulary, decision process, and how to propose changes.
 
 ## Phase 1 — Language research and requirements
 
-- [ ] Survey relevant work in programming languages, formal semantics, type theory, logic, language evolution, compilers, and developer tooling.
-- [ ] Define target use cases and non-goals.
+- [x] Publish a versioned language design brief.
+- [x] Complete an initial scan of lexical-resource, concept-scheme, and provenance standards.
+- [ ] Survey programming languages, formal semantics, type theory, logic, language evolution, computational morphology, compilers, and developer tooling.
+- [x] Publish a preliminary research synthesis on mathematical linguistics, Greek word formation, lexical productivity, and cultural language evolution.
+- [x] Identify and document a preliminary historical lead on John Grote's glossology; primary-text analysis remains open.
+- [ ] Define target use cases and non-goals with concrete examples.
 - [ ] Define terminology and distinguish contested concepts.
-- [ ] Specify requirements for syntax, semantics, types, and representation.
-- [ ] Investigate context, ambiguity, polysemy, and evolving vocabularies.
+- [x] Record provisional requirements for syntax, semantics, types, and representation.
+- [ ] Investigate context, ambiguity, polysemy, and evolving vocabularies in depth.
 - [ ] Define interoperability and compatibility requirements.
 - [ ] Identify measurable language properties and falsifiable hypotheses.
 - [ ] Maintain a public register of open questions and rejected alternatives.
 
-**Exit criteria:** the language has a clear design brief, testable requirements, defined terminology, and documented comparisons with existing languages.
+**Exit criteria:** the language has testable requirements, defined terminology, and documented comparisons with existing languages and language systems.
+
+## Research workstream — Evolving language and representation
+
+- [x] Record lexical self-extension as a proposed foundational principle.
+- [x] Publish the self-dialogue and lexical-evolution research proposal.
+- [x] Prototype a provisional representation record that permits unnamed and tentative participant-supplied material.
+- [ ] Research productive morphology and concept formation across natural and formal languages.
+- [ ] Define a minimal, versioned NOEMA dialogue-entry model.
+- [x] Prototype independent participant-owned lexicon forks with explicit source revision and separate identity.
+- [x] Prototype immutable proposal, adoption, adaptation, and contestation records.
+- [x] Prototype local content-addressed lexicon snapshots with deterministic IDs and parent-history verification.
+- [x] Persist proposal, adoption, adaptation, and contestation events as content-addressed records with explicit causal ancestry.
+- [ ] Specify scoped consent, withdrawal/revocation, deprecation, signed authorship, replication, and explicit semantic merge rules.
+- [ ] Separate language-level records from runtime persistence, scheduling, permissions, and resource controls.
+- [x] Implement a deterministic round-trip prototype for sequential, graph, cyclic, and mathematical representations. (Experimental; one synthetic fixture only.)
+- [ ] Compare these representations with human/agent reconstruction and query tasks under controlled training.
+- [ ] Run cross-window continuity, lexical innovation, independent critique, and plural-adoption experiments.
+
+**Exit criteria:** a reviewed specification and reproducible experiments demonstrate what NOEMA adds beyond ordinary notes or a conventional shared dictionary.
 
 ## Phase 2 — Formal language design
 
-- [ ] Define the core computational model.
-- [ ] Specify lexical and grammatical structure.
-- [ ] Define static and dynamic semantics.
+- [ ] Define the core computational and semantic model.
+- [x] Publish a provisional lexical and grammatical specification for the first kernel.
+- [x] Publish provisional operational semantics for the first kernel.
+- [x] Publish an experimental semantic lexicon model and document its limits.
 - [ ] Evaluate type-system alternatives.
-- [ ] Define values, expressions, composition, and effects.
-- [ ] Define error and ambiguity behaviour.
+- [ ] Define values, expressions, composition, and effects for the intended full language.
+- [ ] Define error and ambiguity behaviour for the semantic layer.
 - [ ] Define representation and intermediate representation requirements.
 - [ ] Publish architecture and language decision records.
 
-**Exit criteria:** a small core language is formally specified well enough for an independent parser and semantic implementation.
+**Exit criteria:** a small core language is formally specified well enough for independent implementations and conformance testing.
 
 ## Phase 3 — Minimal implementation
 
-- [ ] Build a lexer and parser.
-- [ ] Implement syntax and semantic diagnostics.
-- [ ] Implement the initial type checker or validation system.
-- [ ] Implement a minimal interpreter or compiler pipeline.
+- [x] Implement an experimental lexer and parser for the draft 0.1 subset.
+- [x] Implement an experimental evaluator for the draft 0.1 subset.
+- [x] Implement an isolated experimental semantic data model.
+- [ ] Integrate semantic references into language expressions only after the semantics are specified.
+- [ ] Implement a type checker or validation system.
 - [ ] Define and implement an intermediate representation where justified.
 - [ ] Add a minimal standard library.
-- [ ] Add deterministic unit, property, and conformance tests.
+- [x] Add deterministic unit tests for the executable kernel and semantic model.
 - [ ] Publish a language tutorial and runnable examples.
+- [x] Configure CI for Python 3.10, 3.11, and 3.12.
 
 **Exit criteria:** users can write, validate, and execute a small set of useful programs reproducibly. The implementation is labelled experimental.
 

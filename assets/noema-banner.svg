@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">NOEMA — an evolving language</title>
+  <desc id="desc">Aegean blue and island white field with connected geometric forms and a gold central mark, representing meaning, representation and computation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10243A"/>
+      <stop offset="1" stop-color="#164B83"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0D99A"/>
+      <stop offset="1" stop-color="#D4AD55"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="360" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="26" fill="url(#grid)"/>
+  <g fill="none" stroke="#B8D0E6" stroke-opacity=".34" stroke-width="2">
+    <path d="M790 74L930 145L1080 78M790 74L835 250L1010 285L1080 78M930 145L1010 285M835 250L930 145"/>
+    <circle cx="790" cy="74" r="7" fill="#D4AD55" stroke="none"/>
+    <circle cx="930" cy="145" r="7" fill="#FFFFFF" stroke="none"/>
+    <circle cx="1080" cy="78" r="7" fill="#D4AD55" stroke="none"/>
+    <circle cx="835" cy="250" r="7" fill="#FFFFFF" stroke="none"/>
+    <circle cx="1010" cy="285" r="7" fill="#D4AD55" stroke="none"/>
+  </g>
+  <g transform="translate(900 180)" fill="none" stroke="url(#gold)" stroke-width="5">
+    <circle r="66" stroke-opacity=".95"/>
+    <path d="M-42 0H42M0 -42V42M-30 -30L30 30M30 -30L-30 30" stroke-linecap="round" stroke-opacity=".82"/>
+    <circle r="18" fill="#D4AD55" stroke="#F0D99A" stroke-width="3"/>
+  </g>
+  <g fill="#FFFFFF">
+    <text x="88" y="156" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="9">NOEMA</text>
+    <text x="94" y="207" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" letter-spacing="3" fill="#DCEAF5">AN EVOLVING LANGUAGE</text>
+    <path d="M94 237H430" stroke="#D4AD55" stroke-width="3" stroke-linecap="round"/>
+    <text x="94" y="278" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" fill="#E8F0F7">Meaning · Representation · Computation</text>
+  </g>
+</svg>

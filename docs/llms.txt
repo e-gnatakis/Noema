@@ -1,0 +1,41 @@
+# NOEMA
+
+> An open language research and engineering project exploring a computational language in which meaning, representation, vocabulary and computation can evolve together.
+
+## Canonical repository
+
+- Repository: https://github.com/e-gnatakis/Noema
+- Project overview: https://github.com/e-gnatakis/Noema/blob/main/README.md
+- Machine-readable metadata: https://github.com/e-gnatakis/Noema/blob/main/noema.project.json
+- AI contributor instructions: https://github.com/e-gnatakis/Noema/blob/main/AGENTS.md
+
+## Read in this order
+
+1. README.md — concise overview and current status.
+2. FOUNDATIONS.md — purpose, principles and constraints.
+3. language/README.md — language design brief.
+4. specifications/language-v0.1/GRAMMAR.md — provisional executable grammar.
+5. specifications/language-v0.1/SEMANTICS.md — provisional operational description.
+6. specifications/semantic-layer-v0.1/LEXICON_MODEL.md — experimental lexicon data model.
+7. ROADMAP.md — workstreams and exit criteria.
+8. research/README.md — research index and experiment links.
+9. experiments/semantic-translation-benchmark/README.md — experimental translation benchmark protocol, fixtures and evaluator.
+10. CONTRIBUTING.md — contribution process.
+11. SECURITY.md — security reporting and policy.
+
+## Project boundaries
+
+- NOEMA is a language project, not a consciousness test.
+- The language is not stable or production-ready.
+- The Python reference kernel is experimental.
+- The semantic lexicon model is not integrated into parser/evaluator execution.
+- Lexicon snapshots and lexical proposal/response events have experimental local content-addressed stores; actor IDs are claims, not authenticated identities, and there is no distributed replication or access-control enforcement.
+- Research prototypes do not establish cognitive or semantic superiority.
+- The semantic translation benchmark is experimental; its synthetic gold labels are unadjudicated, and candidate frames are not executable NOEMA syntax.
+- Distinguish verified facts, proposals, hypotheses and experimental results.
+- Do not infer implemented capability from roadmap items.
+- Do not commit secrets, personal data or raw private conversations.
+
+## Design direction
+
+Investigate participant-local and community lexicons, voluntary convention adoption, context, provenance, ambiguity, representation plurality, semantic evolution, faithful translation and precise executable semantics. Do not assume one universal vocabulary or compulsory convergence.
