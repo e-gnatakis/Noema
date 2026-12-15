@@ -13,7 +13,10 @@ import secrets
 from pathlib import Path
 from typing import Any
 
-from tools.noema_language_target import validate_target
+try:
+    from tools.noema_language_target import validate_target
+except ModuleNotFoundError:  # direct script execution from the tools directory
+    from noema_language_target import validate_target
 
 REPRESENTATIONS = ("controlled_english", "json_compact_canonical", "noema_sx_0_2")
 INSTRUCTION = (
