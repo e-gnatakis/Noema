@@ -106,6 +106,42 @@ class ValidatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, "act fields must be parenthesized"):
             validate(parse(bad))
 
+
+    def test_quote_rejects_stray_atom(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act ask1 (speaker a) (op ASK) (to b) (request (operation clarify)))
+            (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1)
+              (status complete)
+              (quotes (quote stray (of_act ask1) (fidelity faithful)
+                (executes no) (body (request clarify))))))
+        """
+        with self.assertRaisesRegex(ValidationError, "quote fields must be parenthesized"):
+            validate(parse(frame))
+
+    def test_context_registry_imported_item_can_be_reported(self):
+        result = validate(parse("""
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m2)
+          (participants a b) (lexicon l1)
+          (acts
+            (act report1 (speaker b) (op REPORT) (item #prior) (author a)
+              (reporter b) (endorse no) (verify unverified))))
+        """), context_registry={
+            "context": "n001",
+            "items": {"#prior": "a"},
+            "acts": {},
+            "commitments": {}
+        })
+        self.assertEqual(result["items_defined"], 0)
+
+    def test_context_registry_rejects_wrong_context(self):
+        with self.assertRaisesRegex(ValidationError, "different context"):
+            validate(parse(VALID), context_registry={
+                "context": "another_context", "items": {}, "acts": {}
+            })
+
     def test_report_author_mismatch_rejected(self):
         bad = VALID.replace("(author a) (reporter b)", "(author c) (reporter b)")
         with self.assertRaisesRegex(ValidationError, "author mismatch"):
