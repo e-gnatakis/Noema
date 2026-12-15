@@ -160,7 +160,7 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
       "SUPERSEDE": ({"speaker","op","from","to","store","retain"},set()),
       "RETRACT": ({"speaker","op","item","store"},set()),
       "DENY": ({"speaker","op","target","mode"},set()),
-      "ASK": ({"speaker","op","to","request"},{"constraints"}),
+      "ASK": ({"speaker","op","to","request"},{"constraints","in_reply_to","about"}),
       "REPLY": ({"speaker","op","to","in_reply_to","status"},{"quotes"}),
     }
     for position, act in enumerate(acts):
@@ -236,6 +236,15 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
             if tag(f["request"])!="request" or len(f["request"])<2:
                 raise ValidationError("ASK requires a non-empty request record")
             asks[aid]=(speaker,to,position)
+            if "about" in f:
+                pending.append((scalar(f["about"],"about"),"","ask_about"))
+            if "in_reply_to" in f:
+                parent=scalar(f["in_reply_to"],"in_reply_to")
+                if parent not in asks:
+                    raise ValidationError("clarification ASK must reference an earlier ASK in this frame")
+                parent_speaker,parent_to,parent_pos=asks[parent]
+                if parent_to!=speaker or parent_speaker!=to or parent_pos>=position:
+                    raise ValidationError("clarification ASK participants/order do not match parent ASK")
         elif operation == "REPLY":
             to=scalar(f["to"],"to"); target=scalar(f["in_reply_to"],"in_reply_to")
             if to not in participants or to==speaker:
@@ -251,6 +260,10 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
                     check_quote(q,set(act_index)|set(external.get("acts",{})))
 
     for ref, owner, kind in pending:
+        if kind=="ask_about":
+            if ref not in authors:
+                raise ValidationError(f"clarification references undefined item: {ref}")
+            continue
         if kind=="reply":
             if ref not in asks:
                 raise ValidationError(f"REPLY target is not an ASK act: {ref}")
