@@ -61,6 +61,15 @@ class LexiconTests(unittest.TestCase):
 
 
 
+
+    def test_wrong_argument_type_rejected(self):
+        with self.assertRaisesRegex(LexiconValidationError, "expected type"):
+            validate_lexicon(frame("(pred reduce (theme #item))"), REGISTRY)
+
+    def test_wrong_scope_type_rejected(self):
+        with self.assertRaisesRegex(LexiconValidationError, "expected type"):
+            validate_lexicon(frame("(pred exp (run hf))"), REGISTRY)
+
     def test_registry_rejects_missing_categories(self):
         bad = {**REGISTRY, "entries": {"concepts": []}}
         with self.assertRaisesRegex(LexiconValidationError, "must define concepts"):
