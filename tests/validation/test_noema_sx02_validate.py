@@ -2,7 +2,6 @@ import unittest
 
 from tools.noema_sx02_validate import ParseError, ValidationError, parse, validate
 
-
 VALID = """
 (frame
   (profile NOEMA-SX/0.2)
@@ -12,60 +11,97 @@ VALID = """
   (lexicon net_ops_02)
   (acts
     (act act_a01 (speaker a) (op ASSERT)
-      (item #c1) (author a)
-      (body (pred reduce (theme hf) (scope stg))))
+      (item #c1) (author a) (body (pred reduce (theme hf))))
     (act act_b01 (speaker b) (op REPORT)
       (item #c1) (author a) (reporter b)
       (endorse no) (verify unverified))
-    (act act_b02 (speaker b) (op ASK) (to c))
+    (act act_b02 (speaker b) (op ASK) (to c)
+      (request (operation clarify)))
     (act act_c01 (speaker c) (op REPLY)
       (to b) (in_reply_to act_b02) (status complete))))
 """
 
-
 class ParserTests(unittest.TestCase):
     def test_nested_lists_parse(self):
-        tree = parse(VALID)
-        self.assertEqual(tree[0], "frame")
-
+        self.assertEqual(parse(VALID)[0], "frame")
     def test_unclosed_list_rejected(self):
         with self.assertRaises(ParseError):
             parse("(frame (profile NOEMA-SX/0.2)")
-
     def test_trailing_input_rejected(self):
         with self.assertRaises(ParseError):
             parse("(frame) (frame)")
-
 
 class ValidatorTests(unittest.TestCase):
     def test_valid_minimal_frame(self):
         result = validate(parse(VALID))
         self.assertEqual(result["acts"], 4)
-        self.assertEqual(result["items"], 1)
-
+        self.assertEqual(result["items_defined"], 1)
     def test_report_author_mismatch_rejected(self):
         bad = VALID.replace("(author a) (reporter b)", "(author c) (reporter b)")
         with self.assertRaisesRegex(ValidationError, "author mismatch"):
             validate(parse(bad))
-
     def test_reply_must_reference_ask(self):
         bad = VALID.replace("(in_reply_to act_b02)", "(in_reply_to act_missing)")
         with self.assertRaisesRegex(ValidationError, "not an ASK"):
             validate(parse(bad))
-
     def test_duplicate_item_definition_rejected(self):
         bad = VALID.replace(
-            "(act act_b02 (speaker b) (op ASK) (to c))",
-            "(act act_dup (speaker b) (op ASSERT) (item #c1) (author b))"
-        )
+            "(act act_b02 (speaker b) (op ASK) (to c)\n      (request (operation clarify)))",
+            "(act act_dup (speaker b) (op ASSERT) (item #c1) (author b) (body x))")
         with self.assertRaisesRegex(ValidationError, "item already defined"):
             validate(parse(bad))
-
     def test_undeclared_speaker_rejected(self):
         bad = VALID.replace("(speaker c) (op REPLY)", "(speaker d) (op REPLY)")
         with self.assertRaisesRegex(ValidationError, "undeclared speaker"):
             validate(parse(bad))
-
+    def test_unknown_operation_field_rejected(self):
+        bad = VALID.replace("(endorse no)", "(endorse no) (mystery yes)")
+        with self.assertRaisesRegex(ValidationError, "unknown REPORT field"):
+            validate(parse(bad))
+    def test_duplicate_field_rejected(self):
+        bad = VALID.replace("(endorse no)", "(endorse no) (endorse yes)")
+        with self.assertRaisesRegex(ValidationError, "duplicate REPORT field"):
+            validate(parse(bad))
+    def test_reply_wrong_recipient_rejected(self):
+        bad = VALID.replace("(to b) (in_reply_to act_b02)", "(to a) (in_reply_to act_b02)")
+        with self.assertRaisesRegex(ValidationError, "participants do not match"):
+            validate(parse(bad))
+    def test_supersede_requires_local_prior_commitment(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act x1 (speaker a) (op ASSERT) (item #old) (author a) (body x))
+            (act x2 (speaker a) (op ASSERT) (item #new) (author a) (body y))
+            (act x3 (speaker a) (op SUPERSEDE) (from #old) (to #new)
+              (store local) (retain #old))))
+        """
+        self.assertEqual(validate(parse(frame))["items_defined"], 2)
+    def test_quote_must_be_inert(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act x1 (speaker a) (op ASSERT) (item #i) (author a) (body x))
+            (act x2 (speaker a) (op ASK) (to b) (request (operation inspect)))
+            (act x3 (speaker b) (op REPLY) (to a) (in_reply_to x2) (status complete)
+              (quotes (quote (of_act x1) (fidelity faithful) (executes no)
+                (body (speaker a) (op ASSERT) (item #i) (author a) x))))))
+        """
+        self.assertEqual(validate(parse(frame))["acts"], 3)
+    def test_executable_quote_rejected(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act x1 (speaker a) (op ASSERT) (item #i) (author a) (body x))
+            (act x2 (speaker a) (op ASK) (to b) (request (operation inspect)))
+            (act x3 (speaker b) (op REPLY) (to a) (in_reply_to x2) (status complete)
+              (quotes (quote (of_act x1) (fidelity faithful) (executes yes)
+                (body (speaker a) (op ASSERT) (item #i) (author a) x))))))
+        """
+        with self.assertRaisesRegex(ValidationError, "executes=no"):
+            validate(parse(frame))
 
 if __name__ == "__main__":
     unittest.main()
