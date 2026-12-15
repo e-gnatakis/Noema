@@ -1,0 +1,579 @@
+{
+  "profile": "NOEMA-LANGUAGE-BASELINES/0.1",
+  "status": "experimental",
+  "protocol": {
+    "comparison_unit": "one semantic case represented in controlled English, JSON, and NOEMA-SX/0.2",
+    "english": "Concise controlled English; preserve all distinctions without explanatory padding.",
+    "json": "Typed JSON object; measured compactly with UTF-8, ensure_ascii=false, sorted keys, separators=(',',':').",
+    "noema": "Exact frame from the paired NOEMA-LANGUAGE-PILOT/0.1 fixture; UTF-8 byte length.",
+    "gold": "Source-independent semantic target. It is not shown to a blind decoder.",
+    "fairness": "All three representations encode the same gold semantic distinctions. Do not award extra credit for fields not present in the gold record.",
+    "limitation": "Human-authored pairings are a pilot and need independent semantic audit before model trials."
+  },
+  "cases": [
+    {
+      "id": "P01_assertion_with_scope",
+      "noema_case_id": "P01_assertion_with_scope",
+      "english": "Participant a asserts that high-frequency (hf) activity is reduced within scope stg.",
+      "gold": {
+        "speech_act": "assert",
+        "speaker": "a",
+        "item": "i1",
+        "author": "a",
+        "proposition": {
+          "predicate": "reduce",
+          "roles": {
+            "theme": "hf",
+            "scope": "stg"
+          }
+        }
+      },
+      "json_baseline": {
+        "speech_act": "assert",
+        "speaker": "a",
+        "item": "i1",
+        "author": "a",
+        "proposition": {
+          "predicate": "reduce",
+          "roles": {
+            "theme": "hf",
+            "scope": "stg"
+          }
+        }
+      }
+    },
+    {
+      "id": "P02_unknown_causal_value",
+      "noema_case_id": "P02_unknown_causal_value",
+      "english": "Participant a observes a reduction of hf in scope r2. Whether the new process rp_new caused that reduction is unknown; the causal claim is not established as true or false.",
+      "gold": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "proposition": {
+              "predicate": "observe",
+              "roles": {
+                "event": {
+                  "predicate": "reduce",
+                  "roles": {
+                    "theme": "hf"
+                  }
+                },
+                "scope": "r2"
+              }
+            }
+          },
+          {
+            "speech_act": "open",
+            "speaker": "a",
+            "item": "i2",
+            "author": "a",
+            "proposition": {
+              "relation": "cause",
+              "roles": {
+                "agent": "rp_new",
+                "effect": "i1",
+                "value": "unknown"
+              }
+            }
+          }
+        ]
+      },
+      "json_baseline": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "proposition": {
+              "predicate": "observe",
+              "roles": {
+                "event": {
+                  "predicate": "reduce",
+                  "roles": {
+                    "theme": "hf"
+                  }
+                },
+                "scope": "r2"
+              }
+            }
+          },
+          {
+            "speech_act": "open",
+            "speaker": "a",
+            "item": "i2",
+            "author": "a",
+            "proposition": {
+              "relation": "cause",
+              "roles": {
+                "agent": "rp_new",
+                "effect": "i1",
+                "value": "unknown"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "P03_report_without_endorsement",
+      "noema_case_id": "P03_report_without_endorsement",
+      "english": "Participant a authored item i1: hf is reduced. Participant b reports item i1, does not endorse it, and marks its verification status as unverified. Reporting does not transfer authorship.",
+      "gold": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "proposition": {
+              "predicate": "reduce",
+              "roles": {
+                "theme": "hf"
+              }
+            }
+          },
+          {
+            "speech_act": "report",
+            "speaker": "b",
+            "item": "i1",
+            "author": "a",
+            "reporter": "b",
+            "endorsement": false,
+            "verification": "unverified"
+          }
+        ]
+      },
+      "json_baseline": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "proposition": {
+              "predicate": "reduce",
+              "roles": {
+                "theme": "hf"
+              }
+            }
+          },
+          {
+            "speech_act": "report",
+            "speaker": "b",
+            "item": "i1",
+            "author": "a",
+            "reporter": "b",
+            "endorsement": false,
+            "verification": "unverified"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P04_unresolved_alternatives_and_role_maps",
+      "noema_case_id": "P04_unresolved_alternatives_and_role_maps",
+      "english": "Participant a opens item i1 with status alternatives pending_data and contested. The relation between dispute and measuring r2 has two unresolved role assignments: dispute is the subject and measuring r2 is the object; or measuring r2 is the subject and dispute is the object. Neither reading is preferred.",
+      "gold": {
+        "speech_act": "open",
+        "speaker": "a",
+        "item": "i1",
+        "author": "a",
+        "status_alternatives": [
+          "pending_data",
+          "contested"
+        ],
+        "relation": {
+          "name": "status",
+          "role_map_alternatives": [
+            {
+              "subject": "dispute",
+              "object": {
+                "predicate": "measure",
+                "roles": {
+                  "theme": "r2"
+                }
+              }
+            },
+            {
+              "subject": {
+                "predicate": "measure",
+                "roles": {
+                  "theme": "r2"
+                }
+              },
+              "object": "dispute"
+            }
+          ]
+        },
+        "preferred_alternative": null
+      },
+      "json_baseline": {
+        "speech_act": "open",
+        "speaker": "a",
+        "item": "i1",
+        "author": "a",
+        "status_alternatives": [
+          "pending_data",
+          "contested"
+        ],
+        "relation": {
+          "name": "status",
+          "role_map_alternatives": [
+            {
+              "subject": "dispute",
+              "object": {
+                "predicate": "measure",
+                "roles": {
+                  "theme": "r2"
+                }
+              }
+            },
+            {
+              "subject": {
+                "predicate": "measure",
+                "roles": {
+                  "theme": "r2"
+                }
+              },
+              "object": "dispute"
+            }
+          ]
+        },
+        "preferred_alternative": null
+      }
+    },
+    {
+      "id": "P05_incomplete_export_and_unknown_magnitude",
+      "noema_case_id": "P05_incomplete_export_and_unknown_magnitude",
+      "english": "Participant a asserts that hf was observed to decrease in scope r2. A separate export experiment ran in r2 but is marked incomplete. The magnitude of the observed decrease is unknown; incompleteness of the export does not negate the observation.",
+      "gold": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "proposition": {
+              "predicate": "observe",
+              "roles": {
+                "event": {
+                  "predicate": "reduce",
+                  "roles": {
+                    "theme": "hf"
+                  }
+                },
+                "scope": "r2"
+              }
+            }
+          },
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i2",
+            "author": "a",
+            "proposition": {
+              "predicate": "experiment",
+              "roles": {
+                "run": "r2"
+              }
+            },
+            "complete": false,
+            "relation": {
+              "name": "magnitude",
+              "roles": {
+                "theme": "i1",
+                "value": "unknown"
+              }
+            }
+          }
+        ]
+      },
+      "json_baseline": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "proposition": {
+              "predicate": "observe",
+              "roles": {
+                "event": {
+                  "predicate": "reduce",
+                  "roles": {
+                    "theme": "hf"
+                  }
+                },
+                "scope": "r2"
+              }
+            }
+          },
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i2",
+            "author": "a",
+            "proposition": {
+              "predicate": "experiment",
+              "roles": {
+                "run": "r2"
+              }
+            },
+            "complete": false,
+            "relation": {
+              "name": "magnitude",
+              "roles": {
+                "theme": "i1",
+                "value": "unknown"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "P06_local_commitment_transition",
+      "noema_case_id": "P06_local_commitment_transition",
+      "english": "Participant a asserts item i1: hf is reduced. Participant b asserts item i2: an observation of hf reduction. Participant a then adopts item i2 in a's own local commitment store and locally supersedes i1 with i2 while retaining i1. No shared consensus or change to b's commitment store is implied.",
+      "gold": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "proposition": {
+              "predicate": "reduce",
+              "roles": {
+                "theme": "hf"
+              }
+            }
+          },
+          {
+            "speech_act": "assert",
+            "speaker": "b",
+            "item": "i2",
+            "author": "b",
+            "proposition": {
+              "predicate": "observe",
+              "roles": {
+                "event": {
+                  "predicate": "reduce",
+                  "roles": {
+                    "theme": "hf"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "speech_act": "adopt",
+            "speaker": "a",
+            "item": "i2",
+            "store": "local"
+          },
+          {
+            "speech_act": "supersede",
+            "speaker": "a",
+            "from": "i1",
+            "to": "i2",
+            "store": "local",
+            "retain": "i1"
+          }
+        ],
+        "scope_of_state_change": "participant_a_only"
+      },
+      "json_baseline": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "proposition": {
+              "predicate": "reduce",
+              "roles": {
+                "theme": "hf"
+              }
+            }
+          },
+          {
+            "speech_act": "assert",
+            "speaker": "b",
+            "item": "i2",
+            "author": "b",
+            "proposition": {
+              "predicate": "observe",
+              "roles": {
+                "event": {
+                  "predicate": "reduce",
+                  "roles": {
+                    "theme": "hf"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "speech_act": "adopt",
+            "speaker": "a",
+            "item": "i2",
+            "store": "local"
+          },
+          {
+            "speech_act": "supersede",
+            "speaker": "a",
+            "from": "i1",
+            "to": "i2",
+            "store": "local",
+            "retain": "i1"
+          }
+        ],
+        "scope_of_state_change": "participant_a_only"
+      }
+    },
+    {
+      "id": "P07_explicit_request_reply_correlation",
+      "noema_case_id": "P07_explicit_request_reply_correlation",
+      "english": "Participant a sends participant b a request q1 to clarify. Participant b replies to a, explicitly referencing q1, and marks the reply status complete.",
+      "gold": {
+        "acts": [
+          {
+            "speech_act": "ask",
+            "id": "q1",
+            "speaker": "a",
+            "recipient": "b",
+            "request": {
+              "operation": "clarify"
+            }
+          },
+          {
+            "speech_act": "reply",
+            "speaker": "b",
+            "recipient": "a",
+            "in_reply_to": "q1",
+            "status": "complete"
+          }
+        ]
+      },
+      "json_baseline": {
+        "acts": [
+          {
+            "speech_act": "ask",
+            "id": "q1",
+            "speaker": "a",
+            "recipient": "b",
+            "request": {
+              "operation": "clarify"
+            }
+          },
+          {
+            "speech_act": "reply",
+            "speaker": "b",
+            "recipient": "a",
+            "in_reply_to": "q1",
+            "status": "complete"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P08_qualification_with_unknown_type",
+      "noema_case_id": "P08_qualification_with_unknown_type",
+      "english": "Participant a asserts item host: hf is reduced, and item qual: an experiment ran in r2. Participant b reports host without endorsing it and marks it unverified. The report states that qual qualifies host in the qualifier-to-host direction, but does not assert the qualification type or what it modifies.",
+      "gold": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "host",
+            "author": "a",
+            "proposition": {
+              "predicate": "reduce",
+              "roles": {
+                "theme": "hf"
+              }
+            }
+          },
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "qual",
+            "author": "a",
+            "proposition": {
+              "predicate": "experiment",
+              "roles": {
+                "run": "r2"
+              }
+            }
+          },
+          {
+            "speech_act": "report",
+            "speaker": "b",
+            "item": "host",
+            "author": "a",
+            "reporter": "b",
+            "endorsement": false,
+            "verification": "unverified",
+            "qualification": {
+              "by": "qual",
+              "to": "host",
+              "direction": "qualifier_to_host",
+              "type": "not_asserted",
+              "modifies": "not_asserted"
+            }
+          }
+        ]
+      },
+      "json_baseline": {
+        "acts": [
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "host",
+            "author": "a",
+            "proposition": {
+              "predicate": "reduce",
+              "roles": {
+                "theme": "hf"
+              }
+            }
+          },
+          {
+            "speech_act": "assert",
+            "speaker": "a",
+            "item": "qual",
+            "author": "a",
+            "proposition": {
+              "predicate": "experiment",
+              "roles": {
+                "run": "r2"
+              }
+            }
+          },
+          {
+            "speech_act": "report",
+            "speaker": "b",
+            "item": "host",
+            "author": "a",
+            "reporter": "b",
+            "endorsement": false,
+            "verification": "unverified",
+            "qualification": {
+              "by": "qual",
+              "to": "host",
+              "direction": "qualifier_to_host",
+              "type": "not_asserted",
+              "modifies": "not_asserted"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
