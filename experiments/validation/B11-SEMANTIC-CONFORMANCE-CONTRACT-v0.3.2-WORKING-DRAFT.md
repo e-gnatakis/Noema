@@ -408,6 +408,55 @@ Required constructors include:
 
 The selection fields belong to the T7 and D7 set objects only. Child reading records MUST NOT contain selection fields. A `ResolveReference` act may reference a set and a disambiguation record, but it does not duplicate or override the set's selection state.
 
+### 5.4 Required positive-fact coverage matrix
+
+The following coverage is mandatory. “New carrier” means the legacy fixture does not currently encode the canonical record in the required shape; it is not permission to infer the record from co-presence.
+
+| Canonical fact/object | Candidate A — graph | Candidate B — DRS | Candidate C — AST |
+|---|---|---|---|
+| P1 / claim_1 | New Proposition P1 and ClaimVersion claim_1 nodes; claim_1 content_ref=P1. | New proposition and claim-version referents; do not treat r_claim1 alone as a version record. | New Proposition and ClaimVersion constructors; preserve t1 assertion provenance. |
+| P2 / claim_2 | New Proposition P2 distinct from O2; claim_2 content_ref=P2. | Keep legacy r_claim2 and r_obs2 distinct; add an explicit describes(P2,O2) relation. | Add a Proposition P2 distinct from the RecordedObservation O2; claim_2 points to P2. |
+| Assertion and verification | Asserted-by/source-turn fields on P2 or typed assertion node; explicit not_independently_verified fact. | asserts(C,P2,t3) and not_independently_verified(P2). | Explicit assertion/provenance record; evidence_status must not be collapsed into observation identity. |
+| Run scope | scoped_to(O2,RUN2). | scoped_to(r_obs2,r_run2), projected to O2/RUN2. | RecordedObservation.scope references the declared Run2 object. |
+| Incomplete export | E2 node has explicit incomplete status at t6. | incomplete(E2,t6). | Export E2 object plus explicit incomplete-evidence status. |
+| G6 qualification | One G6 node, qualifies(G6,P2), magnitude_of(G6,O2), supported_by(G6,E2). | One G6 referent and exact role predicates; do not reuse legacy qualifies/2 without changing its signature. | Separate G6 qualification object; explicit P2/O2/E2 references. |
+| Q1 open causality | Q1 node plus explicit open/reaffirmed relations. | open_causal_question(Q1,open), causal_question_about(Q1,policy,O2), reaffirmed_open(Q1,t4). | OpenCausalQuestion node with typed cause/effect and source-turn provenance. |
+| Report/non-endorsement | Report node, reports/attributed_to, does_not_endorse and self-report facts. | reports/5, does_not_endorse/2, self_reports_not_checked/3. | Report act, separate Commitment(not_endorsed), SelfReport(false). |
+| Current use/history | InitialCurrent, CorrectionEvent, AcceptanceEvent, CurrentUseUpdate and history membership as separate nodes/edges. | initial_current/3, correction_event record, accepts, current_use_update/5, adopted_at/2, adopts_correction/2, retained_in_history/1. | Separate CorrectionEvent, AcceptCorrection act, CurrentUseUpdate, InitialCurrent, and history membership. |
+| S3 / CR8 | Explicit alternative-set nodes and stable reading nodes. | Explicit alternative sets and stable reading referents; no implicit selection. | Distinct ScopeAlternatives and CurrentReferentAlternatives constructors; do not reuse one AlternativeSet type as D7. |
+| T7 / D7 / BMS7 / SC7 | Distinct typed nodes, exact fields, and registered edges. | Distinct referents and exact predicate signatures; all stable IDs retained in predicate arguments. | Distinct constructors with closed fields and typed references. |
+
+A/B/C MUST all emit the same canonical fact set for every row. If a candidate cannot encode a required row without inventing source semantics, its projection fails; the row is not silently omitted.
+
+### 5.5 Candidate B signature inventory (minimum)
+
+The following signatures supplement §5.2 and are closed. Argument order is normative:
+
+| Predicate | Arity | Ordered roles |
+|---|---:|---|
+| `proposition/3` | 3 | proposition_id, predicate_label, closed_arguments_object |
+| `claim_version/4` | 4 | version_id, content_ref, introduced_by, source_turn |
+| `describes/2` | 2 | proposition_ref, observation_ref |
+| `asserts/3` | 3 | participant_ref, proposition_ref, source_turn |
+| `not_independently_verified/1` | 1 | proposition_ref |
+| `recorded_in/2` | 2 | observation_ref, run_ref |
+| `incomplete/2` | 2 | export_ref, source_turn |
+| `aspect_of/2` | 2 | aspect_ref, observation_ref |
+| `qualifies/2` | 2 | qualification_ref, proposition_ref |
+| `magnitude_of/2` | 2 | qualification_ref, observation_ref |
+| `supported_by/2` | 2 | qualification_ref, export_ref |
+| `magnitude_status/3` | 3 | observation_ref, status_literal, qualification_ref |
+| `open_causal_question/2` | 2 | question_ref, status_literal |
+| `causal_question_about/3` | 3 | question_ref, cause_ref, effect_ref |
+| `reaffirmed_open/2` | 2 | question_ref, source_turn |
+| `adopted_at/2` | 2 | update_ref, source_turn |
+| `adopts_correction/2` | 2 | update_ref, correction_ref |
+| `self_reports_not_checked/3` | 3 | participant_ref, domain_literal, source_turn |
+| `alternative_set_owner/2` | 2 | set_ref, owner_ref |
+| `retained_in_history/1` | 1 | version_ref |
+
+Each referent argument must resolve to one declared referent of the exact permitted kind. Each literal role has a closed value/type declaration. The legacy registry's signatures are not reused where their roles differ.
+
 ## 6. Cross-candidate equivalence
 
 For each candidate, the adapter is a total function over every required in-scope canonical record. It MUST either:
