@@ -25,7 +25,7 @@ This is a separate experimental implementation track; it is not the B11 semantic
 - Context registry: supports imported item/act metadata and local commitment state.
 - Lexicon engine: an experimental machine-readable `net_ops_02` registry and optional lexical validator now check declared predicate/function names, relation names, role names, required roles, nested predicate terms, alternatives, and role-map alternatives. The CLI accepts an optional registry JSON file.
 - End-to-end fixture: the complete NOEMA-001 import example is parsed and checked against the validator plus `net_ops_02`.
-- Automated evidence: **38 tests passed** in GitHub Actions on Python 3.12 for commit `097f83c`.
+- Automated evidence: **41 tests passed** in GitHub Actions on Python 3.12 for commit `5de7e33`.
 - Explicit gaps: the registry is illustrative rather than complete; lexical checking is opt-in and limited to body expressions; complete semantic-position closure, full nested quote-to-source fidelity, complete qualification semantics, complete cross-frame state semantics, the full conformance corpus, and cross-model interoperability remain unimplemented or unverified.
 
 A passing test suite establishes only the properties exercised by those tests. The candidate remains unratified and the branch is not merged into main.
