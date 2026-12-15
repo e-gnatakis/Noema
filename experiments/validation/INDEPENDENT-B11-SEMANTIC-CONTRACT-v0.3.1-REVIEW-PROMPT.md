@@ -16,9 +16,12 @@ Independently verify whether the five blockers raised against v0.3 were actually
 2. **Ownership (§7):** Is BMS7 assigned unambiguously to M while MAG2/G6 remain in G? Are ownership and reference indexing consistent?
 3. **Closed BMS7 schema (§3, §11):** Are all fields listed exactly, unknown properties rejected, and the distinction between identity/type fields and descriptor fields clear?
 4. **Forbidden-fact checks (§10, §13):** Does the contract define only a deterministic explicit projected-fact check, rather than pretending to implement unrestricted entailment? Are expected outcomes and report semantics honest?
-5. **SC7 and selection references (§5.1, §11.C):** Are all references explicit? Is status_condition_ref defined for C? Are selection_state and selected_reading used consistently, with legacy selection prohibited?
+5. **SC7 and selection references (§5.1, §11.B–C):** Is SC7's stable identity preserved in all three candidate projections, including Candidate B's DRS predicate? Is status_condition_ref defined for C? Are selection_state and selected_reading used consistently, with legacy selection prohibited?
+6. **Closed-shape/count consistency:** Does BMS7 have exactly five total fields (id, type, and three descriptor fields) everywhere? Are all fourteen acceptance counterexamples internally consistent and complete?
 
 ## Additional consistency audit
+
+- Verify the fourteenth counterexample for Candidate B's explicit SC7 identity and the exact BMS7 five-field count.
 
 - Search the entire artifact for leftover clauses that contradict the five resolutions.
 - Check every candidate A/B/C projection against the canonical projection and the migration inventory in `B11-V0.3.1-CANDIDATE-MIGRATION-MAP-DRAFT.md`.
