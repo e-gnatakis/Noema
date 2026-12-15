@@ -1,0 +1,23 @@
+name: NOEMA-SX/0.2 candidate validation
+
+on:
+  push:
+    branches:
+      - research/noema-sx-02-unified-candidate
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validator-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run NOEMA-SX/0.2 validator tests
+        run: python -m unittest discover -s tests/validation -v
