@@ -1,59 +1,70 @@
 # NOEMA Project Status
 
-**Last updated:** 2026-12-13  
-**Overall state:** Research and experimental formalization.
+**Last updated:** 2026-12-15  
+**Overall state:** Research and experimental formalization; pre-independent-interoperability validation.
 
-This page reports work supported by repository artifacts and test evidence. It does not treat the existence of a document or branch as proof that a capability is complete.
+This page reports work supported by repository artifacts and test evidence. A document, branch, successful schema check, or passing fixture test is not by itself evidence of semantic fidelity.
 
 ## Main milestone
 
-**Establish and validate a representation capable of preserving discourse meaning before blind cross-model trials.**
+**Formalize candidate representations against an explicit semantic contract, then test whether independent systems reconstruct the same meaning.**
 
-- Research review: **provisionally complete**
-- Candidate formalization: **in progress**
-- Independent encoder review: **pending**
+- Comparative B11 review: **published; no candidate selected**
+- Candidate schemas, fixtures, and validators: **in progress**
+- B11 semantic-conformance contract: **v0.3 draft awaiting independent review**
+- Semantic validator for the contract: **not implemented**
 - Blind cross-model reconstruction: **not started**
 
 ## B11 study
 
-B11 compares four specific candidate encodings of one synthetic eight-turn dialogue involving three speakers.
+B11 compares four specific candidate encodings of one synthetic eight-turn dialogue involving three speakers. It tests preservation of attribution, stance, non-endorsement, correction, discourse history, causal scope, evidence status, and unresolved ambiguity.
 
-| Candidate | Representation | Current state |
+| Candidate | Representation | Current implementation evidence |
 |---|---|---|
-| A | Graph sketch | Normalized fixture and first-pass validators in draft PR #13 |
-| B | DRT-inspired discourse representation | Normalized fixture and first-pass validators in draft PR #13 |
-| C | Typed recursive AST | Normalized fixture and first-pass validators in draft PR #13 |
-| D | DialogueFrame 0.1 | Runtime parser/round-trip tests in draft PR #12 |
+| A | Graph sketch | Experimental normalized fixtures and structural validators in the stacked A–C PR sequence |
+| B | DRT-inspired discourse representation | Experimental normalized fixtures and structural validators in the stacked A–C PR sequence |
+| C | Typed recursive AST | Experimental normalized fixtures and structural validators in the stacked A–C PR sequence |
+| D | DialogueFrame 0.1 | Draft parser and B11 fixture tests in PR #12 |
 
-The comparative scores remain provisional: A 9/14, B 10/14, C 11/14, D 8/14. These scores apply only to the specific B11 sketches and the stated rubric. They do not rank entire representation families or select a NOEMA architecture.
+The public B11 packet contains the comparative analysis and its limitations. **No candidate is selected or ranked as the NOEMA architecture.** Do not treat earlier exploratory scores as current validated results: the latest review process requires a reproducible rubric and defensible scoring before numerical rankings are reported.
+
+## Semantic-conformance contract
+
+The B11 contract work is being developed in a dependent PR sequence:
+
+- [PR #19](https://github.com/e-gnatakis/Noema/pull/19): semantic-conformance oracle v0.1.
+- [PR #20](https://github.com/e-gnatakis/Noema/pull/20): contract v0.2 resolving the first independent-review findings.
+- [PR #21](https://github.com/e-gnatakis/Noema/pull/21): contract v0.3 addressing the v0.2 review findings; awaiting independent review.
+
+PR #21 is a specification and review-prompt proposal. It does not implement a semantic validator and does not change candidate fixtures, registries, or tests. Its successful CI run exercised the existing A–C structural validators under Python 3.10, 3.11, and 3.12; it did **not** test or validate the proposed v0.3 contract.
+
+The contract must receive independent review, then be implemented as executable validation rules and tested against fixtures and counterexamples before it can serve as the conformance authority.
 
 ## Verified repository evidence
 
-- The complete [B11 v0.3 review packet](experiments/public/NOEMA-B11-COMPLETE-INDEPENDENT-REVIEW-PACKET-v0.3.md) is published.
-- [PR #12](https://github.com/e-gnatakis/Noema/pull/12) adds the B11 Candidate D fixture and tests against the draft DialogueFrame 0.1 parser. Its tests passed in the observed CI matrix.
-- [PR #13](https://github.com/e-gnatakis/Noema/pull/13) adds normalized A–C fixtures, a first-pass normalization contract, validators, and positive/negative tests.
-- [PR #15](https://github.com/e-gnatakis/Noema/pull/15) records a maintainer preflight that found and corrected mis-targeted measurement ambiguity alternatives, inconsistent DRS predicate arity, and missing endpoint/argument type checks. Its expanded validator tests passed in the observed Python 3.10, 3.11, and 3.12 CI jobs. This is not an independent external review.
+- The complete [B11 v0.3 independent-review packet](experiments/public/NOEMA-B11-COMPLETE-INDEPENDENT-REVIEW-PACKET-v0.3.md) is published.
+- [PR #12](https://github.com/e-gnatakis/Noema/pull/12) adds the Candidate D B11 fixture and draft parser tests. Its observed CI checks passed.
+- [PR #13](https://github.com/e-gnatakis/Noema/pull/13) begins normalized A–C fixtures, a normalization contract, validators, and positive/negative tests.
+- [PR #15](https://github.com/e-gnatakis/Noema/pull/15) records maintainer preflight corrections and expanded validator tests. The observed Python 3.10, 3.11, and 3.12 jobs passed; this is not an independent external review.
+- [PR #17](https://github.com/e-gnatakis/Noema/pull/17) adds closed-schema hardening and C type-registry work in the stacked sequence.
 
-Both PRs are open drafts on a stacked branch sequence. Passing tests establish only the tested structural and fixture-specific invariants.
-
-## Current review findings
-
-The A–C preflight report is [B11-CANDIDATE-ABC-ENCODER-PREFLIGHT-REVIEW-v0.1.md](https://github.com/e-gnatakis/Noema/blob/review/b11-abc-encoder-preflight/experiments/validation/B11-CANDIDATE-ABC-ENCODER-PREFLIGHT-REVIEW-v0.1.md). It documents the corrected issues and the remaining formalization gaps. The candidates are not ready for blind reconstruction.
+These PRs are draft research checkpoints. Passing tests establish only the structural and fixture-specific properties those tests actually exercise.
 
 ## Not yet demonstrated
 
 - A ratified NOEMA language or serialization specification.
-- Complete, independently reviewed schemas and semantic rules for candidates A–D.
-- General semantic fidelity beyond the B11 test case.
-- Blind C0/C1 reconstruction across distinct models/providers.
+- Complete, independently reviewed semantic schemas for candidates A–D.
+- A semantic validator implementing the B11 conformance contract.
+- General semantic fidelity beyond the synthetic B11 case.
+- Blind C0/C1 reconstruction across distinct models and providers.
 - Cross-model interoperability or coordination gains.
 - A production-ready implementation.
-- A confirmed open-source license grant; see [LICENSING.md](LICENSING.md).
+- An adopted open-source license grant; see [LICENSING.md](LICENSING.md).
 
 ## Immediate next work
 
-1. Complete independent encoder review of A–C.
-2. Resolve review findings and align the written contract, fixtures, and validators.
-3. Expand positive, negative, and adversarial tests.
-4. Freeze the candidate encodings and comparison protocol.
-5. Run isolated blind reconstruction trials and publish the results, including failures and limitations.
+1. Obtain independent review of contract v0.3 and resolve any remaining findings.
+2. Implement the contract as executable semantic validation, with explicit positive, negative, and counterexample tests.
+3. Complete independent review of A–C encoders and align schemas, registries, fixtures, and validators.
+4. Freeze candidate encodings, source cases, annotations, and the comparison rubric.
+5. Run isolated blind reconstruction trials across distinct models/providers; publish failures, disagreements, uncertainty, and limitations.
