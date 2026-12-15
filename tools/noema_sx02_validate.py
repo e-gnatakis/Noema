@@ -62,6 +62,8 @@ def children(node: list) -> list[list]:
     return [x for x in node[1:] if isinstance(x, list)]
 
 def field_map(node: list, allowed: set[str], required: set[str], label: str) -> dict:
+    if any(not isinstance(child, list) for child in node[1:]):
+        raise ValidationError(f"{label} fields must be parenthesized records")
     result = {}
     for child in children(node):
         name = tag(child)
