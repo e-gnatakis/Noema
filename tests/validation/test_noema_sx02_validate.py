@@ -80,7 +80,7 @@ class ValidatorTests(unittest.TestCase):
             (act reply1 (speaker b) (op REPLY) (to a) (in_reply_to ask1)
               (status complete)
               (quotes (quote (of_act reply1) (fidelity faithful)
-                (executes no) (body (status complete))))))
+                (executes no) (body (status complete)))))))
         """
         with self.assertRaisesRegex(ValidationError, "unknown source act"):
             validate(parse(frame))
@@ -97,7 +97,7 @@ class ValidatorTests(unittest.TestCase):
                 (direction qualifier_to_host) (type evidence_limit) (modifies evidence)))
             (act a2 (speaker a) (op ASSERT) (item #later) (author a) (body y))))
         """
-        with self.assertRaisesRegex(ValidationError, "forward reference in qualification"):
+        with self.assertRaisesRegex(ValidationError, "qualification references undefined item"):
             validate(parse(frame))
 
     def test_stray_atom_in_act_rejected(self):
