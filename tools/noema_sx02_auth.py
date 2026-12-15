@@ -47,6 +47,8 @@ def _canonical(value: Any) -> str:
     if isinstance(value, dict):
         if any(not isinstance(key, str) for key in value):
             raise ParticipantAuthError("canonical object keys must be strings")
+        if any(any(0xD800 <= ord(ch) <= 0xDFFF for ch in key) for key in value):
+            raise ParticipantAuthError("surrogate code points are not valid canonical object keys")
         keys = sorted(value, key=lambda key: key.encode("utf-16-be"))
         return "{" + ",".join(_json_string(key) + ":" + _canonical(value[key])
                               for key in keys) + "}"
