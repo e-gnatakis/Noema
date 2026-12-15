@@ -1,31 +1,26 @@
 #!/usr/bin/env python3
-"""Experimental structural parser and conservative NOEMA-SX/0.2 preflight validator.
+"""Experimental stdlib-only NOEMA-SX/0.2 semantic preflight validator.
 
-This validates a deliberately small subset of the unified research draft. It is
-not a normative or complete NOEMA-SX/0.2 implementation.
+This is not a ratified implementation. Lexicon closure and full relation/role
+schemas remain outside the supported validation subset.
 """
 from __future__ import annotations
-
 import re
 import sys
 from typing import Any
 
-TOKEN = re.compile(r"\s*(\(|\)|[^\s()]+)")
+TOKEN = re.compile(r"\\s*(\\(|\\)|[^\\s()]+)")
 IDENT = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 ITEM = re.compile(r"^#[A-Za-z][A-Za-z0-9_-]*$")
-
 
 class ParseError(ValueError):
     pass
 
-
 class ValidationError(ValueError):
     pass
 
-
 def parse(source: str) -> Any:
-    tokens = []
-    pos = 0
+    tokens, pos = [], 0
     while pos < len(source):
         match = TOKEN.match(source, pos)
         if not match:
@@ -34,10 +29,10 @@ def parse(source: str) -> Any:
             raise ParseError(f"unexpected character at offset {pos}")
         tokens.append((match.group(1), match.start(1)))
         pos = match.end()
-
+    if not tokens:
+        raise ParseError("empty input")
     index = 0
-
-    def read() -> Any:
+    def read():
         nonlocal index
         if index >= len(tokens):
             raise ParseError("unexpected end of input")
@@ -47,190 +42,248 @@ def parse(source: str) -> Any:
             raise ParseError(f"unexpected ')' at offset {offset}")
         if token != "(":
             return token
-        result = []
+        node = []
         while True:
             if index >= len(tokens):
                 raise ParseError(f"unclosed list beginning at offset {offset}")
             if tokens[index][0] == ")":
                 index += 1
-                return result
-            result.append(read())
-
-    if not tokens:
-        raise ParseError("empty input")
+                return node
+            node.append(read())
     tree = read()
     if index != len(tokens):
         raise ParseError(f"trailing input at offset {tokens[index][1]}")
     return tree
 
-
 def tag(node: Any) -> str | None:
     return node[0] if isinstance(node, list) and node and isinstance(node[0], str) else None
 
+def children(node: list) -> list[list]:
+    return [x for x in node[1:] if isinstance(x, list)]
 
-def fields(node: list, name: str) -> list[list]:
-    return [x for x in node[1:] if isinstance(x, list) and tag(x) == name]
+def field_map(node: list, allowed: set[str], required: set[str], label: str) -> dict:
+    result = {}
+    for child in children(node):
+        name = tag(child)
+        if name not in allowed:
+            raise ValidationError(f"unknown {label} field: {name}")
+        if name in result:
+            raise ValidationError(f"duplicate {label} field: {name}")
+        result[name] = child
+    missing = required - result.keys()
+    if missing:
+        raise ValidationError(f"{label} missing required field(s): {', '.join(sorted(missing))}")
+    return result
 
+def scalar(field: list, label: str) -> str:
+    if len(field) != 2 or not isinstance(field[1], str):
+        raise ValidationError(f"{label} must contain exactly one atom")
+    return field[1]
 
-def one(node: list, name: str, required: bool = True) -> list | None:
-    found = fields(node, name)
-    if len(found) > 1:
-        raise ValidationError(f"duplicate ({name} ...) field")
-    if not found:
-        if required:
-            raise ValidationError(f"missing ({name} ...) field")
-        return None
-    return found[0]
+def atom_list(field: list, label: str, minimum: int = 1) -> list[str]:
+    values = field[1:]
+    if len(values) < minimum or any(not isinstance(x, str) for x in values):
+        raise ValidationError(f"{label} must contain at least {minimum} atom(s)")
+    return values
 
+def check_quote(node: Any, known_acts: set[str]) -> None:
+    if tag(node) != "quote":
+        raise ValidationError("quotes field may contain only quote records")
+    f = field_map(node, {"of_act","fidelity","executes","body"},
+                  {"of_act","fidelity","executes","body"}, "quote")
+    if scalar(f["of_act"], "quote.of_act") not in known_acts:
+        raise ValidationError("quote references unknown source act")
+    if scalar(f["fidelity"], "quote.fidelity") not in {"faithful","partial","uncertain"}:
+        raise ValidationError("invalid quote fidelity")
+    if scalar(f["executes"], "quote.executes") != "no":
+        raise ValidationError("quoted records must have executes=no")
+    if len(f["body"]) < 2:
+        raise ValidationError("quote body must preserve source content")
+    def walk(value):
+        if isinstance(value, list):
+            if tag(value) == "act":
+                raise ValidationError("quoted body cannot introduce a live act")
+            for part in value:
+                walk(part)
+    walk(f["body"])
 
-def scalar(node: list, name: str, required: bool = True) -> str | None:
-    value = one(node, name, required)
-    if value is None:
-        return None
-    if len(value) != 2 or not isinstance(value[1], str):
-        raise ValidationError(f"({name} ...) must contain exactly one atom")
-    return value[1]
+def check_qualification(node: Any, authors: dict[str, str]) -> None:
+    if tag(node) != "qualify":
+        raise ValidationError("REPORT qualify field must be a qualify record")
+    f = field_map(node, {"by","to","direction","type","modifies"},
+                  {"by","to","direction","type","modifies"}, "qualification")
+    if scalar(f["by"], "qualify.by") not in authors or scalar(f["to"], "qualify.to") not in authors:
+        raise ValidationError("qualification references undefined item")
+    if scalar(f["direction"], "qualify.direction") != "qualifier_to_host":
+        raise ValidationError("invalid qualification direction")
+    if scalar(f["type"], "qualify.type") not in {
+        "evidence_limit","scope_limit","claim_limit","report_fidelity_limit","not_asserted"
+    }:
+        raise ValidationError("invalid qualification type")
+    if scalar(f["modifies"], "qualify.modifies") not in {
+        "evidence","scope","claim","report","not_asserted"
+    }:
+        raise ValidationError("invalid qualification attachment")
 
-
-def validate(tree: Any) -> dict:
+def validate(tree: Any, context_registry: dict | None = None) -> dict:
     if tag(tree) != "frame":
         raise ValidationError("top-level form must be (frame ...)")
-    if scalar(tree, "profile") != "NOEMA-SX/0.2":
+    frame_names = ["profile","context","message","participants","lexicon","acts"]
+    frame = field_map(tree, set(frame_names), set(frame_names), "frame")
+    if len(tree) != 7 or [tag(x) for x in children(tree)] != frame_names:
+        raise ValidationError("frame fields must occur once in canonical order")
+    if scalar(frame["profile"], "profile") != "NOEMA-SX/0.2":
         raise ValidationError("profile must be NOEMA-SX/0.2")
-
-    context = scalar(tree, "context")
-    message = scalar(tree, "message")
-    lexicon = scalar(tree, "lexicon")
-    participant_field = one(tree, "participants")
-    acts_field = one(tree, "acts")
-
-    for label, value in (("context", context), ("message", message), ("lexicon", lexicon)):
-        if not value or not IDENT.fullmatch(value):
+    context, message, lexicon = (scalar(frame[k], k) for k in ("context","message","lexicon"))
+    for label, value in (("context",context),("message",message),("lexicon",lexicon)):
+        if not IDENT.fullmatch(value):
             raise ValidationError(f"invalid {label} identifier")
-
-    participants = participant_field[1:]
-    if not participants or any(not isinstance(p, str) or not IDENT.fullmatch(p) for p in participants):
-        raise ValidationError("participants must be valid identifiers")
-    if len(set(participants)) != len(participants):
-        raise ValidationError("duplicate participant identifier")
-
-    acts = acts_field[1:]
+    participants = atom_list(frame["participants"], "participants")
+    if any(not IDENT.fullmatch(p) for p in participants) or len(set(participants)) != len(participants):
+        raise ValidationError("participants must be unique valid identifiers")
+    acts = frame["acts"][1:]
     if not acts or any(tag(a) != "act" for a in acts):
         raise ValidationError("(acts ...) must contain only act forms")
 
-    act_ids: set[str] = set()
-    item_authors: dict[str, str] = {}
-    asks: set[str] = set()
-    references: list[tuple[str, str]] = []
-
-    for act in acts:
-        if len(act) < 4:
-            raise ValidationError("act requires ID, speaker, and operation")
-        act_id = act[1]
-        if not isinstance(act_id, str) or not IDENT.fullmatch(act_id):
+    external = context_registry or {}
+    if external and external.get("context") != context:
+        raise ValidationError("context registry belongs to a different context")
+    authors = dict(external.get("items", {}))
+    act_index = dict(external.get("acts", {}))
+    definitions, asks, replies, pending = {}, {}, {}, []
+    commitments = {p:set(external.get("commitments",{}).get(p,set())) for p in participants}
+    schemas = {
+      "ASSERT": ({"speaker","op","item","author","body"},set()),
+      "OPEN": ({"speaker","op","item","author","body"},set()),
+      "REPORT": ({"speaker","op","item","author","reporter","endorse","verify"},{"qualify"}),
+      "ADOPT": ({"speaker","op","item","store"},set()),
+      "SUPERSEDE": ({"speaker","op","from","to","store","retain"},set()),
+      "RETRACT": ({"speaker","op","item","store"},set()),
+      "DENY": ({"speaker","op","target","mode"},set()),
+      "ASK": ({"speaker","op","to","request"},{"constraints"}),
+      "REPLY": ({"speaker","op","to","in_reply_to","status"},{"quotes"}),
+    }
+    for position, act in enumerate(acts):
+        if len(act) < 2 or not isinstance(act[1],str) or not IDENT.fullmatch(act[1]):
             raise ValidationError("invalid act identifier")
-        if act_id in act_ids:
-            raise ValidationError(f"duplicate act ID: {act_id}")
-        act_ids.add(act_id)
-
-        speaker = scalar(act, "speaker")
-        operation = scalar(act, "op")
+        aid = act[1]
+        if aid in act_index:
+            raise ValidationError(f"duplicate act ID: {aid}")
+        sp = next((x for x in children(act) if tag(x)=="speaker"),None)
+        op = next((x for x in children(act) if tag(x)=="op"),None)
+        if sp is None or op is None:
+            raise ValidationError("act requires speaker and op")
+        speaker, operation = scalar(sp,"speaker"), scalar(op,"op")
         if speaker not in participants:
             raise ValidationError(f"undeclared speaker: {speaker}")
-
-        if operation in {"ASSERT", "OPEN"}:
-            item = scalar(act, "item")
-            author = scalar(act, "author")
-            if not ITEM.fullmatch(item or ""):
-                raise ValidationError("ASSERT/OPEN requires a valid item ID")
-            if author != speaker:
-                raise ValidationError("ASSERT/OPEN author must equal speaker")
-            if item in item_authors:
-                raise ValidationError(f"item already defined: {item}")
-            item_authors[item] = author
-
-        elif operation == "REPORT":
-            item = scalar(act, "item")
-            author = scalar(act, "author")
-            reporter = scalar(act, "reporter")
-            scalar(act, "endorse")
-            scalar(act, "verify")
-            if reporter != speaker:
-                raise ValidationError("REPORT reporter must equal speaker")
-            references.append((item, author))
-
-        elif operation == "ADOPT":
-            item = scalar(act, "item")
-            if scalar(act, "store") != "local":
-                raise ValidationError("only local ADOPT is defined")
-            references.append((item, ""))
-
-        elif operation == "SUPERSEDE":
-            old = scalar(act, "from")
-            new = scalar(act, "to")
-            if scalar(act, "store") != "local" or scalar(act, "retain") != old:
-                raise ValidationError("SUPERSEDE requires local store and retain matching from")
-            references.extend(((old, ""), (new, "")))
-
-        elif operation == "RETRACT":
-            references.append((scalar(act, "item"), speaker))
-
-        elif operation == "DENY":
-            references.append((scalar(act, "target"), ""))
-            if scalar(act, "mode") != "proposition_false":
-                raise ValidationError("unsupported DENY mode")
-
-        elif operation == "ASK":
-            recipient = scalar(act, "to")
-            if recipient not in participants or recipient == speaker:
-                raise ValidationError("ASK recipient must be another declared participant")
-            asks.add(act_id)
-
-        elif operation == "REPLY":
-            recipient = scalar(act, "to")
-            reply_to = scalar(act, "in_reply_to")
-            if recipient not in participants or recipient == speaker:
-                raise ValidationError("REPLY recipient must be another declared participant")
-            references.append((reply_to, "ACT"))
-
-        else:
+        if operation not in schemas:
             raise ValidationError(f"unsupported top-level operation: {operation}")
+        required, optional = schemas[operation]
+        f = field_map(act,required|optional,required,operation)
+        act_index[aid] = {"speaker":speaker,"operation":operation}
+        if operation in {"ASSERT","OPEN"}:
+            item, author = scalar(f["item"],"item"), scalar(f["author"],"author")
+            if not ITEM.fullmatch(item) or author != speaker:
+                raise ValidationError(f"{operation} requires valid item and author=speaker")
+            if item in authors:
+                raise ValidationError(f"item already defined: {item}")
+            if tag(f["body"]) != "body" or len(f["body"]) < 2:
+                raise ValidationError(f"{operation} body must be non-empty")
+            authors[item], definitions[item] = author, aid
+            if operation == "ASSERT":
+                commitments[speaker].add(item)
+        elif operation == "REPORT":
+            item, author = scalar(f["item"],"item"), scalar(f["author"],"author")
+            if scalar(f["reporter"],"reporter") != speaker:
+                raise ValidationError("REPORT reporter must equal speaker")
+            if scalar(f["endorse"],"endorse") not in {"yes","no"}:
+                raise ValidationError("invalid REPORT endorsement")
+            if scalar(f["verify"],"verify") not in {"verified","unverified","not_asserted"}:
+                raise ValidationError("invalid REPORT verification state")
+            pending.append((item,author,"report"))
+            if "qualify" in f:
+                check_qualification(f["qualify"],authors)
+        elif operation == "ADOPT":
+            item=scalar(f["item"],"item")
+            if scalar(f["store"],"store")!="local":
+                raise ValidationError("only local ADOPT is defined")
+            pending.append((item,"","adopt")); commitments[speaker].add(item)
+        elif operation == "SUPERSEDE":
+            old,new=scalar(f["from"],"from"),scalar(f["to"],"to")
+            if old==new or scalar(f["store"],"store")!="local" or scalar(f["retain"],"retain")!=old:
+                raise ValidationError("invalid SUPERSEDE transition")
+            pending.extend(((old,"","supersede"),(new,"","supersede")))
+            if old not in commitments[speaker]:
+                raise ValidationError("SUPERSEDE source is not in speaker's local commitment store")
+            commitments[speaker].discard(old); commitments[speaker].add(new)
+        elif operation == "RETRACT":
+            item=scalar(f["item"],"item")
+            if scalar(f["store"],"store")!="local":
+                raise ValidationError("only local RETRACT is defined")
+            pending.append((item,speaker,"retract"))
+            if item not in commitments[speaker]:
+                raise ValidationError("RETRACT target is not in speaker's local commitment store")
+            commitments[speaker].remove(item)
+        elif operation == "DENY":
+            target=scalar(f["target"],"target")
+            if scalar(f["mode"],"mode")!="proposition_false":
+                raise ValidationError("unsupported DENY mode")
+            pending.append((target,"","deny"))
+        elif operation == "ASK":
+            to=scalar(f["to"],"to")
+            if to not in participants or to==speaker:
+                raise ValidationError("ASK recipient must be another declared participant")
+            if tag(f["request"])!="request" or len(f["request"])<2:
+                raise ValidationError("ASK requires a non-empty request record")
+            asks[aid]=(speaker,to,position)
+        elif operation == "REPLY":
+            to=scalar(f["to"],"to"); target=scalar(f["in_reply_to"],"in_reply_to")
+            if to not in participants or to==speaker:
+                raise ValidationError("REPLY recipient must be another declared participant")
+            if scalar(f["status"],"status") not in {"complete","partial","unable"}:
+                raise ValidationError("invalid REPLY status")
+            replies[aid]=(target,speaker,to,position)
+            pending.append((target,aid,"reply"))
+            if "quotes" in f:
+                if tag(f["quotes"])!="quotes" or len(f["quotes"])<2:
+                    raise ValidationError("quotes field must contain at least one quote")
+                for q in f["quotes"][1:]:
+                    check_quote(q,set(act_index)|set(external.get("acts",{})))
 
-    for ref, expected in references:
-        if expected == "ACT":
+    for ref, owner, kind in pending:
+        if kind=="reply":
             if ref not in asks:
                 raise ValidationError(f"REPLY target is not an ASK act: {ref}")
-        elif ref not in item_authors:
+            asker,recipient,ask_pos=asks[ref]
+            target,speaker,to,reply_pos=replies[owner]
+            if recipient!=speaker or asker!=to:
+                raise ValidationError("REPLY participants do not match referenced ASK")
+            if ask_pos>=reply_pos:
+                raise ValidationError("ASK must precede REPLY")
+            continue
+        if ref not in authors:
             raise ValidationError(f"reference to undefined item: {ref}")
-        elif expected and item_authors[ref] != expected:
+        if owner and authors[ref]!=owner:
             raise ValidationError(f"author mismatch for {ref}")
-
-    return {
-        "profile": "NOEMA-SX/0.2",
-        "context": context,
-        "message": message,
-        "lexicon": lexicon,
-        "participants": len(participants),
-        "acts": len(acts),
-        "items": len(item_authors),
-    }
-
+        if kind=="retract" and definitions.get(ref) in act_index:
+            if act_index[definitions[ref]]["speaker"]!=owner:
+                raise ValidationError("RETRACT must target speaker's own item")
+    return {"profile":"NOEMA-SX/0.2","context":context,"message":message,
+            "lexicon":lexicon,"participants":len(participants),"acts":len(acts),
+            "items_defined":len(definitions),
+            "validator_scope":"closed top-level schemas; nested quote/qualification subset; lexical closure not implemented"}
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print("usage: noema_sx02_validate.py FILE", file=sys.stderr)
-        return 2
+    if len(argv)!=2:
+        print("usage: noema_sx02_validate.py FILE",file=sys.stderr); return 2
     try:
-        with open(argv[1], encoding="utf-8") as handle:
-            result = validate(parse(handle.read()))
-    except (OSError, ParseError, ValidationError) as error:
-        print(f"INVALID: {error}", file=sys.stderr)
-        return 1
-    print("VALID (experimental structural subset only)")
-    for key, value in result.items():
-        print(f"{key}: {value}")
+        with open(argv[1],encoding="utf-8") as handle:
+            result=validate(parse(handle.read()))
+    except (OSError,ParseError,ValidationError) as error:
+        print(f"INVALID: {error}",file=sys.stderr); return 1
+    print("VALID (experimental NOEMA-SX/0.2 preflight subset)")
+    for key,value in result.items(): print(f"{key}: {value}")
     return 0
 
-
-if __name__ == "__main__":
+if __name__=="__main__":
     raise SystemExit(main(sys.argv))
