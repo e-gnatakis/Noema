@@ -280,7 +280,7 @@ status_condition(id=SC7,status_ref=S7,condition_kind="pending_on",evidence_ref=E
 
 The stable identity SC7 is mandatory in every projection. Exactly one authoritative SC7 record exists per candidate. A graph node plus its required attachment edge, a DRS predicate, or a typed AST node/reference may encode it; the adapter emits the same canonical term. Redundant authored copies are invalid. If two carrier forms are present for migration/debugging, they must normalize identically and be marked as one source record, not two facts.
 
-SC7 does not select a D7 reading.
+SC7 does not select a D7 reading. For this frozen B11 case, T7, D7, S3, and CR8 are all unresolved; v0.3.2 does not permit a resolved selection. A future benchmark revision may add a resolved state only with an explicit, typed disambiguation act and provenance.
 
 ### 3.7 Disputed-status alternatives
 
@@ -351,6 +351,8 @@ The `provenance` trace is not part of cross-candidate semantic equality because 
 
 The Candidate A graph document retains its family envelope: `schema_version`, `case_id`, `candidate`, `participants`, `turns`, `nodes`, `edges`, and `alternatives`. Each node and edge has a unique local ID. Node kinds and edge relations are closed registries. The turn and alternative collections are not discarded by projection.
 
+For each graph alternative record in the top-level `alternatives` array, the exact fields are `id`, `owner_id`, `source_turn`, `selection_state`, `selected_reading`, and `readings`. For this case, selection_state is `unresolved` and selected_reading is null. Each reading object uses the closed set-specific shape in §3.6–§3.8. The four set IDs are T7, D7, B11:scope:3, and B11:current:8.
+
 For the SC7 condition:
 - exactly one node with canonical identity SC7 and kind `StatusCondition`;
 - required typed attributes `status_ref=S7`, `condition_kind="pending_on"`, `evidence_ref=E2`;
@@ -371,7 +373,7 @@ A graph adapter MUST NOT infer missing nodes/edges from co-presence or English l
 
 ### 5.2 Candidate B — DRS-inspired records
 
-The Candidate B document retains its DRS update-chain envelope: `schema_version`, `case_id`, `candidate`, `participants`, `turns`, and `updates`. Each update has exactly `id`, `turn_id`, `speaker_id`, `parent_update_id`, `introduced_referents`, `conditions`, and `alternatives`. The update IDs are exactly K1–K8 in source-turn order; K1 has a null parent and each later update points to the immediately preceding update. The speaker and turn must match the turn registry. Referent IDs are unique across the full chain; conditions and alternatives retain their update-local provenance. K7 is therefore a Candidate B local discourse-update ID, not a component of the canonical comparison state. Each predicate has a closed signature; no overloaded arities are allowed.
+The Candidate B document retains its DRS update-chain envelope: `schema_version`, `case_id`, `candidate`, `participants`, `turns`, and `updates`. Each update has exactly `id`, `turn_id`, `speaker_id`, `parent_update_id`, `introduced_referents`, `conditions`, and `alternatives`. The update IDs are exactly K1–K8 in source-turn order; K1 has a null parent and each later update points to the immediately preceding update. The speaker and turn must match the turn registry. Referent IDs are unique across the full chain; conditions and alternatives retain their update-local provenance. K7 is therefore a Candidate B local discourse-update ID, not a component of the canonical comparison state. Each alternative record has exactly `id`, `target_referent_id`, `question`, `selection_state`, `selected_reading`, and `readings`; selection_state is `unresolved` and selected_reading is null for all four sets. Reading records use the closed set-specific shapes in §3.6–§3.8. Each predicate has a closed signature; no overloaded arities are allowed.
 
 Required signatures include:
 - `attributes_status/4(holder, status_id, target_ref, label)`;
@@ -401,7 +403,7 @@ Every argument position has an exact type (declared referent ID, enum literal, s
 
 ### 5.3 Candidate C — typed AST
 
-The Candidate C document retains its typed-AST envelope: `schema_version`, `case_id`, `type="Dialogue"`, `participants`, `turns`, and `unresolved_alternatives`. Acts remain attached to their source turns; typed nodes and value constructors remain nested where the AST grammar requires them. Every constructor has a closed field list and every reference is type-checked. New constructors must not flatten the turn/act hierarchy into a graph or DRS update chain.
+The Candidate C document retains its typed-AST envelope: `schema_version`, `case_id`, `type="Dialogue"`, `participants`, `turns`, and `unresolved_alternatives`. Acts remain attached to their source turns; typed nodes and value constructors remain nested where the AST grammar requires them. Every constructor has a closed field list and every reference is type-checked. The four alternative-set constructors are distinct: `MeasurementTargetAlternatives`, `DisputedStatusAlternatives`, `ScopeAlternatives`, and `CurrentReferentAlternatives`. Their set objects carry `selection_state="unresolved"` and `selected_reading=null`; child reading records have no selection fields. New constructors must not flatten the turn/act hierarchy into a graph or DRS update chain.
 
 Required constructors include:
 - `AttributedEpistemicLabel` (S7): exactly `id`, `holder`, `target_ref`, `label`, `status_condition_ref`;
