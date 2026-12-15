@@ -1,3 +1,14 @@
+## Language semantic audit and independent target (2026-12-15)
+
+- Completed a maintainer-side, case-by-case audit of all eight language pilot examples. Corrected four English pairings: removed the unsupported expansion of `hf` (P01), removed an unsupported “new” claim about `rp_new` (P02), explicitly named the `status` relation (P04), and removed the unencoded “export” detail (P05).
+- Audit record: `experiments/language/NOEMA-LANGUAGE-SEMANTIC-AUDIT-0.1.md`. This is an internal audit; no independent external audit is claimed.
+- Replaced the structurally identical JSON/gold pairing with a representation-independent `NOEMA-SEMANTIC-TARGET/0.1` schema: stable profile, participants, ordered discriminated records for assertions, open items, reports, local state transitions, requests, and replies.
+- Added `tools/noema_language_target.py` and tests for target structure, item/act identity, authorship preservation, reports, alternatives, local state scope, and request/reply correlation.
+- Updated blind trial generation and byte metrics to validate the independent target and require JSON input to be structurally distinct from it.
+- Re-measured UTF-8 totals after English corrections: controlled English **1,708 bytes**, compact JSON **2,705 bytes**, NOEMA-SX/0.2 **2,940 bytes**. NOEMA remains 8.7% larger than JSON and 72.1% larger than controlled English on this eight-case pilot.
+- CI now runs the byte metrics as well as tests and cross-language vectors. Latest successful run [49638933078](https://github.com/e-gnatakis/Noema/actions/runs/49638933078): **200 tests passed** on Python 3.12; measured totals reproduced in CI.
+- No blind model decoding has been run yet. The pilot is internally audited, not independently validated or representative of general AI communication.
+
 # NOEMA Project Status
 
 **Last updated:** 2026-12-15  
