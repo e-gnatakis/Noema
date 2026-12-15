@@ -92,6 +92,7 @@ def derive_registry(history, context, authority_key_id, authority_public_key):
     state = {"schema": "NOEMA-PARTICIPANT-REGISTRY/0.1", "context": context,
              "registry_version": 0, "participants": {}}
     snapshots = {0: deepcopy(state)}
+    snapshot_hashes = {0: ZERO_HASH}
     previous, seen = ZERO_HASH, set()
 
     for expected_seq, event in enumerate(events, 1):
@@ -123,10 +124,12 @@ def derive_registry(history, context, authority_key_id, authority_public_key):
         previous = hashlib.sha256(message + signature).hexdigest()
         state["registry_version"] = expected_seq
         snapshots[expected_seq] = deepcopy(state)
+        snapshot_hashes[expected_seq] = previous
 
     return {"schema": "NOEMA-PARTICIPANT-REGISTRY-SNAPSHOT-SET/0.1",
             "context": context, "head_hash": previous,
-            "latest_version": len(events), "snapshots": snapshots}
+            "latest_version": len(events), "snapshots": snapshots,
+            "snapshot_hashes": snapshot_hashes}
 
 
 def _apply_transition(state, event, context):
