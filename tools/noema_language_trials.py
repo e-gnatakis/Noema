@@ -20,11 +20,24 @@ except ModuleNotFoundError:  # direct script execution from the tools directory
 
 REPRESENTATIONS = ("controlled_english", "json_compact_canonical", "noema_sx_0_2")
 INSTRUCTION = (
-    "Reconstruct the complete meaning of the message as a JSON object. "
-    "Preserve speakers, authorship, attribution, stance, uncertainty, explicit "
-    "unknowns, unresolved alternatives, relation direction and roles, and the "
-    "scope of any state change. Do not invent facts. Do not provide explanations "
-    "or private reasoning; return only the JSON object."
+    "Reconstruct the message as exactly one JSON object using profile "
+    "NOEMA-SEMANTIC-TARGET/0.1. The root must contain exactly: profile, "
+    "participants, records. participants is a unique array of participant IDs. "
+    "records is an ordered array; preserve the source act order. Each record "
+    "must use one type: assertion, open_item, report, adopt, supersede, request, "
+    "or reply. assertion/open_item require act_id, speaker, item, author, "
+    "proposition. report requires act_id, speaker, item, author, reporter, "
+    "endorsement, verification; qualification is optional. adopt requires "
+    "act_id, speaker, item, store. supersede requires act_id, speaker, from, "
+    "to, store, retain. request requires act_id, speaker, recipient, request. "
+    "reply requires act_id, speaker, recipient, in_reply_to, status. Preserve "
+    "predicate and relation roles inside proposition objects. Preserve all "
+    "alternatives in arrays; use preferred_alternative:null when none is "
+    "preferred. Use JSON false only for explicit false; preserve unknown as "
+    "the string unknown and not_asserted as the string not_asserted. Preserve "
+    "report authorship separately from reporter, and keep local state changes "
+    "local. Do not invent facts or add fields. Do not provide explanations or "
+    "private reasoning; return only the JSON object."
 )
 
 
