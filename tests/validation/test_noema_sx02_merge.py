@@ -123,6 +123,15 @@ class ContextMergeTests(unittest.TestCase):
         self.assertEqual(left, before_left)
         self.assertEqual(right, before_right)
 
+    def test_missing_commitment_observation_is_not_treated_as_empty(self):
+        left, right = registry(), registry()
+        del right["commitments"]["b"]
+        plan = plan_context_merge(left, right, ["a", "b"])
+        self.assertEqual(plan["status"], "requires_explicit_resolution")
+        self.assertEqual(plan["commitment_coverage_gaps"], [{
+            "participant": "b", "observed_in": ["left"], "missing_from": ["right"],
+        }])
+
 
 if __name__ == "__main__":
     unittest.main()
