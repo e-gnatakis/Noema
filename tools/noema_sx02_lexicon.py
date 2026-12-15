@@ -112,19 +112,51 @@ def _check_value(value, entries, path):
     if atom not in declared:
         raise LexiconValidationError(f"{path}: undeclared lexical atom: {atom}")
 
+def _validate_registry(registry):
+    required_top = {"profile", "registry_id", "registry_version", "status", "entries"}
+    if set(registry) != required_top:
+        raise LexiconValidationError("registry must contain exactly the required top-level fields")
+    for key in ("profile", "registry_id", "registry_version", "status"):
+        if not isinstance(registry.get(key), str) or not registry[key]:
+            raise LexiconValidationError(f"registry {key} must be a non-empty string")
+    if registry["profile"] != "NOEMA-SX/0.2":
+        raise LexiconValidationError("lexicon profile mismatch")
+    entries = registry.get("entries")
+    expected = {"concepts", "functions", "relations", "values", "scopes", "builtins"}
+    if not isinstance(entries, dict) or set(entries) != expected:
+        raise LexiconValidationError("registry entries must define concepts, functions, relations, values, scopes, and builtins")
+    for category in ("concepts", "values", "scopes", "builtins"):
+        values = entries[category]
+        if not isinstance(values, list) or any(not isinstance(x, str) or not x for x in values):
+            raise LexiconValidationError(f"registry {category} must be a list of non-empty strings")
+        if len(values) != len(set(values)):
+            raise LexiconValidationError(f"registry {category} contains duplicate entries")
+    for category in ("functions", "relations"):
+        definitions = entries[category]
+        if not isinstance(definitions, dict) or not definitions:
+            raise LexiconValidationError(f"registry {category} must be a non-empty object")
+        for name, definition in definitions.items():
+            if not isinstance(name, str) or not name or not isinstance(definition, dict) or set(definition) != {"roles"}:
+                raise LexiconValidationError(f"registry {category} entry {name!r} must contain only a roles object")
+            roles = definition["roles"]
+            if not isinstance(roles, dict) or not roles:
+                raise LexiconValidationError(f"registry {category} entry {name!r} must declare roles")
+            for role, mode in roles.items():
+                if not isinstance(role, str) or not role or mode not in {"required", "optional"}:
+                    raise LexiconValidationError(f"registry {category} entry {name!r} has an invalid role declaration")
+            if "required" not in roles.values():
+                raise LexiconValidationError(f"registry {category} entry {name!r} must have at least one required role")
+    return entries
+
 def validate_lexicon(frame, registry):
     if not isinstance(registry, dict):
         raise LexiconValidationError("lexicon registry must be an object")
-    if registry.get("profile") != "NOEMA-SX/0.2":
-        raise LexiconValidationError("lexicon profile mismatch")
+    entries = _validate_registry(registry)
     frame_lexicon = next((x for x in frame[1:] if _tag(x) == "lexicon"), None)
     if frame_lexicon is None or len(frame_lexicon) != 2:
         raise LexiconValidationError("frame lexicon field is malformed")
     if frame_lexicon[1] != registry.get("registry_id"):
         raise LexiconValidationError("frame lexicon ID does not match supplied registry")
-    entries = registry.get("entries")
-    if not isinstance(entries, dict):
-        raise LexiconValidationError("registry entries must be an object")
     acts = next((x for x in frame[1:] if _tag(x) == "acts"), None)
     if acts is None:
         raise LexiconValidationError("frame has no acts")
