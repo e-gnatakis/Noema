@@ -111,11 +111,11 @@ a! c1 := reduce(hf) @stg {cause=rp_new}
 b~a#c1 {endorse=0; verify=0}
 
 c! c2 := obs(reduce(hf)) @r2
-c? c3 := cause(rp_new,c2=unknown
-c! c4 := exp(r2) {complete=0; mag(c2=unknown}
+c? c3 := cause(rp_new,c2)=unknown
+c! c4 := exp(r2) {complete=0; mag(c2)=unknown}
 
 a+c2
-a>c1 {current=c2; retain(c1}
+a>c1 {current=c2; retain(c1)}
 
 a? c5 := status(dispute,measure(r2)) in {pending_data | contested}
 a? c6 := target(measurement) in {magnitude | broad_status}
