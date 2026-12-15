@@ -36,6 +36,40 @@ class ValidatorTests(unittest.TestCase):
         result = validate(parse(VALID))
         self.assertEqual(result["acts"], 4)
         self.assertEqual(result["items_defined"], 1)
+    def test_report_cannot_forward_reference_item(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act r1 (speaker b) (op REPORT) (item #i) (author a)
+              (reporter b) (endorse no) (verify unverified))
+            (act a1 (speaker a) (op ASSERT) (item #i) (author a) (body x))))
+        """
+        with self.assertRaisesRegex(ValidationError, "forward reference"):
+            validate(parse(frame))
+
+    def test_adopt_cannot_forward_reference_item(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act d1 (speaker b) (op ADOPT) (item #i) (store local))
+            (act a1 (speaker a) (op ASSERT) (item #i) (author a) (body x))))
+        """
+        with self.assertRaisesRegex(ValidationError, "forward reference"):
+            validate(parse(frame))
+
+    def test_deny_cannot_forward_reference_item(self):
+        frame = """
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m1)
+          (participants a b) (lexicon l1)
+          (acts
+            (act d1 (speaker b) (op DENY) (target #i) (mode proposition_false))
+            (act a1 (speaker a) (op ASSERT) (item #i) (author a) (body x))))
+        """
+        with self.assertRaisesRegex(ValidationError, "forward reference"):
+            validate(parse(frame))
+
     def test_report_author_mismatch_rejected(self):
         bad = VALID.replace("(author a) (reporter b)", "(author c) (reporter b)")
         with self.assertRaisesRegex(ValidationError, "author mismatch"):
