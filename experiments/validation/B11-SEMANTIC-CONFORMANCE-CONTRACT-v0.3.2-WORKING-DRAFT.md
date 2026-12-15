@@ -172,11 +172,11 @@ self_reports_not_checked(B, telemetry, t5)
 
 Reporting is not endorsement. Non-endorsement is not denial, contradiction, rejection of a reading, or falsification.
 
-The case also records `verification_status(O2,"not_established")` as a dataset-level evidence boundary: no underlying telemetry or independent verification is supplied in the frozen packet. This does not mean O2 is false. B's self-report that B did not check telemetry is a separate participant fact and MUST NOT be generalized into a claim that no participant could have checked it.
+The case records `not_independently_verified(P2)`: the proposition is a participant assertion and the frozen packet supplies no independent telemetry verification. This does not mean P2 or O2 is false. B's self-report that B did not check telemetry is a separate participant fact and MUST NOT be generalized into a claim that no participant could have checked it.
 
 The following implications are forbidden:
 - `does_not_endorse(B,claim_1)` MUST NOT project `denies_content(claim_1)` or `denies_reading(...)`.
-- `verification_status(O2,"not_established")` MUST NOT project `false_claim(O2)` or `negative_telemetry(O2)`.
+- `not_independently_verified(P2)` MUST NOT project `false_claim(P2)` or `negative_telemetry(P2)`.
 - `reports(...)` MUST NOT transfer the source participant's endorsement to the reporter.
 
 ### 3.4 Observation, incomplete export, and magnitude
@@ -313,7 +313,7 @@ For S3, the two readings are mutually exclusive interpretations of what the Turn
 
 ## 4. Canonical projected-fact format
 
-A candidate adapter MUST return a `ProjectedFactSet` with:
+A candidate adapter MUST return a `ProjectedFactSet` conforming to `experiments/validation/schemas/b11-projected-fact-set-v0.1.schema.json`, with:
 - `schema_version="noema.b11.projected-facts/0.1"`;
 - `case_id="B11"`;
 - a closed `objects` array containing canonical objects;
@@ -333,11 +333,11 @@ Every canonical fact record has exactly:
     "condition_kind": "pending_on",
     "evidence_ref": "E2"
   },
-  "source_turn": "t7"
+  "source": {"kind":"turn","turn_id":"t7"}
 }
 ```
 
-The predicate determines the exact required argument-key set, value types, and reference types. Unknown or missing keys fail. JSON null is permitted only where a predicate schema explicitly permits it; null and absent are never interchangeable.
+The predicate determines the exact required argument-key set, value types, and reference types. Unknown or missing keys fail. JSON null is permitted only where a predicate schema explicitly permits it; null and absent are never interchangeable. The JSON Schema closes the object and predicate shapes; cross-object reference resolution, uniqueness across object arrays, fact-ID uniqueness, and provenance completeness remain semantic validator obligations.
 
 Fact identity is the tuple (predicate, ordered role/value sequence), including all stable object IDs. Two facts with the same words but different IDs are not equal. Two facts with the same IDs but different role assignments are not equal. The canonical set is sorted by `fact_id` only for serialization; sorting does not create semantic order.
 
