@@ -51,11 +51,11 @@ The first reproducible run over the eight paired cases produced:
 
 | Representation | Total UTF-8 bytes | Mean per case |
 |---|---:|---:|
-| Controlled English | 1,743 | 217.9 |
+| Controlled English | 1,708 | 213.5 |
 | Compact canonical JSON | 2,705 | 338.1 |
 | NOEMA-SX/0.2 | 2,940 | 367.5 |
 
-For this corpus, NOEMA is **8.7% larger than the JSON baseline** and **68.7% larger than controlled English** by UTF-8 byte count. JSON is 55.2% larger than controlled English.
+After the audited English corrections, the latest measured totals are 1,708 bytes for controlled English, 2,705 for compact JSON, and 2,940 for NOEMA-SX/0.2. NOEMA is **8.7% larger than JSON** and **72.1% larger than controlled English** by UTF-8 byte count. JSON is 58.4% larger than controlled English. The earlier 1,743-byte English result is superseded.
 
 This is a real initial disadvantage for NOEMA's compactness, not a result to hide. It does not yet establish token cost: tokenizer segmentation may differ, and semantic equivalence still needs independent audit. It also does not measure reconstruction accuracy or latency. The current syntax is visibly explicit and repetitive; subsequent optimization should target repeated structural overhead only if blind decoding confirms that its semantic distinctions remain recoverable.
 
