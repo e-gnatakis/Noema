@@ -51,8 +51,8 @@ The evaluator:
 - checks that timestamps are explicit UTC timestamps;
 - parses and validates every decoder output against `NOEMA-SEMANTIC-TARGET/0.1`;
 - scores each output with the existing structural scorer;
-- reports exact-match rate and mean field precision, recall, and F1 per model/prompt/representation group;
-- retains the raw response and per-trial score for audit.
+- reports exact-match rate and mean field precision, recall, and F1 per model/prompt/decoding-configuration/representation group;
+- retains the raw response and per-trial score for audit. Different decoding configurations are never pooled into one aggregate.
 
 The evaluator must receive the answer key only after decoder responses have been finalized and frozen. Do not edit outputs after seeing scores without preserving the original run.
 
