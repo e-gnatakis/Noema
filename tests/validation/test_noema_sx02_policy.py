@@ -6,7 +6,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from tools.noema_sx02_auth import signing_bytes
-from tools.noema_sx02_governance import GOVERNANCE_SCHEMA
+from tools.noema_sx02_governance import GOVERNANCE_SCHEMA, sign_governance_event
 from tools.noema_sx02_policy import (
     POLICY_HISTORY_SCHEMA, PolicyHistoryError, derive_policy_history,
     sign_policy_event, verify_policy_bound_history,
@@ -237,6 +237,26 @@ class PolicyHistoryTests(unittest.TestCase):
             self.policy_history, self.genesis_policy,
             self.governance, self.governance_genesis)
         self.assertEqual(result["resolutions"][0]["status"], "accepted")
+
+
+    def test_policy_update_cannot_use_stale_governance_authorities(self):
+        rotated = {f"b{i}": Ed25519PrivateKey.generate() for i in range(1, 4)}
+        governance_event = {
+            "event_id": "authority-rotate", "seq": 1,
+            "previous_hash": ZERO_HASH, "kind": "authority.rotate",
+            "participant_id": "system",
+            "payload": {
+                "authorities": [authority_entry(k, v) for k, v in rotated.items()],
+                "threshold": 2,
+            },
+        }
+        self.governance["events"].append(
+            sign_governance_event(self.context, governance_event, self.authorities))
+        self.append_policy_update(self.genesis_policy)
+        with self.assertRaisesRegex(PolicyHistoryError, "latest verified governance snapshot"):
+            derive_policy_history(
+                self.policy_history, self.context, self.genesis_policy,
+                self.governance, self.governance_genesis)
 
     def test_policy_payload_must_preserve_required_permissions(self):
         bad = copy.deepcopy(self.genesis_policy)
