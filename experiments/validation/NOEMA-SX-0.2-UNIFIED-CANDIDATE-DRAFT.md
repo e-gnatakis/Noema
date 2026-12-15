@@ -134,6 +134,23 @@ The order of alternatives has no semantic priority. A decoder must preserve ever
 
 If a role cannot be recovered, use `(arg measurement) (arg_role underspecified)`; do not invent `subject`, `object`, or another role.
 
+
+
+## 4.3.1 Quotation boundary (normative candidate rule)
+
+The profile distinguishes an enclosing communicative act from an embedded quoted record:
+
+- Only forms listed in §4.1 are top-level operations.
+- `quote` is not a top-level operation. It is an inert nested record permitted only where a field schema explicitly allows it.
+- A quoted record MUST preserve the source act identifier and source speaker when those are available. It MUST NOT acquire a new source identity.
+- A quoted record MUST NOT be interpreted as a fresh ASSERT, OPEN, ADOPT, SUPERSEDE, RETRACT, DENY, ASK, or REPLY.
+- A quoted record MUST NOT alter the enclosing speaker's or quoted speaker's commitment store.
+- `(executes no)` is retained as a defensive explicit marker in this draft; any other value is invalid.
+- `fidelity faithful` is a claim made by the enclosing speaker, not cryptographic proof or independent verification.
+- If the source record is incomplete, the quote must preserve that incompleteness rather than filling missing fields.
+
+This resolves the category ambiguity at the specification level. The current Python validator still does not validate nested quote records; that remains an explicit implementation gap.
+
 ## 5. Epistemic and uncertainty model
 
 These states are distinct:
