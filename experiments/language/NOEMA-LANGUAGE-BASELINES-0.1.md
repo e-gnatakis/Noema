@@ -1,6 +1,6 @@
 # NOEMA Language Baselines 0.1
 
-**Status:** Experimental paired corpus; semantic targets require independent audit before blind model trials.  
+**Status:** Experimental paired corpus; maintainer semantic audit completed; independent audit remains open.  
 **Corpus:** `noema-language-baselines-0.1.json`  
 **Paired NOEMA fixtures:** `noema-language-pilot-0.1.json`
 
@@ -12,7 +12,7 @@ This corpus creates a controlled comparison between three representations of the
 2. Compact typed JSON.
 3. The exact NOEMA-SX/0.2 frame from the pilot corpus.
 
-Each case includes a source-independent gold semantic record. The JSON baseline is intentionally the same semantic record, serialized as compact JSON; it is not allowed to omit distinctions merely to make JSON look smaller. The English encoding is concise but must preserve every distinction in the gold record. The NOEMA frame is referenced by stable case ID, not rewritten.
+Each case includes a source-independent gold semantic record. The JSON input is a typed source encoding. The gold target is a separate, representation-independent record format (`NOEMA-SEMANTIC-TARGET/0.1`); the JSON input is no longer structurally identical to the target. The English encoding is concise but must preserve every distinction in the gold record. The NOEMA frame is referenced by stable case ID, not rewritten.
 
 ## Pairing and fairness
 
@@ -25,7 +25,7 @@ Each case includes a source-independent gold semantic record. The JSON baseline 
 - Preserve unresolved alternatives without selecting a preferred reading.
 - Local commitment changes must not be interpreted as global consensus.
 
-The pairings were authored by the project maintainer and are not yet independently audited. Before blind evaluation, a separate pass must check each English and JSON record against its NOEMA frame, especially the scope of relations and the distinction between absent, unknown, false, and explicitly unasserted values.
+The pairings were authored by the project maintainer and audited in `NOEMA-LANGUAGE-SEMANTIC-AUDIT-0.1.md`. The pass found and corrected unsupported English expansions in P01, P02, P04, and P05. This is an internal audit, not an independent external audit.
 
 ## Reproducible size measurement
 
@@ -105,11 +105,15 @@ The generator creates:
 
 The default seed is randomly generated and recorded; pass an explicit seed to reproduce the same shuffled trial order. Eight cases × three representations × three repetitions produce 72 packets. The generator prepares files only: it does not call models or claim that a blind evaluation has run.
 
-## Important fairness limitation: JSON copy-through
+## Representation-independent semantic target
 
-The current JSON baseline is serialized directly from the gold record, with the same field names and structure used by the scorer. Therefore a JSON-condition decoder can largely copy the input into its output. This is a legitimate identity/copy-through control and an upper bound for structural reconstruction, but it is **not** an equal semantic-decoding challenge. Do not interpret a JSON score near 100% as evidence that JSON was semantically understood.
+The former gold records were structurally identical to the JSON input, creating a direct copy-through shortcut. This has been corrected. Gold records now use `NOEMA-SEMANTIC-TARGET/0.1`, a normalized record sequence independent of the three input encodings. JSON remains a typed source representation, not the answer key.
 
-Before drawing comparative conclusions, redesign the common target representation so that it is independent of every input encoding, or report JSON explicitly as a copy-through control rather than a peer decoding condition. The English and NOEMA pairings also need an independent semantic audit. The trial generator is useful for packet isolation and repeatability; it does not repair these benchmark-design limitations.
+The validator is implemented in `tools/noema_language_target.py`. It checks record types, unique act and item identities, participant declarations, authorship, reporting stance and verification, preservation of unresolved alternatives, local state transitions, and request/reply participant correlation.
+
+This removes exact structural copy-through, but does not guarantee equal decoding difficulty. JSON retains explicit keys and typed values, while English and NOEMA have different conventions. Treat this as a stronger controlled comparison, not a perfect cognitive-equivalence proof.
+
+See `NOEMA-LANGUAGE-SEMANTIC-AUDIT-0.1.md` for the eight-case audit and corrections. The audit is maintainer-authored; independent audit remains open.
 
 ## Decision criteria
 
