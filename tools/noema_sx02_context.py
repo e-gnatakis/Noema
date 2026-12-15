@@ -78,10 +78,12 @@ def validate_context_registry(registry: dict | None, frame_context: str,
         if not isinstance(seq, int) or isinstance(seq, bool) or seq != last_seq + 1:
             raise ContextIntegrityError("history sequence must be contiguous, unique, and start at 1")
         last_seq = seq
-        if item not in items or kind not in {"create", "revise", "retract", "conflict"}:
+        if (not isinstance(item, str) or item not in items
+                or not isinstance(kind, str) or kind not in {"create", "revise", "retract", "conflict"}):
             raise ContextIntegrityError("history event has unknown item or unsupported kind")
         actor, source_act = event.get("actor"), event.get("source_act")
-        if actor not in participants or source_act not in acts or acts[source_act]["speaker"] != actor:
+        if (actor not in participants or not isinstance(source_act, str)
+                or source_act not in acts or acts[source_act]["speaker"] != actor):
             raise ContextIntegrityError("history event has invalid actor/source provenance")
         if _field(acts[source_act]["record"], "item") != item:
             raise ContextIntegrityError("history event source act does not identify its item")
@@ -99,7 +101,7 @@ def validate_context_registry(registry: dict | None, frame_context: str,
                 raise ContextIntegrityError("revision must link a known prior version and add a new version")
             versions[item].add(version)
         elif kind == "retract":
-            if version not in versions[item]:
+            if not isinstance(version, str) or version not in versions[item]:
                 raise ContextIntegrityError("retraction must reference an existing version; history is retained")
         else:
             alternatives = event.get("alternatives")
@@ -111,10 +113,11 @@ def validate_context_registry(registry: dict | None, frame_context: str,
             if any(identities[i] == identities[j] for i in range(len(identities)) for j in range(i)):
                 raise ContextIntegrityError("conflict alternatives must be distinct records")
             for alternative in alternatives:
-                if alternative.get("version") not in versions[item]:
+                alt_version = alternative.get("version")
+                if not isinstance(alt_version, str) or alt_version not in versions[item]:
                     raise ContextIntegrityError("conflict alternative must reference a known preserved version")
                 aid = alternative.get("source_act")
-                if aid not in acts or _field(acts[aid]["record"], "item") != item:
+                if not isinstance(aid, str) or aid not in acts or _field(acts[aid]["record"], "item") != item:
                     raise ContextIntegrityError("conflict alternative lacks a matching source act")
     if any(not versions[item] for item in items):
         raise ContextIntegrityError("every imported item requires an origin event")
