@@ -109,7 +109,7 @@ def _evaluate_resolutions(indexed: dict[str, dict], conflicts: list[dict]) -> li
             raise ConcurrentHistoryError(f"resolution {eid} requires unique required_participants")
         if event["actor"] not in required:
             raise ConcurrentHistoryError(f"resolution proposer {eid} must be in required_participants")
-        if decision not in {"select_one", "preserve_all", "reject_all", "defer"}:
+        if not isinstance(decision, str) or decision not in {"select_one", "preserve_all", "reject_all", "defer"}:
             raise ConcurrentHistoryError(f"resolution {eid} has unsupported decision")
         if not isinstance(selected, list) or any(not isinstance(x, str) for x in selected):
             raise ConcurrentHistoryError(f"resolution {eid} selected_event_ids must be a list")
@@ -141,6 +141,8 @@ def _evaluate_resolutions(indexed: dict[str, dict], conflicts: list[dict]) -> li
         if event["kind"] != "accept_resolution":
             continue
         resolution_id = event["payload"].get("resolution_event_id")
+        if not isinstance(resolution_id, str):
+            raise ConcurrentHistoryError(f"acceptance {eid} requires a string resolution_event_id")
         proposal = proposals.get(resolution_id)
         if proposal is None:
             raise ConcurrentHistoryError(f"acceptance {eid} references an unknown resolution proposal")
