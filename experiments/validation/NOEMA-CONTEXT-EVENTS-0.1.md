@@ -17,3 +17,8 @@ No timestamp, array position, lexical ID order, or source-local sequence establi
 Each submitted branch must contain its own parents. Stable IDs are supplied by participants; this implementation does not allocate or cryptographically authenticate them. `source_act` is provenance metadata, not proof of real-world authorship. Payloads are not yet checked against the full NOEMA-SX semantic contract. Concurrent mutation detection is item-level and conservative; it does not determine semantic compatibility. Retraction scope, authorization, signatures, consensus, and participant-controlled resolution remain open.
 
 The output is a deterministic union event DAG with explicit unresolved concurrency, not evidence that participants have agreed on a single current truth.
+
+
+## Participant-controlled resolution extension
+
+The companion [NOEMA-CONFLICT-RESOLUTION/0.1 contract](NOEMA-CONFLICT-RESOLUTION-0.1.md) defines proposal and per-participant acceptance events. The merge evaluator preserves the original mutation records, keeps partial proposals pending, marks overlapping incompatible accepted proposals contested, and leaves accepted `defer` decisions unresolved. The extension records asserted participant identifiers only; it does not authenticate them.
