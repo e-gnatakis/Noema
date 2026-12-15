@@ -50,9 +50,13 @@ def _check_relation(node, entries, path):
         raise LexiconValidationError(f"{path}: undeclared relation: {name}")
     schema = relations[name]["roles"]
     supplied = {}
+    has_role_map = False
     for field in node[2:]:
         role = _tag(field)
         if role == "role_map":
+            if has_role_map:
+                raise LexiconValidationError(f"{path}: duplicate role_map")
+            has_role_map = True
             _check_role_map(field, schema, entries, f"{path}.role_map")
             continue
         if role not in schema:
@@ -64,7 +68,7 @@ def _check_relation(node, entries, path):
         supplied[role] = field[1]
         _check_value(field[1], entries, f"{path}.{role}")
     missing = [r for r, mode in schema.items() if mode == "required" and r not in supplied]
-    if missing:
+    if missing and not has_role_map:
         raise LexiconValidationError(f"{path}: relation {name} missing role(s): {', '.join(missing)}")
 
 def _check_role_map(node, schema, entries, path):
@@ -135,6 +139,9 @@ def validate_lexicon(frame, registry):
                     _check_pred(expression, entries, path)
                 elif kind == "rel":
                     _check_relation(expression, entries, path)
+                elif kind == "complete":
+                    if len(expression) != 2 or expression[1] not in {"yes", "no"}:
+                        raise LexiconValidationError(f"{path}: complete must be yes or no")
                 else:
                     raise LexiconValidationError(f"{path}: unsupported body expression: {kind}")
     return {"registry_id": registry["registry_id"], "registry_version": registry.get("registry_version"), "expressions_checked": sum(1 for act in acts[1:] for field in act[2:] if _tag(field) == "body" for _ in field[1:])}
