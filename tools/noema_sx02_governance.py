@@ -47,8 +47,8 @@ def _verify_threshold(context, event, authorities, threshold, label):
     if not isinstance(auth, dict) or set(auth) != {"signatures"}:
         raise GovernanceError(f"{event.get('event_id')} requires threshold signatures")
     signatures = auth["signatures"]
-    if not isinstance(signatures, list) or len(signatures) < threshold:
-        raise GovernanceError(f"{event.get('event_id')} lacks {label} threshold")
+    if not isinstance(signatures, list) or not signatures:
+        raise GovernanceError(f"{event.get('event_id')} requires at least one {label} signature")
     try:
         from cryptography.exceptions import InvalidSignature
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
