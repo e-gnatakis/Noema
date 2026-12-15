@@ -36,6 +36,7 @@ NOEMA is an AI-native communication language. The critical path is to establish 
 - [ ] Define complete schemas, type rules, predicate signatures, and reference semantics for the candidate encodings.
 - [ ] Validate malformed, adversarial, and boundary-case inputs.
 - [ ] Freeze a reproducible candidate comparison harness without selecting a winner prematurely.
+- [x] Build an experimental NOEMA-SX/0.2 S-expression parser and partial preflight validator on the research branch (23 Python 3.12 tests passing); complete lexical and semantic conformance remains open.
 
 **Exit criteria:** each candidate has a documented schema and semantics, positive and negative conformance tests, and an independent review confirming that the validator enforces the written contract.
 
