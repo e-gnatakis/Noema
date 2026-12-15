@@ -481,14 +481,21 @@ The following coverage is mandatory. “New carrier” means the legacy fixture 
 
 A/B/C MUST all emit the same canonical fact set for every row. If a candidate cannot encode a required row without inventing source semantics, its projection fails; the row is not silently omitted.
 
-### 5.5 Candidate B signature inventory (minimum)
+### 5.5 Candidate B signature inventory
 
-The following signatures supplement §5.2 and are closed. Argument order is normative:
+The following signatures are closed. Argument order is normative:
 
 | Predicate | Arity | Ordered roles |
 |---|---:|---|
-| `proposition/3` | 3 | proposition_id, predicate_label, closed_arguments_object |
+| `causal_reduction_claim/4` | 4 | proposition_ref, policy_literal, metric_literal, scope_literal |
+| `recorded_reduction/2` | 2 | proposition_ref, observation_ref |
 | `claim_version/4` | 4 | version_id, content_ref, introduced_by, source_turn |
+| `correction_event/7` | 7 | event_id, author, tracked_participant, target_context_id, old_version_ref, proposed_replacement_ref, source_turn |
+| `initial_current/3` | 3 | participant, target_context_id, version_ref |
+| `current_use_update/5` | 5 | update_id, participant, target_context_id, prior_version_ref, new_version_ref |
+| `adopted_at/2` | 2 | update_ref, source_turn |
+| `adopts_correction/2` | 2 | update_ref, correction_ref |
+| `retained_in_history/1` | 1 | version_ref |
 | `describes/2` | 2 | proposition_ref, observation_ref |
 | `asserts/3` | 3 | participant_ref, proposition_ref, source_turn |
 | `not_independently_verified/1` | 1 | proposition_ref |
@@ -498,17 +505,29 @@ The following signatures supplement §5.2 and are closed. Argument order is norm
 | `qualifies/2` | 2 | qualification_ref, proposition_ref |
 | `magnitude_of/2` | 2 | qualification_ref, observation_ref |
 | `supported_by/2` | 2 | qualification_ref, export_ref |
-| `magnitude_status/3` | 3 | observation_ref, status_literal, qualification_ref |
 | `open_causal_question/2` | 2 | question_ref, status_literal |
-| `causal_question_about/3` | 3 | question_ref, cause_ref, effect_ref |
+| `causal_question_about/3` | 3 | question_ref, cause_literal, effect_ref |
 | `reaffirmed_open/2` | 2 | question_ref, source_turn |
-| `adopted_at/2` | 2 | update_ref, source_turn |
-| `adopts_correction/2` | 2 | update_ref, correction_ref |
-| `self_reports_not_checked/3` | 3 | participant_ref, domain_literal, source_turn |
-| `alternative_set_owner/2` | 2 | set_ref, owner_ref |
-| `retained_in_history/1` | 1 | version_ref |
+| `reports/5` | 5 | report_id, reporter, source, content_ref, source_turn |
+| `does_not_endorse/2` | 2 | holder, target_ref |
+| `self_reports_not_checked/3` | 3 | participant, domain_literal, source_turn |
+| `refers_to_current/3` | 3 | participant, current_referent_set, source_turn |
+| `excludes/2` | 2 | current_referent_set, excluded_version_ref |
+| `attributes_status/4` | 4 | holder, status_id, target_ref, label_literal |
+| `status_condition/4` | 4 | condition_id, status_ref, condition_kind_literal, evidence_ref |
+| `occurs_in_context/2` | 2 | mention_ref, context_ref |
+| `has_target/2` | 2 | mention_ref, alternative_set_ref |
+| `bms7/5` | 5 | id, type_literal, descriptor_kind_literal, anchored_to_mention, resolution_state_literal |
+| `t7_reading/4` | 4 | set_id, reading_id, reading_label, target_ref |
+| `d7_reading/3` | 3 | set_id, reading_id, reading_label |
+| `s3_reading/3` | 3 | set_id, reading_id, reading_label |
+| `cr8_reading/3` | 3 | set_id, reading_id, reading_label |
+| `cr8_includes/2` | 2 | reading_id, included_fact_ref |
+| `selection_state/2` | 2 | set_id, state_literal |
+| `selected_reading/2` | 2 | set_id, reading_id_or_null |
+| `alternative_set_owner/2` | 2 | set_id, owner_ref |
 
-Each referent argument must resolve to one declared referent of the exact permitted kind. Each literal role has a closed value/type declaration. The legacy registry's signatures are not reused where their roles differ.
+Every referent argument must resolve to one declared referent of the exact permitted kind. Literal roles have closed value/type declarations. Null is permitted only as the second argument of `selected_reading`, and only because all four B11 sets are unresolved. The four alternative-set index records are carried in their owning K3, K7, or K8 updates; reading predicates and selection predicates occur in the same update as their set index. The legacy registry's signatures are not reused where their roles differ.
 
 ## 6. Cross-candidate equivalence
 
