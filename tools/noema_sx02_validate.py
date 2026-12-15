@@ -19,7 +19,14 @@ class ParseError(ValueError):
 class ValidationError(ValueError):
     pass
 
-def parse(source: str) -> Any:
+def parse(source: str, *, max_source_chars: int = 1_000_000,
+          max_tokens: int = 100_000, max_depth: int = 256) -> Any:
+    if not isinstance(source, str):
+        raise ParseError("source must be text")
+    if len(source) > max_source_chars:
+        raise ParseError("source exceeds maximum character limit")
+    if max_tokens < 1 or max_depth < 0:
+        raise ValueError("parser limits must be positive (depth may be zero)")
     tokens, pos = [], 0
     while pos < len(source):
         match = TOKEN.match(source, pos)
@@ -28,12 +35,16 @@ def parse(source: str) -> Any:
                 break
             raise ParseError(f"unexpected character at offset {pos}")
         tokens.append((match.group(1), match.start(1)))
+        if len(tokens) > max_tokens:
+            raise ParseError("source exceeds maximum token limit")
         pos = match.end()
     if not tokens:
         raise ParseError("empty input")
     index = 0
-    def read():
+    def read(depth: int = 0):
         nonlocal index
+        if depth > max_depth:
+            raise ParseError("source exceeds maximum nesting depth")
         if index >= len(tokens):
             raise ParseError("unexpected end of input")
         token, offset = tokens[index]
@@ -49,7 +60,7 @@ def parse(source: str) -> Any:
             if tokens[index][0] == ")":
                 index += 1
                 return node
-            node.append(read())
+            node.append(read(depth + 1))
     tree = read()
     if index != len(tokens):
         raise ParseError(f"trailing input at offset {tokens[index][1]}")
