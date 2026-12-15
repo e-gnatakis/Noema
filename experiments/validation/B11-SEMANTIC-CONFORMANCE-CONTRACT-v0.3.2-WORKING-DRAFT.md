@@ -321,7 +321,7 @@ A candidate adapter MUST return a `ProjectedFactSet` conforming to `experiments/
 - a closed `facts` array containing canonical facts;
 - a separate `provenance` array mapping each canonical fact ID to one or more source carrier IDs and source origin(s).
 
-A canonical fact's `source_turn` is a declared turn ID when the fact is directly grounded in an utterance. For dataset-level annotation facts, `source_turn` is null and a non-empty `source_annotation_id` is mandatory in the provenance record. Null is not allowed for ordinary utterance-grounded facts.
+A canonical fact's `source` is exactly one of `{kind:"turn",turn_id}` or `{kind:"annotation",annotation_id}`. Use a turn source for utterance-grounded facts and a declared annotation ID for dataset-level evidence-boundary facts. A source is never null. The canonical source origin is part of semantic equality.
 
 Every canonical fact record has exactly:
 ```json
