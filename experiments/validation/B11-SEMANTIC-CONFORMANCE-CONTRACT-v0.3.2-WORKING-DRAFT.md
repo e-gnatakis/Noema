@@ -72,7 +72,9 @@ The canonical model is a typed collection of objects plus a finite set of facts.
 
 ### 3.1 Version and current-use records
 
-A `Proposition` record has exactly `id`, `type="Proposition"`, `predicate`, and its closed role/value payload. P1 is the proposition content of claim_1; P2 is the proposition content of claim_2. P2 is about O2, but P2 and O2 are distinct objects.\n\nA `ClaimVersion` record has exactly:
+A `Proposition` record has exactly `id`, `type="Proposition"`, `predicate`, and its closed role/value payload. P1 is the proposition content of claim_1; P2 is the proposition content of claim_2. P2 is about O2, but P2 and O2 are distinct objects.
+
+A `ClaimVersion` record has exactly:
 
 - `id`: `claim_1` or `claim_2`;
 - `type`: `ClaimVersion`;
@@ -172,7 +174,8 @@ The following implications are forbidden:
 ### 3.4 Observation, incomplete export, and magnitude
 
 The canonical records are:
-- O2: Run-2 recorded reduction observation asserted by C at t3.
+- P2: C's proposition that a reduction was recorded in Run 2; it is asserted at t3 and is not the same object as O2.
+- O2: the observation described by P2, scoped to Run 2.
 - E2: Run-2 telemetry export, marked incomplete by C at t6.
 - MAG2: magnitude aspect of O2.
 - G6: magnitude-unresolved qualification supported by E2.
@@ -180,11 +183,14 @@ The canonical records are:
 Required facts:
 
 ```
-asserts(C,O2,t3)
+asserts(C,P2,t3)
+describes(P2,O2)
 recorded_in(O2,staging_run_2)
+not_independently_verified(P2)
 incomplete(E2,t6)
 aspect_of(MAG2,O2)
-qualifies(G6,O2)
+qualifies(G6,P2)
+magnitude_of(G6,O2)
 supported_by(G6,E2)
 magnitude_status(O2,"unresolved",G6)
 ```
@@ -367,7 +373,14 @@ Required signatures include:
 - `initial_current/3(participant, target_context_id, version_ref)`;
 - `does_not_endorse/2(holder, target_ref)`;
 - `reports/5(report_id, reporter, source, content_ref, source_turn)`;
-- `open_causal_question/2(question_id, status)`;\n- `asserts/3(participant, proposition, source_turn)`;\n- `describes/2(proposition, observation)`;\n- `not_independently_verified/1(proposition)`;\n- `incomplete/2(export, source_turn)`;\n- `qualifies/2(qualification, proposition)`;\n- `magnitude_of/2(qualification, observation)`;\n- `supported_by/2(qualification, export)`;
+- `open_causal_question/2(question_id, status)`;
+- `asserts/3(participant, proposition, source_turn)`;
+- `describes/2(proposition, observation)`;
+- `not_independently_verified/1(proposition)`;
+- `incomplete/2(export, source_turn)`;
+- `qualifies/2(qualification, proposition)`;
+- `magnitude_of/2(qualification, observation)`;
+- `supported_by/2(qualification, export)`;
 - `retained_in_history/1(version_ref)`.
 
 Every argument position has an exact type (declared referent ID, enum literal, string, or explicit null). The BMS7 predicate contains exactly five arguments and preserves the same five fields as the object form. Reading-level predicates cannot carry `chosen` or any selection flag.
