@@ -1137,8 +1137,9 @@
           }
         ]
       },
-      "minItems": 24,
-      "uniqueItems": true
+      "minItems": 23,
+      "uniqueItems": true,
+      "maxItems": 23
     },
     "edges": {
       "type": "array",
