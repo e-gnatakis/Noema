@@ -16,7 +16,7 @@ This revision is intentionally a working draft. It replaces the defective compar
 5. Until then, no fixture, validator, adapter, or benchmark result may claim conformance to v0.3.2.
 6. This draft does not select A, B or C, establish empirical semantic fidelity, or authorize blind reconstruction.
 
-The canonical comparison is defined in this file. Candidate-specific syntax is only a carrier for the canonical records; it cannot change their identity, roles, provenance, or meaning.
+The canonical comparison is defined in this file. Candidate-specific syntax is only a carrier for the canonical records; it cannot change their identity, roles, provenance, or meaning. The three family envelopes remain distinct: A is a graph, B is an ordered DRS update chain, and C is a typed recursive AST.
 
 ## 2. Closed case identity and turn order
 
@@ -347,7 +347,7 @@ The `provenance` trace is not part of cross-candidate semantic equality because 
 
 ### 5.1 Candidate A — graph
 
-The graph document has exactly `schema_version`, `case_id`, `nodes`, and `edges`. Each node and edge has a unique local ID. Node kinds and edge relations are closed registries.
+The Candidate A graph document retains its family envelope: `schema_version`, `case_id`, `candidate`, `participants`, `turns`, `nodes`, `edges`, and `alternatives`. Each node and edge has a unique local ID. Node kinds and edge relations are closed registries. The turn and alternative collections are not discarded by projection.
 
 For the SC7 condition:
 - exactly one node with canonical identity SC7 and kind `StatusCondition`;
@@ -369,7 +369,7 @@ A graph adapter MUST NOT infer missing nodes/edges from co-presence or English l
 
 ### 5.2 Candidate B — DRS-inspired records
 
-The DRS document has exactly `schema_version`, `case_id`, `referents`, and `conditions`. Referent IDs are unique. Each predicate has a closed signature; no overloaded arities are allowed.
+The Candidate B document retains its DRS update-chain envelope: `schema_version`, `case_id`, `candidate`, `participants`, `turns`, and `updates`. Each update has exactly `id`, `turn_id`, `speaker_id`, `parent_update_id`, `introduced_referents`, `conditions`, and `alternatives`. The update IDs are exactly K1–K8 in source-turn order; K1 has a null parent and each later update points to the immediately preceding update. The speaker and turn must match the turn registry. Referent IDs are unique across the full chain; conditions and alternatives retain their update-local provenance. K7 is therefore a Candidate B local discourse-update ID, not a component of the canonical comparison state. Each predicate has a closed signature; no overloaded arities are allowed.
 
 Required signatures include:
 - `attributes_status/4(holder, status_id, target_ref, label)`;
@@ -397,7 +397,7 @@ Every argument position has an exact type (declared referent ID, enum literal, s
 
 ### 5.3 Candidate C — typed AST
 
-The AST document has exactly `schema_version`, `case_id`, `objects`, and `acts`. Every constructor has a closed field list and every reference is type-checked.
+The Candidate C document retains its typed-AST envelope: `schema_version`, `case_id`, `type="Dialogue"`, `participants`, `turns`, and `unresolved_alternatives`. Acts remain attached to their source turns; typed nodes and value constructors remain nested where the AST grammar requires them. Every constructor has a closed field list and every reference is type-checked. New constructors must not flatten the turn/act hierarchy into a graph or DRS update chain.
 
 Required constructors include:
 - `AttributedEpistemicLabel` (S7): exactly `id`, `holder`, `target_ref`, `label`, `status_condition_ref`;
