@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from tools.noema_language_target import validate_target
+
 
 def measure_baselines(pilot: dict[str, Any], baselines: dict[str, Any]) -> list[dict[str, Any]]:
     pilot_cases = {case["id"]: case for case in pilot.get("cases", [])}
@@ -27,8 +29,9 @@ def measure_baselines(pilot: dict[str, Any], baselines: dict[str, Any]) -> list[
             raise ValueError(f"baseline case {case_id!r} has no matching NOEMA fixture")
         if case.get("noema_case_id") != case_id:
             raise ValueError(f"baseline case {case_id!r} points to a different NOEMA fixture")
-        if case.get("json_baseline") != case.get("gold"):
-            raise ValueError(f"JSON baseline for {case_id!r} differs from its gold semantic record")
+        validate_target(case.get("gold"))
+        if case.get("json_baseline") == case.get("gold"):
+            raise ValueError(f"JSON baseline for {case_id!r} must be structurally distinct from the semantic target")
         noema = pilot_cases[case_id]["frame"]
         english = case.get("english")
         if not isinstance(english, str) or not english:
