@@ -104,16 +104,20 @@ def evaluate(answer_key: dict[str, Any], predictions: list[dict[str, Any]]) -> d
     if missing_ids:
         raise ValueError(f"missing predictions for {len(missing_ids)} trial(s): {', '.join(missing_ids)}")
 
-    groups: dict[tuple[str, str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    groups: dict[tuple[str, str, str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
     scored_rows = []
     for trial_id in sorted(key_by_id):
         key_row = key_by_id[trial_id]
         prediction = prediction_by_id[trial_id]
         score = score_reconstruction(key_row["gold"], prediction["_decoded_output"])
+        decoding_key = json.dumps(
+            prediction["decoding"], ensure_ascii=False, sort_keys=True,
+            separators=(",", ":"), allow_nan=False,
+        )
         group_key = (
             prediction["model_id"], prediction["model_version"],
             prediction["prompt_version"], prediction["prompt_sha256"],
-            key_row["representation"],
+            decoding_key, key_row["representation"],
         )
         groups[group_key].append(score)
         scored_rows.append({
@@ -133,7 +137,7 @@ def evaluate(answer_key: dict[str, Any], predictions: list[dict[str, Any]]) -> d
 
     summaries = []
     for group_key in sorted(groups):
-        model_id, model_version, prompt_version, prompt_sha, representation = group_key
+        model_id, model_version, prompt_version, prompt_sha, decoding_key, representation = group_key
         scores = groups[group_key]
         count = len(scores)
         summaries.append({
@@ -141,6 +145,7 @@ def evaluate(answer_key: dict[str, Any], predictions: list[dict[str, Any]]) -> d
             "model_version": model_version,
             "prompt_version": prompt_version,
             "prompt_sha256": prompt_sha,
+            "decoding": json.loads(decoding_key),
             "representation": representation,
             "trial_count": count,
             "exact_matches": sum(score["exact_match"] for score in scores),
