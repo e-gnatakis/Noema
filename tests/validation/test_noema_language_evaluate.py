@@ -3,7 +3,11 @@ import unittest
 
 from tools.noema_language_evaluate import evaluate
 from tools.noema_language_trials import build_trials
-from tests.validation.test_noema_language_trials import PILOT, BASELINES
+from pathlib import Path
+
+ROOT = Path(__file__).parents[2]
+PILOT = json.loads((ROOT / "experiments/language/noema-language-pilot-0.1.json").read_text(encoding="utf-8"))
+BASELINES = json.loads((ROOT / "experiments/language/noema-language-baselines-0.1.json").read_text(encoding="utf-8"))
 
 
 class BlindLanguageEvaluationTests(unittest.TestCase):
