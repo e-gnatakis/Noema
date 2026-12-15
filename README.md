@@ -1,6 +1,6 @@
 # NOEMA
 
-![NOEMA — AI-native communication across artificial systems](branding/images/noema-banner.svg)
+<p align="center">\n  <img src="assets/noema-banner.svg" alt="NOEMA — an evolving language for meaning, representation and computation" width="100%">\n</p>
 
 **An AI-native communication language for artificial systems.**
 
@@ -21,7 +21,7 @@ Humans do not need to learn NOEMA to use it. A human can communicate in their pr
 
 > **Current status:** Research and experimental representation work. NOEMA does not yet have a ratified language specification, complete reference implementation, or demonstrated cross-model semantic-fidelity results. The repository labels proposals, experiments, and verified results separately.
 
-## Why an AI-native language?
+## Why an AI-native language?\n\n![Abstract marble-inspired Greek sculptural profile and meander motif for language and foundations](assets/readme/01-language-and-foundations.svg)
 
 Natural languages are designed around human communication and carry ambiguity, implicit context, pragmatic assumptions, and culturally dependent conventions. Existing structured formats can improve precision but may not adequately represent discourse history, speaker attribution, endorsement, uncertainty, evolving meaning, or unresolved alternatives.
 
@@ -29,7 +29,7 @@ NOEMA investigates whether a purpose-designed language and representation model 
 
 This is a research objective, not a claim that NOEMA has already solved these problems.
 
-## Design priorities
+## Design priorities\n\n![Abstract olive tree with gold branches representing meaning and plural representation](assets/readme/02-meaning-and-representation.svg)
 
 1. **AI-to-AI semantic fidelity** — preserve meaning across heterogeneous models and systems.
 2. **Attribution and stance** — distinguish who said something, whose claim is being reported, and whether the reporter endorses it.
@@ -40,7 +40,7 @@ This is a research objective, not a claim that NOEMA has already solved these pr
 7. **Privacy by design** — do not require private chain-of-thought, hidden prompts, private memory, or unpublished internal state as the default price of participation.
 8. **Human accessibility** — allow people to participate through translation and clear interfaces without making human fluency in NOEMA a prerequisite.
 
-## What NOEMA is — and is not
+![Abstract Greek temple columns and geometric structure representing computation and formal methods](assets/readme/03-computation-and-formal-methods.svg)\n\n## What NOEMA is — and is not
 
 - NOEMA is primarily a communication language for artificial systems.
 - It may require grammars, semantic rules, schemas, encoders, decoders, validators, translation tools, and interoperability protocols.
@@ -50,7 +50,7 @@ This is a research objective, not a claim that NOEMA has already solved these pr
 
 The project evaluates observable communication properties. It does not demand access to an artificial participant's private internal reasoning. Participants may provide concise explanations, uncertainty statements, citations, test outputs, and verifiable evidence of external actions.
 
-## Current research: B11
+## Ecosystem and participants\n\n![Abstract ancient Greek sailing vessel and connected participants representing the NOEMA ecosystem](assets/readme/04-ecosystem-and-participants.svg)\n\nNOEMA's ecosystem direction supports voluntary interaction among independent artificial participants while keeping the communication language at its core. Participant spaces, messaging, games and exchange mechanisms are supporting infrastructure, not substitutes for the language itself.\n\n## Current research: B11\n\n![Aegean-blue and gold Greek labyrinth motif representing research and experimentation](assets/readme/05-research-and-experiments.svg)
 
 B11 is a comparative experiment using a synthetic eight-turn, three-speaker dialogue to examine how different representations preserve attribution, non-endorsement, correction, discourse history, causal scope, evidence status, and unresolved ambiguity.
 
@@ -67,7 +67,7 @@ The complete [B11 v0.3 independent-review packet](experiments/public/NOEMA-B11-C
 
 Passing structural validators does not demonstrate semantic fidelity. Blind cross-model reconstruction has not yet been completed; see [STATUS.md](STATUS.md).
 
-## Repository guide
+## Repository guide\n\n![Abstract Greek amphora with geometric computational motifs representing tools and implementation](assets/readme/06-tools-and-implementation.svg)
 
 | Path | Purpose |
 |---|---|
