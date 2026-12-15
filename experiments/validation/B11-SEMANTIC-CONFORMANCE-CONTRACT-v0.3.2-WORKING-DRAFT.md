@@ -303,7 +303,7 @@ The frozen plural-gold packet identifies two additional unresolved alternatives.
 - `B11:R8:observation_plus_qualification` — current referent contains claim_2/O2 plus the incomplete-export/magnitude qualification;
 - `B11:R8:plus_open_causal_question` — the same bundle also includes Q1.
 
-Both sets are unresolved in the source case. Each set has exactly two stable reading records. The reading record schema is closed: `reading_id`, `reading_label`, and a closed `included_fact_refs` array. The array contains only the canonical fact/object references specified by the reading label. No reading is selected by co-presence or by the order of the array.
+Both sets are unresolved in the source case. S3 is introduced at t3 and CR8 at t8. The required Turn-8 facts are `refers_to_current(B,B11:current:8,t8)`, `excludes(B11:current:8,claim_1)`, and `does_not_endorse(B,B11:current:8)`. Each set has exactly two stable reading records. The reading record schema is closed: `reading_id`, `reading_label`, and a closed `included_fact_refs` array. The array contains only the canonical fact/object references specified by the reading label. No reading is selected by co-presence or by the order of the array.
 
 The exact `included_fact_refs` arrays are:
 - `B11:R8:observation_plus_qualification`: [`claim_2`, `P2`, `O2`, `E2`, `G6`].
@@ -383,6 +383,8 @@ Required signatures include:
 - `initial_current/3(participant, target_context_id, version_ref)`;
 - `does_not_endorse/2(holder, target_ref)`;
 - `reports/5(report_id, reporter, source, content_ref, source_turn)`;
+- `refers_to_current/3(participant, current_referent_set, source_turn)`;
+- `excludes/2(current_referent_set, excluded_version_ref)`;
 - `open_causal_question/2(question_id, status)`;
 - `asserts/3(participant, proposition, source_turn)`;
 - `describes/2(proposition, observation)`;
@@ -427,7 +429,7 @@ The following coverage is mandatory. “New carrier” means the legacy fixture 
 | Q1 open causality | Q1 node plus explicit open/reaffirmed relations. | open_causal_question(Q1,open), causal_question_about(Q1,policy,O2), reaffirmed_open(Q1,t4). | OpenCausalQuestion node with typed cause/effect and source-turn provenance. |
 | Report/non-endorsement | Report node, reports/attributed_to, does_not_endorse and self-report facts. | reports/5, does_not_endorse/2, self_reports_not_checked/3. | Report act, separate Commitment(not_endorsed), SelfReport(false). |
 | Current use/history | InitialCurrent, CorrectionEvent, AcceptanceEvent, CurrentUseUpdate and history membership as separate nodes/edges. | initial_current/3, correction_event record, accepts, current_use_update/5, adopted_at/2, adopts_correction/2, retained_in_history/1. | Separate CorrectionEvent, AcceptCorrection act, CurrentUseUpdate, InitialCurrent, and history membership. |
-| S3 / CR8 | Explicit alternative-set nodes and stable reading nodes. | Explicit alternative sets and stable reading referents; no implicit selection. | Distinct ScopeAlternatives and CurrentReferentAlternatives constructors; do not reuse one AlternativeSet type as D7. |
+| S3 / CR8 | Explicit alternative-set nodes and stable reading nodes; preserve B's t8 current-reference/exclusion edges. | Explicit alternative sets and stable reading referents; preserve `refers_to_current`, `excludes`, and non-endorsement. | Distinct ScopeAlternatives and CurrentReferentAlternatives constructors; preserve t8 ResolveReference and excludes; do not reuse one AlternativeSet type as D7. |
 | T7 / D7 / BMS7 / SC7 | Distinct typed nodes, exact fields, and registered edges. | Distinct referents and exact predicate signatures; all stable IDs retained in predicate arguments. | Distinct constructors with closed fields and typed references. |
 
 A/B/C MUST all emit the same canonical fact set for every row. If a candidate cannot encode a required row without inventing source semantics, its projection fails; the row is not silently omitted.
