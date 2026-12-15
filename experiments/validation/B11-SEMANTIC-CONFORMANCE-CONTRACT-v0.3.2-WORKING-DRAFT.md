@@ -392,7 +392,7 @@ A graph adapter MUST NOT infer missing nodes/edges from co-presence or English l
 
 ### 5.2 Candidate B — DRS-inspired records
 
-The Candidate B document retains its DRS update-chain envelope: `schema_version`, `case_id`, `candidate`, `participants`, `turns`, and `updates`. Each update has exactly `id`, `turn_id`, `speaker_id`, `parent_update_id`, `introduced_referents`, `conditions`, and `alternatives`. The update IDs are exactly K1–K8 in source-turn order; K1 has a null parent and each later update points to the immediately preceding update. The speaker and turn must match the turn registry. Referent IDs are unique across the full chain; conditions and alternatives retain their update-local provenance. K7 is therefore a Candidate B local discourse-update ID, not a component of the canonical comparison state. Each alternative record has exactly `id`, `target_referent_id`, `question`, `selection_state`, `selected_reading`, and `readings`; selection_state is `unresolved` and selected_reading is null for all four sets. Reading records use the closed set-specific shapes in §3.6–§3.8. Each predicate has a closed signature; no overloaded arities are allowed.
+The Candidate B document retains its DRS update-chain envelope: `schema_version`, `case_id`, `candidate`, `participants`, `turns`, and `updates`. Each update has exactly `id`, `turn_id`, `speaker_id`, `parent_update_id`, `introduced_referents`, `conditions`, and `alternatives`. The update IDs are exactly K1–K8 in source-turn order; K1 has a null parent and each later update points to the immediately preceding update. The speaker and turn must match the turn registry. Referent IDs are unique across the full chain; conditions and alternatives retain their update-local provenance. K7 is therefore a Candidate B local discourse-update ID, not a component of the canonical comparison state. Each alternative index record has exactly `id`, `target_referent_id`, and `question`. Reading records are declared by typed DRS conditions, not inlined as strings in the index. The selection predicates `selection_state/2` and `selected_reading/2` are mandatory for all four sets; they are `unresolved` and null respectively in this source case. Reading records use the closed set-specific signatures below. Each predicate has a closed signature; no overloaded arities are allowed.
 
 Required signatures include:
 - `causal_reduction_claim/4(proposition_ref, policy_literal, metric_literal, scope_literal)`;
@@ -403,6 +403,9 @@ Required signatures include:
 - `bms7/5(id, type, descriptor_kind, anchored_to_mention, resolution_state)`;
 - `t7_reading/4(set_id, reading_id, reading_label, target_ref)`;
 - `d7_reading/3(set_id, reading_id, reading_label)`;
+- `s3_reading/3(set_id, reading_id, reading_label)`;
+- `cr8_reading/3(set_id, reading_id, reading_label)`;
+- `cr8_includes/2(reading_id, included_fact_ref)`;
 - `selection_state/2(set_id, state)`;
 - `selected_reading/2(set_id, reading_id_or_null)`;
 - `current_use_update/5(update_id, participant, target_context_id, prior_version_ref, new_version_ref)`;
