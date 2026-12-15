@@ -21,7 +21,7 @@ Independently verify whether the five blockers raised against v0.3 were actually
 ## Additional consistency audit
 
 - Search the entire artifact for leftover clauses that contradict the five resolutions.
-- Check every candidate A/B/C projection against the canonical projection.
+- Check every candidate A/B/C projection against the canonical projection and the migration inventory in `B11-V0.3.1-CANDIDATE-MIGRATION-MAP-DRAFT.md`.
 - Check whether §12's migration requirement and §14's readiness gates are still coherent with the revised scope.
 - Identify any new ambiguity introduced by the fixes.
 - Do not silently fill gaps with assumptions.
