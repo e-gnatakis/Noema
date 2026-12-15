@@ -43,7 +43,7 @@ class SemanticTargetValidationTests(unittest.TestCase):
 
     def test_reply_must_match_prior_request_participants(self):
         target = copy.deepcopy(BASELINES["cases"][6]["gold"])
-        target["records"][1]["recipient"] = "b"
+        target["records"][1]["in_reply_to"] = "q2"
         with self.assertRaisesRegex(ValueError, "does not match"):
             validate_target(target)
 
