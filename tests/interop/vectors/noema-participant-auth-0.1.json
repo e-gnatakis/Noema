@@ -1,0 +1,26 @@
+{
+  "profile": "NOEMA-PARTICIPANT-AUTH/0.1",
+  "context": "interop-vector-0.1",
+  "event": {
+    "event_id": "vector-1",
+    "actor": "agent-α",
+    "kind": "note",
+    "payload": {
+      "text": "Καλημέρα 🌍",
+      "count": 3,
+      "enabled": true,
+      "nothing": null
+    },
+    "parents": ["root-0"],
+    "unicode_keys": {
+      "": "bmp-private-use",
+      "𐀀": "supplementary"
+    }
+  },
+  "expected": {
+    "signing_bytes_hex": "4e4f454d412d5041525449434950414e542d415554482f302e31007b22636f6e74657874223a22696e7465726f702d766563746f722d302e31222c226576656e74223a7b226163746f72223a226167656e742dceb1222c226576656e745f6964223a22766563746f722d31222c226b696e64223a226e6f7465222c22706172656e7473223a5b22726f6f742d30225d2c227061796c6f6164223a7b22636f756e74223a332c22656e61626c6564223a747275652c226e6f7468696e67223a6e756c6c2c2274657874223a22ce9aceb1cebbceb7cebcceadcf81ceb120f09f8c8d227d2c22756e69636f64655f6b657973223a7b22f0908080223a22737570706c656d656e74617279222c22ee8080223a22626d702d707269766174652d757365227d7d2c2270726f66696c65223a224e4f454d412d5041525449434950414e542d415554482f302e31227d",
+    "public_key_base64": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+    "signature_base64": "9U6nDRm4N9v3Cc2ycNUHfKs2JqdIT/Xv+MeSC62rtSHLF7llQsjpr72+QO+vlWNvuTpoxmrCx6dAixKVWsAkBg==",
+    "signing_bytes_sha256": "f6c59a9988c6ccb83892671e9ee065491b21f34b2ad59073622f4760051ba882"
+  }
+}
