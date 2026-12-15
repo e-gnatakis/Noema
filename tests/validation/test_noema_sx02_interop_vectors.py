@@ -60,12 +60,12 @@ class ParticipantAuthInteropVectorTests(unittest.TestCase):
 
     def test_surrogate_object_keys_are_rejected(self):
         with self.assertRaisesRegex(ParticipantAuthError, "surrogate code points"):
-            _canonical({"\\ud800": "invalid key"})
+            _canonical({chr(0xD800): "invalid key"})
 
     def test_signing_bytes_reject_auth_envelope_and_empty_context(self):
         with self.assertRaisesRegex(ParticipantAuthError, "auth envelope"):
             signing_bytes("ctx", {"event_id": "x", "auth": {}})
-        with self.assertRaisesRegex(ParticipantAuthError, "non-empty context"):
+        with self.assertRaisesRegex(ParticipantAuthError, "context must be a non-empty string"):
             signing_bytes("", {"event_id": "x"})
 
 
