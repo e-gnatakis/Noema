@@ -41,6 +41,9 @@ Read the complete v0.3 draft and compare it with:
 - Are candidate-specific schemas and exact registry migrations implementable without guessing?
 - Does the contract avoid claiming that existing registries, fixtures, validators or tests already conform?
 
+- Are the four alternative-reading IDs fixed, unique, and consistently mapped to their labels/targets? Are T7 and D7 explicitly unresolved with null selected-reading fields?
+- Are the T7/D7 reading records assigned exact stable IDs rather than relying on array position or implicit labels?
+
 ## Required verdicts
 
 Provide four independent verdicts:
