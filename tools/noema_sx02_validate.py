@@ -212,7 +212,8 @@ def validate(tree: Any, context_registry: dict | None = None,
     external = context_registry or {}
     if external and external.get("context") != context:
         raise ValidationError("context registry belongs to a different context")
-    authors = dict(external.get("items", {}))
+    authors = {key: (value.get("author") if isinstance(value, dict) else value)
+               for key, value in external.get("items", {}).items()}
     act_index = dict(external.get("acts", {}))
     definitions, definition_positions, asks, replies, pending = {}, {}, {}, {}, []
     for external_id, metadata in act_index.items():
