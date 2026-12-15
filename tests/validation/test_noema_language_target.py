@@ -1,0 +1,58 @@
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from tools.noema_language_target import validate_target
+
+ROOT = Path(__file__).parents[2]
+BASELINES = json.loads((ROOT / "experiments/language/noema-language-baselines-0.1.json").read_text())
+
+
+class SemanticTargetValidationTests(unittest.TestCase):
+    def test_all_eight_targets_validate(self):
+        for case in BASELINES["cases"]:
+            with self.subTest(case=case["id"]):
+                result = validate_target(case["gold"])
+                self.assertTrue(result["valid"])
+                self.assertEqual(result["profile"], "NOEMA-SEMANTIC-TARGET/0.1")
+
+    def test_target_is_not_the_json_input_encoding(self):
+        for case in BASELINES["cases"]:
+            with self.subTest(case=case["id"]):
+                self.assertNotEqual(case["gold"], case["json_baseline"])
+
+    def test_duplicate_item_definition_is_rejected(self):
+        target = copy.deepcopy(BASELINES["cases"][0]["gold"])
+        target["records"].append(copy.deepcopy(target["records"][0]))
+        target["records"][-1]["act_id"] = "a2"
+        with self.assertRaisesRegex(ValueError, "duplicate item"):
+            validate_target(target)
+
+    def test_report_cannot_transfer_authorship(self):
+        target = copy.deepcopy(BASELINES["cases"][2]["gold"])
+        target["records"][1]["author"] = "b"
+        with self.assertRaisesRegex(ValueError, "changes item authorship"):
+            validate_target(target)
+
+    def test_unresolved_alternatives_cannot_be_collapsed(self):
+        target = copy.deepcopy(BASELINES["cases"][3]["gold"])
+        target["records"][0]["status_alternatives"] = ["pending_data"]
+        with self.assertRaisesRegex(ValueError, "at least two distinct"):
+            validate_target(target)
+
+    def test_reply_must_match_prior_request_participants(self):
+        target = copy.deepcopy(BASELINES["cases"][6]["gold"])
+        target["records"][1]["recipient"] = "b"
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            validate_target(target)
+
+    def test_local_commitment_transitions_are_explicit(self):
+        target = copy.deepcopy(BASELINES["cases"][5]["gold"])
+        target["records"][2]["store"] = "shared"
+        with self.assertRaisesRegex(ValueError, "local store"):
+            validate_target(target)
+
+
+if __name__ == "__main__":
+    unittest.main()
