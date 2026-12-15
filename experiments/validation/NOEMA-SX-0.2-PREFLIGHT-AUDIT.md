@@ -1,0 +1,56 @@
+# NOEMA-SX/0.2 Unified Candidate — Preflight Audit
+
+**Status:** Research audit of PR #28 draft; no ratification or conformance claim.
+**Scope:** Static review of the checked-in unified candidate, its examples, its initial validator/tests, and the Gemini Stage A.2 proposal.
+
+## Findings requiring repair before independent Stage B decoding
+
+### A1 — Malformed NOEMA-001 import example
+
+In section 10, the `act_c01` form is not closed after its `body` field before the next `act` begins. The body and predicate close, but the enclosing act remains open. As written, the following `act_c02` is parsed as nested content of `act_c01`, not as a sibling act. This invalidates the example as a frame-level conformance fixture.
+
+**Required repair:** close `act_c01` explicitly and parse the complete frame with the reference parser. Do not rely on visual inspection alone.
+
+### A2 — Grammar is not normative enough to validate the authored corpus
+
+Section 12 calls the EBNF a structural sketch, and it does not define operation-specific field cardinalities or allowed field names. The same document's semantic rules nevertheless claim rejection of unknown fields, malformed quotes, invalid qualification direction, role-schema violations, and lexical-closure violations. Those checks cannot be derived from the current grammar sketch alone.
+
+**Required repair:** define a closed AST/schema for each operation and nested record type, including quote, qualify, relation, role_map, map, alt, request, and constraints. State which references may be forward references and which must resolve in the current frame/context history.
+
+### A3 — The checked-in validator is a subset preflight, not the validator described by the draft
+
+The Python validator currently handles ASSERT, OPEN, REPORT, ADOPT, SUPERSEDE, RETRACT, DENY, ASK, and REPLY at a shallow top-level level. It does not implement QUOTE as an operation, nested quote validation, qualification, relation role schemas, role_map alternatives, lexical registry validation, epistemic consistency, or a closed allowed-field schema. It also does not validate all required fields and field cardinalities for every operation. The tests cover parser nesting and a few identity/reference cases only.
+
+**Required repair:** either narrow the specification's claims to exactly the implemented subset, or implement the missing schema and semantic checks. Keep the tool's output explicitly labelled as subset validation until then.
+
+### A4 — The conformance corpus is not yet executable evidence
+
+Section 14 labels cases V01–I14 as specification expectations, not test results. The checked-in unit tests do not cover most of those cases. The tests must be run against the exact checked-in files and the corpus expanded to include the semantic distinctions the draft promises.
+
+**Required repair:** convert every normative positive/negative case into a fixture; run `python -m unittest` and record the actual command, environment, and result. Add malformed-frame and full NOEMA-001 import/response fixtures.
+
+## Gemini proposal: useful contribution and fidelity hazards
+
+Gemini's strongest contributions are explicit statement delimiters, disjoint participant/item/context/message namespaces, named predicate roles, a versioned lexical registry, and a clear separation of speech-act, truth/value, and candidate-set layers. These are compatible with the unified candidate's direction, though its syntax was not adopted wholesale.
+
+Two parts of Gemini's own NOEMA-001 encoding should not be carried into the unified candidate without correction:
+
+1. Gemini decomposes the source's `cause=rp_new` attached to c1 into a new item `#c1_cause`. This can be a valid normalized representation only if the import explicitly records the structural transformation and preserves the relation's attachment to c1. Treating it as an independent source assertion risks changing the source's proposition boundaries.
+2. Gemini adds typed qualifications (`evidence_incomplete` and `magnitude_unknown`) between c4 and c2, although the original b-report only supplies an untyped `qualifier=#c4`. It also encodes a response with `endorse=1` for c4 and `verify=0`, and attaches `verify=0` to c2. Those stance/verification values are not stated for c's original assertion of c2 or c4. They must not be inferred from authorship or from the existence of an incomplete export.
+
+The unified candidate correctly leaves the c2 qualification type and attachment layer as `not_asserted`; it should continue to avoid importing Gemini's extra stance and verification claims.
+
+## Semantic invariants to retain
+
+- c1's cause relation belongs to c1; c3 separately leaves the cause of c2 unknown.
+- c2 is c's observation; it is not proof of c1's cause claim.
+- c4 says the run-2 export is incomplete and c2's magnitude is unknown; it does not negate c2's occurrence.
+- a's adoption/supersession is local to a; no other participant's store is inferred.
+- c5 preserves both status alternatives and both role-map alternatives.
+- c6 preserves both target alternatives and remains separate from c5.
+- b's reports preserve original authorship, non-endorsement, and non-verification exactly where stated; these attributes must not be transferred to a or c.
+- The response must not infer a participant's private state or an unstated endorsement/verification status.
+
+## Gate recommendation
+
+Do not merge PR #28 or launch Stage B decoding yet. First repair A1, make the schema/grammar/validator contract internally consistent (A2–A3), execute an expanded test suite (A4), and then freeze a candidate hash for independent decoding.
