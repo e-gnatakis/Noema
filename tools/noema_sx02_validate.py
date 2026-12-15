@@ -5,8 +5,10 @@ This is not a ratified implementation. Lexicon closure and full relation/role
 schemas remain outside the supported validation subset.
 """
 from __future__ import annotations
+import json
 import re
 import sys
+from tools.noema_sx02_lexicon import validate_lexicon
 from typing import Any
 
 TOKEN = re.compile(r"\s*(\(|\)|[^\s()]+)")
@@ -144,7 +146,8 @@ def check_qualification(node: Any, authors: dict[str, str],
     }:
         raise ValidationError("invalid qualification attachment")
 
-def validate(tree: Any, context_registry: dict | None = None) -> dict:
+def validate(tree: Any, context_registry: dict | None = None,
+             lexicon_registry: dict | None = None) -> dict:
     if tag(tree) != "frame":
         raise ValidationError("top-level form must be (frame ...)")
     frame_names = ["profile","context","message","participants","lexicon","acts"]
@@ -307,18 +310,25 @@ def validate(tree: Any, context_registry: dict | None = None) -> dict:
         if kind=="retract" and definitions.get(ref) in act_index:
             if act_index[definitions[ref]]["speaker"]!=owner:
                 raise ValidationError("RETRACT must target speaker's own item")
+    lexical_result = validate_lexicon(tree, lexicon_registry) if lexicon_registry is not None else None
     return {"profile":"NOEMA-SX/0.2","context":context,"message":message,
             "lexicon":lexicon,"participants":len(participants),"acts":len(acts),
             "items_defined":len(definitions),
-            "validator_scope":"closed top-level schemas; nested quote/qualification subset; lexical closure not implemented"}
+            "lexicon_validation": lexical_result or "not_run: supply a registry to enable lexical closure",
+            "validator_scope":"closed top-level schemas; nested quote/qualification subset; lexical and relation-role checks run when registry supplied"}
 
 def main(argv: list[str]) -> int:
-    if len(argv)!=2:
-        print("usage: noema_sx02_validate.py FILE",file=sys.stderr); return 2
+    if len(argv) not in {2,3}:
+        print("usage: noema_sx02_validate.py FILE [LEXICON_JSON]",file=sys.stderr); return 2
     try:
         with open(argv[1],encoding="utf-8") as handle:
-            result=validate(parse(handle.read()))
-    except (OSError,ParseError,ValidationError) as error:
+            tree = parse(handle.read())
+        registry = None
+        if len(argv) == 3:
+            with open(argv[2],encoding="utf-8") as handle:
+                registry = json.load(handle)
+        result=validate(tree, lexicon_registry=registry)
+    except (OSError,ValueError,ParseError,ValidationError) as error:
         print(f"INVALID: {error}",file=sys.stderr); return 1
     print("VALID (experimental NOEMA-SX/0.2 preflight subset)")
     for key,value in result.items(): print(f"{key}: {value}")
