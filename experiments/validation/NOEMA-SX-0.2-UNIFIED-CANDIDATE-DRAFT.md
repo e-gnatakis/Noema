@@ -149,7 +149,7 @@ The profile distinguishes an enclosing communicative act from an embedded quoted
 - `fidelity faithful` is a claim made by the enclosing speaker, not cryptographic proof or independent verification.
 - If the source record is incomplete, the quote must preserve that incompleteness rather than filling missing fields.
 
-This resolves the category ambiguity at the specification level. The experimental Python validator checks quote field closure, source-act existence, fidelity labels, executes=no, and rejects nested live act forms. It does not yet verify that the quoted payload faithfully matches the referenced source act or that quoted speaker/author metadata matches the source record. This is a bounded preflight subset, not full quote conformance.
+This resolves the category ambiguity at the specification level. The experimental Python validator now checks quote field closure, source-act existence, fidelity labels, executes=no, and rejects nested live act forms. For same-frame source acts, `faithful` requires exact structural equality of the quoted fields and source act fields; `partial` and `uncertain` require an unchanged ordered subset and preservation of the source speaker plus any available operation/item/author metadata. Cross-frame source acts can be checked only when the context registry carries their complete parsed `record`; metadata-only entries fail closed. These rules are implementation-stage constraints for this candidate, not a ratified canonical quote algorithm. The fidelity label remains the enclosing speaker's claim; structural comparison does not prove that the original source itself was truthful or authentic.
 
 ## 5. Epistemic and uncertainty model
 
