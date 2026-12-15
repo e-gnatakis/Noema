@@ -142,6 +142,29 @@ class RegistryLifecycleTests(unittest.TestCase):
         with self.assertRaisesRegex(RegistryLifecycleError, "contiguous"):
             self.derive()
 
+    def test_boolean_sequence_is_not_an_integer_sequence_number(self):
+        self.register_alice()
+        self.history["events"][0]["seq"] = True
+        with self.assertRaisesRegex(RegistryLifecycleError, "contiguous"):
+            self.derive()
+
+    def test_non_string_event_kind_fails_closed(self):
+        self.register_alice()
+        self.history["events"][0]["kind"] = ["participant.register"]
+        with self.assertRaisesRegex(RegistryLifecycleError, "unknown lifecycle event kind"):
+            self.derive()
+
+    def test_non_string_key_id_fails_closed(self):
+        event = self.event("participant.register", "alice", {
+            "key_id": ["bad"],
+            "public_key": base64.b64encode(raw_public(self.alice_key)).decode(),
+        }, "register-alice")
+        event["payload"]["proof_of_possession"] = base64.b64encode(
+            self.alice_key.sign(possession_bytes(self.context, event))).decode()
+        self.append(event)
+        with self.assertRaisesRegex(RegistryLifecycleError, "key_id must be non-empty"):
+            self.derive()
+
 
 if __name__ == "__main__":
     unittest.main()
