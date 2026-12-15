@@ -22,12 +22,12 @@ This is a separate experimental implementation track; it is not the B11 semantic
 
 - Minimal S-expression parser: implemented with malformed-input, trailing-input, source-size, token-count, and nesting-depth tests.
 - Preflight validator: implements closed top-level operation field schemas, identifier and participant checks, item authorship and duplicate-definition checks, supported backward-reference checks, ASK/REPLY correlation, local commitment transitions, and a bounded quote/qualification subset.
-- Context registry: supports imported item/act metadata and local commitment state.
+- Context registry: supports imported item/act metadata, local commitment state, and cross-frame ASK/REPLY resolution. Imported ASK records must include their complete source record with speaker and recipient; incomplete entries fail closed.
 - Lexicon engine: an experimental machine-readable `net_ops_02` registry and optional lexical validator now check registry structure, declared predicate/function names, relation names, named roles, required/optional cardinality, argument types, nested predicate terms, alternatives, and role-map alternatives. The CLI accepts an optional registry JSON file.
 - Quote fidelity: same-frame source acts are indexed with their complete parsed field records. `faithful` quotations must exactly match the source payload; `partial` and `uncertain` quotations must be ordered, unchanged subsets and must preserve source speaker plus any available operation/item/author identity metadata. Imported quote sources require a complete context-registry `record` payload; metadata-only records fail closed.
 - End-to-end fixture: the complete NOEMA-001 import example is parsed and checked against the validator plus `net_ops_02`.
-- Automated evidence: **49 tests passed** in GitHub Actions on Python 3.12 for commit `98842ca`.
-- Explicit gaps: the registry is illustrative rather than complete; lexical checking is opt-in and limited to body expressions; complete semantic-position closure, full cross-frame quote source resolution beyond supplied context records, complete qualification semantics, complete cross-frame state semantics, the full conformance corpus, and cross-model interoperability remain unimplemented or unverified.
+- Automated evidence: **52 tests passed** in GitHub Actions on Python 3.12 for commit `5225934`.
+- Explicit gaps: the registry is illustrative rather than complete; lexical checking is opt-in and limited to body expressions; complete semantic-position closure, full cross-frame state/commitment synchronization, complete qualification semantics, the full conformance corpus, and cross-model interoperability remain unimplemented or unverified.
 
 A passing test suite establishes only the properties exercised by those tests. The candidate remains unratified and the branch is not merged into main.
 
