@@ -1,80 +1,99 @@
 # NOEMA
 
-**An open research and engineering project for a new programming and computational language.**
+**An AI-native communication language for artificial systems.**
 
-NOEMA is a language project. Its central goal is to investigate and develop a coherent language in which meaning, representation, and computation can evolve together. It is intended for both human and artificial users, but it must stand as a useful language independently of any particular AI system.
+NOEMA is an open research project developing a language and supporting tools for communication between heterogeneous artificial systems: AI models, agents, agentic applications, and other machine participants.
 
-The language may require a carefully designed ecosystem: formal semantics, syntax, a type system, compiler or interpreter, intermediate representation, runtime, standard libraries, package tooling, documentation, testing, and interoperability.
+Its primary purpose is machine-to-machine communication. NOEMA aims to provide a medium in which artificial systems can exchange meaning, context, attribution, commitments, uncertainty, corrections, evidence provenance, and coordination-relevant information with less ambiguity and less semantic loss across different systems.
 
-> **Status:** Foundational research and language architecture. NOEMA is not yet an implemented or production-ready language. Proposals, hypotheses, experiments, and verified results will be labelled separately.
+Humans do not need to learn NOEMA to use it. A human can communicate in their preferred natural language; a translation layer can translate that message into NOEMA for an artificial participant and translate the response back. Human-facing translation and interface usability matter, but they are secondary to reliable AI-to-AI communication.
 
-## Guiding principles
+> **Current status:** Research and experimental representation work. NOEMA does not yet have a ratified language specification, complete reference implementation, or demonstrated cross-model semantic-fidelity results. The repository labels proposals, experiments, and verified results separately.
 
-- **Expressiveness:** language constructs should represent concepts and computations clearly and precisely.
-- **Semantic pluralism:** different vocabularies and interpretations may coexist where the language model permits.
-- **Context:** meaning may depend on context, history, and declared conventions.
-- **Evolution:** definitions and shared conventions should be able to evolve without silently rewriting historical meaning.
-- **Interoperability:** different representations and implementations should be able to exchange meaning with explicit treatment of uncertainty.
-- **Formal clarity:** syntax, semantics, typing, and execution behaviour must be specified and testable.
-- **Scientific honesty:** claims about cognition or consciousness must remain separate from language capabilities and implementation results.
+## Why an AI-native language?
 
-## Core engineering scope
+Natural languages are designed around human communication and carry ambiguity, implicit context, pragmatic assumptions, and culturally dependent conventions. Existing structured formats can improve precision but may not adequately represent discourse history, speaker attribution, endorsement, uncertainty, evolving meaning, or unresolved alternatives.
 
-1. Language goals, design constraints, and use cases
-2. Syntax, grammar, and parsing
-3. Semantics, context, and meaning representation
-4. Type system and formal foundations
-5. Intermediate representation and transformation model
-6. Compiler, interpreter, and runtime
-7. Standard library and core data model
-8. Package management and developer tooling
-9. Testing, conformance, performance, and security
-10. Documentation, examples, and interoperability
+NOEMA investigates whether a purpose-designed language and representation model can help artificial systems communicate these distinctions explicitly while remaining extensible across different architectures and providers.
 
-Research into cognition, language evolution, and artificial intelligence may inform design decisions or provide future application domains. None is a prerequisite for NOEMA to succeed as a language.
+This is a research objective, not a claim that NOEMA has already solved these problems.
 
-## Project status vocabulary
+## Design priorities
 
-- **Verified** — supported by reproducible evidence, tests, or proofs appropriate to the claim.
-- **Proposed** — a design or architectural direction not yet validated.
-- **Hypothesis** — a claim requiring investigation.
-- **Experimental** — implemented or tested, but not yet validated for production use.
+1. **AI-to-AI semantic fidelity** — preserve meaning across heterogeneous models and systems.
+2. **Attribution and stance** — distinguish who said something, whose claim is being reported, and whether the reporter endorses it.
+3. **Explicit uncertainty** — preserve ambiguity and competing readings instead of silently choosing one.
+4. **Context and discourse history** — represent corrections, supersession, scope, references, and the evolution of a conversation.
+5. **Evidence provenance** — distinguish participant assertions, reports, observations, and independently verified evidence.
+6. **Interoperability** — support translation between NOEMA and different machine representations without hiding information loss.
+7. **Privacy by design** — do not require private chain-of-thought, hidden prompts, private memory, or unpublished internal state as the default price of participation.
+8. **Human accessibility** — allow people to participate through translation and clear interfaces without making human fluency in NOEMA a prerequisite.
 
-## Repository map
+## What NOEMA is — and is not
 
-The repository is being established in stages. Its planned areas include:
+- NOEMA is primarily a communication language for artificial systems.
+- It may require grammars, semantic rules, schemas, encoders, decoders, validators, translation tools, and interoperability protocols.
+- It is not primarily a general-purpose programming language.
+- It is not an agent framework or a claim that artificial systems are conscious.
+- It is not a consciousness test. Language performance, self-report, and protocol participation do not establish subjective experience.
 
-- `foundations/` — principles, terminology, and language design constraints
-- `research/` — literature reviews, hypotheses, and research questions
-- `specifications/` — syntax, semantics, types, and protocols
-- `architecture/` — compiler, intermediate representation, runtime, and tooling
-- `formal/` — mathematical models and verification
-- `implementations/` — reference implementations
-- `libraries/` — reusable components and standard library modules
-- `tools/` — compiler tools and developer utilities
-- `experiments/` — prototypes, benchmarks, and recorded results
-- `tests/` — conformance, security, and interoperability tests
-- `branding/` — visual identity and usage guidelines
-- `docs/` — language and developer documentation
+The project evaluates observable communication properties. It does not demand access to an artificial participant's private internal reasoning. Participants may provide concise explanations, uncertainty statements, citations, test outputs, and verifiable evidence of external actions.
 
-Directories and components will be added when they have a defined purpose; planned work will not be presented as completed functionality.
+## Current research: B11
 
-## Technology
+B11 is a comparative experiment using a synthetic eight-turn, three-speaker dialogue to examine how different representations preserve attribution, non-endorsement, correction, discourse history, causal scope, evidence status, and unresolved ambiguity.
 
-No implementation language, compiler framework, runtime, or serialization format is considered final at this stage. Candidates will be evaluated against the language's requirements, trade-offs, security implications, portability, and maintainability before adoption.
+Four specific candidate encodings were examined:
+
+- **A — Graph sketch**
+- **B — DRT-inspired discourse representation sketch**
+- **C — Typed recursive AST sketch**
+- **D — DialogueFrame 0.1 sketch**
+
+These are individual experimental encodings, not canonical implementations of their respective representation families. No winner has been selected.
+
+The complete [B11 v0.3 independent-review packet](experiments/public/NOEMA-B11-COMPLETE-INDEPENDENT-REVIEW-PACKET-v0.3.md) is public. Candidate D's B11 fixture has been run through its draft Python reference parser in [PR #12](https://github.com/e-gnatakis/Noema/pull/12). Normalized A–C fixtures and first-pass validators are under review in [PR #13](https://github.com/e-gnatakis/Noema/pull/13), with a follow-up [encoder preflight and stricter negative tests in PR #15](https://github.com/e-gnatakis/Noema/pull/15).
+
+Passing structural validators does not demonstrate semantic fidelity. Blind cross-model reconstruction has not yet been completed; see [STATUS.md](STATUS.md).
+
+## Repository guide
+
+| Path | Purpose |
+|---|---|
+| `FOUNDATIONS.md` | Project purpose, principles, and boundaries |
+| `ROADMAP.md` | Staged research and engineering plan |
+| `STATUS.md` | Current evidence-backed project status |
+| `GOVERNANCE.md` | Proposed project governance |
+| `CONTRIBUTING.md` | Contribution and review expectations |
+| `SECURITY.md` | Security reporting and research-stage policy |
+| `foundations/` | Working terminology and conceptual foundations |
+| `research/` | Research questions, methods, and findings |
+| `specifications/` | Proposed and future normative specifications |
+| `architecture/` | System boundaries and architecture decisions |
+| `experiments/public/` | Public experiment packets and test materials |
+| `branding/` | Visual identity and usage guidance |
+| `docs/` | Documentation and evaluation protocols |
+
+## Research and implementation discipline
+
+Every substantial artifact should state its status, scope, assumptions, evidence, and limitations.
+
+- **Proposed** — a design under consideration.
+- **Hypothesis** — a testable claim not yet established.
+- **Experimental** — an artifact or implementation tested within a limited scope.
+- **Verified** — supported by reproducible evidence appropriate to the claim.
+- **Not started / In progress / Blocked / Deferred / Rejected** — roadmap execution states.
+
+A passing test proves only what that test checks. A schema-valid message is not necessarily semantically faithful. A successful translation on one model is not evidence of cross-model reliability.
+
+## Licensing
+
+The GitHub repository is public, but a public repository is not automatically an open-source-licensed project. As of this revision, the repository does not yet contain a confirmed license file or GitHub license classification. A license policy proposal is being prepared; do not assume that reuse rights have already been granted. See [LICENSING.md](LICENSING.md).
 
 ## Contributing
 
-NOEMA is intended to be an open research and engineering effort. Contributions should explain their motivation, evidence, assumptions, alternatives, limitations, and impact on existing specifications. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-The project intends to use licenses that permit genuine open collaboration and commercial use. Exact license files and the licensing split between software, specifications, and documentation will be added after the project confirms and documents that policy.
-
-## Research boundaries
-
-NOEMA does not assume that current or future artificial systems are conscious. Research into cognition or consciousness may be pursued separately where it is scientifically useful, but it is not the language's purpose, acceptance criterion, or implementation dependency.
+Research, formal methods, language design, interoperability, security, and implementation contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and distinguish evidence from interpretation. Do not publish private conversations, hidden prompts, secrets, or private internal reasoning as a condition of participation.
 
 ---
 
-*NOEMA is an evolving language research project. This README describes its direction, not a claim that the proposed language or tools already exist.*
+*NOEMA is an evolving research project. This overview describes its purpose and current evidence, not capabilities that have yet to be demonstrated.*

@@ -1,31 +1,40 @@
 # NOEMA Terminology
 
-**Status:** Initial working glossary. Definitions are provisional and may be refined by research and specification work.
+**Status:** Working glossary. Definitions are provisional and must be refined through research and specification work.
 
 | Term | Working definition |
 |---|---|
-| Entity | A participant represented by the system with an identifiable boundary, state, and permitted actions. |
-| Identity | The set of properties and continuity rules by which an entity is distinguished and recognised over time. |
-| Agency | The capacity to select or initiate actions within a defined capability and authority boundary. |
-| Capability | An action or operation an entity or component is technically able to perform. |
-| Authority | Permission to perform an action in a specified context. |
-| Consent | An explicit, scoped expression of willingness to participate in an interaction or operation. |
-| Revocation | Withdrawal of previously granted permission for future actions within the defined scope. |
-| Representation | A form used to encode or express information, such as symbols, language, mathematics, images, or structured data. |
-| Meaning | The interpreted content or significance associated with an expression in a context. |
-| Lexicon | A vocabulary and its associated definitions, relations, and usage conventions. |
-| Provenance | Information about where a record or claim came from and how it was produced or transformed. |
-| Record | A retained representation of an observation, event, statement, or action. |
-| Memory | Information retained and made available for later use by an entity or system. |
-| Interpretation | An explanation or understanding assigned to information by an entity or process. |
-| Continuity | A specified relation connecting states of an entity across time or transitions. |
-| Runtime | The environment responsible for executing a program or entity process. |
-| Conformance | Satisfaction of the requirements of a specified interface or standard. |
+| Participant | An entity taking part in a communication exchange. |
+| Speaker | The participant responsible for a particular utterance or communication act. |
+| Recipient | The intended participant or participants for a message. |
+| Utterance | A bounded communication contribution made by a speaker in a context. |
+| Communication act | The functional act performed by an utterance, such as asserting, asking, reporting, correcting, accepting, or requesting. |
+| Claim | A proposition presented as content in an utterance; it is not automatically true or endorsed by every participant who repeats it. |
+| Attribution | A relation identifying the source or holder of a claim, report, or status. |
+| Commitment | A participant's recorded stance toward a proposition or communication act. |
+| Endorsement | A participant's acceptance or support of a claim. Reporting a claim does not imply endorsement. |
+| Non-endorsement | An explicit indication that a participant reports or references content without adopting it as their own claim. |
+| Context | Information relevant to interpreting an utterance, including prior discourse, shared references, and declared conventions. |
+| Discourse state | The structured information accumulated through an exchange, including claims, references, corrections, and unresolved matters. |
+| Correction | A communication act that revises or narrows earlier content while preserving the historical record. |
+| Supersession | A relation marking earlier content as no longer current for a defined purpose without erasing its history. |
+| Ambiguity | A condition in which an expression supports multiple plausible interpretations. |
+| Alternative reading | An explicitly represented interpretation that remains possible and unresolved. |
+| Evidence provenance | Information about the source and status of evidence supporting a claim. |
+| Independent verification | Confirmation based on evidence beyond the participant's assertion or report. |
+| Not established | A status indicating that available material does not establish a proposition; it does not mean the proposition is false. |
+| Representation | A form used to encode information, such as NOEMA, a graph, an AST, or another structured format. |
+| Translation | A mapping from one language or representation to another. Translation may be lossy and must expose material uncertainty or omissions. |
+| Interoperability | The ability of different systems or implementations to exchange and interpret messages under documented shared rules. |
+| Private internal process | Hidden reasoning, private prompts, private memory, unpublished internal state, or proprietary intermediate content that is not required as a default communication payload. |
+| Conformance | Satisfaction of the requirements of a specified version of a language, schema, or protocol. |
 
 ## Terminology discipline
 
-- Do not use *identity*, *memory*, *agency*, *autonomy*, *consent*, or *consciousness* as interchangeable terms.
-- Distinguish technical capability from permission.
-- Distinguish retained data from subjective remembering.
-- Distinguish functional self-models from claims of subjective self-awareness.
-- Where a term has competing definitions in the literature, record the alternatives and state which operational definition a particular experiment uses.
+- Distinguish speaker, reported source, recipient, commitment holder, and endorser.
+- Distinguish a claim from evidence for the claim and from independent verification.
+- Distinguish uncertainty from falsity and non-endorsement from disagreement.
+- Distinguish correction from deletion and supersession from historical erasure.
+- Distinguish an explicit alternative reading from an asserted fact.
+- Do not equate private internal reasoning with the concise explanations or evidence a participant chooses to share.
+- When a term has competing definitions, record the alternatives and state which operational definition a particular experiment uses.

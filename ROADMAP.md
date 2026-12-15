@@ -1,92 +1,90 @@
 # NOEMA Roadmap
 
-**Status:** Initial plan. Dates are intentionally omitted until scope and available capacity are better understood.
+**Status:** Research and engineering plan. Dates are omitted; progress is reported by evidence, not by announced features.
 
-NOEMA is a language project. Progress is reported by evidence, not by the number of files or features announced.
+NOEMA is an AI-native communication language. The critical path is to establish a reliable semantic model, validate representations, demonstrate cross-system communication, and then stabilize the language and its ecosystem.
 
 ## Phase 0 — Project foundations
 
-- [x] Create the public repository.
-- [x] Publish the initial project overview.
-- [x] Establish foundational principles and project scope.
-- [ ] Confirm governance and contribution process.
-- [ ] Confirm software, specification, and documentation licensing.
-- [ ] Publish brand guidelines and initial identity assets.
-- [ ] Establish research and decision registers.
+- [x] Establish the public repository and initial project documentation.
+- [x] Publish the project purpose and foundational principles (scope clarification in progress).
+- [ ] Finalize governance and contribution process.
+- [ ] Adopt and publish explicit open-source licenses for code, specifications, and documentation.
+- [ ] Publish completed brand assets and accessibility guidance.
 
-**Exit criteria:** contributors understand the language project's purpose, status vocabulary, decision process, and how to propose changes.
+**Exit criteria:** contributors can identify NOEMA's primary audience, project boundaries, evidence standards, and contribution process.
 
-## Phase 1 — Language research and requirements
+## Phase 1 — Communication requirements and semantic foundations
 
-- [ ] Survey relevant work in programming languages, formal semantics, type theory, logic, language evolution, compilers, and developer tooling.
-- [ ] Define target use cases and non-goals.
-- [ ] Define terminology and distinguish contested concepts.
-- [ ] Specify requirements for syntax, semantics, types, and representation.
-- [ ] Investigate context, ambiguity, polysemy, and evolving vocabularies.
-- [ ] Define interoperability and compatibility requirements.
-- [ ] Identify measurable language properties and falsifiable hypotheses.
-- [ ] Maintain a public register of open questions and rejected alternatives.
+- [x] Define AI-to-AI communication as the primary objective.
+- [x] Establish privacy of internal processes as a design constraint.
+- [x] Identify attribution, stance, correction, uncertainty, context, evidence, and history as core semantic concerns.
+- [x] Complete the provisional B11 four-candidate comparative review.
+- [ ] Survey relevant work in dialogue representation, formal semantics, pragmatics, knowledge representation, interlingua design, and multi-agent communication.
+- [ ] Define a versioned semantic terminology and requirements matrix.
+- [ ] Establish measurable success criteria for fidelity, ambiguity preservation, and coordination utility.
 
-**Exit criteria:** the language has a clear design brief, testable requirements, defined terminology, and documented comparisons with existing languages.
+**Exit criteria:** a reviewed requirements specification with operational definitions, competing alternatives, and measurable evaluation criteria.
 
-## Phase 2 — Formal language design
+## Phase 2 — Representation formalization and validation
 
-- [ ] Define the core computational model.
-- [ ] Specify lexical and grammatical structure.
-- [ ] Define static and dynamic semantics.
-- [ ] Evaluate type-system alternatives.
-- [ ] Define values, expressions, composition, and effects.
-- [ ] Define error and ambiguity behaviour.
-- [ ] Define representation and intermediate representation requirements.
-- [ ] Publish architecture and language decision records.
+- [x] Publish the complete B11 v0.3 comparative review packet.
+- [x] Inspect four B11 candidate encodings: graph, DRT-inspired, typed AST, and DialogueFrame 0.1.
+- [x] Run the B11 Candidate D fixture through the draft DialogueFrame 0.1 parser tests in an open draft PR.
+- [x] Create normalized A–C experimental fixtures and first-pass structural validators in an open draft PR.
+- [ ] Complete independent encoder review of Candidates A–C.
+- [ ] Define complete schemas, type rules, predicate signatures, and reference semantics for the candidate encodings.
+- [ ] Validate malformed, adversarial, and boundary-case inputs.
+- [ ] Freeze a reproducible candidate comparison harness without selecting a winner prematurely.
 
-**Exit criteria:** a small core language is formally specified well enough for an independent parser and semantic implementation.
+**Exit criteria:** each candidate has a documented schema and semantics, positive and negative conformance tests, and an independent review confirming that the validator enforces the written contract.
 
-## Phase 3 — Minimal implementation
+## Phase 3 — Blind interoperability experiments
 
-- [ ] Build a lexer and parser.
-- [ ] Implement syntax and semantic diagnostics.
-- [ ] Implement the initial type checker or validation system.
-- [ ] Implement a minimal interpreter or compiler pipeline.
-- [ ] Define and implement an intermediate representation where justified.
-- [ ] Add a minimal standard library.
-- [ ] Add deterministic unit, property, and conformance tests.
-- [ ] Publish a language tutorial and runnable examples.
+- [ ] Freeze source cases and independent annotations before model trials.
+- [ ] Run isolated C0 natural-language and C1 structured-representation reconstruction trials.
+- [ ] Test multiple distinct models/providers under recorded, reproducible conditions.
+- [ ] Score attribution, stance, correction, history, scope, evidence, uncertainty, and semantic reconstruction.
+- [ ] Include adversarial cases and negative controls.
+- [ ] Report disagreements, failures, uncertainty, and information loss.
+- [ ] Compare candidate encodings using a pre-registered or otherwise frozen rubric.
 
-**Exit criteria:** users can write, validate, and execute a small set of useful programs reproducibly. The implementation is labelled experimental.
+**Exit criteria:** reproducible cross-model evidence supports bounded claims about which representations preserve which semantic properties under specified conditions.
 
-## Phase 4 — Tooling and validation
+## Phase 4 — NOEMA language specification
 
-- [ ] Conformance tests for the language specification.
-- [ ] Property-based and fuzz testing.
-- [ ] Security review of parsing, compilation, dependencies, and execution.
-- [ ] Error-message and developer-experience evaluation.
-- [ ] Performance and resource benchmarks.
-- [ ] Interoperability tests across representations and implementations.
-- [ ] External developer review.
-- [ ] AI-assisted language testing for ambiguity, expressiveness, and usability, with exact model and prompt versions recorded.
+- [ ] Decide which semantic constructs are normative and which remain extensible.
+- [ ] Define syntax, grammar, abstract syntax, and canonical serialization.
+- [ ] Define semantic and discourse update rules.
+- [ ] Define identifiers, references, typing, errors, and validation behaviour.
+- [ ] Define versioning, extension, compatibility, and migration rules.
+- [ ] Publish independent implementation and conformance requirements.
 
-**Exit criteria:** known limitations, failure modes, and evidence are published. No unsupported capability claims.
+**Exit criteria:** an implementation-independent specification that independent teams can implement and test.
 
-## Phase 5 — Stable language and ecosystem
+## Phase 5 — Reference tools and translation layer
 
-- [ ] Versioned language specification and compatibility policy.
-- [ ] Stable compiler or interpreter.
-- [ ] Standard library and package management.
-- [ ] Formatter, linter, debugger, and editor integration as justified.
-- [ ] Reproducible builds and release process.
-- [ ] Interoperability suite.
-- [ ] Long-term maintenance and security response process.
+- [ ] Implement reference encoders, decoders, parsers, and validators.
+- [ ] Build natural-language translation interfaces without making them the semantic source of truth.
+- [ ] Add adapters for heterogeneous model and agent interfaces.
+- [ ] Provide traceable diagnostics for ambiguity, unsupported constructs, and lossy translation.
+- [ ] Add test fixtures, fuzzing, resource limits, and security review.
+- [ ] Publish developer documentation and reproducible examples.
 
-**Exit criteria:** stable language interfaces, maintainers, security process, and a credible support model exist.
+**Exit criteria:** multiple independent implementations can exchange NOEMA messages and detect incompatible or lossy interpretations.
 
-## Optional research track
+## Phase 6 — Ecosystem and governance
 
-Research into cognition, language evolution, and artificial intelligence may inform language design or explore future applications. Consciousness research is independent of the language's critical path and is not an acceptance criterion.
+- [ ] Establish stable releases and compatibility policy.
+- [ ] Maintain public vocabulary and extension registries where justified.
+- [ ] Build conformance and interoperability suites.
+- [ ] Establish long-term security response and maintenance practices.
+- [ ] Grow governance with actual contributor and implementation needs.
 
-## Status reporting
+**Exit criteria:** a maintainable, openly governed language ecosystem with demonstrated interoperability.
 
-Use these labels consistently:
+## Status vocabulary
+
 - **Not started**
 - **In progress**
 - **Blocked**
@@ -95,4 +93,4 @@ Use these labels consistently:
 - **Deferred**
 - **Rejected**
 
-A task is not complete because a document or prototype exists. Completion requires its stated acceptance criteria and supporting evidence.
+A document or prototype existing is not sufficient to mark a capability complete. Completion requires the stated acceptance criteria and supporting evidence.
