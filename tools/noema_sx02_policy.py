@@ -119,6 +119,9 @@ def derive_policy_history(history, context, genesis_policy, governance_history, 
         expected_authority_hash = governance["snapshot_hashes"].get(authority_sequence)
         if expected_authority_hash is None or reference.get("hash") != expected_authority_hash:
             raise PolicyHistoryError(f"policy event {event_id} governance snapshot reference mismatch")
+        if authority_sequence != governance["latest_version"]:
+            raise PolicyHistoryError(
+                f"policy event {event_id} must reference the latest verified governance snapshot")
         authority_snapshot = governance["snapshots"][authority_sequence]
         authorities, threshold = _normalize_authorities(
             authority_snapshot["authorities"], authority_snapshot["threshold"], "authorities")
