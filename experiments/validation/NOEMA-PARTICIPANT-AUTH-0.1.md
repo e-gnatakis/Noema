@@ -1,6 +1,6 @@
 # NOEMA-PARTICIPANT-AUTH/0.1 — Authenticated participant identity and authorization
 
-**Status:** design contract; experimental and not ratified. No cryptographic verifier is implemented by this document.
+**Status:** experimental implementation exists in `tools/noema_sx02_auth.py`; not ratified. Verification is gated by externally supplied registry and policy objects.
 
 ## 1. Purpose
 
@@ -43,13 +43,13 @@ The authenticated event profile MUST bind at least:
 
 The signature MUST cover all event fields whose alteration could change meaning, causal placement, identity, or authorization. The signature field itself is excluded from the signed bytes.
 
-The implementation MUST define an interoperable deterministic signing representation. It MUST NOT rely on incidental dictionary insertion order, whitespace, platform defaults, or an unspecified JSON serializer. Until a canonical representation is selected and implemented, no implementation may claim cross-language signature interoperability.
+The implementation defines the restricted `NOEMA-PARTICIPANT-AUTH/0.1` signing profile in `signing_bytes`: a domain-separation prefix followed by UTF-8 canonical JSON for an envelope containing profile, context, and the complete event. Object keys are ordered by UTF-16BE code units; strings are emitted as unescaped UTF-8 JSON strings; arrays preserve order; only null, booleans, strings, arrays, objects, and integers in the interoperable safe-integer range are accepted. Floating-point values and surrogate code points are rejected. The `auth` envelope is excluded from the signed event. This is a deliberately restricted canonical JSON profile, not a claim of full RFC 8785 compatibility.
 
 Signatures are detached evidence attached to immutable event records. Editing any covered field invalidates the signature.
 
 ## 4. Cryptographic requirements
 
-The initial implementation target is Ed25519 with a maintained, audited cryptographic library. The protocol MUST identify the exact algorithm and public-key encoding. It MUST reject malformed key and signature lengths and malformed encodings.
+The implementation uses Ed25519 through the maintained `cryptography` package. Public keys are raw 32-byte values encoded as strict base64 in the trusted registry; signatures are 64-byte values encoded as strict base64 in the event auth envelope. Unsupported algorithms and malformed encodings fail closed. CI installs `cryptography>=42,<47` for the authentication test suite.
 
 A test-only fake verifier is not cryptographic evidence and MUST NOT be presented as production authentication. A home-grown signature algorithm is prohibited.
 
@@ -131,14 +131,17 @@ Those properties require separate models and evidence.
 - pending proposal under a changed policy;
 - invalid acceptance cannot contribute to an accepted status.
 
-## 10. Implementation gate
+## 10. Implemented scope and remaining gate
 
-This contract is not implemented by adding signature-shaped fields or a mock verifier. Before claiming authenticated resolution, the repository must contain:
-- a selected interoperable signing-byte representation;
-- a maintained Ed25519 implementation;
-- a trusted registry and policy input boundary;
-- production verification code;
-- adversarial tests above;
-- documented key lifecycle and historical-verification semantics.
+The current implementation provides:
+- deterministic signing bytes under the restricted profile above;
+- Ed25519 signature verification using `cryptography`;
+- externally supplied, context-scoped participant registry and authorization policy;
+- actor-to-key binding, active membership/key checks, proposer authorization, acceptor authorization, and policy-derived required-participant matching;
+- `verify_authenticated_history`, which fails closed if any event is unsigned, malformed, unknown, revoked, unauthorized, or has an invalid signature;
+- `merge_authenticated_histories`, which authenticates both input histories before invoking the existing causal merge;
+- adversarial unit tests for mutation, actor substitution, wrong signer, replay across context, revoked keys, inactive participants, malformed signatures, roster mismatch, and authorization failures.
 
-Until then, NOEMA-CONFLICT-RESOLUTION/0.1 remains an assertion-based experimental mechanism.
+This is an experimental verifier, not a production identity service. The trusted registry and policy are caller-supplied; their provenance, distribution, updates, and signatures are not yet authenticated by NOEMA. The current policy uses one context-wide required roster and proposer allowlist. Key rotation and historical revocation semantics are not automated. No hardware-backed key custody, threshold signatures, consensus, roster discovery, or semantic truth guarantee is provided. Existing `merge_concurrent_histories` remains assertion-based; callers must explicitly use `merge_authenticated_histories` to enforce authentication.
+
+Before ratification, add authenticated registry/policy lifecycle records, historical key-validity semantics, independent cross-language signing test vectors, and integration tests proving every resolution acceptance is counted only after authentication. NOEMA-CONFLICT-RESOLUTION/0.1 remains assertion-based unless invoked through the authenticated wrapper.
