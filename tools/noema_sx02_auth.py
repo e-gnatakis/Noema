@@ -136,6 +136,10 @@ def verify_authenticated_history(history: dict, registry: dict, policy: dict) ->
         raise ParticipantAuthError("history requires a non-empty context")
     participants = _validate_registry(registry, context)
     required, proposers = _validate_policy(policy, context)
+    for participant_id in required | proposers:
+        participant = participants.get(participant_id)
+        if participant is None or participant.get("status") != "active":
+            raise ParticipantAuthError(f"policy references unknown or inactive participant: {participant_id}")
 
     try:
         from cryptography.exceptions import InvalidSignature
@@ -154,6 +158,8 @@ def verify_authenticated_history(history: dict, registry: dict, policy: dict) ->
         if not isinstance(event, dict):
             raise ParticipantAuthError("events must be objects")
         event_id, actor = event.get("event_id"), event.get("actor")
+        if not isinstance(actor, str) or not actor:
+            raise ParticipantAuthError("event actor must be a non-empty participant ID")
         if not isinstance(event_id, str) or not event_id or event_id in seen:
             raise ParticipantAuthError("event IDs must be unique non-empty strings")
         seen.add(event_id)
@@ -168,6 +174,8 @@ def verify_authenticated_history(history: dict, registry: dict, policy: dict) ->
         if auth.get("alg") != "Ed25519":
             raise ParticipantAuthError(f"event {event_id} uses unsupported signature algorithm")
         key_id = auth.get("key_id")
+        if not isinstance(key_id, str) or not key_id:
+            raise ParticipantAuthError(f"event {event_id} key_id must be a non-empty string")
         key = participant.get("keys", {}).get(key_id)
         if key is None:
             raise ParticipantAuthError(f"unknown key {key_id} for participant {actor}")
@@ -190,8 +198,9 @@ def verify_authenticated_history(history: dict, registry: dict, policy: dict) ->
                 raise ParticipantAuthError(f"participant {actor} is not authorized to propose")
             spec = event.get("payload", {}).get("resolution") if isinstance(event.get("payload"), dict) else None
             declared = spec.get("required_participants") if isinstance(spec, dict) else None
-            if (not isinstance(declared, list) or len(declared) != len(set(declared))
-                    or set(declared) != required):
+            if (not isinstance(declared, list)
+                    or any(not isinstance(value, str) or not value for value in declared)
+                    or len(declared) != len(set(declared)) or set(declared) != required):
                 raise ParticipantAuthError("proposal required_participants do not match trusted policy")
         elif kind == "accept_resolution":
             if actor not in required:
