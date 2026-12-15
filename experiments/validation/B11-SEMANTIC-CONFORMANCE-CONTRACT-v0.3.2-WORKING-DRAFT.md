@@ -30,6 +30,8 @@ All identifiers are case-local and unique across object kinds. A single ID canno
 | t1–t8 | Turn | The eight source turns. |
 | RUN2 | TestRun | The staging Run-2 context. |
 | B11:claim-slot:staging-reduction | TargetContext | Case-local discourse slot for the claim corrected from claim_1 to claim_2. The ID is assigned by this contract; its identity is grounded in the explicit correction/reference chain, not inferred from co-presence. |
+| B11:plural-gold-v0.1 | SourceAnnotation | Frozen plural-annotation record in the B11 review packet. |
+| B11:evidence-boundary-v0.1 | SourceAnnotation | Frozen source-packet evidence-boundary annotation. |
 | P1 | Proposition | The content of A's initial broad causal-reduction claim. |
 | P2 | Proposition | C's narrower proposition that a reduction was recorded in Run 2. |
 | claim_1 | ClaimVersion | A's initial broad staging-reduction claim; content_ref=P1. |
