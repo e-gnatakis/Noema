@@ -251,7 +251,7 @@ class ValidatorTests(unittest.TestCase):
               (quotes (quote (of_act source1) (fidelity partial) (executes no)
                 (body (speaker a) (op ASSERT) (item #invented)))))))
         """
-        with self.assertRaisesRegex(ValidationError, "altered, invented"):
+        with self.assertRaisesRegex(ValidationError, "preserve source item"):
             validate(parse(frame))
 
     def test_external_quote_requires_verifiable_source_payload(self):
