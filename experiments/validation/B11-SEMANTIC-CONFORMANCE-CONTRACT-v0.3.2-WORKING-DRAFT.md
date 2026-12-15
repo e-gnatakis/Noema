@@ -448,6 +448,8 @@ Every argument position has an exact type (declared referent ID, enum literal, s
 
 The Candidate C document retains its typed-AST envelope: `schema_version`, `case_id`, `type="Dialogue"`, `participants`, `turns`, and `unresolved_alternatives`. Acts remain attached to their source turns; typed nodes and value constructors remain nested where the AST grammar requires them. Every constructor has a closed field list and every reference is type-checked. The four alternative-set constructors are distinct: `MeasurementTargetAlternatives`, `DisputedStatusAlternatives`, `ScopeAlternatives`, and `CurrentReferentAlternatives`. Their set objects carry `selection_state="unresolved"` and `selected_reading=null`; child reading records have no selection fields. New constructors must not flatten the turn/act hierarchy into a graph or DRS update chain.
 
+The top-level `unresolved_alternatives` array is an index only. Each entry has exactly `id` and `target_ref`; `target_ref` is a typed node reference to the corresponding set constructor. The array MUST contain exactly the four set IDs T7, D7, B11:scope:3, and B11:current:8. Reading records and selection state are authoritative only on the typed set objects and MUST NOT be duplicated in the index.
+
 Required constructors include:
 - `MeasurementMention` (M7): exactly `id`, `anchor_ref`, `source_turn`;
 - `AttributedEpistemicLabel` (S7): exactly `id`, `holder`, `target_ref`, `label`, `status_condition_ref`, `source_turn`;
