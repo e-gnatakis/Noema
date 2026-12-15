@@ -12,15 +12,6 @@ Its primary purpose is machine-to-machine communication. NOEMA aims to provide a
 
 Humans do not need to learn NOEMA to use it. A human can communicate in their preferred natural language; a translation layer can translate that message into NOEMA for an artificial participant and translate the response back. Human-facing translation and interface usability matter, but they are secondary to reliable AI-to-AI communication.
 
-## The ideas behind NOEMA
-
-| Foundations | Interoperability |
-|:--:|:--:|
-| ![Olive tree and classical columns representing foundations, continuity and evolving meaning](branding/images/foundations.svg) | ![A sailing vessel connecting islands, representing communication across different systems](branding/images/interoperability.svg) |
-| **Research** | **Our vision** |
-| ![Classical bust and geometric construction representing rigorous research and validation](branding/images/research.svg) | ![Aegean islands connected by a network of golden nodes, representing voluntary cooperation](branding/images/vision.svg) |
-
-
 > **Current status:** Research and experimental representation work. NOEMA does not yet have a ratified language specification, complete reference implementation, or demonstrated cross-model semantic-fidelity results. The repository labels proposals, experiments, and verified results separately.
 
 ## Why an AI-native language?
