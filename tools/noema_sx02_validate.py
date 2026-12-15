@@ -102,26 +102,53 @@ def atom_list(field: list, label: str, minimum: int = 1) -> list[str]:
         raise ValidationError(f"{label} must contain at least {minimum} atom(s)")
     return values
 
-def check_quote(node: Any, known_acts: set[str]) -> None:
+def _ordered_subsequence(candidate: list, source: list) -> bool:
+    cursor = 0
+    for field in candidate:
+        while cursor < len(source) and source[cursor] != field:
+            cursor += 1
+        if cursor >= len(source):
+            return False
+        cursor += 1
+    return True
+
+def check_quote(node: Any, known_acts: dict[str, Any]) -> None:
     if tag(node) != "quote":
         raise ValidationError("quotes field may contain only quote records")
     f = field_map(node, {"of_act","fidelity","executes","body"},
                   {"of_act","fidelity","executes","body"}, "quote")
-    if scalar(f["of_act"], "quote.of_act") not in known_acts:
+    source_id = scalar(f["of_act"], "quote.of_act")
+    if source_id not in known_acts:
         raise ValidationError("quote references unknown source act")
-    if scalar(f["fidelity"], "quote.fidelity") not in {"faithful","partial","uncertain"}:
+    fidelity = scalar(f["fidelity"], "quote.fidelity")
+    if fidelity not in {"faithful","partial","uncertain"}:
         raise ValidationError("invalid quote fidelity")
     if scalar(f["executes"], "quote.executes") != "no":
         raise ValidationError("quoted records must have executes=no")
-    if len(f["body"]) < 2:
-        raise ValidationError("quote body must preserve source content")
+    body = f["body"]
+    if tag(body) != "body" or any(not isinstance(part, list) for part in body[1:]):
+        raise ValidationError("quote body must contain source act field records")
+    source = known_acts[source_id]
+    if not isinstance(source, dict) or not isinstance(source.get("record"), list):
+        raise ValidationError("source act payload unavailable; quote fidelity cannot be verified")
+    source_fields = source["record"]
+    quoted_fields = body[1:]
+    if not source_fields or tag(source_fields[0]) != "speaker":
+        raise ValidationError("source act has no verifiable speaker field")
+    if not quoted_fields or quoted_fields[0] != source_fields[0]:
+        raise ValidationError("quote must preserve the original source speaker")
+    if fidelity == "faithful":
+        if quoted_fields != source_fields:
+            raise ValidationError("faithful quote payload does not exactly match source act")
+    elif not _ordered_subsequence(quoted_fields, source_fields):
+        raise ValidationError("partial/uncertain quote contains altered, invented, or reordered source fields")
     def walk(value):
         if isinstance(value, list):
             if tag(value) == "act":
                 raise ValidationError("quoted body cannot introduce a live act")
             for part in value:
                 walk(part)
-    walk(f["body"])
+    walk(body)
 
 def check_qualification(node: Any, authors: dict[str, str],
                        definition_positions: dict[str, int], position: int) -> None:
@@ -204,7 +231,7 @@ def validate(tree: Any, context_registry: dict | None = None,
             raise ValidationError(f"unsupported top-level operation: {operation}")
         required, optional = schemas[operation]
         f = field_map(act,required|optional,required,operation)
-        act_index[aid] = {"speaker":speaker,"operation":operation}
+        act_index[aid] = {"speaker":speaker,"operation":operation,"record":act[2:]}
         if operation in {"ASSERT","OPEN"}:
             item, author = scalar(f["item"],"item"), scalar(f["author"],"author")
             if not ITEM.fullmatch(item) or author != speaker:
@@ -282,7 +309,9 @@ def validate(tree: Any, context_registry: dict | None = None,
                 if tag(f["quotes"])!="quotes" or len(f["quotes"])<2:
                     raise ValidationError("quotes field must contain at least one quote")
                 for q in f["quotes"][1:]:
-                    check_quote(q,(set(act_index)-{aid})|set(external.get("acts",{})))
+                    known_quote_sources = dict(external.get("acts", {}))
+                    known_quote_sources.update({key: value for key, value in act_index.items() if key != aid})
+                    check_quote(q, known_quote_sources)
 
     for ref, owner, kind, ref_position in pending:
         if kind=="ask_about":
