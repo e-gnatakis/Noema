@@ -80,7 +80,7 @@ The act ID identifies the speech act, not the proposition/item it references. It
 | `ASSERT` | Speaker asserts an item. | External verification or universal truth. |
 | `OPEN` | Speaker raises an unresolved item. | Assertion that one candidate is true. |
 | `REPORT` | Speaker reports an existing item with explicit source and stance. | Endorsement or authorship transfer. |
-| `QUOTE` | Embeds a source act/item as non-binding content. | Re-execution of the quoted operation. |
+
 | `ADOPT` | Speaker adopts an item into their own commitment store. | Other participants adopt it. |
 | `SUPERSEDE` | Speaker changes their own active pointer from an old item to a new item, retaining history. | Retraction, falsification, deletion, or consensus. |
 | `RETRACT` | Speaker withdraws their own prior commitment. | The proposition is objectively false. |
@@ -102,9 +102,9 @@ An item is introduced once:
 ```
 
 - The author is immutable.
-- A later REPORT or QUOTE references the original item and author.
+- A later REPORT references the original item and author; quotation is represented by a nested inert `quote` record.
 - A REPORT has a separate reporter field.
-- A QUOTE preserves the quoted act's speaker, operation, item, author, and payload.
+- A nested `quote` record preserves the quoted act's speaker, operation, item, author, and payload.
 - No later operation may redefine an existing item ID.
 - A report chain records each reporting act separately; it never replaces the original author with the most recent reporter.
 
@@ -238,14 +238,14 @@ This candidate deliberately does not define a one-agent `store shared` operation
 
 The report preserves a as author and b as reporter.
 
-### 7.2 Quote
+### 7.2 Quoted record
 
 ```lisp
 (quote (of_act act_a01) (fidelity faithful) (executes no)
   (body ...))
 ```
 
-A quote is data. The operation inside its body is not executed. The fidelity label records the quoting participant's claim about fidelity; it is not an independent verification.
+`quote` is a nested data constructor, not a top-level operation. It is permitted only in fields that explicitly accept quoted records, such as a REPLY's `(quotes ...)` field. The operation inside its body is never executed, never registered as a new live act, and never allowed to mutate state. The fidelity label records the enclosing speaker's claim about fidelity; it is not independent verification. The enclosing act is the communicative act; the quoted record is its inert content.
 
 ### 7.3 Qualification
 
@@ -344,7 +344,7 @@ This is an explicit 0.2 representation of the 0.1 test message. It is not a clai
 
     (act act_c01 (speaker c) (op ASSERT)
       (item #c2) (author c)
-      (body (pred obs (event (pred reduce (theme hf))) (scope r2)))
+      (body (pred obs (event (pred reduce (theme hf))) (scope r2))))
 
     (act act_c02 (speaker c) (op OPEN)
       (item #c3) (author c)
