@@ -1,6 +1,6 @@
 # NOEMA-PARTICIPANT-REGISTRY-LIFECYCLE/0.1 — Design contract
 
-**Status:** design proposal; not implemented or ratified. This document extends the experimental participant-authentication work without changing NOEMA-PARTICIPANT-AUTH/0.1.
+**Status:** experimental design and partial implementation; not ratified. The initial single-root hash-chain verifier and core participant/key transitions exist in tools/noema_sx02_registry.py. This document extends NOEMA-PARTICIPANT-AUTH/0.1 without changing its 0.1 contract.
 
 ## 1. Problem
 
@@ -92,3 +92,18 @@ This design does not provide consensus, global identity, automatic trust-anchor 
 4. Bind authenticated NOEMA events to an explicit registry snapshot.
 5. Add cross-language test vectors and adversarial tests.
 6. Only then consider multi-authority governance and threshold authorization.
+
+## 12. Current implementation boundary
+
+The current verifier accepts a caller-pinned raw Ed25519 authority public key and key ID. It verifies an append-only, contiguous sequence whose events are signed by that authority and linked by a predecessor digest. It derives snapshots for sequence 0 through the latest event.
+
+Implemented transitions:
+- participant registration with new-key proof of possession;
+- key addition with new-key proof of possession;
+- key rotation requiring both old-key authorization and new-key proof of possession;
+- prospective key revocation;
+- participant deactivation and reactivation.
+
+The current test suite covers these transitions, historical snapshot preservation, wrong trust roots, payload tampering, broken predecessor links, cross-context replay, sequence gaps, and malformed event/key identifiers. The full NOEMA-SX/0.2 CI suite passed 127 tests on Python 3.12 at commit bed19c141a30578f7e99520cc07dbea80d3bba71.
+
+Not yet implemented: authority-root rotation, threshold/multi-authority governance, automatic comparison/detection of competing valid history branches, policy-history lifecycle, and binding each authenticated NOEMA event to a registry-history digest and sequence. The current authentication verifier still consumes a caller-supplied registry snapshot. These are explicit next gates, not implied capabilities.
