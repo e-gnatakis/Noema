@@ -60,6 +60,26 @@ class LexiconTests(unittest.TestCase):
             validate_lexicon(frame(body), REGISTRY)
 
 
+
+    def test_registry_rejects_missing_categories(self):
+        bad = {**REGISTRY, "entries": {"concepts": []}}
+        with self.assertRaisesRegex(LexiconValidationError, "must define concepts"):
+            validate_lexicon(frame("(pred reduce (theme hf))"), bad)
+
+    def test_registry_rejects_duplicate_concepts(self):
+        entries = {**REGISTRY["entries"], "concepts": ["hf", "hf"]}
+        bad = {**REGISTRY, "entries": entries}
+        with self.assertRaisesRegex(LexiconValidationError, "duplicate entries"):
+            validate_lexicon(frame("(pred reduce (theme hf))"), bad)
+
+    def test_registry_rejects_invalid_role_modes(self):
+        functions = {**REGISTRY["entries"]["functions"],
+            "reduce": {"roles": {"theme": "sometimes"}}}
+        entries = {**REGISTRY["entries"], "functions": functions}
+        bad = {**REGISTRY, "entries": entries}
+        with self.assertRaisesRegex(LexiconValidationError, "invalid role declaration"):
+            validate_lexicon(frame("(pred reduce (theme hf))"), bad)
+
     def test_noema_001_import_example_passes_full_preflight_and_lexicon(self):
         source = """
         (frame (profile NOEMA-SX/0.2) (context n001) (message msg_001)
