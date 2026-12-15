@@ -374,7 +374,7 @@ The A relation registry v0.3.2 must define the following canonical carrier mappi
 |---|---|
 | `describes(P2,O2)` | Edge P2→O2, relation `describes`. |
 | `recorded_in(O2,RUN2)` | Edge O2→RUN2, relation `recorded_in`. |
-| `asserts(C,P2,t3)` | Edge C→P2 plus P2 assertion-turn field t3; projection requires both. |
+| `asserts(C,P2,t3)` | A distinct AssertionEvent node with exactly `actor=C`, `proposition_ref=P2`, `source_turn=t3`; it is not folded into the P2 proposition object. |
 | `not_independently_verified(P2)` | P2 attribute `independent_verification="not_established"`; not a unary graph edge. |
 | `incomplete(E2,t6)` | E2 attribute `completeness="incomplete"` and source turn t6. |
 | `aspect_of(MAG2,O2)` | Edge MAG2→O2, relation `aspect_of`. |
