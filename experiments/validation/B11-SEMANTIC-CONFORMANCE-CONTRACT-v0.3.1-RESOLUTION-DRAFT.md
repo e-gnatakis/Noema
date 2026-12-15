@@ -114,7 +114,7 @@ This is distinct from the attribution record. It does not select a D7 reading.
 | Candidate | Required encoding | Exact projection |
 |---|---|---|
 | A — graph | A distinct `StatusCondition` node SC7 with typed fields `status_ref=S7`, `condition_kind="pending_on"`, `evidence_ref=E2`; a typed `has_status_condition(S7,SC7)` edge. | `StatusCondition(S7,"pending_on",E2)` |
-| B — DRS | Exactly three-role predicate `status_condition(S7,"pending_on",E2)`. | Same record. |
+| B — DRS | Exactly four-role predicate `status_condition(SC7,S7,"pending_on",E2)`, where the first role is the stable condition identity and the remaining roles are status, condition kind, and evidence reference. | Same record, with identity preserved. |
 | C — typed AST | A typed `StatusCondition` node SC7 with `status_ref=S7`, `condition_kind="pending_on"`, `evidence_ref=E2`; S7 contains the explicit field `status_condition_ref=SC7`. | Same record. |
 
 For A and C, the fields are mandatory and typed; a free-text label or an untyped edge is insufficient. In C, S7 MUST reference SC7 through the explicit `status_condition_ref=SC7` field; an unqualified statement that SC7 is merely “referenced by S7” is invalid. No candidate may encode the condition both as an independently authored node and an independently authored predicate. A derived projection is allowed, but there must be one authoritative source in that candidate's encoding.
@@ -230,7 +230,7 @@ Required explicit relations/fields:
 - `occurs_in_context(M7,O2)`, `has_target(M7,T7)`;
 - T7 has the two typed reading records and exact stable IDs defined in §3, each with explicit `target_ref`: MAG2 and BMS7;
 - T7 has `selection_state="unresolved"` and `selected_reading=null`;
-- BMS7 has the four required descriptor fields and no forbidden value/evidence fields;
+- BMS7 has exactly five fields: `id`, `type`, and the three descriptor fields defined in §3; no additional properties or forbidden value/evidence fields;
 - `attributes_status(S7,M7)`, with S7 holder A and label “disputed”;
 - SC7 node plus `has_status_condition(S7,SC7)`, with the exact fields in §5.1;
 - T7 belongs to M7; D7 belongs to S7; U indexes those IDs and all four stable reading IDs;
@@ -239,7 +239,7 @@ Required explicit relations/fields:
 ### B — DRS-inspired updates
 K7 may introduce these entities together; co-presence has no semantic effect. Required predicates have exact signatures and typed roles:
 - `attributes_status(A,S7,M7,"disputed")`;
-- `status_condition(S7,"pending_on",E2)`;
+- `status_condition(SC7,S7,"pending_on",E2)`;
 - `occurs_in_context(M7,O2)`;
 - `has_target(M7,T7)`;
 - T7 contains exactly the two reading records and IDs in §3, with `target_ref=MAG2` and `target_ref=BMS7`;
@@ -262,9 +262,9 @@ Before implementation, prepare a migration table mapping every canonical record 
 
 Remove or explicitly deprecate stale normalization requirements that do not match the versioned registries. Update A/B/C registries, fixtures and candidate semantics only after v0.3 acceptance. Keep v0.1/v0.2 immutable and mark them superseded only after acceptance. Structural validation, reference validation, type validation and semantic conformance must be separately reported.
 
-## 13. Thirteen acceptance counterexamples
+## 13. Fourteen acceptance counterexamples
 
-All thirteen must have a structurally valid negative mutation where applicable and a positive control. The projection validator must inspect the complete projected-fact set, not strings or object presence.
+All fourteen must have a structurally valid negative mutation where applicable and a positive control. The projection validator must inspect the complete projected-fact set, not strings or object presence.
 
 1. Old B three-role status attribution has no target → reject; four-role explicit M7 target → pass.
 2. Co-presence in K7 creates links → reject; only explicit role-bearing links project → pass.
@@ -279,6 +279,7 @@ All thirteen must have a structurally valid negative mutation where applicable a
 11. G6 is a T7 reading/target/child/alias, MAG2/G6 share ID or type, MAG2 carries a value/evidence item, or BMS7 is a concrete result/evidence item → reject; MAG2 and G6 remain distinct and BMS7 is a constrained unresolved descriptor → pass.
 12. `ResolveReference` uses legacy `selection` or has a missing/contradictory `selection_state`/`selected_reading` pair → reject; `selection_state="unresolved"` with `selected_reading=null` projects unresolved → pass.
 13. A T7/D7 reading has a missing or duplicate stable ID, a label/target inconsistent with §3, or either set is marked selected → reject; the four exact reading IDs, labels, targets, and unresolved selection fields → pass.
+14. Candidate B omits SC7 identity, duplicates it, or binds the pending-on condition to a different status/evidence reference → reject; the four-role `status_condition(SC7,S7,"pending_on",E2)` preserves the stable identity and exact roles → pass.
 
 ## 14. Readiness gates
 
@@ -300,5 +301,6 @@ This resolution draft addresses the five blocking findings from the independent 
 3. §3 closes the BMS7 object shape and forbids unknown properties; §11's field-count wording is replaced by the exact closed field list.
 4. §10 defines a finite, explicit projected-fact check and explicitly disclaims unrestricted entailment inference.
 5. §§5.1 and 11.C use explicit SC7 and alternative-selection reference fields; the legacy `selection` field is forbidden in favor of `selection_state` plus `selected_reading`.
+6. §§5.1 and 11.B now preserve SC7 as an explicit stable identity in Candidate B's DRS projection; §11.A states the exact BMS7 five-field closed shape (two identity/type fields plus three descriptor fields).
 
 This document remains a proposal. It does not authorize implementation, does not claim that tests have run, does not select Candidates A/B/C, and does not establish semantic fidelity or a ratified NOEMA standard.
