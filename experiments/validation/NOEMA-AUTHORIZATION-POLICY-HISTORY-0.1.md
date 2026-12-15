@@ -46,7 +46,7 @@ Version 1 is the externally supplied genesis policy. Each subsequent append-only
 - payload, the complete replacement policy body;
 - auth.signatures, distinct Ed25519 authority signatures.
 
-The referenced governance snapshot must exist and its hash must match exactly. The event must satisfy the normal authority threshold active at that snapshot. The policy update takes effect as the next version; it does not authorize itself under the new policy.
+The referenced governance snapshot must exist, must be the latest verified governance snapshot supplied to the verifier, and its hash must match exactly. This prevents a policy update from being authorized with a superseded authority set when the caller has supplied a newer governance history. The event must satisfy the normal authority threshold active at that snapshot. The policy update takes effect as the next version; it does not authorize itself under the new policy.
 
 The policy event digest binds its signed content and sorted signature entries. Each derived policy version has an immutable digest.
 
@@ -72,7 +72,7 @@ The test suite covers:
 - genesis policy version and digest;
 - append-only policy version advancement and preservation of old snapshots;
 - threshold authorization of policy updates;
-- governance snapshot hash binding;
+- governance snapshot hash binding and rejection of superseded authority snapshots;
 - unknown policy versions and policy digest mismatch;
 - permission changes affecting later events;
 - pending proposals retaining their historical policy after an update;
@@ -83,7 +83,7 @@ The test suite covers:
 ## 8. Limitations
 
 - This is an experimental profile, not a ratified NOEMA standard.
-- Governance genesis and recovery trust anchors remain externally supplied.
+- Governance genesis and recovery trust anchors remain externally supplied. Freshness still depends on the caller supplying the latest governance history; a stale but internally valid governance history cannot be detected without an independent checkpoint.
 - The policy history is a single append-only chain. Competing policy histories, fork comparison, policy-history merge, and a social fork-choice process are not implemented.
 - Policy payloads are complete replacements; there is no patch language or policy inheritance.
 - Permission values are participant-ID allowlists, not a general-purpose capability or attribute-based authorization language.
