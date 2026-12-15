@@ -1250,6 +1250,220 @@
               "predicate": {
                 "type": "string",
                 "enum": [
+                  "causal_reduction_claim"
+                ]
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "proposition_ref": {
+                    "type": "string",
+                    "enum": [
+                      "P1"
+                    ]
+                  },
+                  "policy_literal": {
+                    "type": "string",
+                    "enum": [
+                      "new_routing_policy"
+                    ]
+                  },
+                  "metric_literal": {
+                    "type": "string",
+                    "enum": [
+                      "failed_handshakes"
+                    ]
+                  },
+                  "scope_literal": {
+                    "type": "string",
+                    "enum": [
+                      "staging"
+                    ]
+                  }
+                },
+                "required": [
+                  "proposition_ref",
+                  "policy_literal",
+                  "metric_literal",
+                  "scope_literal"
+                ],
+                "additionalProperties": false
+              },
+              "source": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "turn"
+                        ]
+                      },
+                      "turn_id": {
+                        "type": "string",
+                        "enum": [
+                          "t1",
+                          "t2",
+                          "t3",
+                          "t4",
+                          "t5",
+                          "t6",
+                          "t7",
+                          "t8"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "turn_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "annotation"
+                        ]
+                      },
+                      "annotation_id": {
+                        "type": "string",
+                        "enum": [
+                          "B11:plural-gold-v0.1",
+                          "B11:evidence-boundary-v0.1"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "annotation_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "fact_id",
+              "predicate",
+              "arguments",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "fact_id": {
+                "type": "string",
+                "pattern": "^B11:fact:[a-z0-9:_-]+$"
+              },
+              "predicate": {
+                "type": "string",
+                "enum": [
+                  "recorded_reduction"
+                ]
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "proposition_ref": {
+                    "type": "string",
+                    "enum": [
+                      "P2"
+                    ]
+                  },
+                  "observation_ref": {
+                    "type": "string",
+                    "enum": [
+                      "O2"
+                    ]
+                  }
+                },
+                "required": [
+                  "proposition_ref",
+                  "observation_ref"
+                ],
+                "additionalProperties": false
+              },
+              "source": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "turn"
+                        ]
+                      },
+                      "turn_id": {
+                        "type": "string",
+                        "enum": [
+                          "t1",
+                          "t2",
+                          "t3",
+                          "t4",
+                          "t5",
+                          "t6",
+                          "t7",
+                          "t8"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "turn_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "annotation"
+                        ]
+                      },
+                      "annotation_id": {
+                        "type": "string",
+                        "enum": [
+                          "B11:plural-gold-v0.1",
+                          "B11:evidence-boundary-v0.1"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "annotation_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "fact_id",
+              "predicate",
+              "arguments",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "fact_id": {
+                "type": "string",
+                "pattern": "^B11:fact:[a-z0-9:_-]+$"
+              },
+              "predicate": {
+                "type": "string",
+                "enum": [
                   "asserts"
                 ]
               },
