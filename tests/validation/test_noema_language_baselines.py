@@ -22,10 +22,11 @@ class LanguageBaselineTests(unittest.TestCase):
             })
             self.assertTrue(all(value > 0 for value in row["utf8_bytes"].values()))
 
-    def test_json_baseline_is_exactly_the_gold_semantic_record(self):
+    def test_json_input_is_structurally_distinct_from_semantic_target(self):
         for case in BASELINES["cases"]:
             with self.subTest(case=case["id"]):
-                self.assertEqual(case["json_baseline"], case["gold"])
+                self.assertNotEqual(case["json_baseline"], case["gold"])
+                self.assertEqual(case["gold"]["profile"], "NOEMA-SEMANTIC-TARGET/0.1")
 
     def test_missing_or_mismatched_case_fails_closed(self):
         broken = dict(BASELINES)
@@ -47,7 +48,7 @@ class LanguageBaselineTests(unittest.TestCase):
             for key in ("controlled_english", "json_compact_canonical", "noema_sx_0_2")
         }
         self.assertEqual(totals, {
-            "controlled_english": 1743,
+            "controlled_english": 1708,
             "json_compact_canonical": 2705,
             "noema_sx_0_2": 2940,
         })
