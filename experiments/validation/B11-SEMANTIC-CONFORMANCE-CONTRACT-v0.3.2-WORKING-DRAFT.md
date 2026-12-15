@@ -376,6 +376,9 @@ A graph adapter MUST NOT infer missing nodes/edges from co-presence or English l
 The Candidate B document retains its DRS update-chain envelope: `schema_version`, `case_id`, `candidate`, `participants`, `turns`, and `updates`. Each update has exactly `id`, `turn_id`, `speaker_id`, `parent_update_id`, `introduced_referents`, `conditions`, and `alternatives`. The update IDs are exactly K1–K8 in source-turn order; K1 has a null parent and each later update points to the immediately preceding update. The speaker and turn must match the turn registry. Referent IDs are unique across the full chain; conditions and alternatives retain their update-local provenance. K7 is therefore a Candidate B local discourse-update ID, not a component of the canonical comparison state. Each alternative record has exactly `id`, `target_referent_id`, `question`, `selection_state`, `selected_reading`, and `readings`; selection_state is `unresolved` and selected_reading is null for all four sets. Reading records use the closed set-specific shapes in §3.6–§3.8. Each predicate has a closed signature; no overloaded arities are allowed.
 
 Required signatures include:
+- `causal_reduction_claim/4(proposition_ref, policy_literal, metric_literal, scope_literal)`;
+- `recorded_reduction/2(proposition_ref, observation_ref)`;
+- `claim_version/4(version_id, content_ref, introduced_by, source_turn)`;
 - `attributes_status/4(holder, status_id, target_ref, label)`;
 - `status_condition/4(condition_id, status_ref, condition_kind, evidence_ref)`;
 - `bms7/5(id, type, descriptor_kind, anchored_to_mention, resolution_state)`;
@@ -392,11 +395,20 @@ Required signatures include:
 - `open_causal_question/2(question_id, status)`;
 - `asserts/3(participant, proposition, source_turn)`;
 - `describes/2(proposition, observation)`;
+- `recorded_in/2(observation, run)`;
+- `aspect_of/2(aspect, observation)`;
 - `not_independently_verified/1(proposition)`;
 - `incomplete/2(export, source_turn)`;
 - `qualifies/2(qualification, proposition)`;
 - `magnitude_of/2(qualification, observation)`;
 - `supported_by/2(qualification, export)`;
+- `magnitude_status/3(observation, status, qualification)`;
+- `causal_question_about/3(question, cause, effect)`;
+- `reaffirmed_open/2(question, source_turn)`;
+- `adopted_at/2(update, source_turn)`;
+- `adopts_correction/2(update, correction)`;
+- `self_reports_not_checked/3(participant, domain, source_turn)`;
+- `alternative_set_owner/2(set, owner)`;
 - `retained_in_history/1(version_ref)`.
 
 Every argument position has an exact type (declared referent ID, enum literal, string, or explicit null). The BMS7 predicate contains exactly five arguments and preserves the same five fields as the object form. Reading-level predicates cannot carry `chosen` or any selection flag.
@@ -413,10 +425,19 @@ Required constructors include:
 - `MeasurementTargetReading`: exactly `reading_id`, `reading_label`, `target_ref`;
 - `DisputedStatusAlternatives` (D7): exactly `id`, `owner_ref`, `selection_state`, `selected_reading`, `readings`;
 - `DisputedStatusReading`: exactly `reading_id`, `reading_label`;
+- `ScopeAlternatives` (B11:scope:3): exactly `id`, `owner_ref`, `source_turn`, `selection_state`, `selected_reading`, `readings`; child `ScopeReading` has exactly `reading_id`, `reading_label`;
+- `CurrentReferentAlternatives` (B11:current:8): exactly `id`, `owner_ref`, `source_turn`, `selection_state`, `selected_reading`, `readings`; child `CurrentReferentReading` has exactly `reading_id`, `reading_label`, `included_fact_refs`;
 - `CurrentUseUpdate`: exactly `id`, `participant`, `target_context_id`, `prior_version_ref`, `new_version_ref`, `source_turn`, `correction_event_ref`;
-- `InitialCurrent`: exactly `participant`, `target_context_id`, `version_ref`.
+- `InitialCurrent`: exactly `participant`, `target_context_id`, `version_ref`;
+- `ClaimVersion`: exactly `id`, `content_ref`, `introduced_by`, `source_turn`;
+- `Proposition`: exactly `id`, `predicate`, `arguments`, with P1/P2-specific closed argument schemas;
+- `CorrectionEvent`: exactly the fields in §3.1;
+- `OpenCausalQuestion`: exactly the fields in §3.5;
+- `ReportEvent`: exactly `id`, `reporter`, `source`, `content_ref`, `source_turn`;
+- `Observation`: exactly `id`, `type`, `run_ref`;
+- `Export`: exactly `id`, `type`, `run_ref`, `introduced_by`, `source_turn`, `completeness`.
 
-The selection fields belong to the T7 and D7 set objects only. Child reading records MUST NOT contain selection fields. A `ResolveReference` act may reference a set and a disambiguation record, but it does not duplicate or override the set's selection state.
+The selection fields belong to all four alternative-set objects only. Child reading records MUST NOT contain selection fields. In this B11 source case, `ResolveReference` identifies CR8 as unresolved; it does not resolve a reading. Resolved selection is outside v0.3.2 scope and requires a later contract revision with an explicit disambiguation act.
 
 ### 5.4 Required positive-fact coverage matrix
 
