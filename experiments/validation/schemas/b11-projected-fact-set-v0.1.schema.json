@@ -4718,7 +4718,9 @@
             ],
             "additionalProperties": false
           },
-          "minItems": 2
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -4837,7 +4839,9 @@
             ],
             "additionalProperties": false
           },
-          "minItems": 2
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -5233,7 +5237,9 @@
             ],
             "additionalProperties": false
           },
-          "minItems": 2
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -5318,7 +5324,9 @@
             ],
             "additionalProperties": false
           },
-          "minItems": 2
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
         }
       },
       "required": [
