@@ -127,6 +127,28 @@ class RegistryGovernanceTests(unittest.TestCase):
         with self.assertRaisesRegex(GovernanceError, "invalid authority signature"):
             derive_governed_registry(tampered, self.context, self.genesis)
 
+    def test_duplicate_authority_signature_cannot_satisfy_threshold(self):
+        event = {"event_id": "duplicate-signer", "seq": 1,
+                 "previous_hash": ZERO_HASH, "kind": "authority.rotate",
+                 "participant_id": "system", "payload": self.rotate_payload(self.keys)}
+        signed = sign_governance_event(self.context, event, self.keys)
+        signed["auth"]["signatures"] = [signed["auth"]["signatures"][0]] * 2
+        self.history["events"].append(signed)
+        with self.assertRaisesRegex(GovernanceError, "must be unique"):
+            derive_governed_registry(self.history, self.context, self.genesis)
+
+    def test_recovery_threshold_cannot_be_met_by_normal_authorities(self):
+        replacement = {f"c{i}": Ed25519PrivateKey.generate() for i in range(1, 3)}
+        payload = {
+            "authorities": [authority_entry(k, v) for k, v in replacement.items()],
+            "threshold": 2,
+            "recovery_authorities": [authority_entry(k, v) for k, v in self.recovery.items()],
+            "recovery_threshold": 2,
+        }
+        self.append("authority.recover", payload, self.keys, "bad-recovery")
+        with self.assertRaisesRegex(GovernanceError, "untrusted authority"):
+            derive_governed_registry(self.history, self.context, self.genesis)
+
 
 if __name__ == "__main__":
     unittest.main()
