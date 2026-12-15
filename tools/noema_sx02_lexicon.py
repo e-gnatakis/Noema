@@ -36,8 +36,8 @@ def _check_pred(node, entries, path):
         if len(field) != 2:
             raise LexiconValidationError(f"{path}.{role}: role must have exactly one value")
         supplied[role] = field[1]
-        _check_value(field[1], entries, f"{path}.{role}")
-    missing = [r for r, mode in schema.items() if mode == "required" and r not in supplied]
+        _check_value(field[1], entries, f"{path}.{role}", schema[role]["types"])
+    missing = [r for r, spec in schema.items() if spec["cardinality"] == "required" and r not in supplied]
     if missing:
         raise LexiconValidationError(f"{path}: function {name} missing role(s): {', '.join(missing)}")
 
@@ -66,8 +66,8 @@ def _check_relation(node, entries, path):
         if len(field) != 2:
             raise LexiconValidationError(f"{path}.{role}: role must have exactly one value")
         supplied[role] = field[1]
-        _check_value(field[1], entries, f"{path}.{role}")
-    missing = [r for r, mode in schema.items() if mode == "required" and r not in supplied]
+        _check_value(field[1], entries, f"{path}.{role}", schema[role]["types"])
+    missing = [r for r, spec in schema.items() if spec["cardinality"] == "required" and r not in supplied]
     if missing and not has_role_map:
         raise LexiconValidationError(f"{path}: relation {name} missing role(s): {', '.join(missing)}")
 
@@ -85,12 +85,12 @@ def _check_role_map(node, schema, entries, path):
             if role in supplied or len(field) != 2:
                 raise LexiconValidationError(f"{path}: duplicate or malformed role {role!r} in map")
             supplied[role] = field[1]
-            _check_value(field[1], entries, f"{path}.map[{index}].{role}")
-        missing = [r for r, mode in schema.items() if mode == "required" and r not in supplied]
+            _check_value(field[1], entries, f"{path}.map[{index}].{role}", schema[role]["types"])
+        missing = [r for r, spec in schema.items() if spec["cardinality"] == "required" and r not in supplied]
         if missing:
             raise LexiconValidationError(f"{path}: map missing required role(s): {', '.join(missing)}")
 
-def _check_value(value, entries, path):
+def _check_value(value, entries, path, expected=None):
     if isinstance(value, list):
         kind = _tag(value)
         if kind == "pred":
@@ -101,16 +101,24 @@ def _check_value(value, entries, path):
             if len(value) < 3:
                 raise LexiconValidationError(f"{path}: alt requires at least two alternatives")
             for index, item in enumerate(value[1:]):
-                _check_value(item, entries, f"{path}.alt[{index}]")
+                _check_value(item, entries, f"{path}.alt[{index}]", expected)
         else:
             raise LexiconValidationError(f"{path}: unsupported semantic constructor: {kind}")
-        return
-    atom = _atom(value, path)
-    if atom.startswith("#"):
-        return
-    declared = set(entries.get("concepts", [])) | set(entries.get("values", [])) | set(entries.get("scopes", [])) | set(entries.get("builtins", []))
-    if atom not in declared:
-        raise LexiconValidationError(f"{path}: undeclared lexical atom: {atom}")
+        actual = {"term"}
+    else:
+        atom = _atom(value, path)
+        if atom.startswith("#"):
+            actual = {"item_ref"}
+        else:
+            actual = set()
+            for category in ("concepts", "values", "scopes", "builtins"):
+                if atom in entries.get(category, []):
+                    actual.add({"concepts":"concept","values":"value","scopes":"scope","builtins":"builtin"}[category])
+            if not actual:
+                raise LexiconValidationError(f"{path}: undeclared lexical atom: {atom}")
+    if expected is not None and not (actual & set(expected)):
+        raise LexiconValidationError(f"{path}: expected type {expected}, got {sorted(actual)}")
+
 
 def _validate_registry(registry):
     required_top = {"profile", "registry_id", "registry_version", "status", "entries"}
@@ -141,10 +149,14 @@ def _validate_registry(registry):
             roles = definition["roles"]
             if not isinstance(roles, dict) or not roles:
                 raise LexiconValidationError(f"registry {category} entry {name!r} must declare roles")
-            for role, mode in roles.items():
-                if not isinstance(role, str) or not role or mode not in {"required", "optional"}:
+            for role, spec in roles.items():
+                if (not isinstance(role, str) or not role or not isinstance(spec, dict)
+                    or set(spec) != {"cardinality", "types"}
+                    or spec["cardinality"] not in {"required", "optional"}
+                    or not isinstance(spec["types"], list) or not spec["types"]
+                    or any(t not in {"concept", "value", "scope", "builtin", "item_ref", "term"} for t in spec["types"])):
                     raise LexiconValidationError(f"registry {category} entry {name!r} has an invalid role declaration")
-            if "required" not in roles.values():
+            if not any(spec["cardinality"] == "required" for spec in roles.values()):
                 raise LexiconValidationError(f"registry {category} entry {name!r} must have at least one required role")
     return entries
 
