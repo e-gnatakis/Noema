@@ -15,13 +15,13 @@ ALLOWED = {
     "reply": {"type", "act_id", "speaker", "recipient", "in_reply_to", "status"},
 }
 REQUIRED = {
-    "assertion": {"act_id", "speaker", "item", "author", "proposition"},
-    "open_item": {"act_id", "speaker", "item", "author", "proposition"},
-    "report": {"act_id", "speaker", "item", "author", "reporter", "endorsement", "verification"},
-    "adopt": {"act_id", "speaker", "item", "store"},
-    "supersede": {"act_id", "speaker", "from", "to", "store", "retain"},
-    "request": {"act_id", "speaker", "recipient", "request"},
-    "reply": {"act_id", "speaker", "recipient", "in_reply_to", "status"},
+    "assertion": {"type", "act_id", "speaker", "item", "author", "proposition"},
+    "open_item": {"type", "act_id", "speaker", "item", "author", "proposition"},
+    "report": {"type", "act_id", "speaker", "item", "author", "reporter", "endorsement", "verification"},
+    "adopt": {"type", "act_id", "speaker", "item", "store"},
+    "supersede": {"type", "act_id", "speaker", "from", "to", "store", "retain"},
+    "request": {"type", "act_id", "speaker", "recipient", "request"},
+    "reply": {"type", "act_id", "speaker", "recipient", "in_reply_to", "status"},
 }
 
 
