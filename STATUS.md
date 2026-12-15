@@ -23,7 +23,7 @@ This is a separate experimental implementation track; it is not the B11 semantic
 - Minimal S-expression parser: implemented with malformed-input and trailing-input tests.
 - Preflight validator: implements closed top-level operation field schemas, identifier and participant checks, item authorship and duplicate-definition checks, backward-reference checks for supported operations, ASK/REPLY correlation, local commitment transitions, and a bounded quote/qualification subset.
 - Context registry: supports imported item/act metadata and local commitment state.
-- Automated evidence: **23 tests passed** in GitHub Actions on Python 3.12 for the current research branch.
+- Automated evidence: **27 tests passed** in GitHub Actions on Python 3.12 for the current research branch.
 - Explicit gaps: complete lexical-registry closure, relation/role schemas, full nested quote-to-source fidelity, complete qualification semantics, resource limits, the full conformance corpus, and cross-model interoperability remain unimplemented or unverified.
 
 A passing test suite establishes only the properties exercised by those tests. The candidate remains unratified and the branch is not merged into main.
