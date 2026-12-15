@@ -1,6 +1,7 @@
 import unittest
 
 from tools.noema_sx02_context import ContextIntegrityError, validate_context_registry
+from tools.noema_sx02_validate import parse, validate
 
 
 def registry():
@@ -95,6 +96,21 @@ class ContextIntegrityTests(unittest.TestCase):
         data["commitments"]["b"] = ["#missing"]
         with self.assertRaisesRegex(ContextIntegrityError, "unknown item"):
             validate_context_registry(data, "n001", ["a", "b"])
+
+    def test_versioned_registry_imports_item_through_frame_validator(self):
+        frame = parse("""
+        (frame (profile NOEMA-SX/0.2) (context n001) (message m2)
+          (participants a b) (lexicon l1)
+          (acts
+            (act report2 (speaker b) (op REPORT) (item #i) (author a)
+              (reporter b) (endorse no) (verify unverified))))
+        """)
+        data = registry()
+        data["events"] = data["events"][:1]
+        data["commitments"] = {"a": ["#i"], "b": []}
+        result = validate(frame, context_registry=data)
+        self.assertEqual(result["context_integrity"], "versioned_append_only")
+        self.assertEqual(result["items_defined"], 0)
 
 
 if __name__ == "__main__":
