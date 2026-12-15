@@ -44,6 +44,17 @@ The absence of a value on MAG2 is not itself a claim that the real-world magnitu
 
 T7 contains exactly two readings. Both are represented as typed reading records with stable IDs and an explicit `target_ref`. The reading records are alternatives, not selected facts.
 
+The B11-local stable reading IDs are fixed as follows; these identifiers distinguish records and do not add semantic content:
+
+| Alternative set | Reading ID | Reading label | Target reference |
+|---|---|---|---|
+| T7 | `B11:T7:magnitude_only` | `magnitude_only` | MAG2 |
+| T7 | `B11:T7:broader_measurement_status` | `broader_measurement_status` | BMS7 |
+| D7 | `B11:D7:unresolved_pending_data` | `unresolved_pending_data` | Not applicable |
+| D7 | `B11:D7:actively_contested` | `actively_contested` | Not applicable |
+
+Each reading record MUST carry its exact `reading_id` and `reading_label`. T7 records MUST also carry the exact `target_ref` shown above. D7 records MUST NOT invent a measurement target. Both alternative sets MUST carry `selection_state="unresolved"` and `selected_reading=null` for the B11 source case. The stable IDs are not an ordering, preference, or selection.
+
 1. **magnitude_only**: `target_ref=MAG2`. This reading says that the Turn-7 mention targets the magnitude aspect of O2. It does not assert a magnitude value.
 2. **broader_measurement_status**: `target_ref=BMS7`. BMS7 is a positive, typed `BroaderMeasurementScopeDescriptor` representing the unresolved broader scope of the phrase. It is a semantic scope descriptor/placeholder, not a claim that a particular broader measurement, status, value, instrument, or evidence item exists.
 
@@ -109,11 +120,11 @@ Normative rule: `StatusCondition(S7,"pending_on",E2)` MUST NOT create, imply, or
 
 ## 6. D7 alternatives
 
-D7 contains exactly:
-- `unresolved_pending_data`;
-- `actively_contested`.
+D7 contains exactly the two stable reading records:
+- `B11:D7:unresolved_pending_data`, label `unresolved_pending_data`;
+- `B11:D7:actively_contested`, label `actively_contested`.
 
-Its `selected_reading` is null/unresolved for B11. The status condition's pending-on relation is not evidence that the first reading was selected. Both readings remain available alternatives.
+For B11, `selection_state="unresolved"` and `selected_reading=null`. The status condition's pending-on relation is not evidence that the first reading was selected. Both readings remain available alternatives.
 
 ## 7. Alternative-set ownership and comparison state
 
@@ -127,7 +138,7 @@ For B11:
 - G owns MAG2 and G6 with their distinct types and dependencies;
 - U is only an index of references to T7 and D7.
 
-T7 is owned by M7; D7 is owned by S7. U entries MUST use the same stable IDs and MUST NOT contain duplicate alternative definitions. An owner/index disagreement is a conformance failure.
+T7 is owned by M7; D7 is owned by S7. U entries MUST reference the exact alternative-set IDs and the four stable reading IDs defined in §3/§6, and MUST NOT contain duplicate alternative definitions. An owner/index disagreement, missing reading ID, duplicate reading ID, or mismatched label/target is a conformance failure.
 
 ## 8. Turn-6 magnitude qualification
 
@@ -200,12 +211,13 @@ Required explicit relations/fields:
 - `aspect_of(MAG2,O2)`;
 - `qualifies(G6,O2)`, `supported_by(G6,E2)`, E2 incomplete;
 - `occurs_in_context(M7,O2)`, `has_target(M7,T7)`;
-- T7 has two typed reading records, each with explicit `target_ref`: MAG2 and BMS7;
+- T7 has the two typed reading records and exact stable IDs defined in §3, each with explicit `target_ref`: MAG2 and BMS7;
+- T7 has `selection_state="unresolved"` and `selected_reading=null`;
 - BMS7 has the four required descriptor fields and no forbidden value/evidence fields;
 - `attributes_status(S7,M7)`, with S7 holder A and label “disputed”;
 - SC7 node plus `has_status_condition(S7,SC7)`, with the exact fields in §5.1;
-- T7 belongs to M7; D7 belongs to S7; U indexes those IDs;
-- no selected reading for T7 or D7.
+- T7 belongs to M7; D7 belongs to S7; U indexes those IDs and all four stable reading IDs;
+- T7 and D7 both have `selection_state="unresolved"` and `selected_reading=null`.
 
 ### B — DRS-inspired updates
 K7 may introduce these entities together; co-presence has no semantic effect. Required predicates have exact signatures and typed roles:
@@ -213,13 +225,14 @@ K7 may introduce these entities together; co-presence has no semantic effect. Re
 - `status_condition(S7,"pending_on",E2)`;
 - `occurs_in_context(M7,O2)`;
 - `has_target(M7,T7)`;
-- T7 contains exactly two reading records with `target_ref=MAG2` and `target_ref=BMS7`;
+- T7 contains exactly the two reading records and IDs in §3, with `target_ref=MAG2` and `target_ref=BMS7`;
+- T7 and D7 have explicit unresolved selection state and null selected-reading fields;
 - BMS7 is typed and constrained as in §3;
 - explicit ownership/index references for T7 and D7;
 - no active legacy three-role `attributes_status` overload.
 
 ### C — Typed AST
-The registry must define distinct types `MeasurementMention` (M7), `MeasurementAspect` (MAG2), `BroaderMeasurementScopeDescriptor` (BMS7), `MeasurementTargetAlternatives` (T7), `AttributedEpistemicLabel` (S7), `DisputedStatusAlternatives` (D7), and `StatusCondition` (SC7). Every reference described above must be typed and validated. C must not use T7 itself as S7's target. `ResolveReference` remains governed by its explicit `selection` field; `selection="unresolved"` projects unresolved regardless of constructor name.
+The registry must define distinct types `MeasurementMention` (M7), `MeasurementAspect` (MAG2), `BroaderMeasurementScopeDescriptor` (BMS7), `MeasurementTargetAlternatives` (T7), `MeasurementTargetReading` (the two T7 reading records), `AttributedEpistemicLabel` (S7), `DisputedStatusAlternatives` (D7), `DisputedStatusReading` (the two D7 reading records), and `StatusCondition` (SC7). Every reference described above must be typed and validated. C must not use T7 itself as S7's target. `ResolveReference` remains governed by its explicit `selection` field; `selection="unresolved"` projects unresolved regardless of constructor name.
 
 ## 12. Migration and source-of-truth
 
@@ -234,7 +247,7 @@ Remove or explicitly deprecate stale normalization requirements that do not matc
 
 ## 13. Twelve acceptance counterexamples
 
-All twelve must have a structurally valid negative mutation where applicable and a positive control. The semantic validator must inspect projected facts, not strings or object presence.
+All thirteen must have a structurally valid negative mutation where applicable and a positive control. The semantic validator must inspect projected facts, not strings or object presence.
 
 1. Old B three-role status attribution has no target → reject; four-role explicit M7 target → pass.
 2. Co-presence in K7 creates links → reject; only explicit role-bearing links project → pass.
@@ -248,12 +261,13 @@ All twelve must have a structurally valid negative mutation where applicable and
 10. Removal of causal commitment entails `causal_nonrelation` → reject; causal question remains open without a negative fact → pass.
 11. G6 is a T7 reading/target/child/alias, MAG2/G6 share ID or type, MAG2 carries a value/evidence item, or BMS7 is a concrete result/evidence item → reject; MAG2 and G6 remain distinct and BMS7 is a constrained unresolved descriptor → pass.
 12. `ResolveReference(selection="unresolved")` projects as resolved → reject; unresolved selection remains unresolved → pass.
+13. A T7/D7 reading has a missing or duplicate stable ID, a label/target inconsistent with §3, or either set is marked selected → reject; the four exact reading IDs, labels, targets, and unresolved selection fields → pass.
 
 ## 14. Readiness gates
 
 Separate decisions are mandatory:
 - **Specification readiness:** independent reviewer confirms §§1–13 are unambiguous and implementable.
-- **Semantic validator readiness:** all twelve negative mutations and positive controls are implemented and pass at an exact commit.
+- **Semantic validator readiness:** all thirteen negative mutations and positive controls are implemented and pass at an exact commit.
 - **Independent encoding readiness:** revised A/B/C fixtures independently encode the same canonical projection, with registries and normalization aligned.
 - **Blind reconstruction readiness:** remains blocked until the preceding gates pass, tests pass on the supported Python matrix at the exact reviewed commit, and an independent reviewer inspects the implementation.
 
