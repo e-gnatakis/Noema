@@ -28,8 +28,10 @@ All identifiers are case-local and unique across object kinds. A single ID canno
 |---|---|---|
 | A, B, C | Participant | The three dialogue participants. |
 | t1–t8 | Turn | The eight source turns. |
-| claim_1 | ClaimVersion | A's initial broad staging-reduction claim. |
-| claim_2 | ClaimVersion | The narrower Run-2 recorded-reduction claim. |
+| P1 | Proposition | The content of A's initial broad causal-reduction claim. |
+| P2 | Proposition | C's narrower proposition that a reduction was recorded in Run 2. |
+| claim_1 | ClaimVersion | A's initial broad staging-reduction claim; content_ref=P1. |
+| claim_2 | ClaimVersion | The narrower Run-2 recorded-reduction claim; content_ref=P2. |
 | O2 | Observation | The Run-2 recorded-reduction observation asserted by C. |
 | E2 | Export | The incomplete Run-2 telemetry export. E2 is never a correction event. |
 | Q1 | OpenCausalQuestion | Whether the new routing policy caused the Run-2 reduction. |
@@ -72,18 +74,22 @@ The canonical model is a typed collection of objects plus a finite set of facts.
 
 ### 3.1 Version and current-use records
 
-A `Proposition` record has exactly `id`, `type="Proposition"`, `predicate`, and its closed role/value payload. P1 is the proposition content of claim_1; P2 is the proposition content of claim_2. P2 is about O2, but P2 and O2 are distinct objects.
+A `Proposition` record has exactly `id`, `type="Proposition"`, `predicate`, and `arguments`. The argument object is closed per predicate:
+- P1: `predicate="causal_reduction"`, arguments exactly `{"policy":"new_routing_policy","metric":"failed_handshakes","scope":"staging"}`.
+- P2: `predicate="recorded_reduction"`, arguments exactly `{"observation_ref":"O2"}`.
+
+P1 is the proposition content of claim_1; P2 is the proposition content of claim_2. P2 is about O2, but P2 and O2 are distinct objects.
 
 A `ClaimVersion` record has exactly:
 
 - `id`: `claim_1` or `claim_2`;
 - `type`: `ClaimVersion`;
-- `content_ref`: a declared proposition or observation ID;
+- `content_ref`: a declared Proposition ID;
 - `introduced_by`: participant ID;
 - `source_turn`: declared turn ID.
 
 For this case:
-- `claim_1` refers to A's initial broad claim, introduced by A at t1.
+- `claim_1` refers to P1, A's initial broad claim, introduced by A at t1.
 - `claim_2` refers to P2, introduced by C at t3; P2 describes O2. P2 is not O2.
 
 A `CorrectionEvent` record has exactly:
@@ -298,8 +304,8 @@ The frozen plural-gold packet identifies two additional unresolved alternatives.
 Both sets are unresolved in the source case. Each set has exactly two stable reading records. The reading record schema is closed: `reading_id`, `reading_label`, and a closed `included_fact_refs` array. The array contains only the canonical fact/object references specified by the reading label. No reading is selected by co-presence or by the order of the array.
 
 The exact `included_fact_refs` arrays are:
-- `B11:R8:observation_plus_qualification`: [`claim_2`, `O2`, `E2`, `G6`].
-- `B11:R8:plus_open_causal_question`: [`claim_2`, `O2`, `E2`, `G6`, `Q1`].
+- `B11:R8:observation_plus_qualification`: [`claim_2`, `P2`, `O2`, `E2`, `G6`].
+- `B11:R8:plus_open_causal_question`: [`claim_2`, `P2`, `O2`, `E2`, `G6`, `Q1`].
 
 For S3, the two readings are mutually exclusive interpretations of what the Turn-3 scope wording establishes. They are not claims that the other-run outcomes are positive or negative. Their labels and exact reference payloads must be normalized in the canonical fixture before implementation; this subsection is a proposal requiring source-level confirmation.
 
