@@ -4,6 +4,16 @@ from __future__ import annotations
 from typing import Any
 
 PROFILE = "NOEMA-SEMANTIC-TARGET/0.1"
+ROOT_FIELDS = {"profile", "participants", "records"}
+ALLOWED = {
+    "assertion": {"act_id", "speaker", "item", "author", "proposition", "complete", "relations"},
+    "open_item": {"act_id", "speaker", "item", "author", "proposition", "status_alternatives", "relation", "preferred_alternative"},
+    "report": {"act_id", "speaker", "item", "author", "reporter", "endorsement", "verification", "qualification"},
+    "adopt": {"act_id", "speaker", "item", "store"},
+    "supersede": {"act_id", "speaker", "from", "to", "store", "retain"},
+    "request": {"act_id", "speaker", "recipient", "request"},
+    "reply": {"act_id", "speaker", "recipient", "in_reply_to", "status"},
+}
 REQUIRED = {
     "assertion": {"act_id", "speaker", "item", "author", "proposition"},
     "open_item": {"act_id", "speaker", "item", "author", "proposition"},
@@ -18,6 +28,9 @@ REQUIRED = {
 def validate_target(target: Any) -> dict[str, Any]:
     if not isinstance(target, dict) or target.get("profile") != PROFILE:
         raise ValueError(f"target profile must be {PROFILE}")
+    unknown_root_fields = target.keys() - ROOT_FIELDS
+    if unknown_root_fields:
+        raise ValueError(f"target has unsupported root fields: {', '.join(sorted(unknown_root_fields))}")
     participants = target.get("participants")
     records = target.get("records")
     if not isinstance(participants, list) or not participants or any(not isinstance(p, str) or not p for p in participants):
@@ -39,6 +52,9 @@ def validate_target(target: Any) -> dict[str, Any]:
         missing = REQUIRED[kind] - record.keys()
         if missing:
             raise ValueError(f"record {index} missing fields: {', '.join(sorted(missing))}")
+        extra = record.keys() - ALLOWED[kind]
+        if extra:
+            raise ValueError(f"record {index} has unsupported fields: {', '.join(sorted(extra))}")
         act_id, speaker = record["act_id"], record["speaker"]
         if not isinstance(act_id, str) or not act_id or act_id in act_ids:
             raise ValueError(f"record {index} has invalid or duplicate act_id")
