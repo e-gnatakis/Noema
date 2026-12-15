@@ -522,7 +522,7 @@ The structural grammar above is not sufficient to validate an act. The following
 6. A frame's top-level field order is fixed as shown in §3. Top-level act order is transmission order and does not create implicit reply correlation.
 7. Every operation and nested record is closed-world. Unknown fields are rejected; there is no extension-field escape hatch in this candidate.
 
-**Implementation status:** These schemas are the target contract for the validator. The experimental validator on the PR #28 research branch enforces closed top-level operation schemas, duplicate-field rejection, supported reference ordering, authorship checks, ASK/REPLY correlation, local commitment transitions, and a bounded quote/qualification subset. It does not yet enforce complete lexical-registry closure, relation and role-map schemas, quote payload/source equivalence, all qualification semantics, or the full conformance corpus. The validator is not a ratified implementation.
+**Implementation status:** These schemas are the target contract for the validator. The experimental validator on the PR #28 research branch enforces closed top-level operation schemas, duplicate-field rejection, supported reference ordering, authorship checks, ASK/REPLY correlation, local commitment transitions, and a bounded quote/qualification subset. Its parser also applies configurable defaults of 1,000,000 source characters, 100,000 tokens, and 256 nesting levels. It does not yet enforce complete lexical-registry closure, relation and role-map schemas, quote payload/source equivalence, all qualification semantics, or the full conformance corpus. The validator is not a ratified implementation.
 
 ## 13. Semantic validation rules
 
