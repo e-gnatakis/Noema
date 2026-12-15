@@ -4165,6 +4165,213 @@
               "source"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "fact_id": {
+                "type": "string",
+                "pattern": "^B11:fact:[a-z0-9:_-]+$"
+              },
+              "predicate": {
+                "type": "string",
+                "enum": [
+                  "refers_to_current"
+                ]
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "participant": {
+                    "type": "string",
+                    "enum": [
+                      "B"
+                    ]
+                  },
+                  "current_referent_set": {
+                    "type": "string",
+                    "enum": [
+                      "B11:current:8"
+                    ]
+                  },
+                  "source_turn": {
+                    "type": "string",
+                    "enum": [
+                      "t8"
+                    ]
+                  }
+                },
+                "required": [
+                  "participant",
+                  "current_referent_set",
+                  "source_turn"
+                ],
+                "additionalProperties": false
+              },
+              "source": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "turn"
+                        ]
+                      },
+                      "turn_id": {
+                        "type": "string",
+                        "enum": [
+                          "t1",
+                          "t2",
+                          "t3",
+                          "t4",
+                          "t5",
+                          "t6",
+                          "t7",
+                          "t8"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "turn_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "annotation"
+                        ]
+                      },
+                      "annotation_id": {
+                        "type": "string",
+                        "enum": [
+                          "B11:plural-gold-v0.1",
+                          "B11:evidence-boundary-v0.1"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "annotation_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "fact_id",
+              "predicate",
+              "arguments",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "fact_id": {
+                "type": "string",
+                "pattern": "^B11:fact:[a-z0-9:_-]+$"
+              },
+              "predicate": {
+                "type": "string",
+                "enum": [
+                  "excludes"
+                ]
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "current_referent_set": {
+                    "type": "string",
+                    "enum": [
+                      "B11:current:8"
+                    ]
+                  },
+                  "excluded_version_ref": {
+                    "type": "string",
+                    "enum": [
+                      "claim_1"
+                    ]
+                  }
+                },
+                "required": [
+                  "current_referent_set",
+                  "excluded_version_ref"
+                ],
+                "additionalProperties": false
+              },
+              "source": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "turn"
+                        ]
+                      },
+                      "turn_id": {
+                        "type": "string",
+                        "enum": [
+                          "t1",
+                          "t2",
+                          "t3",
+                          "t4",
+                          "t5",
+                          "t6",
+                          "t7",
+                          "t8"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "turn_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "annotation"
+                        ]
+                      },
+                      "annotation_id": {
+                        "type": "string",
+                        "enum": [
+                          "B11:plural-gold-v0.1",
+                          "B11:evidence-boundary-v0.1"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "annotation_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "fact_id",
+              "predicate",
+              "arguments",
+              "source"
+            ],
+            "additionalProperties": false
           }
         ]
       },
@@ -4835,6 +5042,12 @@
           "minItems": 2,
           "maxItems": 2,
           "uniqueItems": true
+        },
+        "source_turn": {
+          "type": "string",
+          "enum": [
+            "t7"
+          ]
         }
       },
       "required": [
@@ -4843,7 +5056,8 @@
         "owner_ref",
         "selection_state",
         "selected_reading",
-        "readings"
+        "readings",
+        "source_turn"
       ],
       "additionalProperties": false
     },
@@ -4956,6 +5170,12 @@
           "minItems": 2,
           "maxItems": 2,
           "uniqueItems": true
+        },
+        "source_turn": {
+          "type": "string",
+          "enum": [
+            "t7"
+          ]
         }
       },
       "required": [
@@ -4964,7 +5184,8 @@
         "owner_ref",
         "selection_state",
         "selected_reading",
-        "readings"
+        "readings",
+        "source_turn"
       ],
       "additionalProperties": false
     },
@@ -5354,6 +5575,12 @@
           "minItems": 2,
           "maxItems": 2,
           "uniqueItems": true
+        },
+        "source_turn": {
+          "type": "string",
+          "enum": [
+            "t3"
+          ]
         }
       },
       "required": [
@@ -5362,7 +5589,8 @@
         "owner_ref",
         "selection_state",
         "selected_reading",
-        "readings"
+        "readings",
+        "source_turn"
       ],
       "additionalProperties": false
     },
@@ -5441,6 +5669,12 @@
           "minItems": 2,
           "maxItems": 2,
           "uniqueItems": true
+        },
+        "source_turn": {
+          "type": "string",
+          "enum": [
+            "t8"
+          ]
         }
       },
       "required": [
@@ -5449,7 +5683,8 @@
         "owner_ref",
         "selection_state",
         "selected_reading",
-        "readings"
+        "readings",
+        "source_turn"
       ],
       "additionalProperties": false
     }
