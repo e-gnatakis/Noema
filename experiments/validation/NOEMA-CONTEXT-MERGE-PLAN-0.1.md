@@ -23,7 +23,8 @@ It separately reports:
 
 - act-ID collisions where one act identifier refers to different source records;
 - participant commitment observations, preserving source and participant labels;
-- commitment divergences where the same participant has different local item sets in the two sources.
+- commitment divergences where the same participant has different local item sets in the two sources;
+- commitment coverage gaps where one source has no observation for a participant present in the other source. Missing data is not interpreted as an empty commitment set.
 
 Commitments are observations, not a union. A participant's state in one source does not overwrite or automatically combine with that participant's state in another source.
 
@@ -37,7 +38,7 @@ The output uses `NOEMA-CONTEXT-MERGE-PLAN/0.1` and includes:
 - source-separated participant commitment observations;
 - an explicit `automatic_resolution: false` marker.
 
-A plan is `non_destructive_plan` only when there are no item-origin collisions, divergent histories for shared items, act-ID collisions, or commitment divergences. Otherwise it is `requires_explicit_resolution`.
+A plan is `non_destructive_plan` only when there are no item-origin collisions, divergent histories for shared items, act-ID collisions, or commitment divergences or commitment coverage gaps. Otherwise it is `requires_explicit_resolution`.
 
 Even a non-destructive plan is not a merged registry. A future protocol must define stable event identity, causal ancestry or concurrency, ID allocation/namespacing, and an explicit resolution operation before materializing a shared registry.
 
@@ -48,7 +49,7 @@ Even a non-destructive plan is not a merged registry. A future protocol must def
 - The planner does not infer causality, clocks, or event identity beyond the supplied source-local records.
 - It does not automatically merge or rewrite colliding IDs.
 - It does not decide whether a retraction in one branch should affect another branch.
-- It does not merge participant commitments.
+- It does not merge participant commitments or infer missing commitment observations as empty state.
 - It is deterministic analysis of supplied structures, not a distributed consensus protocol or cryptographic authenticity mechanism.
 
 Tests establish only the cases exercised by the current fixtures. They do not establish correctness under arbitrary concurrent distributed histories.
