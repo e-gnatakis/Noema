@@ -127,7 +127,7 @@ def _evaluate_resolutions(indexed: dict[str, dict], conflicts: list[dict]) -> li
             target_event = indexed[target]
             if target_event["item"] != event["item"] or target_event["kind"] not in MUTATIONS:
                 raise ConcurrentHistoryError(f"resolution {eid} targets an event outside its item's mutation history")
-        target_pairs = {frozenset(pair) for i, a in enumerate(targets) for pair in targets[i+1:]}
+        target_pairs = {frozenset((a, other)) for i, a in enumerate(targets) for other in targets[i+1:]}
         if not target_pairs or not target_pairs.issubset(conflict_pairs):
             raise ConcurrentHistoryError(f"resolution {eid} must target a set of mutually concurrent mutations")
         proposals[eid] = {
@@ -204,7 +204,7 @@ def merge_concurrent_histories(left: dict, right: dict) -> dict[str, Any]:
         if not any(set(proposal["conflict_event_ids"]) & set(other["conflict_event_ids"])
                    and other["status"] == "contested" for other in resolutions):
             ids = proposal["conflict_event_ids"]
-            resolved_pairs.update(frozenset(pair) for i, a in enumerate(ids) for pair in ids[i+1:])
+            resolved_pairs.update(frozenset((a, other)) for i, a in enumerate(ids) for other in ids[i+1:])
     unresolved = [c for c in conflicts if frozenset(c["events"]) not in resolved_pairs]
     return {
         "schema": "NOEMA-CONTEXT-EVENT-MERGE/0.1",
