@@ -122,6 +122,15 @@ def _validate_open_item(record: dict[str, Any], index: int) -> None:
         raise ValueError(f"record {index} proposition must identify the same relation by name")
 
 
+def _optional_identifier(value: Any, path: str) -> str | None:
+    """An absent source identifier is null, never a fabricated or shared string sentinel."""
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value:
+        raise ValueError(f"{path} must be a non-empty string or null when the source provides no identifier")
+    return value
+
+
 def validate_target(target: Any) -> dict[str, Any]:
     if not isinstance(target, dict) or target.get("profile") != PROFILE:
         raise ValueError(f"target profile must be {PROFILE}")
@@ -152,25 +161,29 @@ def validate_target(target: Any) -> dict[str, Any]:
         extra = record.keys() - ALLOWED[kind]
         if extra:
             raise ValueError(f"record {index} has unsupported fields: {', '.join(sorted(extra))}")
-        act_id, speaker = record["act_id"], record["speaker"]
-        if not isinstance(act_id, str) or not act_id or act_id in act_ids:
-            raise ValueError(f"record {index} has invalid or duplicate act_id")
+        act_id = _optional_identifier(record["act_id"], f"record {index}.act_id")
+        speaker = record["speaker"]
+        if act_id is not None:
+            if act_id in act_ids:
+                raise ValueError(f"record {index} has duplicate act_id")
+            act_ids.add(act_id)
         if speaker not in participants:
             raise ValueError(f"record {index} speaker is not declared")
-        act_ids.add(act_id)
 
         if kind in {"assertion", "open_item"}:
-            item, author = record["item"], record["author"]
-            if not isinstance(item, str) or not item or item in items:
-                raise ValueError(f"record {index} has invalid or duplicate item")
+            item = _optional_identifier(record["item"], f"record {index}.item")
+            author = record["author"]
+            if item is not None and item in items:
+                raise ValueError(f"record {index} has duplicate item")
             if author != speaker:
                 raise ValueError(f"record {index} authored item must match speaker")
             _validate_proposition(record["proposition"], f"record {index}.proposition")
-            items[item] = author
+            if item is not None:
+                items[item] = author
             if kind == "open_item":
                 _validate_open_item(record, index)
         elif kind == "report":
-            if record["reporter"] != speaker or record["item"] not in items:
+            if record["reporter"] != speaker or not isinstance(record["item"], str) or record["item"] not in items:
                 raise ValueError(f"record {index} report must identify its reporter and a previously defined item")
             if record["author"] != items[record["item"]]:
                 raise ValueError(f"record {index} report changes item authorship")
@@ -198,14 +211,17 @@ def validate_target(target: Any) -> dict[str, Any]:
             recipient = record["recipient"]
             if recipient not in participants or recipient == speaker or not isinstance(record["request"], dict) or not record["request"]:
                 raise ValueError(f"record {index} has invalid request participants or payload")
-            requests[act_id] = (speaker, recipient)
+            if act_id is not None:
+                requests[act_id] = (speaker, recipient)
         elif kind == "reply":
             recipient = record["recipient"]
             if recipient not in participants or recipient == speaker:
                 raise ValueError(f"record {index} has invalid reply recipient")
-            parent = requests.get(record["in_reply_to"])
-            if parent != (recipient, speaker):
-                raise ValueError(f"record {index} reply does not match an earlier request's participants")
+            parent_id = _optional_identifier(record["in_reply_to"], f"record {index}.in_reply_to")
+            if parent_id is not None:
+                parent = requests.get(parent_id)
+                if parent != (recipient, speaker):
+                    raise ValueError(f"record {index} reply does not match an earlier request's participants")
             if record["status"] not in {"complete", "partial", "unable"}:
                 raise ValueError(f"record {index} has invalid reply status")
 
