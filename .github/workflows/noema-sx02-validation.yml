@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - research/noema-sx-02-unified-candidate
+      - fix/semantic-target-proposition-validation
   pull_request:
     branches:
       - main
+      - research/noema-sx-02-unified-candidate
   workflow_dispatch:
 
 jobs:
