@@ -86,6 +86,20 @@ class SemanticTargetValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exactly predicate and roles"):
             validate_target(target)
 
+
+    def test_open_item_role_maps_detect_duplicates_independent_of_object_key_order(self):
+        target = copy.deepcopy(BASELINES["cases"][3]["gold"])
+        role_maps = target["records"][0]["relation"]["role_map_alternatives"]
+        role_maps[1] = {
+            "subject": {
+                "roles": {"theme": "r2"},
+                "predicate": "measure",
+            },
+            "object": "dispute",
+        }
+        with self.assertRaisesRegex(ValueError, "role-map alternatives must be distinct"):
+            validate_target(target)
+
     def test_open_item_proposition_must_match_relation_name(self):
         target = copy.deepcopy(BASELINES["cases"][3]["gold"])
         target["records"][0]["proposition"]["relation"] = "cause"
