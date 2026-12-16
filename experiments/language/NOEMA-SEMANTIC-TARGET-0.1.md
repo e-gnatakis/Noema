@@ -45,6 +45,7 @@ Unknown fields are rejected by the reference validator.
 - `status_alternatives` and `role_map_alternatives` preserve every unresolved alternative. Use `preferred_alternative: null` when no preference is expressed.
 - A relation object uses `name` and its role-map alternatives. A proposition can express a predicate with `predicate` and `roles`, or a relation proposition with `relation` and `roles`.
 - Predicate expressions are recursive: a role value may itself be a canonical predicate expression. Use this to preserve a nested proposition when the source refers to its content but supplies no item identifier; do not create a synthetic item reference.
+- Assertion `complete`, when present, is a boolean. Assertion `relations`, when present, is a non-empty array of `{name, roles}` relations; role values may be nested canonical predicate expressions.
 - `adopt` and `supersede` use `store: "local"`; their speaker identifies whose local state changes.
 - A supersede operation retains the source item when `retain` equals `from`.
 - A reply references an earlier request through `in_reply_to` only when the source supplies that correlation identifier; sender and recipient must be reciprocal when a correlation is present.
