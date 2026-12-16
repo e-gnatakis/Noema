@@ -159,7 +159,7 @@ def validate_target(target: Any) -> dict[str, Any]:
                 raise ValueError(f"record {index} has invalid or duplicate item")
             if author != speaker:
                 raise ValueError(f"record {index} authored item must match speaker")
-             _validate_proposition(record["proposition"], f"record {index}.proposition")
+            _validate_proposition(record["proposition"], f"record {index}.proposition")
             items[item] = author
             if kind == "open_item":
                 _validate_open_item(record, index)
