@@ -52,6 +52,58 @@ class SemanticTargetValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "at least two distinct"):
             validate_target(target)
 
+    def test_open_item_alternative_bundle_must_be_complete(self):
+        target = copy.deepcopy(BASELINES["cases"][3]["gold"])
+        del target["records"][0]["relation"]
+        with self.assertRaisesRegex(ValueError, "require all fields"):
+            validate_target(target)
+
+    def test_open_item_rejects_alternatives_misplaced_in_proposition(self):
+        target = copy.deepcopy(BASELINES["cases"][3]["gold"])
+        record = target["records"][0]
+        record["proposition"] = {
+            "status_alternatives": ["pending_data", "contested"],
+            "relation": {
+                "predicate": "status",
+                "alternatives": [
+                    {"subject": "dispute", "object": "measure(r2)"},
+                    {"subject": "measure(r2)", "object": "dispute"},
+                ],
+            },
+        }
+        del record["status_alternatives"]
+        del record["relation"]
+        del record["preferred_alternative"]
+        with self.assertRaisesRegex(ValueError, "canonical predicate/roles"):
+            validate_target(target)
+
+    def test_open_item_role_maps_require_canonical_nested_expressions(self):
+        target = copy.deepcopy(BASELINES["cases"][3]["gold"])
+        target["records"][0]["relation"]["role_map_alternatives"][0]["object"] = "measuring r2"
+        with self.assertRaisesRegex(ValueError, "exactly predicate and roles"):
+            validate_target(target)
+
+    def test_open_item_proposition_must_match_relation_name(self):
+        target = copy.deepcopy(BASELINES["cases"][3]["gold"])
+        target["records"][0]["proposition"]["relation"] = "cause"
+        with self.assertRaisesRegex(ValueError, "same relation by name"):
+            validate_target(target)
+
+    def test_assertion_rejects_flattened_role_aliases(self):
+        target = copy.deepcopy(BASELINES["cases"][2]["gold"])
+        target["records"][0]["proposition"] = {"predicate": "reduce", "theme": "hf"}
+        with self.assertRaisesRegex(ValueError, "canonical predicate/roles"):
+            validate_target(target)
+
+    def test_assertion_rejects_noncanonical_predicate_value_type(self):
+        target = copy.deepcopy(BASELINES["cases"][2]["gold"])
+        target["records"][0]["proposition"] = {
+            "predicate": "reduce",
+            "roles": {"theme": {"subject": "hf"}},
+        }
+        with self.assertRaisesRegex(ValueError, "exactly predicate and roles"):
+            validate_target(target)
+
     def test_reply_must_match_prior_request_participants(self):
         target = copy.deepcopy(BASELINES["cases"][6]["gold"])
         target["records"][1]["in_reply_to"] = "q2"
