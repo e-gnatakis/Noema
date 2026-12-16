@@ -65,6 +65,18 @@ class CrossDecoderAgreementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "distinct model_id"):
             compare_decoders({"a": self.capture("same"), "b": self.capture("same")})
 
+    def test_different_prompt_hash_within_capture_is_rejected(self):
+        rows = self.capture("model-b")
+        rows[0]["prompt_sha256"] = "b"*64
+        with self.assertRaisesRegex(ValueError, "one capture must use exactly one prompt"):
+            compare_decoders({"a": self.capture("model-a"), "b": rows})
+
+    def test_cross_decoder_prompt_mismatch_is_rejected(self):
+        rows = self.capture("model-b")
+        for row in rows:
+            row["prompt_sha256"] = "b"*64
+        with self.assertRaisesRegex(ValueError, "same prompt version and SHA-256"):
+            compare_decoders({"a": self.capture("model-a"), "b": rows})
     def test_single_decoder_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "at least two"):
             compare_decoders({"a": self.capture("model-a")})
