@@ -79,7 +79,10 @@ class SemanticTargetValidationTests(unittest.TestCase):
 
     def test_open_item_role_maps_require_canonical_nested_expressions(self):
         target = copy.deepcopy(BASELINES["cases"][3]["gold"])
-        target["records"][0]["relation"]["role_map_alternatives"][0]["object"] = "measuring r2"
+        target["records"][0]["relation"]["role_map_alternatives"][0]["object"] = {
+            "predicate": "measure",
+            "theme": "r2",
+        }
         with self.assertRaisesRegex(ValueError, "exactly predicate and roles"):
             validate_target(target)
 
