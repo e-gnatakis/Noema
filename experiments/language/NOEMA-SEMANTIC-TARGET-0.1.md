@@ -56,7 +56,7 @@ Unknown fields are rejected by the reference validator.
 - Blind packet generator: `tools/noema_language_trials.py`
 - Reconstruction scorer: `tools/noema_language_score.py`
 
-The validator checks the root and record schemas, item/act identity, speaker declarations, authorship, reporting, alternatives, local state operations, and request/reply correlation. It is a bounded evaluation validator, not a complete semantic theory or a validator for every possible NOEMA expression.
+The validator checks the root and record schemas, available item/act identity, speaker declarations, authorship, reporting, alternatives, local state operations, and request/reply correlation. Null identifiers are not inserted into identity indexes; reports and other operations that require an item reference still require a known item ID. It is a bounded evaluation validator, not a complete semantic theory or a validator for every possible NOEMA expression.
 
 ## Limitations
 
