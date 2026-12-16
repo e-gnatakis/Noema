@@ -178,6 +178,25 @@ def validate_target(target: Any) -> dict[str, Any]:
             if author != speaker:
                 raise ValueError(f"record {index} authored item must match speaker")
             _validate_proposition(record["proposition"], f"record {index}.proposition")
+            if "complete" in record and not isinstance(record["complete"], bool):
+                raise ValueError(f"record {index}.complete must be boolean")
+            if "relations" in record:
+                relations = record["relations"]
+                if not isinstance(relations, list) or not relations:
+                    raise ValueError(f"record {index}.relations must be a non-empty list")
+                for relation_index, relation in enumerate(relations):
+                    relation_path = f"record {index}.relations[{relation_index}]"
+                    if not isinstance(relation, dict) or set(relation) != {"name", "roles"}:
+                        raise ValueError(f"{relation_path} must contain exactly name and roles")
+                    if not isinstance(relation["name"], str) or not relation["name"]:
+                        raise ValueError(f"{relation_path}.name must be a non-empty string")
+                    roles = relation["roles"]
+                    if not isinstance(roles, dict) or not roles:
+                        raise ValueError(f"{relation_path}.roles must be a non-empty object")
+                    for role, argument in roles.items():
+                        if not isinstance(role, str) or not role:
+                            raise ValueError(f"{relation_path}.roles keys must be non-empty strings")
+                        _validate_expression(argument, f"{relation_path}.roles.{role}")
             if item is not None:
                 items[item] = author
             if kind == "open_item":
