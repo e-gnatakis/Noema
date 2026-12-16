@@ -42,9 +42,13 @@ class PropositionTests(unittest.TestCase):
             validate_expression(proposition("invented", theme="x"))
 
     def test_missing_and_extra_roles_rejected(self):
-        for roles in ({}, {"theme": "hf", "scope": "r1", "agent": "a"}):
+        cases = [
+            {"kind": "proposition", "predicate": "reduce", "roles": {}},
+            proposition("reduce", theme="hf", scope="r1", agent="a"),
+        ]
+        for expr in cases:
             with self.assertRaises(ValueError):
-                validate_expression(proposition("reduce", **roles))
+                validate_expression(expr)
 
     def test_invalid_role_value_rejected(self):
         for value in (None, [], {}, {"kind": "unknown_node"}):
