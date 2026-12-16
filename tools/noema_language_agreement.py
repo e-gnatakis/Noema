@@ -5,6 +5,7 @@ Only observable JSON reconstructions are compared. No answer key or private
 reasoning is used; agreement is not evidence that a shared interpretation is true.
 """
 from __future__ import annotations
+
 import argparse
 import json
 from pathlib import Path
@@ -17,8 +18,11 @@ except ModuleNotFoundError:
     from noema_language_score import score_reconstruction
     from noema_language_target import validate_target
 
-PREDICTION_FIELDS = {"trial_id", "model_id", "model_version", "prompt_version",
-                     "prompt_sha256", "decoding", "timestamp_utc", "raw_output"}
+PREDICTION_FIELDS = {
+    "trial_id", "model_id", "model_version", "prompt_version",
+    "prompt_sha256", "decoding", "timestamp_utc", "raw_output",
+}
+
 
 def _index_predictions(label: str, rows: list[dict[str, Any]]):
     indexed, model_ids, prompt_versions, prompt_hashes = {}, set(), set(), set()
@@ -49,10 +53,19 @@ def _index_predictions(label: str, rows: list[dict[str, Any]]):
         except ValueError as error:
             raise ValueError(f"{label} {trial_id}: output violates target schema: {error}") from error
         indexed[trial_id] = output
-        model_ids.add(row["model_id"])\n        prompt_versions.add(row["prompt_version"])\n        prompt_hashes.add(row["prompt_sha256"])
+        model_ids.add(row["model_id"])
+        prompt_versions.add(row["prompt_version"])
+        prompt_hashes.add(row["prompt_sha256"])
     if len(model_ids) != 1:
         raise ValueError(f"{label}: one capture must contain exactly one model_id")
-    return indexed, next(iter(model_ids))
+    if len(prompt_versions) != 1 or len(prompt_hashes) != 1:
+        raise ValueError(f"{label}: one capture must use exactly one prompt version and hash")
+    return indexed, {
+        "model_id": next(iter(model_ids)),
+        "prompt_version": next(iter(prompt_versions)),
+        "prompt_sha256": next(iter(prompt_hashes)),
+    }
+
 
 def compare_decoders(decoder_predictions: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     """Compare complete matched trial sets from at least two distinct decoders."""
@@ -62,61 +75,90 @@ def compare_decoders(decoder_predictions: dict[str, list[dict[str, Any]]]) -> di
     if any(not isinstance(label, str) or not label.strip() for label in labels):
         raise ValueError("decoder labels must be non-empty strings")
     labels.sort()
-    indexed, model_ids = {}, {}
+
+    indexed, metadata = {}, {}
     for label in labels:
-        indexed[label], model_ids[label] = _index_predictions(label, decoder_predictions[label])
+        indexed[label], metadata[label] = _index_predictions(label, decoder_predictions[label])
+    model_ids = {label: item["model_id"] for label, item in metadata.items()}
     if len(set(model_ids.values())) != len(model_ids):
         raise ValueError("decoder captures must have distinct model_id values")
-    prompt_pairs = {(item["prompt_version"], item["prompt_sha256"]) for item in metadata.values()}\n    if len(prompt_pairs) != 1:\n        raise ValueError("decoder captures must use the same prompt version and SHA-256")\n    model_ids = {label: item["model_id"] for label, item in metadata.items()}\n    reference = set(indexed[labels[0]])
+    prompt_pairs = {(item["prompt_version"], item["prompt_sha256"]) for item in metadata.values()}
+    if len(prompt_pairs) != 1:
+        raise ValueError("decoder captures must use the same prompt version and SHA-256")
+
+    reference = set(indexed[labels[0]])
     for label in labels[1:]:
         actual = set(indexed[label])
         if actual != reference:
-            raise ValueError(f"{label}: trial coverage differs; missing={sorted(reference-actual)}, extra={sorted(actual-reference)}")
+            raise ValueError(
+                f"{label}: trial coverage differs; "
+                f"missing={sorted(reference-actual)}, extra={sorted(actual-reference)}"
+            )
     if not reference:
         raise ValueError("decoder captures contain no trials")
 
     pairs, per_trial = [], []
     for i, left in enumerate(labels):
-        for right in labels[i+1:]:
+        for right in labels[i + 1:]:
             scores = []
             for trial_id in sorted(reference):
                 score = score_reconstruction(indexed[left][trial_id], indexed[right][trial_id])
                 scores.append(score)
                 per_trial.append({
-                    "trial_id": trial_id, "decoder_a": left, "decoder_b": right,
+                    "trial_id": trial_id,
+                    "decoder_a": left,
+                    "decoder_b": right,
                     "exact_match": score["exact_match"],
-                    "field_precision": score["precision"], "field_recall": score["recall"],
-                    "field_f1": score["f1"], "field_counts": score["field_counts"],
-                    "missing_fields": score["missing_fields"], "extra_fields": score["extra_fields"],
+                    "field_precision": score["precision"],
+                    "field_recall": score["recall"],
+                    "field_f1": score["f1"],
+                    "field_counts": score["field_counts"],
+                    "missing_fields": score["missing_fields"],
+                    "extra_fields": score["extra_fields"],
                     "mismatched_fields": score["mismatched_fields"],
                 })
-            n = len(scores)
-            exact = sum(s["exact_match"] for s in scores)
+            count = len(scores)
+            exact = sum(score["exact_match"] for score in scores)
             pairs.append({
-                "decoder_a": left, "model_a": model_ids[left],
-                "decoder_b": right, "model_b": model_ids[right], "trial_count": n,
-                "exact_matches": exact, "exact_agreement_rate": round(exact/n, 6),
-                "mean_field_precision": round(sum(s["precision"] for s in scores)/n, 6),
-                "mean_field_recall": round(sum(s["recall"] for s in scores)/n, 6),
-                "mean_field_f1": round(sum(s["f1"] for s in scores)/n, 6),
+                "decoder_a": left,
+                "model_a": model_ids[left],
+                "decoder_b": right,
+                "model_b": model_ids[right],
+                "trial_count": count,
+                "exact_matches": exact,
+                "exact_agreement_rate": round(exact / count, 6),
+                "mean_field_precision": round(sum(s["precision"] for s in scores) / count, 6),
+                "mean_field_recall": round(sum(s["recall"] for s in scores) / count, 6),
+                "mean_field_f1": round(sum(s["f1"] for s in scores) / count, 6),
             })
+
+    prompt_version, prompt_sha256 = next(iter(prompt_pairs))
     return {
         "profile": "NOEMA-CROSS-DECODER-AGREEMENT/0.1",
-        "decoder_count": len(labels), "trial_count_per_decoder": len(reference),
-        "pair_count": len(pairs), "coverage_complete": True,
+        "decoder_count": len(labels),
+        "trial_count_per_decoder": len(reference),
+        "pair_count": len(pairs),
+        "prompt_version": prompt_version,
+        "prompt_sha256": prompt_sha256,
+        "coverage_complete": True,
         "comparison": "Pairwise structural comparison of validated observable JSON outputs; no gold target or private reasoning is used.",
         "interpretation_limit": "Agreement is not proof of correctness or semantic equivalence; shared errors and representation-specific ambiguities may produce agreement.",
-        "pairs": pairs, "trials": per_trial,
+        "pairs": pairs,
+        "trials": per_trial,
     }
+
 
 def _read_jsonl(path: Path):
     rows = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.strip(): continue
-        try: rows.append(json.loads(line))
+    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
         except json.JSONDecodeError as error:
-            raise ValueError(f"{path} line {number}: invalid JSON") from error
+            raise ValueError(f"{path} line {line_number}: invalid JSON") from error
     return rows
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -126,14 +168,20 @@ def main():
     args = parser.parse_args()
     captures = {}
     for spec in args.predictions:
-        if "=" not in spec: parser.error("--predictions must use LABEL=PATH")
+        if "=" not in spec:
+            parser.error("--predictions must use LABEL=PATH")
         label, raw_path = spec.split("=", 1)
-        if not label or not raw_path or label in captures: parser.error("labels and paths must be non-empty; labels unique")
+        if not label or not raw_path or label in captures:
+            parser.error("labels and paths must be non-empty; labels unique")
         captures[label] = _read_jsonl(Path(raw_path))
     result = compare_decoders(captures)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    print(json.dumps({k: result[k] for k in ("profile","decoder_count","trial_count_per_decoder","pair_count")}, indent=2))
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        key: result[key]
+        for key in ("profile", "decoder_count", "trial_count_per_decoder", "pair_count")
+    }, indent=2))
+
 
 if __name__ == "__main__":
     main()
