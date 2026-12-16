@@ -16,7 +16,7 @@ Exactly three fields are permitted:
 
 ## Record types
 
-Every record has a unique `act_id` and a declared `speaker`.
+Every record has an `act_id` field and a declared `speaker`. An identifier is a non-empty string when the source explicitly supplies it; use JSON `null` when the source does not supply an identifier. Do not invent identifiers to make records unique. Known string identifiers must remain unique within their respective identifier domain.
 
 | Type | Required fields | Optional fields |
 |---|---|---|
@@ -28,21 +28,26 @@ Every record has a unique `act_id` and a declared `speaker`.
 | `request` | `act_id, speaker, recipient, request` | none |
 | `reply` | `act_id, speaker, recipient, in_reply_to, status` | none |
 
+For `assertion` and `open_item`, `item` is likewise a non-empty string when the source supplies an item identity, or `null` when it does not. A report, adoption, supersession, qualification, or reply correlation may refer only to an identity actually supplied and defined in the preceding record context. An unavailable identity is not a shared placeholder: two unrelated records may both have `null` identifiers without becoming the same item or act.
+
+Unknown semantic values remain the string `"unknown"`; `null` in an identity field means only that the source did not provide that identity. These meanings must not be conflated.
+
 Unknown fields are rejected by the reference validator.
 
 ## Semantic preservation rules
 
-- An item assertion/opening defines an item authored by its speaker.
-- A report preserves the original item author and separately identifies the reporter.
+- An item assertion/opening defines an item authored by its speaker. If the source does not identify that item, preserve `item: null`; do not fabricate an item ID.
+- A report preserves the original item author and separately identifies the reporter. It must reference a previously defined, explicitly identified item.
 - `endorsement` is a JSON boolean. Do not replace false with missing, null, or a string.
 - `verification` is one of `verified`, `unverified`, or `not_asserted`.
-- Unknown values remain the string `unknown`; they are not false and are not omitted.
+- Unknown semantic values remain the string `"unknown"`; they are not false and are not omitted.
 - Explicitly unasserted qualification values remain `not_asserted`.
 - `status_alternatives` and `role_map_alternatives` preserve every unresolved alternative. Use `preferred_alternative: null` when no preference is expressed.
 - A relation object uses `name` and its role-map alternatives. A proposition can express a predicate with `predicate` and `roles`, or a relation proposition with `relation` and `roles`.
+- Predicate expressions are recursive: a role value may itself be a canonical predicate expression. Use this to preserve a nested proposition when the source refers to its content but supplies no item identifier; do not create a synthetic item reference.
 - `adopt` and `supersede` use `store: "local"`; their speaker identifies whose local state changes.
 - A supersede operation retains the source item when `retain` equals `from`.
-- A reply references an earlier request through `in_reply_to`; sender and recipient must be reciprocal.
+- A reply references an earlier request through `in_reply_to` only when the source supplies that correlation identifier; sender and recipient must be reciprocal when a correlation is present.
 - Preserve record order. Only the scorer's explicitly designated alternative arrays are order-insensitive.
 
 ## Reference implementation
