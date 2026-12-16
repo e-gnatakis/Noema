@@ -42,7 +42,7 @@ class CrossDecoderAgreementTests(unittest.TestCase):
         def alter(trial_id, source):
             output = json.loads(json.dumps(source))
             if trial_id == "T00001":
-                output["records"][0]["speaker"] = "b" if output["records"][0]["speaker"] == "a" else "a"
+                output["records"][0]["act_id"] += "_variant"
             return output
         result = compare_decoders({"a": self.capture("model-a"), "b": self.capture("model-b", alter)})
         self.assertEqual(result["pairs"][0]["exact_matches"], 23)
