@@ -134,5 +134,111 @@ class SemanticTargetValidationTests(unittest.TestCase):
             validate_target(target)
 
 
+    def test_observed_t00002_decoder_reconstructions_are_rejected(self):
+        # These fixtures reproduce the corrected primary outputs observed from
+        # Qwen/Gemini, Claude, and Grok in Blind Run 001 (T00002).
+        qwen_gemini = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [
+                {
+                    "type": "open_item", "act_id": "act1", "speaker": "a",
+                    "item": "i1", "author": "a",
+                    "proposition": {
+                        "predicate": "status",
+                        "alternatives": [
+                            {"subject": "i1", "object": "pending_data"},
+                            {"subject": "i1", "object": "contested"}
+                        ],
+                        "preferred_alternative": None
+                    }
+                },
+                {
+                    "type": "assertion", "act_id": "act2", "speaker": "a",
+                    "item": "i1", "author": "a",
+                    "proposition": {
+                        "predicate": "status_relation",
+                        "alternatives": [
+                            {"subject": "dispute", "object": "measuring r2"},
+                            {"subject": "measuring r2", "object": "dispute"}
+                        ],
+                        "preferred_alternative": None
+                    }
+                }
+            ]
+        }
+        claude = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [{
+                "type": "open_item", "act_id": "act1", "speaker": "a",
+                "item": "i1", "author": "a",
+                "proposition": {
+                    "status_alternatives": ["pending_data", "contested"],
+                    "relation": {
+                        "predicate": "status",
+                        "alternatives": [
+                            {"subject": "dispute", "object": "measuring r2"},
+                            {"subject": "measuring r2", "object": "dispute"}
+                        ],
+                        "preferred_alternative": None
+                    }
+                }
+            }]
+        }
+        grok = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [{
+                "type": "open_item", "act_id": "i1", "speaker": "a",
+                "item": "i1", "author": "a",
+                "proposition": {
+                    "status": {
+                        "alternatives": ["pending_data", "contested"],
+                        "preferred_alternative": None
+                    },
+                    "relation": {
+                        "predicate": "status",
+                        "arguments": ["dispute", "measuring r2"],
+                        "role_assignments": [
+                            {"subject": "dispute", "object": "measuring r2"},
+                            {"subject": "measuring r2", "object": "dispute"}
+                        ],
+                        "preferred_alternative": None
+                    }
+                }
+            }]
+        }
+
+        for model, target in (
+            ("Qwen/Gemini", qwen_gemini),
+            ("Claude", claude),
+            ("Grok", grok),
+        ):
+            with self.subTest(model=model):
+                with self.assertRaises(ValueError):
+                    validate_target(target)
+
+    def test_observed_t00004_decoder_reconstructions_are_rejected(self):
+        # All four observed outputs preserved the report metadata but flattened
+        # or renamed the proposition roles instead of using canonical roles.
+        variants = {
+            "Gemini": ("act_1", {"predicate": "reduced", "arguments": {"theme": "hf"}}),
+            "Claude": ("act1", {"predicate": "reduced", "subject": "hf"}),
+            "Grok": ("1", {"predicate": "reduced", "subject": "hf"}),
+            "Qwen": ("act1", {"predicate": "reduced", "subject": "hf"}),
+        }
+        for model, (act_id, proposition) in variants.items():
+            target = copy.deepcopy(BASELINES["cases"][2]["gold"])
+            target["records"][0]["act_id"] = act_id
+            target["records"][0]["proposition"] = proposition
+            target["records"][1]["act_id"] = {
+                "Gemini": "act_2", "Claude": "act2", "Grok": "2", "Qwen": "act2"
+            }[model]
+            with self.subTest(model=model):
+                with self.assertRaisesRegex(ValueError, "canonical predicate/roles"):
+                    validate_target(target)
+
+
 if __name__ == "__main__":
     unittest.main()
