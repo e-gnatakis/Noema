@@ -91,11 +91,11 @@ class SemanticTargetValidationTests(unittest.TestCase):
         target = copy.deepcopy(BASELINES["cases"][3]["gold"])
         role_maps = target["records"][0]["relation"]["role_map_alternatives"]
         role_maps[1] = {
-            "subject": {
+            "object": {
                 "roles": {"theme": "r2"},
                 "predicate": "measure",
             },
-            "object": "dispute",
+            "subject": "dispute",
         }
         with self.assertRaisesRegex(ValueError, "role-map alternatives must be distinct"):
             validate_target(target)
