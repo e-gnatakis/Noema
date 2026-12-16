@@ -242,3 +242,95 @@ class SemanticTargetValidationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnknownSourceIdentifierTests(unittest.TestCase):
+    def test_multiple_records_can_preserve_absent_source_ids(self):
+        target = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [
+                {
+                    "type": "assertion", "act_id": None, "speaker": "a",
+                    "item": None, "author": "a",
+                    "proposition": {
+                        "predicate": "observe",
+                        "roles": {
+                            "event": {"predicate": "reduce", "roles": {"theme": "hf"}},
+                            "scope": "r2",
+                        },
+                    },
+                },
+                {
+                    "type": "open_item", "act_id": None, "speaker": "a",
+                    "item": None, "author": "a",
+                    "proposition": {
+                        "relation": "cause",
+                        "roles": {
+                            "agent": "rp_new",
+                            "effect": {
+                                "predicate": "observe",
+                                "roles": {
+                                    "event": {"predicate": "reduce", "roles": {"theme": "hf"}},
+                                    "scope": "r2",
+                                },
+                            },
+                            "value": "unknown",
+                        },
+                    },
+                },
+            ],
+        }
+        self.assertTrue(validate_target(target)["valid"])
+
+    def test_null_identifiers_are_not_duplicate_identifiers(self):
+        target = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [
+                {
+                    "type": "assertion", "act_id": None, "speaker": "a",
+                    "item": None, "author": "a",
+                    "proposition": {"predicate": "experiment", "roles": {"run": "r2"}},
+                },
+                {
+                    "type": "assertion", "act_id": None, "speaker": "a",
+                    "item": None, "author": "a",
+                    "proposition": {"predicate": "observe", "roles": {"theme": "hf"}},
+                },
+            ],
+        }
+        self.assertTrue(validate_target(target)["valid"])
+
+    def test_empty_string_is_not_an_unknown_identifier(self):
+        target = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [{
+                "type": "assertion", "act_id": "", "speaker": "a",
+                "item": None, "author": "a",
+                "proposition": {"predicate": "observe", "roles": {"theme": "hf"}},
+            }],
+        }
+        with self.assertRaisesRegex(ValueError, "act_id must be"):
+            validate_target(target)
+
+    def test_report_cannot_reference_an_item_without_a_source_identifier(self):
+        target = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a", "b"],
+            "records": [
+                {
+                    "type": "assertion", "act_id": None, "speaker": "a",
+                    "item": None, "author": "a",
+                    "proposition": {"predicate": "reduce", "roles": {"theme": "hf"}},
+                },
+                {
+                    "type": "report", "act_id": None, "speaker": "b",
+                    "item": None, "author": "a", "reporter": "b",
+                    "endorsement": False, "verification": "unverified",
+                },
+            ],
+        }
+        with self.assertRaisesRegex(ValueError, "previously defined item"):
+            validate_target(target)
