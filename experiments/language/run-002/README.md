@@ -1,0 +1,45 @@
+# Run 002 — Experimental Typed-Expression Validator
+
+**Status:** Research-only experimental validator. This is not a public NOEMA standard, a ratified profile, or proof of semantic equivalence.
+
+## Purpose
+
+This isolated validator provides a strict structural contract for the contrastive-semantics Run 002 pilot. It does not modify the public NOEMA-SX/0.2 parser or lexical registry, or `NOEMA-SEMANTIC-TARGET/0.1`.
+
+## Supported node kinds
+
+- `proposition`: pilot predicates `reduce(theme[, scope])`, `magnitude(theme, value)`, and `experiment(id, run)`; unknown predicates and roles are rejected.
+- `event_description`: a proposition that an occurrence satisfies. It has no persistent event ID.
+- `observation_act_description`: a non-empty observer, an observed event description, and optional independent scope.
+- `communicative_act`: act, speaker, proposition content, and optional strict Boolean `complete`.
+- `open_item`: speaker, proposition content, distinct Boolean truth alternatives, and a null or listed preferred alternative.
+- `causal_relation`: cause must be an event or observation-act description; effect is a non-empty concept label or event description.
+- `item_reference`: a non-empty source-provided ID. No ID is synthesized.
+- `quantity`: finite JSON number and non-empty opaque unit label; no dimensional analysis or conversion.
+
+Role values are limited to non-empty strings and explicitly supported typed nodes. Arbitrary objects, arrays, unknown fields, and unsupported typed nodes are rejected.
+
+## Nesting
+
+Maximum nesting depth: `12` (root depth is zero). The validator rejects expressions that exceed this limit.
+
+## Tests
+
+Run from the repository root:
+
+```sh
+python -m unittest discover -s experiments/language/run-002 -p 'test_*.py' -v
+```
+
+## Limitations and safeguards
+
+- The predicate and role set is deliberately narrow and does not constitute a complete lexicon.
+- `alarm_z` is treated as an opaque concept label in the pilot; this validator does not decide whether it denotes an abstract concept or a concrete alarm occurrence.
+- Quantity units are opaque labels.
+- `complete: false` means an incomplete communicative record, not a false proposition.
+- An `open_item` records unresolved truth alternatives; it is not an incomplete communicative act.
+- Event descriptions have no persistent identity, and structurally identical descriptions do not establish co-reference.
+- Structural validation does not establish semantic equivalence, cross-model fidelity, token efficiency, or language superiority.
+- No private chain-of-thought is requested or represented.
+
+Gold targets and blind decoder packets are not part of this implementation. The public SX/0.2 and Semantic Target 0.1 contracts remain unchanged.
