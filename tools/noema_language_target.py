@@ -1,6 +1,7 @@
 """Validation for the representation-independent NOEMA semantic target."""
 from __future__ import annotations
 
+import json
 from typing import Any
 
 PROFILE = "NOEMA-SEMANTIC-TARGET/0.1"
@@ -106,7 +107,12 @@ def _validate_open_item(record: dict[str, Any], index: int) -> None:
             raise ValueError(f"record {index} role-map alternative {map_index} must contain exactly subject and object")
         for role in ("subject", "object"):
             _validate_expression(role_map[role], f"record {index}.relation.role_map_alternatives[{map_index}].{role}")
-        canonical = repr((role_map["subject"], role_map["object"]))
+        canonical = json.dumps(
+            [role_map["subject"], role_map["object"]],
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
         if canonical in canonical_maps:
             raise ValueError(f"record {index} role-map alternatives must be distinct")
         canonical_maps.add(canonical)
