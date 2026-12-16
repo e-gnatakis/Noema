@@ -390,3 +390,36 @@ class NestedAssertionRelationTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, "exactly name and roles"):
             validate_target(target)
+
+
+    def test_open_item_cause_can_reference_nested_reduction_event(self):
+        target = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [
+                {
+                    "type": "assertion", "act_id": None, "speaker": "a",
+                    "item": None, "author": "a",
+                    "proposition": {
+                        "predicate": "observe",
+                        "roles": {
+                            "event": {"predicate": "reduce", "roles": {"theme": "hf"}},
+                            "scope": "r2",
+                        },
+                    },
+                },
+                {
+                    "type": "open_item", "act_id": None, "speaker": "a",
+                    "item": None, "author": "a",
+                    "proposition": {
+                        "relation": "cause",
+                        "roles": {
+                            "agent": "rp_new",
+                            "effect": {"predicate": "reduce", "roles": {"theme": "hf", "scope": "r2"}},
+                            "value": "unknown",
+                        },
+                    },
+                },
+            ],
+        }
+        self.assertTrue(validate_target(target)["valid"])
