@@ -334,3 +334,59 @@ class UnknownSourceIdentifierTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, "previously defined item"):
             validate_target(target)
+
+
+class NestedAssertionRelationTests(unittest.TestCase):
+    def test_incomplete_assertion_can_reference_nested_observed_event(self):
+        observed = {
+            "predicate": "observe",
+            "roles": {
+                "event": {"predicate": "reduce", "roles": {"theme": "hf"}},
+                "scope": "r2",
+            },
+        }
+        target = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [
+                {
+                    "type": "assertion", "act_id": None, "speaker": "a",
+                    "item": None, "author": "a",
+                    "proposition": {"predicate": "experiment", "roles": {"run": "r2"}},
+                    "complete": False,
+                    "relations": [{
+                        "name": "magnitude",
+                        "roles": {"theme": observed, "value": "unknown"},
+                    }],
+                },
+            ],
+        }
+        self.assertTrue(validate_target(target)["valid"])
+
+    def test_complete_must_be_boolean(self):
+        target = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [{
+                "type": "assertion", "act_id": None, "speaker": "a",
+                "item": None, "author": "a",
+                "proposition": {"predicate": "experiment", "roles": {"run": "r2"}},
+                "complete": "no",
+            }],
+        }
+        with self.assertRaisesRegex(ValueError, "complete must be boolean"):
+            validate_target(target)
+
+    def test_relation_must_have_exact_name_and_roles_shape(self):
+        target = {
+            "profile": "NOEMA-SEMANTIC-TARGET/0.1",
+            "participants": ["a"],
+            "records": [{
+                "type": "assertion", "act_id": None, "speaker": "a",
+                "item": None, "author": "a",
+                "proposition": {"predicate": "experiment", "roles": {"run": "r2"}},
+                "relations": [{"name": "magnitude", "theme": "hf", "value": "unknown"}],
+            }],
+        }
+        with self.assertRaisesRegex(ValueError, "exactly name and roles"):
+            validate_target(target)
