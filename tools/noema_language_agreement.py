@@ -21,7 +21,7 @@ PREDICTION_FIELDS = {"trial_id", "model_id", "model_version", "prompt_version",
                      "prompt_sha256", "decoding", "timestamp_utc", "raw_output"}
 
 def _index_predictions(label: str, rows: list[dict[str, Any]]):
-    indexed, model_ids = {}, set()
+    indexed, model_ids, prompt_versions, prompt_hashes = {}, set(), set(), set()
     for number, row in enumerate(rows, 1):
         if not isinstance(row, dict) or set(row) != PREDICTION_FIELDS:
             raise ValueError(f"{label} row {number}: prediction fields do not match capture schema")
@@ -49,7 +49,7 @@ def _index_predictions(label: str, rows: list[dict[str, Any]]):
         except ValueError as error:
             raise ValueError(f"{label} {trial_id}: output violates target schema: {error}") from error
         indexed[trial_id] = output
-        model_ids.add(row["model_id"])
+        model_ids.add(row["model_id"])\n        prompt_versions.add(row["prompt_version"])\n        prompt_hashes.add(row["prompt_sha256"])
     if len(model_ids) != 1:
         raise ValueError(f"{label}: one capture must contain exactly one model_id")
     return indexed, next(iter(model_ids))
@@ -67,7 +67,7 @@ def compare_decoders(decoder_predictions: dict[str, list[dict[str, Any]]]) -> di
         indexed[label], model_ids[label] = _index_predictions(label, decoder_predictions[label])
     if len(set(model_ids.values())) != len(model_ids):
         raise ValueError("decoder captures must have distinct model_id values")
-    reference = set(indexed[labels[0]])
+    prompt_pairs = {(item["prompt_version"], item["prompt_sha256"]) for item in metadata.values()}\n    if len(prompt_pairs) != 1:\n        raise ValueError("decoder captures must use the same prompt version and SHA-256")\n    model_ids = {label: item["model_id"] for label, item in metadata.items()}\n    reference = set(indexed[labels[0]])
     for label in labels[1:]:
         actual = set(indexed[label])
         if actual != reference:
