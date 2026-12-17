@@ -1,0 +1,105 @@
+# NOEMA Run 002 — Blind Decoder Protocol 001
+
+**Status:** Internal operational protocol for the frozen maintainer-adjudicated ten-case corpus. No model responses have been collected by this protocol yet.
+
+## Frozen inputs
+
+- Source cases and paired encodings: `representations-0.1.json`
+- Frozen maintainer gold: `gold-targets-0.1.json`
+- Gold decision record: `GOLD-ADJUDICATION-001.md`
+- Packet generator: `run002_trials.py`
+- Target validator and scorer: `run002_semantic_target.py`, `run002_score.py`
+
+The gold is frozen for this experiment, not an external certification or public NOEMA standard. Do not silently edit it after model outputs have been seen.
+
+## Generate the packets
+
+From the repository root:
+
+```bash
+python experiments/language/run-002/run002_trials.py \
+  --repeats 1 \
+  --seed 20261217 \
+  --output-dir /tmp/noema-run-002
+```
+
+One repetition produces 10 cases × 3 representations = **30 packets per decoder**. The output directory contains:
+
+- `decoder_packets.jsonl`: the only file supplied to decoders;
+- `answer_key.json`: private scoring material; never supply it to decoders;
+- `trial_metadata.json`: seed, corpus/gold/prompt hashes, and protocol metadata.
+
+The generator writes files only. It does not call models.
+
+## Isolation requirements
+
+1. Use a fresh independent conversation for every packet. Do not run multiple packets in one conversation.
+2. Submit the packet's instruction and message verbatim. Do not paraphrase, coach, repair, or retry a response silently.
+3. Do not expose the answer key, frozen gold, case names, representation labels, other packets, or alternate encodings of the same case.
+4. Ask for the structured target only. Do not request private chain-of-thought.
+5. Keep the same instruction and execution conditions across the three representations within a model block.
+6. Record provider/model identity and version as actually exposed by the interface. Do not guess hidden model versions or decoding parameters.
+7. Preserve refusals, malformed JSON, rate limits, timeouts, and other failures as raw outcomes. Do not silently replace them with a different model or a paid API.
+
+The planned matched comparison uses four decoders: Grok, Gemini, Claude, and Qwen. At one repetition this is 30 packets per decoder, 120 total response attempts. If any decoder cannot complete the full set, report its missing/failed trials rather than pretending the design is balanced.
+
+## Raw response capture
+
+Keep one separate JSONL file per decoder, for example:
+
+- `responses-grok.jsonl`
+- `responses-gemini.jsonl`
+- `responses-claude.jsonl`
+- `responses-qwen.jsonl`
+
+Each line must be one JSON object with exactly these fields:
+
+```json
+{
+  "trial_id": "R2T00001",
+  "model_id": "provider/model-as-displayed",
+  "model_version": "exact-version-or-null",
+  "prompt_version": "NOEMA-RUN-002-INSTRUCTION/0.1",
+  "prompt_sha256": "64-character SHA-256 from trial_metadata.json",
+  "decoding": {},
+  "timestamp_utc": "2026-12-17T17:00:00Z",
+  "raw_output": "exact unmodified model response"
+}
+```
+
+- `trial_id` must match exactly one generated packet.
+- `model_id` records the model/provider label actually shown.
+- `model_version` is null if the interface does not expose it.
+- `decoding` records actual settings. For a UI that exposes none, use an explicit object such as `{"interface":"web_ui","settings_exposed":false}`; do not infer temperature or sampling settings.
+- `timestamp_utc` must be the actual capture time in ISO 8601 UTC.
+- `raw_output` is an unmodified string, including malformed output or refusal text.
+- If token counts or latency are not exposed, record null in a separate metadata extension; never estimate them.
+
+Do not put the answer key in the response directory or share it with a decoder. Keep it private until all raw response files are complete and frozen.
+
+## Freeze before scoring
+
+For each decoder file:
+
+1. Confirm exactly one row per attempted trial ID.
+2. Preserve the original raw file unchanged.
+3. Compute and record its SHA-256 digest.
+4. Validate metadata and raw JSON structure.
+5. Only after capture is complete, join trial IDs to the private answer key and score.
+
+A partial capture is still useful, but it must be labelled partial. Do not claim a completed 30-trial decoder run unless all 30 outcomes are present and accounted for.
+
+## Scoring
+
+Use `run002_score.py` to score an individual structured reconstruction against its frozen target. It reports exact match, field precision/recall/F1, missing fields, extra fields, and mismatches.
+
+Structural scoring is not a full semantic-equivalence theory. Invalid output should be recorded as invalid rather than manually repaired before scoring. Any manual adjudication must preserve the raw response and be reported separately.
+
+## Current status
+
+- Gold targets: frozen by internal maintainer adjudication.
+- SX parser/frame/experimental-lexicon checks: passed.
+- Run 002 unit tests and existing repository validation: passed in CI.
+- Decoder packets: generator implemented and tested; generation is a local operator step.
+- External model execution: not performed.
+- Response capture and scoring: not performed.
