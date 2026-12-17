@@ -61,4 +61,21 @@ python experiments/language/run-002/run002_trials.py --repeats 1 --seed 20261217
 
 Ten cases × three representations produce 30 packets per decoder. The generator creates `decoder_packets.jsonl`, a separate private `answer_key.json`, and `trial_metadata.json` with SHA-256 reproducibility hashes. Never provide the answer key or frozen gold to a decoder. Follow [BLIND-DECODER-PROTOCOL-001.md](BLIND-DECODER-PROTOCOL-001.md) for fresh-session isolation and raw response capture. The generator prepares files only; no external model has been run and no responses have been captured.
 
+
+## Raw response capture validation
+
+After collecting responses, keep one unmodified JSONL file per decoder. Validate and fingerprint each file before scoring:
+
+```bash
+python experiments/language/run-002/run002_capture.py \
+  --packets /path/to/decoder_packets.jsonl \
+  --metadata /path/to/trial_metadata.json \
+  --responses /path/to/responses-grok.jsonl \
+  --report /path/to/responses-grok.capture-report.json
+```
+
+The validator checks the exact response schema, known and unique trial IDs, a single consistent model ID, prompt version/hash, UTC timestamps, and raw-output string preservation. It writes a separate report with the SHA-256 digest and byte length of the original response file; it never edits or scores the raw responses. By default, an incomplete capture fails validation. Use `--allow-partial` only when intentionally freezing a partial capture, and retain the explicit missing-trial list in the report. Repeat with the corresponding response file for each decoder.
+
+Do not expose the private answer key during capture. Score only after all intended captures have been validated and their raw files frozen. The validator and tests are included in the focused Run 002 CI suite.
+
 The public SX/0.2 parser, `net_ops_02`, and Semantic Target 0.1 contracts remain unchanged.
