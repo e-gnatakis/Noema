@@ -84,8 +84,18 @@ class Run002TrialGenerationTests(unittest.TestCase):
 
     def test_metadata_contains_reproducibility_hashes(self):
         _, _, metadata = build_trials(CORPUS, GOLD, RUN002_DIR, repeats=1, seed=7)
-        for key in ("instruction_sha256", "representation_corpus_sha256", "frozen_gold_sha256"):
+        for key in ("instruction_sha256", "packet_set_sha256",
+                    "representation_corpus_sha256", "frozen_gold_sha256"):
             self.assertRegex(metadata[key], r"^[0-9a-f]{64}$")
+
+    def test_packet_set_hash_binds_every_exact_generated_packet(self):
+        import hashlib
+        packets, _, metadata = build_trials(CORPUS, GOLD, RUN002_DIR, repeats=1, seed=7)
+        packet_bytes = "".join(
+            json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\\n"
+            for packet in packets
+        ).encode("utf-8")
+        self.assertEqual(metadata["packet_set_sha256"], hashlib.sha256(packet_bytes).hexdigest())
 
     def test_seed_reproduces_packet_and_key_order(self):
         first = build_trials(CORPUS, GOLD, RUN002_DIR, repeats=1, seed=99)
