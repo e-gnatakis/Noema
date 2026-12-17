@@ -8,7 +8,7 @@ This isolated validator provides a strict structural contract for the contrastiv
 
 ## Supported node kinds
 
-- `proposition`: pilot predicates `reduce(theme[, scope])`, `magnitude(theme, value)`, and `ran(experiment, scope)`; unknown predicates and roles are rejected.
+- `proposition`: pilot predicates `reduce(theme[, scope])`, `magnitude(theme, value)`, and `ran(experiment, run)`; unknown predicates and roles are rejected.
 - `event_description`: a proposition that an occurrence satisfies. It has no persistent event ID.
 - `observation_act_description`: a non-empty observer, an observed event description, and optional independent scope.
 - `communicative_act`: act, speaker, proposition content, and optional strict Boolean `complete`.
@@ -47,7 +47,7 @@ python -m unittest discover -s experiments/language/run-002 -p 'test_*.py' -v
 
 Ten A1–E2 candidate frames and an isolated experimental lexical registry are provided under `fixtures/` and `run002_experimental_lexicon.json`. The dedicated workflow checks parsing, frame validation, and lexical validation against both the unchanged `net_ops_02` registry and the isolated Run 002 registry. The experimental registry adds explicit `event(content=...)`, `participant(id=...)`, and `observe(observer=..., event=..., scope=...)` constructors, the explicit `ran(experiment, scope)` predicate, plus `open_truth` with an explicit `not_asserted` preferred-alternative marker and the narrow roles needed for the contrast pairs. See [SX-CANDIDATE-VALIDATION-001.md](SX-CANDIDATE-VALIDATION-001.md) for exact mappings and limitations. These constructors are experimental vocabulary, not additions to the public SX/0.2 lexicon.
 
-E1 and E2 now use the exact same `ran(experiment=e, scope=r2)` proposition; only the assertion/open-item state differs. The SX regression suite checks that identity explicitly.
+E1 and E2 now use the exact same `ran(experiment=e, run=r2)` proposition; only the assertion/open-item state differs. The SX regression suite checks that identity explicitly.
 
 A separate versioned semantic-target profile is implemented in `run002_semantic_target.py`. It validates source-provided item references against prior records and rejects forward or invented references. Ten candidate mappings are stored in `gold-target-candidates-draft.json` with status `draft_not_frozen`. The structural scorer is `run002_score.py`; it treats only `truth_alternatives` as order-insensitive and preserves record order. This schema distinguishes event descriptions, observation acts, source item references, quantities, incomplete assertions, and unresolved truth. It does not modify or reuse `NOEMA-SEMANTIC-TARGET/0.1`; these candidate targets are not frozen gold and no blind packets have been generated.
 
