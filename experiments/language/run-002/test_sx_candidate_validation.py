@@ -62,6 +62,21 @@ class CandidateSXValidationTests(unittest.TestCase):
             self.assertEqual(field(event_content, "scope"), event_scope)
             self.assertEqual(field(obs, "scope"), observation_scope)
 
+    def test_e1_asserted_proposition_matches_e2_open_subject(self):
+        def body(tree):
+            act = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")[1]
+            return next(x for x in act if isinstance(x, list) and x and x[0] == "body")[1]
+        e1_body = body(load_tree("E1"))
+        e2_body = body(load_tree("E2"))
+        e1_proposition = next(x for x in e1_body if isinstance(x, list) and x and x[0] == "pred")
+        relation = next(x for x in e2_body if isinstance(x, list) and x and x[0] == "rel")
+        subject = next(x for x in relation[2:] if isinstance(x, list) and x[0] == "subject")[1]
+        self.assertEqual(e1_proposition[1], "ran")
+        self.assertEqual(subject[1], "ran")
+        self.assertEqual(e1_proposition, subject)
+        self.assertEqual(next(x for x in e1_proposition[2:] if x[0] == "experiment")[1], "e")
+        self.assertEqual(next(x for x in e1_proposition[2:] if x[0] == "scope")[1], "r2")
+
     def test_open_truth_preserves_both_alternatives_and_no_preference(self):
         tree = load_tree("E2")
         acts = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")
