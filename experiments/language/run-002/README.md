@@ -13,7 +13,8 @@ This isolated validator provides a strict structural contract for the contrastiv
 - `observation_act_description`: a non-empty observer, an observed event description, and optional independent scope.
 - `communicative_act`: act, speaker, proposition content, and optional strict Boolean `complete`.
 - `open_item`: speaker, proposition content, distinct Boolean truth alternatives, and a null or listed preferred alternative.
-- `causal_relation`: cause must be an event or observation-act description; effect is a non-empty concept label or event description.
+- `causal_relation`: cause must be an event or observation-act description; effect must be a typed `concept` node or event description.
+- `concept`: a non-empty opaque concept label, currently used provisionally for `alarm_z` in the pilot.
 - `item_reference`: a non-empty source-provided ID. No ID is synthesized.
 - `quantity`: finite JSON number and non-empty opaque unit label; no dimensional analysis or conversion.
 
@@ -34,7 +35,7 @@ python -m unittest discover -s experiments/language/run-002 -p 'test_*.py' -v
 ## Limitations and safeguards
 
 - The predicate and role set is deliberately narrow and does not constitute a complete lexicon.
-- `alarm_z` is treated as an opaque concept label in the pilot; this validator does not decide whether it denotes an abstract concept or a concrete alarm occurrence.
+- `alarm_z` is represented provisionally as a typed `concept` value. This validator does not decide whether the source term denotes an abstract concept or a concrete alarm occurrence.
 - Quantity units are opaque labels.
 - `complete: false` means an incomplete communicative record, not a false proposition.
 - An `open_item` records unresolved truth alternatives; it is not an incomplete communicative act.
