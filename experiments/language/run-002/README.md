@@ -43,4 +43,8 @@ python -m unittest discover -s experiments/language/run-002 -p 'test_*.py' -v
 - Structural validation does not establish semantic equivalence, cross-model fidelity, token efficiency, or language superiority.
 - No private chain-of-thought is requested or represented.
 
-Gold targets and blind decoder packets are not part of this implementation. The public SX/0.2 and Semantic Target 0.1 contracts remain unchanged.
+## SX candidate validation
+
+Ten A1–E2 candidate frames and an isolated experimental lexical registry are provided under `fixtures/` and `run002_experimental_lexicon.json`. The dedicated workflow checks parsing, frame validation, and lexical validation against both the unchanged `net_ops_02` registry and the isolated Run 002 registry. See [SX-CANDIDATE-VALIDATION-001.md](SX-CANDIDATE-VALIDATION-001.md) for the exact mappings and limitations. In particular, A2 uses the enclosing act speaker as the observer; this is case-specific because the current SX lexical type system has no participant-valued nested role.
+
+Gold targets and blind decoder packets are not part of this implementation. The public SX/0.2 parser, `net_ops_02`, and Semantic Target 0.1 contracts remain unchanged.
