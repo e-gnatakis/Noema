@@ -56,7 +56,11 @@ class Run002ScoringTests(unittest.TestCase):
     def test_missing_and_extra_fields_are_reported(self):
         gold = copy.deepcopy(CASES["A1"])
         prediction = copy.deepcopy(gold)
-        prediction["records"][0]["content"]["cause"] = {"kind": "proposition", "predicate": "reduce", "roles": {"theme": "hf"}}
+        prediction["records"][0]["content"]["cause"] = {
+            "kind": "event_description",
+            "satisfies": {"kind": "proposition", "predicate": "magnitude",
+                          "roles": {"theme": "hf", "value": "unknown"}},
+        }
         result = score_run002_reconstruction(gold, prediction)
         self.assertFalse(result["exact_match"])
         self.assertGreater(result["missing_fields"].__len__() + result["extra_fields"].__len__() + result["field_counts"]["mismatched"], 0)
