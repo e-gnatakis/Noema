@@ -32,6 +32,20 @@ def _identifier(value: Any, path: str, *, nullable: bool = False) -> str | None:
     return value
 
 
+
+def _item_references(value: Any) -> set[str]:
+    """Collect explicit item references without assigning identity to event nodes."""
+    found: set[str] = set()
+    if isinstance(value, dict):
+        if value.get("kind") == "item_reference":
+            found.add(value["id"])
+        for child in value.values():
+            found.update(_item_references(child))
+    elif isinstance(value, list):
+        for child in value:
+            found.update(_item_references(child))
+    return found
+
 def validate_run002_target(target: Any) -> dict[str, Any]:
     if not isinstance(target, dict) or set(target) != ROOT_FIELDS:
         raise ValueError("target must contain exactly profile, participants, and records")
@@ -73,13 +87,16 @@ def validate_run002_target(target: Any) -> dict[str, Any]:
         item = _identifier(record["item"], f"{path}.item")
         if item in items:
             raise ValueError(f"{path}.item is duplicated")
-        items.add(item)
         author = _identifier(record["author"], f"{path}.author")
         if author != speaker:
             raise ValueError(f"{path}.author must equal speaker")
 
         content = record["content"]
         validate_expression(content)
+        unresolved_refs = _item_references(content) - items
+        if unresolved_refs:
+            raise ValueError(f"{path}.content references undefined or forward item(s): {', '.join(sorted(unresolved_refs))}")
+        items.add(item)
         if kind == "assertion":
             if content["kind"] not in ASSERTION_CONTENT_KINDS:
                 raise ValueError(f"{path}.content must be proposition, causal_relation, or observation_act_description")
