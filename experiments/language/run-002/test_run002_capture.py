@@ -1,0 +1,161 @@
+"""Tests for Run 002 raw-response capture validation."""
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from run002_capture import PROMPT_VERSION, TRIALS_PROFILE, validate_capture
+
+
+class Run002CaptureTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.packets = self.root / "packets.jsonl"
+        self.metadata = self.root / "metadata.json"
+        self.responses = self.root / "responses.jsonl"
+        packet_rows = [
+            {"trial_id": f"R2T{i:05d}", "instruction": "instruction", "message": f"message {i}"}
+            for i in range(1, 4)
+        ]
+        self.packets.write_text(
+            "".join(json.dumps(row) + "\n" for row in packet_rows), encoding="utf-8"
+        )
+        self.meta = {
+            "profile": TRIALS_PROFILE,
+            "trial_count": 3,
+            "instruction_sha256": "a" * 64,
+        }
+        self.metadata.write_text(json.dumps(self.meta), encoding="utf-8")
+        self.rows = [self.row(i) for i in range(1, 4)]
+        self.write_rows(self.rows)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    @staticmethod
+    def row(index):
+        return {
+            "trial_id": f"R2T{index:05d}",
+            "model_id": "provider/model-as-displayed",
+            "model_version": None,
+            "prompt_version": PROMPT_VERSION,
+            "prompt_sha256": "a" * 64,
+            "decoding": {"interface": "web_ui", "settings_exposed": False},
+            "timestamp_utc": "2026-12-17T17:00:00Z",
+            "raw_output": '{"profile":"example"}',
+        }
+
+    def write_rows(self, rows):
+        self.responses.write_text(
+            "".join(json.dumps(row, separators=(",", ":")) + "\n" for row in rows),
+            encoding="utf-8",
+        )
+
+    def test_complete_capture_validates_and_hashes_original_bytes(self):
+        before = self.responses.read_bytes()
+        result = validate_capture(self.packets, self.metadata, self.responses)
+        self.assertTrue(result["valid"])
+        self.assertTrue(result["complete"])
+        self.assertEqual(result["captured_trials"], 3)
+        self.assertEqual(result["missing_trials"], [])
+        self.assertEqual(result["raw_response_sha256"], hashlib.sha256(before).hexdigest())
+        self.assertEqual(self.responses.read_bytes(), before)
+        self.assertFalse(result["scoring_performed"])
+
+    def test_partial_capture_requires_explicit_flag(self):
+        self.write_rows(self.rows[:2])
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            validate_capture(self.packets, self.metadata, self.responses)
+        result = validate_capture(
+            self.packets, self.metadata, self.responses, allow_partial=True
+        )
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["missing_trials"], ["R2T00003"])
+
+    def test_duplicate_trial_id_rejected(self):
+        self.write_rows([self.rows[0], self.rows[0]])
+        with self.assertRaisesRegex(ValueError, "duplicate trial_id"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+
+    def test_unknown_trial_id_rejected(self):
+        row = self.row(1)
+        row["trial_id"] = "R2T99999"
+        self.write_rows([row])
+        with self.assertRaisesRegex(ValueError, "unknown trial_id"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+
+    def test_prompt_hash_must_match_metadata(self):
+        row = self.row(1)
+        row["prompt_sha256"] = "b" * 64
+        self.write_rows([row])
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+
+    def test_model_id_must_be_consistent_within_file(self):
+        rows = [self.row(1), self.row(2)]
+        rows[1]["model_id"] = "another/model"
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "consistent model_id"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+
+    def test_timestamp_must_explicitly_be_utc(self):
+        row = self.row(1)
+        row["timestamp_utc"] = "2026-12-17T19:00:00+02:00"
+        self.write_rows([row])
+        with self.assertRaisesRegex(ValueError, "must explicitly use UTC"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+
+    def test_timestamp_without_timezone_rejected(self):
+        row = self.row(1)
+        row["timestamp_utc"] = "2026-12-17T17:00:00"
+        self.write_rows([row])
+        with self.assertRaisesRegex(ValueError, "must explicitly use UTC"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+
+    def test_missing_and_extra_fields_rejected(self):
+        row = self.row(1)
+        del row["raw_output"]
+        self.write_rows([row])
+        with self.assertRaisesRegex(ValueError, "missing fields"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+        row = self.row(1)
+        row["chain_of_thought"] = "not allowed"
+        self.write_rows([row])
+        with self.assertRaisesRegex(ValueError, "unsupported fields"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+
+    def test_response_file_must_not_be_empty(self):
+        self.responses.write_text("", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "at least one row"):
+            validate_capture(self.packets, self.metadata, self.responses)
+
+    def test_model_version_may_be_null_but_not_empty(self):
+        row = self.row(1)
+        row["model_version"] = ""
+        self.write_rows([row])
+        with self.assertRaisesRegex(ValueError, "model_version"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
