@@ -62,6 +62,17 @@ class CandidateSXValidationTests(unittest.TestCase):
             self.assertEqual(field(event_content, "scope"), event_scope)
             self.assertEqual(field(obs, "scope"), observation_scope)
 
+    def test_open_truth_preserves_both_alternatives_and_no_preference(self):
+        tree = load_tree("E2")
+        acts = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")
+        act = acts[1]
+        body = next(x for x in act if isinstance(x, list) and x and x[0] == "body")
+        relation = body[1]
+        value = next(x for x in relation[2:] if isinstance(x, list) and x[0] == "value")
+        preferred = next(x for x in relation[2:] if isinstance(x, list) and x[0] == "preferred")
+        self.assertEqual(value, ["value", ["alt", "true", "false"]])
+        self.assertEqual(preferred, ["preferred", "not_asserted"])
+
     def test_causal_source_distinguishes_event_from_observation(self):
         def agent(case_id):
             tree = load_tree(case_id)
