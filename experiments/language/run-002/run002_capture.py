@@ -72,12 +72,16 @@ def validate_capture(
 
     expected_set = set(expected_ids)
     packet_hashes = {}
+    instruction_hashes: set[str] = set()
     for packet in packets:
         if set(packet) != {"trial_id", "instruction", "message"}:
             raise ValueError("decoder packets must contain exactly trial_id, instruction, and message")
         if not isinstance(packet["instruction"], str) or not isinstance(packet["message"], str):
             raise ValueError("decoder packet instruction and message must be strings")
+        instruction_hashes.add(hashlib.sha256(packet["instruction"].encode("utf-8")).hexdigest())
         packet_hashes[packet["trial_id"]] = hashlib.sha256(_canonical_json(packet).encode("utf-8")).hexdigest()
+    if len(instruction_hashes) != 1 or metadata["instruction_sha256"] not in instruction_hashes:
+        raise ValueError("instruction hash does not match the shared decoder packet instruction")
     seen: set[str] = set()
     model_ids: set[str] = set()
     for index, row in enumerate(rows, 1):
@@ -140,6 +144,8 @@ def validate_capture(
         "captured_trials": len(rows),
         "missing_trials": missing_ids,
         "model_id": next(iter(model_ids)),
+        "instruction_sha256": metadata["instruction_sha256"],
+        "packet_set_sha256": packet_set_sha256,
         "raw_response_file": str(responses_path),
         "raw_response_sha256": hashlib.sha256(raw_bytes).hexdigest(),
         "raw_response_bytes": len(raw_bytes),
