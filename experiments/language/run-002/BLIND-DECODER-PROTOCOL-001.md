@@ -52,7 +52,6 @@ Keep one separate JSONL file per decoder, for example:
 - `responses-grok.jsonl`
 - `responses-gemini.jsonl`
 - `responses-claude.jsonl`
-- `responses-qwen.jsonl`
 
 Each line must be one JSON object with exactly these fields:
 
