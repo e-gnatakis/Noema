@@ -74,7 +74,7 @@ python experiments/language/run-002/run002_capture.py \
   --report /path/to/responses-grok.capture-report.json
 ```
 
-The validator checks the exact response schema, known and unique trial IDs, a single consistent model ID, prompt version/hash, UTC timestamps, and raw-output string preservation. It writes a separate report with the SHA-256 digest and byte length of the original response file; it never edits or scores the raw responses. By default, an incomplete capture fails validation. Use `--allow-partial` only when intentionally freezing a partial capture, and retain the explicit missing-trial list in the report. Repeat with the corresponding response file for each decoder.
+The validator checks the exact response schema, known and unique trial IDs, a single consistent model ID, instruction version/hash, the canonical hash of the complete generated packet set and each trial packet, UTC timestamps, and raw-output string preservation. The packet-set hash binds each trial ID to its exact instruction and message; it prevents a substituted message from passing capture validation. It writes a separate report with the SHA-256 digest and byte length of the original response file; it never edits or scores the raw responses. By default, an incomplete capture fails validation. Use `--allow-partial` only when intentionally freezing a partial capture, and retain the explicit missing-trial list in the report. Repeat with the corresponding response file for each decoder.
 
 Do not expose the private answer key during capture. Score only after all intended captures have been validated and their raw files frozen. The validator and tests are included in the focused Run 002 CI suite.
 
