@@ -89,6 +89,21 @@ For each decoder file:
 
 A partial capture is still useful, but it must be labelled partial. Do not claim a completed 30-trial decoder run unless all 30 outcomes are present and accounted for.
 
+
+## Validate and freeze each raw capture
+
+The repository includes `run002_capture.py`. After each decoder's JSONL file is collected, validate it against the exact generated packet list and trial metadata before scoring:
+
+```bash
+python experiments/language/run-002/run002_capture.py \
+  --packets /path/to/decoder_packets.jsonl \
+  --metadata /path/to/trial_metadata.json \
+  --responses /path/to/responses-grok.jsonl \
+  --report /path/to/responses-grok.capture-report.json
+```
+
+The default mode requires complete coverage of every generated trial. For an intentionally partial capture, add `--allow-partial`; the report lists missing trial IDs and must remain labelled partial. The validator rejects duplicate/unknown IDs, schema drift, mixed model IDs, prompt-hash mismatch, and non-UTC timestamps. It computes a SHA-256 digest over the original response-file bytes and does not modify or score the file. Keep the report beside the immutable raw capture. Repeat independently for each decoder file.
+
 ## Scoring
 
 Use `run002_score.py` to score an individual structured reconstruction against its frozen target. It reports exact match, field precision/recall/F1, missing fields, extra fields, and mismatches.
