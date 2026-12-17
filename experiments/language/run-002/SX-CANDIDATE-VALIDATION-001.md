@@ -16,7 +16,7 @@ The experimental registry is copied from `net_ops_02` and changes only its own i
 - Adds scope `r1`, concepts `alarm_z`, `e`, and `units`, and value atom `3`.
 - Broadens `cause.agent` to accept a nested term and `cause.effect` to accept a concept.
 - Broadens `magnitude.theme` to accept an item reference or nested term; `magnitude.value` to accept a value or nested term.
-- Adds typed `ran(experiment, scope)` and `quantity(amount, unit)` predicates.
+- Adds typed `ran(experiment, run)` and `quantity(amount, unit)` predicates.
 - Adds `open_truth(subject, value[, preferred])` for E2's unresolved Boolean alternatives and explicit no-preference state.
 
 No change is made to `lexicons/net_ops_02.json`, the SX parser, or the public lexical validator.
@@ -28,8 +28,8 @@ No change is made to `lexicons/net_ops_02.json`, the SX parser, or the public le
 - **C1/D1:** `magnitude.theme` references the source-provided item `#i1`; `unknown` remains a declared semantic value.
 - **C2:** `magnitude.theme` contains an explicit `event(content=reduce)` expression and no event/item identifier. It does not claim cross-record co-reference with the earlier assertion.
 - **D2:** `magnitude.theme` contains an explicit `event(content=reduce)` expression; the numeric amount is represented by a typed `quantity` predicate. The unit label `units` remains opaque and provisional.
-- **E1:** `ran(experiment e, scope r2)` is asserted with `complete no`.
-- **E2:** `OPEN` carries an `open_truth` relation whose subject is the exact same `ran(experiment e, scope r2)` proposition, whose value is `(alt true false)`, and whose preferred field is `not_asserted`. The working interpretation is an epistemic annotation of the open item, not an asserted second proposition; it remains research-only.
+- **E1:** `ran(experiment e, run r2)` is asserted with `complete no`.
+- **E2:** `OPEN` carries an `open_truth` relation whose subject is the exact same `ran(experiment e, run r2)` proposition, whose value is `(alt true false)`, and whose preferred field is `not_asserted`. The working interpretation is an epistemic annotation of the open item, not an asserted second proposition; it remains research-only.
 
 A regression test now verifies that E1's asserted proposition and E2's `open_truth.subject` are structurally identical. This prevents the contrast from accidentally changing the proposition while changing the record state.
 
