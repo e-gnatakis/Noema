@@ -46,14 +46,18 @@ class Run002GoldCandidateTests(unittest.TestCase):
         self.assertEqual(c1, {"kind": "item_reference", "id": "i1"})
         self.assertEqual(c2["kind"], "event_description")
 
-    def test_d_pair_distinguishes_unknown_from_quantity_without_event_id(self):
-        d1 = GOLD_DRAFT["cases"][6]["target"]["records"][1]["content"]["roles"]
-        d2 = GOLD_DRAFT["cases"][7]["target"]["records"][1]["content"]["roles"]
+    def test_d_pair_distinguishes_unknown_from_quantity_for_same_item_reference(self):
+        d1_records = GOLD_DRAFT["cases"][6]["target"]["records"]
+        d2_records = GOLD_DRAFT["cases"][7]["target"]["records"]
+        d1 = d1_records[1]["content"]["roles"]
+        d2 = d2_records[1]["content"]["roles"]
+        expected_theme = {"kind": "item_reference", "id": "i1"}
+        self.assertEqual(d1_records[0]["content"]["roles"]["theme"], "rp_new")
+        self.assertEqual(d2_records[0]["content"]["roles"]["theme"], "rp_new")
+        self.assertEqual(d1["theme"], expected_theme)
+        self.assertEqual(d2["theme"], expected_theme)
         self.assertEqual(d1["value"], "unknown")
-        self.assertEqual(d1["theme"], {"kind": "item_reference", "id": "i1"})
         self.assertEqual(d2["value"], {"kind": "quantity", "value": 3, "unit": "units"})
-        self.assertEqual(d2["theme"]["kind"], "event_description")
-        self.assertNotIn("id", d2["theme"])
 
     def test_e_pair_distinguishes_incomplete_assertion_from_open_truth(self):
         e1 = GOLD_DRAFT["cases"][8]["target"]["records"][0]
