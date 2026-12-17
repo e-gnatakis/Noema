@@ -87,8 +87,10 @@ class CandidateSXValidationTests(unittest.TestCase):
             return next(x for x in node[2:] if isinstance(x, list) and x[0] == name)[1]
         self.assertEqual(field(e1, "op"), "ASSERT")
         self.assertEqual(field(e2, "op"), "OPEN")
-        self.assertEqual(field(e1, "complete"), "no")
-        self.assertFalse(any(isinstance(x, list) and x and x[0] == "complete" for x in e2[2:]))
+        e1_body = field(e1, "body")
+        e2_body = field(e2, "body")
+        self.assertEqual(next(x for x in e1_body[1:] if isinstance(x, list) and x[0] == "complete")[1], "no")
+        self.assertFalse(any(isinstance(x, list) and x and x[0] == "complete" for x in e2_body[1:]))
 
     def test_open_truth_preserves_both_alternatives_and_no_preference(self):
         tree = load_tree("E2")
