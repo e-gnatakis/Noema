@@ -68,7 +68,7 @@ class Run002GoldCandidateTests(unittest.TestCase):
         e1 = GOLD_DRAFT["cases"][8]["target"]["records"][0]
         e2 = GOLD_DRAFT["cases"][9]["target"]["records"][0]
         expected = {"kind": "proposition", "predicate": "ran",
-                    "roles": {"experiment": "e", "scope": "r2"}}
+                    "roles": {"experiment": "e", "run": "r2"}}
         self.assertEqual(e1["content"], expected)
         self.assertEqual(e2["content"], expected)
         self.assertEqual(e1["type"], "assertion")
