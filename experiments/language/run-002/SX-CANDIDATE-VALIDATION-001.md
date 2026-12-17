@@ -51,4 +51,4 @@ Existing suite command (as used by the repository's validator workflow):
 python -m unittest discover -s tests/validation -v
 ```
 
-The exact GitHub Actions run and result must be recorded here after completion.
+GitHub Actions Run #15 completed successfully: [run 50102011252](https://github.com/e-gnatakis/Noema/actions/runs/50102011252). Focused Run 002 suite: **35 tests, OK**. Existing repository validation suite: **238 tests, OK**. The first runs exposed and corrected fixture parenthesis errors and a baseline registry-ID mismatch; the final run includes both fixes and installs the existing `cryptography` test dependency. These are structural/lexical acceptance results only.
