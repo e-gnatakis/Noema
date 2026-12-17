@@ -1,0 +1,5 @@
+(frame (profile NOEMA-SX/0.2) (context pilot) (message E1)
+  (participants a) (lexicon run002_experimental_01)
+  (acts
+    (act a1 (speaker a) (op ASSERT) (item #i1) (author a)
+      (body (pred experiment (id e) (run r2)) (complete no))))
