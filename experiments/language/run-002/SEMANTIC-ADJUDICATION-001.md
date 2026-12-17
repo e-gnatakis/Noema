@@ -1,0 +1,63 @@
+# Run 002 — internal semantic adjudication 001
+
+**Status:** Maintainer-authored working adjudication. Not independent review, not frozen gold, and not approval for blind trials.
+
+## Established for this pilot
+
+### 1. Event description is not proposition content
+
+The experimental target distinguishes:
+- `proposition`: truth-apt content;
+- `event_description`: an occurrence description satisfying proposition content;
+- `observation_act_description`: an observer and an observed event description, with an independent optional scope.
+
+The SX pilot expresses these distinctions using experimental constructors:
+- `event(content=...)`;
+- `participant(id=...)`;
+- `observe(observer=..., event=..., scope=...)`.
+
+These are only in `run002_experimental_lexicon.json`. They do not modify public SX/0.2 or `net_ops_02`.
+
+### 2. A1/A2 causal contrast
+
+A1's causal source is an event description. A2's causal source is an observation-act description. The observer is explicit in A2. The effect label `alarm_z` is interpreted as an alarm type/category because the revised English says “an alarm of type z”; it is not a separately identified alarm occurrence.
+
+### 3. B1/B2 scope contrast
+
+The reduction-event scope belongs inside the event description. The observation scope belongs to the observation-act description. They must not be flattened or exchanged.
+
+### 4. C1/C2 identity contrast
+
+C1's magnitude theme is the explicitly supplied item reference `i1`. C2's magnitude theme is an event description with no item ID. The revised English avoids “that decrease” and does not assert cross-record co-reference. Identical event descriptions are not treated as guaranteed same-event references.
+
+### 5. D1/D2 epistemic and identity contrast
+
+D1 has a known item reference and the semantic value `unknown`. D2 has a typed event description and a finite quantity of 3 with opaque unit label `units`; no event ID is supplied. The unit is not standardized and no dimensional inference is allowed.
+
+### 6. E1/E2 record-state contrast
+
+E1 is an assertion with `complete: false`: the record is incomplete while its proposition is asserted. E2 is a separate open item with both Boolean truth alternatives and no preferred alternative. The Run 002 SX form uses the `OPEN` operation and experimental `open_truth` relation.
+
+## Identifier discipline
+
+- The revised English cases explicitly supply every semantic item ID used by SX (`i1`, `i2`).
+- These item IDs identify assertion/open-item records, not event occurrences.
+- Event descriptions never receive synthetic IDs.
+- The SX frame syntax requires local act labels such as `a1`; these are serialization handles only. Since the source did not supply act IDs, the semantic target preserves `act_id: null`.
+
+## Candidate target status
+
+Ten candidate targets are in `gold-target-candidates-draft.json`, validated by the isolated `NOEMA-RUN-002-SEMANTIC-TARGET/0.1` validator. The file remains explicitly marked `draft_not_frozen`.
+
+This versioned target is intentionally separate from `NOEMA-SEMANTIC-TARGET/0.1`, whose current schema does not preserve every Run 002 distinction. No public target schema, scorer, parser, or lexicon has been modified.
+
+## Remaining questions before gold freeze
+
+1. **E2 semantics:** confirm that `OPEN` plus `open_truth(subject, value=(alt true false))` faithfully expresses unresolved truth for the proposition, rather than asserting a meta-level relation with a different reading.
+2. **Alarm effect:** the revised wording makes `alarm_z` a category. If the intended effect is an actual alarm occurrence, A1/A2 and the target must change together.
+3. **Quantity vocabulary:** `units` remains an opaque placeholder. The pilot measures semantic distinction, not physical dimensionality.
+4. **Event ontology:** the experiment intentionally leaves event token identity unresolved. It does not claim that a predicate extension is a metaphysical event theory.
+
+## Gate
+
+Do not freeze gold targets, generate blind packets, or run external decoders until the remaining questions are resolved and the target mappings are independently checked against the revised source cases. Structural and lexical CI success is necessary but not sufficient.
