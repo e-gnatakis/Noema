@@ -75,7 +75,7 @@ class CandidateSXValidationTests(unittest.TestCase):
         self.assertEqual(subject[1], "ran")
         self.assertEqual(e1_proposition, subject)
         self.assertEqual(next(x for x in e1_proposition[2:] if x[0] == "experiment")[1], "e")
-        self.assertEqual(next(x for x in e1_proposition[2:] if x[0] == "scope")[1], "r2")
+        self.assertEqual(next(x for x in e1_proposition[2:] if x[0] == "run")[1], "r2")
 
     def test_open_truth_preserves_both_alternatives_and_no_preference(self):
         tree = load_tree("E2")
