@@ -77,6 +77,19 @@ class CandidateSXValidationTests(unittest.TestCase):
         self.assertEqual(next(x for x in e1_proposition[2:] if x[0] == "experiment")[1], "e")
         self.assertEqual(next(x for x in e1_proposition[2:] if x[0] == "run")[1], "r2")
 
+    def test_e1_asserts_while_e2_opens_the_same_proposition(self):
+        def act(case_id):
+            tree = load_tree(case_id)
+            return next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")[1]
+        e1 = act("E1")
+        e2 = act("E2")
+        def field(node, name):
+            return next(x for x in node[2:] if isinstance(x, list) and x[0] == name)[1]
+        self.assertEqual(field(e1, "op"), "ASSERT")
+        self.assertEqual(field(e2, "op"), "OPEN")
+        self.assertEqual(field(e1, "complete"), "no")
+        self.assertFalse(any(isinstance(x, list) and x and x[0] == "complete" for x in e2[2:]))
+
     def test_open_truth_preserves_both_alternatives_and_no_preference(self):
         tree = load_tree("E2")
         acts = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")
