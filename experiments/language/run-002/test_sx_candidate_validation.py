@@ -78,10 +78,10 @@ class CandidateSXValidationTests(unittest.TestCase):
         self.assertEqual(d1_reduce, d2_reduce)
         self.assertEqual(d1_reduce[1], "reduce")
         self.assertEqual(next(x for x in d1_reduce[2:] if x[0] == "theme")[1], "rp_new")
-        self.assertEqual(d1_theme, ["theme", "#i1"])
-        self.assertEqual(d2_theme, ["theme", "#i1"])
-        self.assertEqual(d1_value, ["value", "unknown"])
-        self.assertEqual(d2_value[1][1], "quantity")
+        self.assertEqual(d1_theme, "#i1")
+        self.assertEqual(d2_theme, "#i1")
+        self.assertEqual(d1_value, "unknown")
+        self.assertEqual(d2_value[1], "quantity")
 
     def test_e1_asserted_proposition_matches_e2_open_subject(self):
         def body(tree):
