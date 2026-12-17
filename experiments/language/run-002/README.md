@@ -78,4 +78,19 @@ The validator checks the exact response schema, known and unique trial IDs, a si
 
 Do not expose the private answer key during capture. Score only after all intended captures have been validated and their raw files frozen. The validator and tests are included in the focused Run 002 CI suite.
 
+## Batch scoring and failure accounting
+
+After capture, run the structural batch scorer against the exact packet file, matching trial metadata, private answer key, and raw response JSONL:
+
+```bash
+python experiments/language/run-002/run002_batch_score.py \\
+  --packets /path/to/decoder_packets.jsonl \\
+  --metadata /path/to/trial_metadata.json \\
+  --answer-key /private/path/to/answer_key.json \\
+  --responses /path/to/responses-grok.jsonl \\
+  --output /private/path/to/responses-grok.scores.json
+```
+
+The scorer revalidates capture integrity and verifies that the answer-key metadata exactly matches the generated trial metadata. It emits one result for every expected trial, with status `scored`, `malformed_json`, `invalid_target`, or `missing`; malformed and invalid outputs are retained as failures, not silently discarded. Partial captures are rejected unless `--allow-partial` is explicitly supplied. Representation-level precision, recall, F1, and exact-match rates use only structurally valid parsed outputs as their denominator, while missing, malformed, and schema-invalid counts are reported separately. Always inspect those counts alongside the conditional scores. This is structural agreement with maintainer-adjudicated targets, not proof of semantic equivalence or independent gold validity.
+
 The public SX/0.2 parser, `net_ops_02`, and Semantic Target 0.1 contracts remain unchanged.
