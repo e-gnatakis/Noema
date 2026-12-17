@@ -13,7 +13,8 @@
       "dispute",
       "alarm_z",
       "e",
-      "units"
+      "units",
+      "a"
     ],
     "functions": {
       "reduce": {
@@ -108,6 +109,48 @@
             "cardinality": "required",
             "types": [
               "concept"
+            ]
+          }
+        }
+      },
+      "participant": {
+        "roles": {
+          "id": {
+            "cardinality": "required",
+            "types": [
+              "concept"
+            ]
+          }
+        }
+      },
+      "event": {
+        "roles": {
+          "content": {
+            "cardinality": "required",
+            "types": [
+              "term"
+            ]
+          }
+        }
+      },
+      "observe": {
+        "roles": {
+          "observer": {
+            "cardinality": "required",
+            "types": [
+              "term"
+            ]
+          },
+          "event": {
+            "cardinality": "required",
+            "types": [
+              "term"
+            ]
+          },
+          "scope": {
+            "cardinality": "optional",
+            "types": [
+              "scope"
             ]
           }
         }
