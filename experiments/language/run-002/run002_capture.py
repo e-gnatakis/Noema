@@ -15,10 +15,14 @@ from typing import Any
 
 REQUIRED_FIELDS = {
     "trial_id", "model_id", "model_version", "prompt_version",
-    "prompt_sha256", "decoding", "timestamp_utc", "raw_output",
+    "prompt_sha256", "packet_sha256", "decoding", "timestamp_utc", "raw_output",
 }
 PROMPT_VERSION = "NOEMA-RUN-002-INSTRUCTION/0.1"
 TRIALS_PROFILE = "NOEMA-RUN-002-BLIND-TRIALS/0.1"
+
+
+def _canonical_json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -50,6 +54,10 @@ def validate_capture(
         raise ValueError("unsupported or missing Run 002 trial metadata profile")
     if metadata.get("instruction_sha256") is None:
         raise ValueError("trial metadata is missing instruction_sha256")
+    packet_bytes = ("".join(_canonical_json(packet) + "\\n" for packet in packets)).encode("utf-8")
+    packet_set_sha256 = hashlib.sha256(packet_bytes).hexdigest()
+    if metadata.get("packet_set_sha256") != packet_set_sha256:
+        raise ValueError("decoder packet set hash does not match trial metadata")
 
     expected_ids = [packet.get("trial_id") for packet in packets]
     if (not packets or any(not isinstance(value, str) or not value for value in expected_ids)
@@ -63,6 +71,13 @@ def validate_capture(
         raise ValueError("response capture must contain at least one row")
 
     expected_set = set(expected_ids)
+    packet_hashes = {}
+    for packet in packets:
+        if set(packet) != {"trial_id", "instruction", "message"}:
+            raise ValueError("decoder packets must contain exactly trial_id, instruction, and message")
+        if not isinstance(packet["instruction"], str) or not isinstance(packet["message"], str):
+            raise ValueError("decoder packet instruction and message must be strings")
+        packet_hashes[packet["trial_id"]] = hashlib.sha256(_canonical_json(packet).encode("utf-8")).hexdigest()
     seen: set[str] = set()
     model_ids: set[str] = set()
     for index, row in enumerate(rows, 1):
@@ -92,6 +107,8 @@ def validate_capture(
             raise ValueError(f"line {index}: unexpected prompt_version")
         if row["prompt_sha256"] != metadata["instruction_sha256"]:
             raise ValueError(f"line {index}: prompt_sha256 does not match trial metadata")
+        if row["packet_sha256"] != packet_hashes[trial_id]:
+            raise ValueError(f"line {index}: packet_sha256 does not match the exact decoder packet")
         if not isinstance(row["decoding"], dict):
             raise ValueError(f"line {index}: decoding must be an object")
         if not isinstance(row["raw_output"], str):
