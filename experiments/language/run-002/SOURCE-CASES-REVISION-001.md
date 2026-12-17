@@ -39,7 +39,7 @@ In B1, event scope is r2 and observation scope is r1. In B2, event scope is r1 a
 ## Pair C — explicit item reference vs event expression
 
 ### C1
-> Participant a asserts item i1 that rp_new decreased. Participant a asserts item i2 that the magnitude of item i1 is unknown.
+> Participant a asserts item i1 that hf decreased. Participant a asserts item i2 that the magnitude of item i1 is unknown.
 
 SX: `fixtures/C1.sx`
 
@@ -53,7 +53,7 @@ C2 deliberately does not use “that decrease” or otherwise assert cross-recor
 ## Pair D — unknown vs known quantity for the same referenced item
 
 ### D1
-> Participant a asserts item i1 that hf decreased. Participant a asserts item i2 that the magnitude of item i1 is unknown.
+> Participant a asserts item i1 that rp_new decreased. Participant a asserts item i2 that the magnitude of item i1 is unknown.
 
 SX: `fixtures/D1.sx`
 
