@@ -348,10 +348,10 @@
             "author": "a",
             "content": {
               "kind": "proposition",
-              "predicate": "experiment",
+              "predicate": "ran",
               "roles": {
-                "id": "e",
-                "run": "r2"
+                "experiment": "e",
+                "scope": "r2"
               }
             },
             "complete": false
@@ -375,10 +375,10 @@
             "author": "a",
             "content": {
               "kind": "proposition",
-              "predicate": "experiment",
+              "predicate": "ran",
               "roles": {
-                "id": "e",
-                "run": "r2"
+                "experiment": "e",
+                "scope": "r2"
               }
             },
             "truth_alternatives": [
