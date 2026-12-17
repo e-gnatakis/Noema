@@ -36,7 +36,7 @@ D1 has a known item reference and the semantic value `unknown`. D2 has a typed e
 
 ### 6. E1/E2 record-state contrast
 
-E1 is an assertion with `complete: false`: the record is incomplete while its proposition is asserted. E2 is a separate open item with both Boolean truth alternatives and no preferred alternative. The Run 002 SX form uses the `OPEN` operation and experimental `open_truth` relation. It encodes both truth alternatives with `(alt true false)` and explicitly encodes no preferred alternative with `preferred not_asserted`.
+E1 is an assertion with `complete: false`: the record is incomplete while its proposition is asserted. E2 is a separate open item with both Boolean truth alternatives and no preferred alternative. Both carry the exact same proposition, `ran(experiment=e, scope=r2)`; the contrast is the communicative/item state, not the underlying proposition. The Run 002 SX form uses the `OPEN` operation and experimental `open_truth` relation. It encodes both truth alternatives with `(alt true false)` and explicitly encodes no preferred alternative with `preferred not_asserted`.
 
 ## Identifier discipline
 
@@ -53,10 +53,14 @@ This versioned target is intentionally separate from `NOEMA-SEMANTIC-TARGET/0.1`
 
 ## Remaining questions before gold freeze
 
-1. **E2 semantics:** confirm that `OPEN` plus `open_truth(subject, value=(alt true false))` faithfully expresses unresolved truth for the proposition, rather than asserting a meta-level relation with a different reading.
+1. **E2 semantics:** the current working interpretation is that `OPEN` creates an unresolved item and `open_truth(subject, value=(alt true false), preferred=not_asserted)` annotates the truth alternatives of its proposition. This is metadata about the open item's epistemic state, not a second asserted proposition. The interpretation still needs adversarial internal review.
 2. **Alarm effect:** the revised wording makes `alarm_z` a category. If the intended effect is an actual alarm occurrence, A1/A2 and the target must change together.
 3. **Quantity vocabulary:** `units` remains an opaque placeholder. The pilot measures semantic distinction, not physical dimensionality.
 4. **Event ontology:** the experiment intentionally leaves event token identity unresolved. It does not claim that a predicate extension is a metaphysical event theory.
+
+## E-case predicate correction
+
+The earlier `experiment(id, run)` expression named the experiment and run but did not explicitly predicate that the experiment ran. E1 and E2 now use the same explicit proposition `ran(experiment=e, scope=r2)`. The SX fixture uses `(pred ran (experiment e) (scope r2))`, and the target validator requires the `ran` predicate with both roles. A regression test compares E1's asserted proposition with E2's `open_truth.subject` for exact structural identity.
 
 ## Gate
 
