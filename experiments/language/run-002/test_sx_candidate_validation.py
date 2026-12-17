@@ -13,8 +13,11 @@ EXPERIMENTAL = json.loads((Path(__file__).parent / "run002_experimental_lexicon.
 CASE_IDS = ("A1", "A2", "B1", "B2", "C1", "C2", "D1", "D2", "E1", "E2")
 
 
-def load_tree(case_id):
-    return parse((FIXTURES / f"{case_id}.sx").read_text(encoding="utf-8"))
+def load_tree(case_id, lexicon_id=None):
+    source = (FIXTURES / f"{case_id}.sx").read_text(encoding="utf-8")
+    if lexicon_id is not None:
+        source = source.replace("run002_experimental_01", lexicon_id)
+    return parse(source)
 
 
 class CandidateSXValidationTests(unittest.TestCase):
@@ -29,7 +32,7 @@ class CandidateSXValidationTests(unittest.TestCase):
     def test_all_candidates_pass_research_only_experimental_lexicon(self):
         for case_id in CASE_IDS:
             with self.subTest(case=case_id):
-                result = validate(load_tree(case_id), lexicon_registry=EXPERIMENTAL)
+                result = validate(load_tree(case_id, "run002_experimental_01"), lexicon_registry=EXPERIMENTAL)
                 self.assertEqual(result["lexicon_validation"]["registry_id"], "run002_experimental_01")
 
     def test_current_net_ops_02_rejects_pairs_requiring_new_types(self):
@@ -37,10 +40,10 @@ class CandidateSXValidationTests(unittest.TestCase):
         # explicit extensions and must not be silently treated as accepted.
         for case_id in ("C1", "D1"):
             with self.subTest(case=case_id):
-                validate(load_tree(case_id), lexicon_registry=BASELINE)
+                validate(load_tree(case_id, "net_ops_02"), lexicon_registry=BASELINE)
         for case_id in ("A1", "A2", "B1", "B2", "C2", "D2", "E1", "E2"):
             with self.subTest(case=case_id), self.assertRaises((LexiconValidationError, ValueError)):
-                validate(load_tree(case_id), lexicon_registry=BASELINE)
+                validate(load_tree(case_id, "net_ops_02"), lexicon_registry=BASELINE)
 
     def test_scope_attachments_are_independently_preserved(self):
         b1 = load_tree("B1")
