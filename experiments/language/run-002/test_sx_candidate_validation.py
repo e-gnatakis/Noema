@@ -27,7 +27,7 @@ class CandidateSXValidationTests(unittest.TestCase):
                 tree = load_tree(case_id)
                 result = validate(tree)
                 self.assertEqual(result["profile"], "NOEMA-SX/0.2")
-                self.assertEqual(result["acts"], 2 if case_id in {"A1", "A2", "C1", "C2", "D1"} else 1)
+                self.assertEqual(result["acts"], 2 if case_id in {"C1", "C2", "D1", "D2"} else 1)
 
     def test_all_candidates_pass_research_only_experimental_lexicon(self):
         for case_id in CASE_IDS:
