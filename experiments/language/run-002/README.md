@@ -59,7 +59,7 @@ Paired controlled-English and compact-JSON inputs are stored in `representations
 python experiments/language/run-002/run002_trials.py --repeats 1 --seed 20261217 --output-dir /tmp/noema-run-002
 ```
 
-Ten cases × three representations produce 30 packets per decoder. The generator creates `decoder_packets.jsonl`, a separate private `answer_key.json`, and `trial_metadata.json` with SHA-256 reproducibility hashes. Never provide the answer key or frozen gold to a decoder. Follow [BLIND-DECODER-PROTOCOL-001.md](BLIND-DECODER-PROTOCOL-001.md) for fresh-session isolation and raw response capture. The generator prepares files only; no external model has been run and no responses have been captured.
+Ten cases × three representations produce 30 packets per decoder. The generator creates `decoder_packets.jsonl`, a separate private `answer_key.json`, and `trial_metadata.json` with SHA-256 reproducibility hashes. Never provide the answer key or frozen gold to a decoder. Follow [BLIND-DECODER-PROTOCOL-001.md](BLIND-DECODER-PROTOCOL-001.md) for fresh-session isolation and raw response capture. The generator prepares files only. Exploratory manual decoder outputs have since been collected for some early packets, but they are not yet formal JSONL captures and have not been officially scored. The current decoder set is Claude, Gemini, and Grok; Qwen is excluded by operator choice. The three-decoder design requires 90 response attempts for complete one-repetition coverage.
 
 
 ## Raw response capture validation
