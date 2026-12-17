@@ -32,7 +32,7 @@ C1's magnitude theme is the explicitly supplied item reference `i1`. C2's magnit
 
 ### 5. D1/D2 epistemic and identity contrast
 
-D1 has a known item reference and the semantic value `unknown`. D2 has a typed event description and a finite quantity of 3 with opaque unit label `units`; no event ID is supplied. The unit is not standardized and no dimensional inference is allowed.
+D1 and D2 use the same source-provided item reference `i1` to the same `rp_new` decrease. D1 assigns magnitude `unknown`; D2 assigns a finite quantity of 3 with opaque unit label `units`. Only the value changes. The unit is not standardized and no dimensional inference is allowed.
 
 ### 6. E1/E2 record-state contrast
 
@@ -57,6 +57,10 @@ This versioned target is intentionally separate from `NOEMA-SEMANTIC-TARGET/0.1`
 2. **Alarm effect:** the revised wording makes `alarm_z` a category. If the intended effect is an actual alarm occurrence, A1/A2 and the target must change together.
 3. **Quantity vocabulary:** `units` remains an opaque placeholder. The pilot measures semantic distinction, not physical dimensionality.
 4. **Event ontology:** the experiment intentionally leaves event token identity unresolved. It does not claim that a predicate extension is a metaphysical event theory.
+
+## D-pair confound correction
+
+The initial D2 draft changed both the magnitude value and the theme's identity form, confounding the intended comparison. D1/D2 now keep the same prior item reference `i1` and the same base proposition (`reduce(theme=rp_new)`); only the magnitude changes from `unknown` to `quantity(3, units)`. C1/C2 remains the separate item-reference-versus-event-description contrast.
 
 ## E-case predicate correction
 
