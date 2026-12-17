@@ -81,22 +81,6 @@
           }
         }
       },
-      "experiment": {
-        "roles": {
-          "id": {
-            "cardinality": "required",
-            "types": [
-              "concept"
-            ]
-          },
-          "run": {
-            "cardinality": "required",
-            "types": [
-              "scope"
-            ]
-          }
-        }
-      },
       "quantity": {
         "roles": {
           "amount": {
@@ -149,6 +133,22 @@
           },
           "scope": {
             "cardinality": "optional",
+            "types": [
+              "scope"
+            ]
+          }
+        }
+      },
+      "ran": {
+        "roles": {
+          "experiment": {
+            "cardinality": "required",
+            "types": [
+              "concept"
+            ]
+          },
+          "scope": {
+            "cardinality": "required",
             "types": [
               "scope"
             ]
