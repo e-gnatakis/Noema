@@ -147,7 +147,7 @@
               "concept"
             ]
           },
-          "scope": {
+          "run": {
             "cardinality": "required",
             "types": [
               "scope"
