@@ -84,10 +84,12 @@ class Run002GoldCandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicated"):
             validate_run002_target(target)
 
-    def test_non_source_act_ids_are_not_fabricated(self):
-        target = copy.deepcopy(GOLD_DRAFT["cases"][0]["target"])
-        target["records"][0]["act_id"] = "generated-1"
-        self.assertTrue(validate_run002_target(target)["valid"])
+    def test_duplicate_non_null_act_ids_rejected(self):
+        target = copy.deepcopy(GOLD_DRAFT["cases"][4]["target"])
+        target["records"][0]["act_id"] = "a1"
+        target["records"][1]["act_id"] = "a1"
+        with self.assertRaisesRegex(ValueError, "act_id is duplicated"):
+            validate_run002_target(target)
 
     def test_incomplete_is_boolean_and_open_truth_alternatives_are_strict(self):
         target = copy.deepcopy(GOLD_DRAFT["cases"][8]["target"])
