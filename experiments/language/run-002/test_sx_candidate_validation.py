@@ -139,6 +139,19 @@ class CandidateSXValidationTests(unittest.TestCase):
         observer = next(x for x in observation_source[2:] if isinstance(x, list) and x[0] == "observer")[1]
         self.assertEqual(observer[0:2], ["pred", "participant"])
         self.assertEqual(next(x for x in observer[2:] if x[0] == "id")[1], "a")
+        def effect(case_id):
+            tree = load_tree(case_id)
+            act = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")[1]
+            body = next(x for x in act if isinstance(x, list) and x and x[0] == "body")
+            relation = body[1]
+            return next(x for x in relation[2:] if isinstance(x, list) and x[0] == "effect")[1]
+        effect_a1 = effect("A1")
+        effect_a2 = effect("A2")
+        self.assertEqual(effect_a1, effect_a2)
+        self.assertEqual(effect_a1[0:2], ["pred", "event"])
+        alarm = next(x for x in effect_a1[2:] if isinstance(x, list) and x[0] == "content")[1]
+        self.assertEqual(alarm[1], "alarm")
+        self.assertEqual(next(x for x in alarm[2:] if x[0] == "type")[1], "alarm_z")
 
 
 if __name__ == "__main__":
