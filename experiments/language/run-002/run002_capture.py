@@ -54,7 +54,7 @@ def validate_capture(
         raise ValueError("unsupported or missing Run 002 trial metadata profile")
     if metadata.get("instruction_sha256") is None:
         raise ValueError("trial metadata is missing instruction_sha256")
-    packet_bytes = ("".join(_canonical_json(packet) + "\\n" for packet in packets)).encode("utf-8")
+    packet_bytes = ("".join(_canonical_json(packet) + "\n" for packet in packets)).encode("utf-8")
     packet_set_sha256 = hashlib.sha256(packet_bytes).hexdigest()
     if metadata.get("packet_set_sha256") != packet_set_sha256:
         raise ValueError("decoder packet set hash does not match trial metadata")
