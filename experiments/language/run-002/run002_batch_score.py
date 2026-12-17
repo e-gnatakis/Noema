@@ -38,6 +38,7 @@ def score_capture(
     packets_path: Path,
     metadata_path: Path,
     answer_key_path: Path,
+    frozen_gold_path: Path,
     responses_path: Path,
     *,
     allow_partial: bool = False,
@@ -48,6 +49,12 @@ def score_capture(
     )
     metadata = _load_json(metadata_path)
     answer_key = _load_json(answer_key_path)
+    frozen_gold = _load_json(frozen_gold_path)
+    if not isinstance(frozen_gold, dict) or frozen_gold.get("status") != "frozen_maintainer_adjudication":
+        raise ValueError("frozen gold file is missing or is not in frozen status")
+    frozen_gold_hash = hashlib.sha256(_canonical(frozen_gold).encode("utf-8")).hexdigest()
+    if metadata.get("frozen_gold_sha256") != frozen_gold_hash:
+        raise ValueError("frozen gold hash does not match trial metadata")
     if not isinstance(answer_key, dict) or set(answer_key) != {"metadata", "trials"}:
         raise ValueError("answer key must contain exactly metadata and trials")
     if _canonical(answer_key["metadata"]) != _canonical(metadata):
@@ -63,6 +70,15 @@ def score_capture(
     expected_ids = [packet["trial_id"] for packet in packet_rows]
     if len(key_rows) != len(expected_ids):
         raise ValueError("answer key must contain exactly one row per generated packet")
+    gold_cases = frozen_gold.get("cases")
+    if not isinstance(gold_cases, list):
+        raise ValueError("frozen gold cases must be an array")
+    gold_by_case = {
+        case.get("id"): case.get("target")
+        for case in gold_cases if isinstance(case, dict)
+    }
+    if len(gold_by_case) != len(gold_cases):
+        raise ValueError("frozen gold case IDs must be unique objects")
     key_by_id: dict[str, dict[str, Any]] = {}
     for row in key_rows:
         if not isinstance(row, dict) or set(row) != {
@@ -82,6 +98,9 @@ def score_capture(
         if not isinstance(row["gold"], dict) or row["gold"].get("profile") != PROFILE:
             raise ValueError(f"{trial_id}: unexpected or malformed gold target")
         validate_run002_target(row["gold"])
+        expected_gold = gold_by_case.get(row["case_id"])
+        if expected_gold is None or _canonical(row["gold"]) != _canonical(expected_gold):
+            raise ValueError(f"{trial_id}: answer-key gold does not match frozen gold case {row['case_id']}")
         key_by_id[trial_id] = row
     if set(key_by_id) != set(expected_ids):
         raise ValueError("answer-key trial IDs do not match generated packet IDs")
@@ -204,12 +223,13 @@ def main() -> None:
     parser.add_argument("--packets", required=True, type=Path)
     parser.add_argument("--metadata", required=True, type=Path)
     parser.add_argument("--answer-key", required=True, type=Path)
+    parser.add_argument("--frozen-gold", required=True, type=Path)
     parser.add_argument("--responses", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--allow-partial", action="store_true")
     args = parser.parse_args()
     report = score_capture(
-        args.packets, args.metadata, args.answer_key, args.responses,
+        args.packets, args.metadata, args.answer_key, args.frozen_gold, args.responses,
         allow_partial=args.allow_partial,
     )
     serialized = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
