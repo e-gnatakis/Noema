@@ -22,7 +22,7 @@ class Run002CaptureTests(unittest.TestCase):
         self.packets.write_text(
             "".join(json.dumps(row) + "\n" for row in packet_rows), encoding="utf-8"
         )
-        packet_bytes = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\\n" for row in packet_rows).encode("utf-8")
+        packet_bytes = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" for row in packet_rows).encode("utf-8")
         self.meta = {
             "profile": TRIALS_PROFILE,
             "trial_count": 3,
@@ -71,7 +71,7 @@ class Run002CaptureTests(unittest.TestCase):
     def test_packet_set_hash_rejects_modified_message_even_when_trial_ids_match(self):
         packet_rows = [json.loads(line) for line in self.packets.read_text(encoding="utf-8").splitlines()]
         packet_rows[0]["message"] = "silently substituted message"
-        self.packets.write_text("".join(json.dumps(row) + "\\n" for row in packet_rows), encoding="utf-8")
+        self.packets.write_text("".join(json.dumps(row) + "\n" for row in packet_rows), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "packet set hash"):
             validate_capture(self.packets, self.metadata, self.responses)
 
