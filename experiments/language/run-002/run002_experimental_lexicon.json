@@ -1,0 +1,253 @@
+{
+  "profile": "NOEMA-SX/0.2",
+  "registry_id": "run002_experimental_01",
+  "registry_version": "0.1.0",
+  "status": "research_only",
+  "entries": {
+    "concepts": [
+      "hf",
+      "rp_new",
+      "stg",
+      "r2",
+      "measurement",
+      "dispute",
+      "alarm_z",
+      "e",
+      "units"
+    ],
+    "functions": {
+      "reduce": {
+        "roles": {
+          "theme": {
+            "cardinality": "required",
+            "types": [
+              "concept"
+            ]
+          },
+          "scope": {
+            "cardinality": "optional",
+            "types": [
+              "scope"
+            ]
+          }
+        }
+      },
+      "obs": {
+        "roles": {
+          "event": {
+            "cardinality": "required",
+            "types": [
+              "term"
+            ]
+          },
+          "scope": {
+            "cardinality": "optional",
+            "types": [
+              "scope"
+            ]
+          }
+        }
+      },
+      "exp": {
+        "roles": {
+          "run": {
+            "cardinality": "required",
+            "types": [
+              "scope"
+            ]
+          }
+        }
+      },
+      "measure": {
+        "roles": {
+          "theme": {
+            "cardinality": "required",
+            "types": [
+              "concept",
+              "scope"
+            ]
+          }
+        }
+      },
+      "mag": {
+        "roles": {
+          "theme": {
+            "cardinality": "required",
+            "types": [
+              "concept",
+              "scope"
+            ]
+          }
+        }
+      },
+      "experiment": {
+        "roles": {
+          "id": {
+            "cardinality": "required",
+            "types": [
+              "concept"
+            ]
+          },
+          "run": {
+            "cardinality": "required",
+            "types": [
+              "scope"
+            ]
+          }
+        }
+      },
+      "quantity": {
+        "roles": {
+          "amount": {
+            "cardinality": "required",
+            "types": [
+              "value"
+            ]
+          },
+          "unit": {
+            "cardinality": "required",
+            "types": [
+              "concept"
+            ]
+          }
+        }
+      }
+    },
+    "relations": {
+      "cause": {
+        "roles": {
+          "agent": {
+            "cardinality": "required",
+            "types": [
+              "term"
+            ]
+          },
+          "effect": {
+            "cardinality": "required",
+            "types": [
+              "concept"
+            ]
+          },
+          "value": {
+            "cardinality": "optional",
+            "types": [
+              "value"
+            ]
+          }
+        }
+      },
+      "status": {
+        "roles": {
+          "subject": {
+            "cardinality": "required",
+            "types": [
+              "concept",
+              "term"
+            ]
+          },
+          "object": {
+            "cardinality": "required",
+            "types": [
+              "concept",
+              "term"
+            ]
+          },
+          "value": {
+            "cardinality": "optional",
+            "types": [
+              "value"
+            ]
+          }
+        }
+      },
+      "target": {
+        "roles": {
+          "arg": {
+            "cardinality": "required",
+            "types": [
+              "concept"
+            ]
+          },
+          "arg_role": {
+            "cardinality": "optional",
+            "types": [
+              "builtin"
+            ]
+          },
+          "value": {
+            "cardinality": "optional",
+            "types": [
+              "value"
+            ]
+          }
+        }
+      },
+      "magnitude": {
+        "roles": {
+          "theme": {
+            "cardinality": "required",
+            "types": [
+              "item_ref",
+              "term"
+            ]
+          },
+          "value": {
+            "cardinality": "required",
+            "types": [
+              "value",
+              "term"
+            ]
+          }
+        }
+      },
+      "open_truth": {
+        "roles": {
+          "subject": {
+            "cardinality": "required",
+            "types": [
+              "term"
+            ]
+          },
+          "value": {
+            "cardinality": "required",
+            "types": [
+              "value"
+            ]
+          }
+        }
+      }
+    },
+    "values": [
+      "pending_data",
+      "contested",
+      "unknown",
+      "magnitude",
+      "broad_status",
+      "true",
+      "false",
+      "3"
+    ],
+    "scopes": [
+      "stg",
+      "r2",
+      "r1"
+    ],
+    "builtins": [
+      "underspecified",
+      "unverified",
+      "not_asserted",
+      "local",
+      "yes",
+      "no",
+      "faithful",
+      "partial",
+      "uncertain",
+      "verified",
+      "complete",
+      "incomplete",
+      "exhaustive",
+      "not_exhaustive",
+      "proposition_false"
+    ]
+  }
+}
