@@ -51,4 +51,14 @@ E1 and E2 now use the exact same `ran(experiment=e, run=r2)` proposition; only t
 
 A separate versioned semantic-target profile is implemented in `run002_semantic_target.py`. It validates source-provided item references against prior records and rejects forward or invented references. Ten candidate mappings are stored in `gold-target-candidates-draft.json` with status `draft_not_frozen`. The structural scorer is `run002_score.py`; it treats only `truth_alternatives` as order-insensitive and preserves record order. This schema distinguishes event descriptions, observation acts, source item references, quantities, incomplete assertions, and unresolved truth. It does not modify or reuse `NOEMA-SEMANTIC-TARGET/0.1`; these candidate targets are not frozen gold and no blind packets have been generated.
 
-Gold targets and blind decoder packets are not part of this implementation. The public SX/0.2 parser, `net_ops_02`, and Semantic Target 0.1 contracts remain unchanged.
+The candidate mappings were internally adjudicated and frozen for Run 002 in `gold-targets-0.1.json`; see [GOLD-ADJUDICATION-001.md](GOLD-ADJUDICATION-001.md). The pre-freeze candidate file remains preserved as `gold-target-candidates-draft.json`.
+
+Paired controlled-English and compact-JSON inputs are stored in `representations-0.1.json`. Generate the isolated blind packets with:
+
+```sh
+python experiments/language/run-002/run002_trials.py --repeats 1 --seed 20261217 --output-dir /tmp/noema-run-002
+```
+
+Ten cases × three representations produce 30 packets per decoder. The generator creates `decoder_packets.jsonl`, a separate private `answer_key.json`, and `trial_metadata.json` with SHA-256 reproducibility hashes. Never provide the answer key or frozen gold to a decoder. Follow [BLIND-DECODER-PROTOCOL-001.md](BLIND-DECODER-PROTOCOL-001.md) for fresh-session isolation and raw response capture. The generator prepares files only; no external model has been run and no responses have been captured.
+
+The public SX/0.2 parser, `net_ops_02`, and Semantic Target 0.1 contracts remain unchanged.
