@@ -5,6 +5,6 @@
       (body (pred reduce (theme hf))))
     (act a2 (speaker a) (op ASSERT) (item #i2) (author a)
       (body (rel cause
-        (agent (pred obs (event (pred reduce (theme hf)))))
+        (agent (pred observe (observer (pred participant (id a))) (event (pred event (content (pred reduce (theme hf)))))))
         (effect alarm_z)))))
 )
