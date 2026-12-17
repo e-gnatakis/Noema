@@ -64,6 +64,7 @@ class Run002CaptureTests(unittest.TestCase):
         self.assertTrue(result["complete"])
         self.assertEqual(result["captured_trials"], 3)
         self.assertEqual(result["missing_trials"], [])
+        self.assertEqual(result["packet_set_sha256"], self.meta["packet_set_sha256"])
         self.assertEqual(result["raw_response_sha256"], hashlib.sha256(before).hexdigest())
         self.assertEqual(self.responses.read_bytes(), before)
         self.assertFalse(result["scoring_performed"])
@@ -73,6 +74,13 @@ class Run002CaptureTests(unittest.TestCase):
         packet_rows[0]["message"] = "silently substituted message"
         self.packets.write_text("".join(json.dumps(row) + "\n" for row in packet_rows), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "packet set hash"):
+            validate_capture(self.packets, self.metadata, self.responses)
+
+    def test_instruction_hash_must_match_packet_contents(self):
+        metadata = dict(self.meta)
+        metadata["instruction_sha256"] = "b" * 64
+        self.metadata.write_text(json.dumps(metadata), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "instruction hash"):
             validate_capture(self.packets, self.metadata, self.responses)
 
     def test_per_trial_packet_hash_must_match(self):
