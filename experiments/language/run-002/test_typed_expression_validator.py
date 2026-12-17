@@ -34,7 +34,7 @@ class PropositionTests(unittest.TestCase):
         validate_expression(proposition("magnitude"))
         validate_expression(proposition("ran"))
 
-    def test_ran_requires_experiment_and_scope_roles(self):
+    def test_ran_requires_experiment_and_run_roles(self):
         for roles in ({"experiment": "e"}, {"run": "r2"}, {"experiment": "e", "scope": "r2"}):
             with self.subTest(roles=roles), self.assertRaises(ValueError):
                 validate_expression(proposition("ran", **roles))
