@@ -7,6 +7,7 @@ models. Do not provide the answer key or frozen gold file to any decoder.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import secrets
@@ -159,6 +160,9 @@ def build_trials(
         "representations": list(REPRESENTATIONS),
         "gold_profile": frozen_gold["profile"],
         "target_profile": frozen_gold["target_profile"],
+        "instruction_sha256": hashlib.sha256(INSTRUCTION.encode("utf-8")).hexdigest(),
+        "representation_corpus_sha256": hashlib.sha256(_json_text(corpus).encode("utf-8")).hexdigest(),
+        "frozen_gold_sha256": hashlib.sha256(_json_text(frozen_gold).encode("utf-8")).hexdigest(),
         "answer_key_separation": "answer_key.json is private scoring material and must never be provided to decoders",
         "model_execution": "not performed by this generator",
     }
