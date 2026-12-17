@@ -1,0 +1,36 @@
+name: Run 002 candidate validation
+
+on:
+  push:
+    branches:
+      - fix/semantic-target-proposition-validation
+    paths:
+      - "experiments/language/run-002/**"
+      - "tools/noema_sx02_validate.py"
+      - "tools/noema_sx02_lexicon.py"
+      - "lexicons/net_ops_02.json"
+      - ".github/workflows/run002-validation.yml"
+      - "tests/validation/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "experiments/language/run-002/**"
+      - "tools/noema_sx02_validate.py"
+      - "tools/noema_sx02_lexicon.py"
+      - "lexicons/net_ops_02.json"
+      - ".github/workflows/run002-validation.yml"
+      - "tests/validation/**"
+
+jobs:
+  run002-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run focused Run 002 tests
+        run: python -m unittest discover -s experiments/language/run-002 -p "test_*.py" -v
+      - name: Run existing validation suite
+        run: python -m unittest discover -s tests/validation -v
