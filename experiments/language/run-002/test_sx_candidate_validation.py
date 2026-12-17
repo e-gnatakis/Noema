@@ -56,8 +56,10 @@ class CandidateSXValidationTests(unittest.TestCase):
             return next(x for x in node[2:] if isinstance(x, list) and x[0] == name)[1]
         for tree, event_scope, observation_scope in ((b1, "r2", "r1"), (b2, "r1", "r2")):
             obs = body_expr(tree)
-            nested_event = field(obs, "event")
-            self.assertEqual(field(nested_event, "scope"), event_scope)
+            event_description = field(obs, "event")
+            event_content = field(event_description, "content")
+            self.assertEqual(event_description[1], "event")
+            self.assertEqual(field(event_content, "scope"), event_scope)
             self.assertEqual(field(obs, "scope"), observation_scope)
 
     def test_causal_source_distinguishes_event_from_observation(self):
@@ -68,10 +70,13 @@ class CandidateSXValidationTests(unittest.TestCase):
             body = next(x for x in act if isinstance(x, list) and x and x[0] == "body")
             relation = body[1]
             return next(x for x in relation[2:] if isinstance(x, list) and x[0] == "agent")[1]
-        self.assertEqual(agent("A1")[0], "pred")
-        self.assertEqual(agent("A1")[1], "reduce")
-        self.assertEqual(agent("A2")[0], "pred")
-        self.assertEqual(agent("A2")[1], "obs")
+        event_source = agent("A1")
+        observation_source = agent("A2")
+        self.assertEqual(event_source[0:2], ["pred", "event"])
+        self.assertEqual(observation_source[0:2], ["pred", "observe"])
+        observer = next(x for x in observation_source[2:] if isinstance(x, list) and x[0] == "observer")[1]
+        self.assertEqual(observer[0:2], ["pred", "participant"])
+        self.assertEqual(next(x for x in observer[2:] if x[0] == "id")[1], "a")
 
 
 if __name__ == "__main__":
