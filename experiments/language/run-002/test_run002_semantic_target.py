@@ -84,6 +84,12 @@ class Run002GoldCandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicated"):
             validate_run002_target(target)
 
+    def test_item_reference_must_resolve_to_a_previously_defined_item(self):
+        target = copy.deepcopy(GOLD_DRAFT["cases"][4]["target"])
+        target["records"].reverse()
+        with self.assertRaisesRegex(ValueError, "undefined or forward item"):
+            validate_run002_target(target)
+
     def test_duplicate_non_null_act_ids_rejected(self):
         target = copy.deepcopy(GOLD_DRAFT["cases"][4]["target"])
         target["records"][0]["act_id"] = "a1"
