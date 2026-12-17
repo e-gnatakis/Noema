@@ -26,6 +26,7 @@ NODE_FIELDS = {
     "causal_relation": {"kind", "cause", "effect"},
     "item_reference": {"kind", "id"},
     "quantity": {"kind", "value", "unit"},
+    "concept": {"kind", "value"},
 }
 
 
@@ -151,12 +152,13 @@ def _validate_node(value: Any, path: str, depth: int = 0, expected: str | None =
             raise ValueError(f"{path}.cause must be an event or observation-act description")
         _validate_node(cause, f"{path}.cause", depth + 1)
         effect = node["effect"]
-        if isinstance(effect, str):
-            _nonempty_string(effect, f"{path}.effect")
-        else:
-            _validate_node(effect, f"{path}.effect", depth + 1, "event_description")
+        if not isinstance(effect, dict) or effect.get("kind") not in {"concept", "event_description"}:
+            raise ValueError(f"{path}.effect must be a typed concept or event description")
+        _validate_node(effect, f"{path}.effect", depth + 1)
     elif kind == "item_reference":
         _nonempty_string(node["id"], f"{path}.id")
+    elif kind == "concept":
+        _nonempty_string(node["value"], f"{path}.value")
     elif kind == "quantity":
         number = node["value"]
         if isinstance(number, bool) or not isinstance(number, (int, float)):
