@@ -20,7 +20,7 @@ These are only in `run002_experimental_lexicon.json`. They do not modify public 
 
 ### 2. A1/A2 causal contrast
 
-A1's causal source is an event description. A2's causal source is an observation-act description. The observer is explicit in A2. The effect label `alarm_z` is interpreted as an alarm type/category because the revised English says “an alarm of type z”; it is not a separately identified alarm occurrence.
+A1's causal source is an event description. A2's causal source is an observation-act description. The observer is explicit in A2. The effect is an `event_description` satisfying `alarm(type=alarm_z)`: `alarm_z` names the alarm category, while the effect itself is an event description without a persistent event ID. A1 and A2 share this exact effect.
 
 ### 3. B1/B2 scope contrast
 
@@ -54,9 +54,13 @@ This versioned target is intentionally separate from `NOEMA-SEMANTIC-TARGET/0.1`
 ## Remaining questions before gold freeze
 
 1. **E2 semantics:** the current working interpretation is that `OPEN` creates an unresolved item and `open_truth(subject, value=(alt true false), preferred=not_asserted)` annotates the truth alternatives of its proposition. This is metadata about the open item's epistemic state, not a second asserted proposition. The interpretation still needs adversarial internal review.
-2. **Alarm effect:** the revised wording makes `alarm_z` a category. If the intended effect is an actual alarm occurrence, A1/A2 and the target must change together.
+2. **Alarm type ontology:** `alarm_z` is currently an opaque category label. The pilot does not define the internal taxonomy or physical realization of that category.
 3. **Quantity vocabulary:** `units` remains an opaque placeholder. The pilot measures semantic distinction, not physical dimensionality.
 4. **Event ontology:** the experiment intentionally leaves event token identity unresolved. It does not claim that a predicate extension is a metaphysical event theory.
+
+## A-pair effect correction
+
+The initial A1/A2 target treated `alarm_z` itself as the causal effect, although the controlled English describes an alarm occurrence of that type. A1/A2 now use the same event description `event(alarm(type=alarm_z))` as the effect. The `alarm_z` label is the event's category, not the event token; no event ID is fabricated. A regression test checks that both SX fixtures encode the same alarm event effect.
 
 ## D-pair confound correction
 
