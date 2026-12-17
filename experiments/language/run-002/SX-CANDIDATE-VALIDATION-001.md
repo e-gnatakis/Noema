@@ -17,7 +17,7 @@ The experimental registry is copied from `net_ops_02` and changes only its own i
 - Broadens `cause.agent` to accept a nested term and `cause.effect` to accept a concept.
 - Broadens `magnitude.theme` to accept an item reference or nested term; `magnitude.value` to accept a value or nested term.
 - Adds typed `experiment(id, run)` and `quantity(amount, unit)` predicates.
-- Adds `open_truth(subject, value)` for the E2 unresolved Boolean alternative.
+- Adds `open_truth(subject, value[, preferred])` for E2's unresolved Boolean alternatives and explicit no-preference state.
 
 No change is made to `lexicons/net_ops_02.json`, the SX parser, or the public lexical validator.
 
