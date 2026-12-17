@@ -92,7 +92,7 @@ class Run002TrialGenerationTests(unittest.TestCase):
         import hashlib
         packets, _, metadata = build_trials(CORPUS, GOLD, RUN002_DIR, repeats=1, seed=7)
         packet_bytes = "".join(
-            json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\\n"
+            json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
             for packet in packets
         ).encode("utf-8")
         self.assertEqual(metadata["packet_set_sha256"], hashlib.sha256(packet_bytes).hexdigest())
