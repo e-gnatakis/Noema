@@ -87,10 +87,11 @@ python experiments/language/run-002/run002_batch_score.py \\
   --packets /path/to/decoder_packets.jsonl \\
   --metadata /path/to/trial_metadata.json \\
   --answer-key /private/path/to/answer_key.json \\
+  --frozen-gold experiments/language/run-002/gold-targets-0.1.json \\
   --responses /path/to/responses-grok.jsonl \\
   --output /private/path/to/responses-grok.scores.json
 ```
 
-The scorer revalidates capture integrity and verifies that the answer-key metadata exactly matches the generated trial metadata. It emits one result for every expected trial, with status `scored`, `malformed_json`, `invalid_target`, or `missing`; malformed and invalid outputs are retained as failures, not silently discarded. Partial captures are rejected unless `--allow-partial` is explicitly supplied. Representation-level precision, recall, F1, and exact-match rates use only structurally valid parsed outputs as their denominator, while missing, malformed, and schema-invalid counts are reported separately. Always inspect those counts alongside the conditional scores. This is structural agreement with maintainer-adjudicated targets, not proof of semantic equivalence or independent gold validity.
+The scorer revalidates capture integrity, verifies that the answer-key metadata exactly matches the generated trial metadata, and checks the frozen-gold file against its SHA-256 recorded at packet generation. Each answer-key target must match the corresponding case in that hash-verified frozen-gold file. It emits one result for every expected trial, with status `scored`, `malformed_json`, `invalid_target`, or `missing`; malformed and invalid outputs are retained as failures, not silently discarded. Partial captures are rejected unless `--allow-partial` is explicitly supplied. Representation-level precision, recall, F1, and exact-match rates use only structurally valid parsed outputs as their denominator, while missing, malformed, and schema-invalid counts are reported separately. Always inspect those counts alongside the conditional scores. This is structural agreement with maintainer-adjudicated targets, not proof of semantic equivalence or independent gold validity.
 
 The public SX/0.2 parser, `net_ops_02`, and Semantic Target 0.1 contracts remain unchanged.
