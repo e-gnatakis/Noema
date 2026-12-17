@@ -36,7 +36,7 @@ D1 has a known item reference and the semantic value `unknown`. D2 has a typed e
 
 ### 6. E1/E2 record-state contrast
 
-E1 is an assertion with `complete: false`: the record is incomplete while its proposition is asserted. E2 is a separate open item with both Boolean truth alternatives and no preferred alternative. Both carry the exact same proposition, `ran(experiment=e, scope=r2)`; the contrast is the communicative/item state, not the underlying proposition. The Run 002 SX form uses the `OPEN` operation and experimental `open_truth` relation. It encodes both truth alternatives with `(alt true false)` and explicitly encodes no preferred alternative with `preferred not_asserted`.
+E1 is an assertion with `complete: false`: the record is incomplete while its proposition is asserted. E2 is a separate open item with both Boolean truth alternatives and no preferred alternative. Both carry the exact same proposition, `ran(experiment=e, run=r2)`; the contrast is the communicative/item state, not the underlying proposition. The Run 002 SX form uses the `OPEN` operation and experimental `open_truth` relation. It encodes both truth alternatives with `(alt true false)` and explicitly encodes no preferred alternative with `preferred not_asserted`.
 
 ## Identifier discipline
 
@@ -60,7 +60,7 @@ This versioned target is intentionally separate from `NOEMA-SEMANTIC-TARGET/0.1`
 
 ## E-case predicate correction
 
-The earlier `experiment(id, run)` expression named the experiment and run but did not explicitly predicate that the experiment ran. E1 and E2 now use the same explicit proposition `ran(experiment=e, scope=r2)`. The SX fixture uses `(pred ran (experiment e) (scope r2))`, and the target validator requires the `ran` predicate with both roles. A regression test compares E1's asserted proposition with E2's `open_truth.subject` for exact structural identity.
+The earlier `experiment(id, run)` expression named the experiment and run but did not explicitly predicate that the experiment ran. E1 and E2 now use the same explicit proposition `ran(experiment=e, scope=r2)`. The SX fixture uses `(pred ran (experiment e) (run r2))`, and the target validator requires the `ran` predicate with both roles. A regression test compares E1's asserted proposition with E2's `open_truth.subject` for exact structural identity.
 
 ## Gate
 
