@@ -87,7 +87,7 @@ class EventAndObservationTests(unittest.TestCase):
     def test_event_and_observation_scopes_remain_separate(self):
         expr = {"kind": "causal_relation",
                 "cause": observation(observed=event(scope="r2"), scope="r1"),
-                "effect": "alarm_z"}
+                "effect": {"kind": "concept", "value": "alarm_z"}}
         validate_expression(expr)
         self.assertEqual(expr["cause"]["observed"]["satisfies"]["roles"]["scope"], "r2")
         self.assertEqual(expr["cause"]["scope"], "r1")
@@ -170,7 +170,7 @@ class SchemaAndDepthTests(unittest.TestCase):
             {**observation(), "extra": 1},
             {"kind": "communicative_act", "act": "assert", "speaker": "a", "content": proposition(), "extra": 1},
             {"kind": "open_item", "speaker": "a", "content": proposition(), "truth_alternatives": [True, False], "preferred_alternative": None, "extra": 1},
-            {"kind": "causal_relation", "cause": event(), "effect": "alarm", "extra": 1},
+            {"kind": "causal_relation", "cause": event(), "effect": {"kind": "concept", "value": "alarm"}, "extra": 1},
             {"kind": "item_reference", "id": "i", "extra": 1},
             {"kind": "quantity", "value": 1, "unit": "u", "extra": 1},
             {"kind": "concept", "value": "alarm_z", "extra": 1},
