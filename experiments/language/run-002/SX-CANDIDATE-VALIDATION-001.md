@@ -27,7 +27,7 @@ No change is made to `lexicons/net_ops_02.json`, the SX parser, or the public le
 - **B1/B2:** `observe.event` contains an `event` wrapper whose `content` is `reduce` with its event scope; `observe.scope` carries the observation scope. The two scopes remain independently attached.
 - **C1/D1:** `magnitude.theme` references the source-provided item `#i1`; `unknown` remains a declared semantic value.
 - **C2:** `magnitude.theme` contains an explicit `event(content=reduce)` expression and no event/item identifier. It does not claim cross-record co-reference with the earlier assertion.
-- **D2:** `magnitude.theme` contains an explicit `event(content=reduce)` expression; the numeric amount is represented by a typed `quantity` predicate. The unit label `units` remains opaque and provisional.
+- **D1/D2:** both `magnitude.theme` fields reference the same source item `#i1`; only the value changes from `unknown` to a typed `quantity(amount 3, unit units)`. The unit label `units` remains opaque and provisional.
 - **E1:** `ran(experiment e, run r2)` is asserted with `complete no`.
 - **E2:** `OPEN` carries an `open_truth` relation whose subject is the exact same `ran(experiment e, run r2)` proposition, whose value is `(alt true false)`, and whose preferred field is `not_asserted`. The working interpretation is an epistemic annotation of the open item, not an asserted second proposition; it remains research-only.
 
