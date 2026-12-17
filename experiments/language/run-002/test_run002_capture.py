@@ -23,10 +23,11 @@ class Run002CaptureTests(unittest.TestCase):
             "".join(json.dumps(row) + "\n" for row in packet_rows), encoding="utf-8"
         )
         packet_bytes = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" for row in packet_rows).encode("utf-8")
+        instruction_sha256 = hashlib.sha256(b"instruction").hexdigest()
         self.meta = {
             "profile": TRIALS_PROFILE,
             "trial_count": 3,
-            "instruction_sha256": "a" * 64,
+            "instruction_sha256": instruction_sha256,
             "packet_set_sha256": hashlib.sha256(packet_bytes).hexdigest(),
         }
         self.metadata.write_text(json.dumps(self.meta), encoding="utf-8")
@@ -44,7 +45,7 @@ class Run002CaptureTests(unittest.TestCase):
             "model_id": "provider/model-as-displayed",
             "model_version": None,
             "prompt_version": PROMPT_VERSION,
-            "prompt_sha256": "a" * 64,
+            "prompt_sha256": self.meta["instruction_sha256"],
             "packet_sha256": packet_sha256,
             "decoding": {"interface": "web_ui", "settings_exposed": False},
             "timestamp_utc": "2026-12-17T17:00:00Z",
