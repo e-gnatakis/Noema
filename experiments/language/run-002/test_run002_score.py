@@ -34,7 +34,7 @@ class Run002ScoringTests(unittest.TestCase):
         self.assertTrue(any(x["path"].endswith(".value") for x in result["mismatched_fields"]))
 
     def test_record_order_is_preserved(self):
-        gold = copy.deepcopy(CASES["C1"])
+        gold = copy.deepcopy(CASES["C2"])
         prediction = copy.deepcopy(gold)
         prediction["records"].reverse()
         self.assertFalse(score_run002_reconstruction(gold, prediction)["exact_match"])
