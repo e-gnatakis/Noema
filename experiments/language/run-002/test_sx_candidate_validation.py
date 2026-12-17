@@ -66,10 +66,10 @@ class CandidateSXValidationTests(unittest.TestCase):
         def body(tree):
             act = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")[1]
             return next(x for x in act if isinstance(x, list) and x and x[0] == "body")[1]
-        e1_body = body(load_tree("E1"))
-        e2_body = body(load_tree("E2"))
-        e1_proposition = next(x for x in e1_body if isinstance(x, list) and x and x[0] == "pred")
-        relation = next(x for x in e2_body if isinstance(x, list) and x and x[0] == "rel")
+        e1_proposition = body(load_tree("E1"))
+        relation = body(load_tree("E2"))
+        self.assertEqual(e1_proposition[0], "pred")
+        self.assertEqual(relation[0], "rel")
         subject = next(x for x in relation[2:] if isinstance(x, list) and x[0] == "subject")[1]
         self.assertEqual(e1_proposition[1], "ran")
         self.assertEqual(subject[1], "ran")
