@@ -64,6 +64,16 @@ class Run002GoldCandidateTests(unittest.TestCase):
         self.assertEqual(e2["truth_alternatives"], [True, False])
         self.assertIsNone(e2["preferred_alternative"])
 
+    def test_e1_e2_share_the_same_explicit_ran_proposition(self):
+        e1 = GOLD_DRAFT["cases"][8]["target"]["records"][0]
+        e2 = GOLD_DRAFT["cases"][9]["target"]["records"][0]
+        expected = {"kind": "proposition", "predicate": "ran",
+                    "roles": {"experiment": "e", "scope": "r2"}}
+        self.assertEqual(e1["content"], expected)
+        self.assertEqual(e2["content"], expected)
+        self.assertEqual(e1["type"], "assertion")
+        self.assertEqual(e2["type"], "open_item")
+
     def test_unknown_root_and_record_fields_rejected(self):
         target = copy.deepcopy(GOLD_DRAFT["cases"][0]["target"])
         target["extra"] = True
