@@ -22,10 +22,12 @@ class Run002CaptureTests(unittest.TestCase):
         self.packets.write_text(
             "".join(json.dumps(row) + "\n" for row in packet_rows), encoding="utf-8"
         )
+        packet_bytes = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\\n" for row in packet_rows).encode("utf-8")
         self.meta = {
             "profile": TRIALS_PROFILE,
             "trial_count": 3,
             "instruction_sha256": "a" * 64,
+            "packet_set_sha256": hashlib.sha256(packet_bytes).hexdigest(),
         }
         self.metadata.write_text(json.dumps(self.meta), encoding="utf-8")
         self.rows = [self.row(i) for i in range(1, 4)]
@@ -34,14 +36,16 @@ class Run002CaptureTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    @staticmethod
-    def row(index):
+    def row(self, index):
+        packet = {"trial_id": f"R2T{index:05d}", "instruction": "instruction", "message": f"message {index}"}
+        packet_sha256 = hashlib.sha256(json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
         return {
             "trial_id": f"R2T{index:05d}",
             "model_id": "provider/model-as-displayed",
             "model_version": None,
             "prompt_version": PROMPT_VERSION,
             "prompt_sha256": "a" * 64,
+            "packet_sha256": packet_sha256,
             "decoding": {"interface": "web_ui", "settings_exposed": False},
             "timestamp_utc": "2026-12-17T17:00:00Z",
             "raw_output": '{"profile":"example"}',
@@ -63,6 +67,20 @@ class Run002CaptureTests(unittest.TestCase):
         self.assertEqual(result["raw_response_sha256"], hashlib.sha256(before).hexdigest())
         self.assertEqual(self.responses.read_bytes(), before)
         self.assertFalse(result["scoring_performed"])
+
+    def test_packet_set_hash_rejects_modified_message_even_when_trial_ids_match(self):
+        packet_rows = [json.loads(line) for line in self.packets.read_text(encoding="utf-8").splitlines()]
+        packet_rows[0]["message"] = "silently substituted message"
+        self.packets.write_text("".join(json.dumps(row) + "\\n" for row in packet_rows), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "packet set hash"):
+            validate_capture(self.packets, self.metadata, self.responses)
+
+    def test_per_trial_packet_hash_must_match(self):
+        rows = list(self.rows)
+        rows[0]["packet_sha256"] = "0" * 64
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "packet_sha256"):
+            validate_capture(self.packets, self.metadata, self.responses)
 
     def test_partial_capture_requires_explicit_flag(self):
         self.write_rows(self.rows[:2])
