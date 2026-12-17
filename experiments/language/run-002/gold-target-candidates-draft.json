@@ -351,7 +351,7 @@
               "predicate": "ran",
               "roles": {
                 "experiment": "e",
-                "scope": "r2"
+                "run": "r2"
               }
             },
             "complete": false
@@ -378,7 +378,7 @@
               "predicate": "ran",
               "roles": {
                 "experiment": "e",
-                "scope": "r2"
+                "run": "r2"
               }
             },
             "truth_alternatives": [
