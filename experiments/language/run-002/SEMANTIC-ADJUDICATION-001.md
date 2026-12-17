@@ -36,7 +36,7 @@ D1 has a known item reference and the semantic value `unknown`. D2 has a typed e
 
 ### 6. E1/E2 record-state contrast
 
-E1 is an assertion with `complete: false`: the record is incomplete while its proposition is asserted. E2 is a separate open item with both Boolean truth alternatives and no preferred alternative. The Run 002 SX form uses the `OPEN` operation and experimental `open_truth` relation.
+E1 is an assertion with `complete: false`: the record is incomplete while its proposition is asserted. E2 is a separate open item with both Boolean truth alternatives and no preferred alternative. The Run 002 SX form uses the `OPEN` operation and experimental `open_truth` relation. It encodes both truth alternatives with `(alt true false)` and explicitly encodes no preferred alternative with `preferred not_asserted`.
 
 ## Identifier discipline
 
