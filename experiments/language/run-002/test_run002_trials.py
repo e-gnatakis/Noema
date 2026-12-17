@@ -10,9 +10,49 @@ from run002_trials import INSTRUCTION, REPRESENTATIONS, build_trials, write_tria
 RUN002_DIR = Path(__file__).parent
 CORPUS = json.loads((RUN002_DIR / "representations-0.1.json").read_text(encoding="utf-8"))
 GOLD = json.loads((RUN002_DIR / "gold-targets-0.1.json").read_text(encoding="utf-8"))
+CASES = {case["id"]: case for case in CORPUS["cases"]}
 
 
 class Run002TrialGenerationTests(unittest.TestCase):
+    def test_a_json_pair_changes_only_causal_source(self):
+        a1 = CASES["A1"]["json_baseline"]["acts"][0]["content"]["causal"]
+        a2 = CASES["A2"]["json_baseline"]["acts"][0]["content"]["causal"]
+        self.assertIn("event", a1["cause"])
+        self.assertIn("observation", a2["cause"])
+        self.assertEqual(a1["effect"], a2["effect"])
+
+    def test_b_json_pair_preserves_separate_scope_attachments(self):
+        b1 = CASES["B1"]["json_baseline"]["acts"][0]["content"]["observation"]
+        b2 = CASES["B2"]["json_baseline"]["acts"][0]["content"]["observation"]
+        self.assertEqual(b1["event"]["interval"], "r2")
+        self.assertEqual(b1["recorded_interval"], "r1")
+        self.assertEqual(b2["observation_interval"], "r2")
+        self.assertEqual(b2["event"]["interval"], "r1")
+
+    def test_c_json_pair_changes_item_reference_to_event_expression(self):
+        c1 = CASES["C1"]["json_baseline"]["acts"][1]["content"]
+        c2 = CASES["C2"]["json_baseline"]["acts"][1]["content"]
+        self.assertEqual(c1["value"], "unknown")
+        self.assertEqual(c2["value"], "unknown")
+        self.assertEqual(c1["theme"], {"item_reference": "i1"})
+        self.assertEqual(c2["theme"], {"event": {"predicate": "reduce", "theme": "hf"}})
+
+    def test_d_json_pair_holds_item_reference_constant_and_changes_value(self):
+        d1 = CASES["D1"]["json_baseline"]["acts"][1]["content"]
+        d2 = CASES["D2"]["json_baseline"]["acts"][1]["content"]
+        self.assertEqual(d1["theme"], {"item_reference": "i1"})
+        self.assertEqual(d2["theme"], {"item_reference": "i1"})
+        self.assertEqual(d1["value"], "unknown")
+        self.assertEqual(d2["value"], {"quantity": 3, "unit": "units"})
+
+    def test_e_json_pair_holds_proposition_constant_and_changes_record_state(self):
+        e1 = CASES["E1"]["json_baseline"]["acts"][0]
+        e2 = CASES["E2"]["json_baseline"]["acts"][0]
+        self.assertEqual(e1["content"], e2["content"])
+        self.assertEqual(e1["record_status"], {"complete": False})
+        self.assertEqual(e2["speech_act"], "open")
+        self.assertEqual(e2["truth_space"], {"alternatives": [True, False], "preferred": None})
+
     def test_one_repetition_generates_thirty_blind_packets(self):
         packets, key, metadata = build_trials(CORPUS, GOLD, RUN002_DIR, repeats=1, seed=20261217)
         self.assertEqual(len(packets), 30)
