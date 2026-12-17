@@ -1,0 +1,75 @@
+"""End-to-end syntax/frame/lexicon checks for Run 002 candidate SX frames."""
+import json
+import unittest
+from pathlib import Path
+
+from tools.noema_sx02_validate import parse, validate
+from tools.noema_sx02_lexicon import LexiconValidationError
+
+ROOT = Path(__file__).resolve().parents[3]
+FIXTURES = Path(__file__).parent / "fixtures"
+BASELINE = json.loads((ROOT / "lexicons" / "net_ops_02.json").read_text(encoding="utf-8"))
+EXPERIMENTAL = json.loads((Path(__file__).parent / "run002_experimental_lexicon.json").read_text(encoding="utf-8"))
+CASE_IDS = ("A1", "A2", "B1", "B2", "C1", "C2", "D1", "D2", "E1", "E2")
+
+
+def load_tree(case_id):
+    return parse((FIXTURES / f"{case_id}.sx").read_text(encoding="utf-8"))
+
+
+class CandidateSXValidationTests(unittest.TestCase):
+    def test_all_candidate_frames_parse_and_pass_frame_validation(self):
+        for case_id in CASE_IDS:
+            with self.subTest(case=case_id):
+                tree = load_tree(case_id)
+                result = validate(tree)
+                self.assertEqual(result["profile"], "NOEMA-SX/0.2")
+                self.assertEqual(result["acts"], 2 if case_id in {"A1", "A2", "C1", "C2", "D1"} else 1)
+
+    def test_all_candidates_pass_research_only_experimental_lexicon(self):
+        for case_id in CASE_IDS:
+            with self.subTest(case=case_id):
+                result = validate(load_tree(case_id), lexicon_registry=EXPERIMENTAL)
+                self.assertEqual(result["lexicon_validation"]["registry_id"], "run002_experimental_01")
+
+    def test_current_net_ops_02_rejects_pairs_requiring_new_types(self):
+        # C1/D1 are the existing profile's positive controls; other cases require
+        # explicit extensions and must not be silently treated as accepted.
+        for case_id in ("C1", "D1"):
+            with self.subTest(case=case_id):
+                validate(load_tree(case_id), lexicon_registry=BASELINE)
+        for case_id in ("A1", "A2", "B1", "B2", "C2", "D2", "E1", "E2"):
+            with self.subTest(case=case_id), self.assertRaises((LexiconValidationError, ValueError)):
+                validate(load_tree(case_id), lexicon_registry=BASELINE)
+
+    def test_scope_attachments_are_independently_preserved(self):
+        b1 = load_tree("B1")
+        b2 = load_tree("B2")
+        def body_expr(tree):
+            act = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")[1]
+            body = next(x for x in act if isinstance(x, list) and x and x[0] == "body")
+            return next(x for x in body[1:] if isinstance(x, list))
+        def field(node, name):
+            return next(x for x in node[2:] if isinstance(x, list) and x[0] == name)[1]
+        for tree, event_scope, observation_scope in ((b1, "r2", "r1"), (b2, "r1", "r2")):
+            obs = body_expr(tree)
+            nested_event = field(obs, "event")
+            self.assertEqual(field(nested_event, "scope"), event_scope)
+            self.assertEqual(field(obs, "scope"), observation_scope)
+
+    def test_causal_source_distinguishes_event_from_observation(self):
+        def agent(case_id):
+            tree = load_tree(case_id)
+            acts = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")
+            act = acts[-1]
+            body = next(x for x in act if isinstance(x, list) and x and x[0] == "body")
+            relation = body[1]
+            return next(x for x in relation[2:] if isinstance(x, list) and x[0] == "agent")[1]
+        self.assertEqual(agent("A1")[0], "pred")
+        self.assertEqual(agent("A1")[1], "reduce")
+        self.assertEqual(agent("A2")[0], "pred")
+        self.assertEqual(agent("A2")[1], "obs")
+
+
+if __name__ == "__main__":
+    unittest.main()
