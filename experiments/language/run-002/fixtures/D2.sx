@@ -5,6 +5,6 @@
       (body
         (pred reduce (theme hf))
         (rel magnitude
-          (theme (pred reduce (theme hf)))
+          (theme (pred event (content (pred reduce (theme hf)))))
           (value (pred quantity (amount 3) (unit units)))))))
 )
