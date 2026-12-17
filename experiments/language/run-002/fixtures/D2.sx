@@ -2,8 +2,9 @@
   (participants a) (lexicon run002_experimental_01)
   (acts
     (act a1 (speaker a) (op ASSERT) (item #i1) (author a)
-      (body (pred reduce (theme hf))))
+      (body (pred reduce (theme rp_new))))
     (act a2 (speaker a) (op ASSERT) (item #i2) (author a)
       (body (rel magnitude
-        (theme (pred event (content (pred reduce (theme hf)))))
-        (value (pred quantity (amount 3) (unit units))))))))
+        (theme #i1)
+        (value (pred quantity (amount 3) (unit units))))))
+)
