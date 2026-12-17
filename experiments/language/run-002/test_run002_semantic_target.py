@@ -8,9 +8,23 @@ from run002_semantic_target import PROFILE, validate_run002_target
 
 ROOT = Path(__file__).resolve().parents[3]
 GOLD_DRAFT = json.loads((Path(__file__).parent / "gold-target-candidates-draft.json").read_text(encoding="utf-8"))
+FROZEN_GOLD = json.loads((Path(__file__).parent / "gold-targets-0.1.json").read_text(encoding="utf-8"))
 
 
 class Run002GoldCandidateTests(unittest.TestCase):
+    def test_frozen_gold_is_exactly_the_adjudicated_candidate_set(self):
+        self.assertEqual(FROZEN_GOLD["status"], "frozen_maintainer_adjudication")
+        self.assertEqual(FROZEN_GOLD["target_profile"], PROFILE)
+        self.assertEqual(FROZEN_GOLD["case_count"], 10)
+        self.assertEqual(len(FROZEN_GOLD["cases"]), 10)
+        self.assertEqual(
+            {case["id"]: case["target"] for case in FROZEN_GOLD["cases"]},
+            {case["id"]: case["target"] for case in GOLD_DRAFT["cases"]},
+        )
+        for case in FROZEN_GOLD["cases"]:
+            with self.subTest(case=case["id"]):
+                self.assertTrue(validate_run002_target(case["target"])["valid"])
+
     def test_all_ten_draft_targets_validate(self):
         self.assertEqual(GOLD_DRAFT["status"], "draft_not_frozen")
         self.assertEqual(len(GOLD_DRAFT["cases"]), 10)
