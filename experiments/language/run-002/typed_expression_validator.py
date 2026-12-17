@@ -14,7 +14,7 @@ MAX_NESTING_DEPTH = 12
 PREDICATE_ROLES = {
     "reduce": {"required": {"theme"}, "optional": {"scope"}},
     "magnitude": {"required": {"theme", "value"}, "optional": set()},
-    "experiment": {"required": {"id", "run"}, "optional": set()},
+    "ran": {"required": {"experiment", "scope"}, "optional": set()},
 }
 
 NODE_FIELDS = {
@@ -97,7 +97,7 @@ def _validate_proposition(value: Any, path: str, depth: int) -> None:
                 _validate_role_value(argument, role_path, depth, {"event_description", "item_reference"})
             else:
                 _validate_role_value(argument, role_path, depth, {"quantity"})
-        elif predicate == "experiment":
+        elif predicate == "ran":
             _nonempty_string(argument, role_path)
 
 
