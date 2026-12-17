@@ -26,6 +26,7 @@ class Run002BatchScoreTests(unittest.TestCase):
         self.packets_path = self.root / "packets.jsonl"
         self.metadata_path = self.root / "metadata.json"
         self.answer_path = self.root / "answer-key.json"
+        self.frozen_gold_path = self.root / "frozen-gold.json"
         self.responses_path = self.root / "responses.jsonl"
         self.packets = [
             {"trial_id": "T1", "instruction": INSTRUCTION, "message": "English"},
@@ -50,6 +51,7 @@ class Run002BatchScoreTests(unittest.TestCase):
             "packet_set_sha256": hashlib.sha256(
                 "".join(canonical(packet) + "\n" for packet in self.packets).encode()
             ).hexdigest(),
+            "frozen_gold_sha256": hashlib.sha256(canonical(GOLD_FILE).encode()).hexdigest(),
         }
         self.packets_path.write_text(
             "".join(canonical(packet) + "\n" for packet in self.packets), encoding="utf-8"
@@ -58,6 +60,7 @@ class Run002BatchScoreTests(unittest.TestCase):
         self.answer_path.write_text(json.dumps({
             "metadata": self.metadata, "trials": self.key_rows
         }), encoding="utf-8")
+        self.frozen_gold_path.write_text(json.dumps(GOLD_FILE), encoding="utf-8")
         self.responses = [
             self.response("T1", json.dumps(GOLD)),
             self.response("T2", "{not valid json"),
@@ -94,7 +97,7 @@ class Run002BatchScoreTests(unittest.TestCase):
     def score(self, allow_partial=False):
         return score_capture(
             self.packets_path, self.metadata_path, self.answer_path,
-            self.responses_path, allow_partial=allow_partial,
+            self.frozen_gold_path, self.responses_path, allow_partial=allow_partial,
         )
 
     def test_batch_keeps_scored_malformed_and_invalid_trials(self):
@@ -124,6 +127,15 @@ class Run002BatchScoreTests(unittest.TestCase):
             "metadata": altered, "trials": self.key_rows
         }), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "does not match"):
+            self.score(allow_partial=True)
+
+    def test_answer_key_gold_must_match_hash_verified_frozen_gold(self):
+        altered_key = copy.deepcopy(self.key_rows)
+        altered_key[0]["gold"]["records"][0]["item"] = "tampered"
+        self.answer_path.write_text(json.dumps({
+            "metadata": self.metadata, "trials": altered_key
+        }), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "answer-key gold does not match frozen gold"):
             self.score(allow_partial=True)
 
     def test_nonstandard_json_nan_is_classified_as_malformed(self):
