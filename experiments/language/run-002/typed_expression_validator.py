@@ -15,6 +15,7 @@ PREDICATE_ROLES = {
     "reduce": {"required": {"theme"}, "optional": {"scope"}},
     "magnitude": {"required": {"theme", "value"}, "optional": set()},
     "ran": {"required": {"experiment", "run"}, "optional": set()},
+    "alarm": {"required": {"type"}, "optional": set()},
 }
 
 NODE_FIELDS = {
@@ -97,7 +98,7 @@ def _validate_proposition(value: Any, path: str, depth: int) -> None:
                 _validate_role_value(argument, role_path, depth, {"event_description", "item_reference"})
             else:
                 _validate_role_value(argument, role_path, depth, {"quantity"})
-        elif predicate == "ran":
+        elif predicate in {"ran", "alarm"}:
             _nonempty_string(argument, role_path)
 
 
