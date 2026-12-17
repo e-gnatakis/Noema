@@ -41,7 +41,7 @@ class Run002BatchScoreTests(unittest.TestCase):
              "representation": "json_compact_canonical", "gold": copy.deepcopy(GOLD)},
             {"trial_id": "T3", "case_id": "A1", "repetition": 1,
              "representation": "noema_sx_0_2", "gold": copy.deepcopy(GOLD)},
-            {"trial_id": "T4", "case_id": "A2", "repetition": 1,
+            {"trial_id": "T4", "case_id": "A1", "repetition": 1,
              "representation": "noema_sx_0_2", "gold": copy.deepcopy(GOLD)},
         ]
         self.metadata = {
