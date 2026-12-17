@@ -29,7 +29,7 @@ No change is made to `lexicons/net_ops_02.json`, the SX parser, or the public le
 - **C2:** `magnitude.theme` contains an explicit `event(content=reduce)` expression and no event/item identifier. It does not claim cross-record co-reference with the earlier assertion.
 - **D2:** `magnitude.theme` contains an explicit `event(content=reduce)` expression; the numeric amount is represented by a typed `quantity` predicate. The unit label `units` remains opaque and provisional.
 - **E1:** `experiment(id e, run r2)` is asserted with `complete no`.
-- **E2:** `OPEN` carries an `open_truth` relation whose value is `(alt true false)`. This is a research-only relation; its intended epistemic interpretation still requires adjudication.
+- **E2:** `OPEN` carries an `open_truth` relation whose value is `(alt true false)` and whose preferred field is `not_asserted`. This is a research-only relation; its intended epistemic interpretation still requires adjudication.
 
 ## What this validation proves — and does not prove
 
