@@ -64,7 +64,7 @@ The initial D2 draft changed both the magnitude value and the theme's identity f
 
 ## E-case predicate correction
 
-The earlier `experiment(id, run)` expression named the experiment and run but did not explicitly predicate that the experiment ran. E1 and E2 now use the same explicit proposition `ran(experiment=e, scope=r2)`. The SX fixture uses `(pred ran (experiment e) (run r2))`, and the target validator requires the `ran` predicate with both roles. A regression test compares E1's asserted proposition with E2's `open_truth.subject` for exact structural identity.
+The earlier `experiment(id, run)` expression named the experiment and run but did not explicitly predicate that the experiment ran. E1 and E2 now use the same explicit proposition `ran(experiment=e, run=r2)`. The SX fixture uses `(pred ran (experiment e) (run r2))`, and the target validator requires the `ran` predicate with both roles. A regression test compares E1's asserted proposition with E2's `open_truth.subject` for exact structural identity.
 
 ## Gate
 
