@@ -62,7 +62,8 @@ Each line must be one JSON object with exactly these fields:
   "model_id": "provider/model-as-displayed",
   "model_version": "exact-version-or-null",
   "prompt_version": "NOEMA-RUN-002-INSTRUCTION/0.1",
-  "prompt_sha256": "64-character SHA-256 from trial_metadata.json",
+  "prompt_sha256": "64-character instruction SHA-256 from trial_metadata.json",
+  "packet_sha256": "64-character SHA-256 of the exact trial packet object",
   "decoding": {},
   "timestamp_utc": "2026-12-17T17:00:00Z",
   "raw_output": "exact unmodified model response"
@@ -70,6 +71,8 @@ Each line must be one JSON object with exactly these fields:
 ```
 
 - `trial_id` must match exactly one generated packet.
+- `prompt_sha256` must match the shared instruction hash in `trial_metadata.json`.
+- `packet_sha256` must match the SHA-256 of that exact packet (`trial_id`, `instruction`, and `message`) serialized as UTF-8 canonical compact JSON with sorted keys.
 - `model_id` records the model/provider label actually shown.
 - `model_version` is null if the interface does not expose it.
 - `decoding` records actual settings. For a UI that exposes none, use an explicit object such as `{"interface":"web_ui","settings_exposed":false}`; do not infer temperature or sampling settings.
@@ -104,7 +107,7 @@ python experiments/language/run-002/run002_capture.py \
   --report /path/to/responses-grok.capture-report.json
 ```
 
-The default mode requires complete coverage of every generated trial. For an intentionally partial capture, add `--allow-partial`; the report lists missing trial IDs and must remain labelled partial. The validator rejects duplicate/unknown IDs, schema drift, mixed model IDs, prompt-hash mismatch, and non-UTC timestamps. It computes a SHA-256 digest over the original response-file bytes and does not modify or score the file. Keep the report beside the immutable raw capture. Repeat independently for each decoder file.
+The default mode requires complete coverage of every generated trial. For an intentionally partial capture, add `--allow-partial`; the report lists missing trial IDs and must remain labelled partial. The validator rejects duplicate/unknown IDs, schema drift, mixed model IDs, instruction-hash mismatch, packet-set or per-trial packet-hash mismatch, and non-UTC timestamps. The packet-set hash in `trial_metadata.json` anchors the complete generated packet file, including every message, not just the shared instruction. It computes a SHA-256 digest over the original response-file bytes and does not modify or score the file. Keep the report beside the immutable raw capture. Repeat independently for each decoder file.
 
 ## Scoring
 
