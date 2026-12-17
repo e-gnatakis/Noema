@@ -23,17 +23,17 @@ No change is made to `lexicons/net_ops_02.json`, the SX parser, or the public le
 
 ## Pair mappings
 
-- **A1/A2:** `cause.agent` contains either a nested `reduce` event description or a nested `obs` observation description. The top-level assertion speaker `a` is the observer in A2; the current public role type system has no explicit participant-valued nested role. This is a case-specific convention and a known limitation, not a general observer binding.
-- **B1/B2:** `obs.event` contains `reduce` with its event scope; `obs.scope` carries the observation scope. The two scopes remain independently attached.
+- **A1/A2:** `cause.agent` contains either an explicit `event` constructor wrapping the `reduce` content or an explicit `observe` constructor. The observation constructor carries an explicit `participant(id a)` observer and an explicit `event` argument. These constructors exist only in the experimental registry.
+- **B1/B2:** `observe.event` contains an `event` wrapper whose `content` is `reduce` with its event scope; `observe.scope` carries the observation scope. The two scopes remain independently attached.
 - **C1/D1:** `magnitude.theme` references the source-provided item `#i1`; `unknown` remains a declared semantic value.
-- **C2:** `magnitude.theme` contains a nested `reduce` expression and no event/item identifier. It does not claim cross-record co-reference with the earlier assertion.
-- **D2:** `magnitude.theme` contains a nested reduction expression; the numeric amount is represented by a typed `quantity` predicate. The unit label `units` remains opaque and provisional.
+- **C2:** `magnitude.theme` contains an explicit `event(content=reduce)` expression and no event/item identifier. It does not claim cross-record co-reference with the earlier assertion.
+- **D2:** `magnitude.theme` contains an explicit `event(content=reduce)` expression; the numeric amount is represented by a typed `quantity` predicate. The unit label `units` remains opaque and provisional.
 - **E1:** `experiment(id e, run r2)` is asserted with `complete no`.
 - **E2:** `OPEN` carries an `open_truth` relation whose value is `(alt true false)`. This is a research-only relation; its intended epistemic interpretation still requires adjudication.
 
 ## What this validation proves — and does not prove
 
-Passing parser/frame/lexicon checks proves that the stored strings are syntactically accepted by the current parser and the declared experimental registry. It does not prove that the expressions preserve all English meanings, that `obs` necessarily denotes an observation act in all contexts, or that the top-level speaker is always the observer.
+Passing parser/frame/lexicon checks proves that the stored strings are syntactically accepted by the current parser and the declared experimental registry. It does not prove that the expressions preserve all English meanings or that the provisional `event` and `observe` constructors have universally agreed semantics.
 
 The experimental registry is a compatibility probe, not a public profile update. Do not send these frames to decoders or generate gold targets until the remaining semantic questions are adjudicated.
 
