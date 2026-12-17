@@ -94,4 +94,16 @@ python experiments/language/run-002/run002_batch_score.py \
 
 The scorer revalidates capture integrity, verifies that the answer-key metadata exactly matches the generated trial metadata, and checks the frozen-gold file against its SHA-256 recorded at packet generation. Each answer-key target must match the corresponding case in that hash-verified frozen-gold file. It emits one result for every expected trial, with status `scored`, `malformed_json`, `invalid_target`, or `missing`; malformed and invalid outputs are retained as failures, not silently discarded. Partial captures are rejected unless `--allow-partial` is explicitly supplied. Representation-level precision, recall, F1, and exact-match rates use only structurally valid parsed outputs as their denominator, while missing, malformed, and schema-invalid counts are reported separately. Always inspect those counts alongside the conditional scores. This is structural agreement with maintainer-adjudicated targets, not proof of semantic equivalence or independent gold validity.
 
+After producing one batch-score report per decoder, compare the three model reports together:
+
+```bash
+python experiments/language/run-002/run002_compare_models.py \\
+  --reports /private/path/claude.scores.json \\
+            /private/path/gemini.scores.json \\
+            /private/path/grok.scores.json \\
+  --output /private/path/run-002-model-comparison.json
+```
+
+The comparison tool refuses reports with different instruction, packet-set, frozen-gold, corpus, or trial mappings. It summarizes each model by representation and reports paired exact-match agreement/disagreement and pairwise F1 differences only on trials scored by every model. Partially scored trials and decoder failures remain visible. Model-level rates are conditional on structurally valid outputs; they must always be interpreted together with failure counts.
+
 The public SX/0.2 parser, `net_ops_02`, and Semantic Target 0.1 contracts remain unchanged.
