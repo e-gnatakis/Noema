@@ -14,7 +14,7 @@ This isolated validator provides a strict structural contract for the contrastiv
 - `communicative_act`: act, speaker, proposition content, and optional strict Boolean `complete`.
 - `open_item`: speaker, proposition content, distinct Boolean truth alternatives, and a null or listed preferred alternative.
 - `causal_relation`: cause must be an event or observation-act description; effect must be a typed `concept` node or event description.
-- `concept`: a non-empty opaque concept label, currently used provisionally for `alarm_z` in the pilot.
+- `concept`: a non-empty opaque concept label, currently used for `alarm_z` as an opaque event-type label in the pilot.
 - `item_reference`: a non-empty source-provided ID. No ID is synthesized.
 - `quantity`: finite JSON number and non-empty opaque unit label; no dimensional analysis or conversion.
 
