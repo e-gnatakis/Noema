@@ -6,4 +6,4 @@
         (agent (pred observe
           (observer (pred participant (id a)))
           (event (pred event (content (pred reduce (theme hf)))))))
-        (effect alarm_z))))))
+        (effect (pred event (content (pred alarm (type alarm_z))))))))))
