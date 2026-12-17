@@ -41,7 +41,7 @@ The generator writes files only. It does not call models.
 6. Record provider/model identity and version as actually exposed by the interface. Do not guess hidden model versions or decoding parameters.
 7. Preserve refusals, malformed JSON, rate limits, timeouts, and other failures as raw outcomes. Do not silently replace them with a different model or a paid API.
 
-The planned matched comparison uses four decoders: Grok, Gemini, Claude, and Qwen. At one repetition this is 30 packets per decoder, 120 total response attempts. If any decoder cannot complete the full set, report its missing/failed trials rather than pretending the design is balanced.
+The current planned matched comparison uses three decoders: Grok, Gemini, and Claude. Qwen is excluded by the operator's explicit choice. At one repetition this is 30 packets per decoder, 90 total response attempts. If any decoder cannot complete the full set, report its missing/failed trials rather than pretending the design is balanced. Do not add a decoder or substitute a provider without recording a versioned protocol change.
 
 ## Raw response capture
 
