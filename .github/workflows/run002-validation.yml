@@ -53,6 +53,15 @@ jobs:
           assert len({(x["case_id"], x["representation"], x["repetition"]) for x in answer["trials"]}) == 30
           print("PASS: generated 30 blind packets; answer key isolated; complete 10x3 coverage.")
           PY
+      - name: Upload blind decoder packets (never upload answer key)
+        uses: actions/upload-artifact@v4
+        with:
+          name: noema-run-002-blind-decoder-packets
+          path: |
+            /tmp/noema-run-002-ci/decoder_packets.jsonl
+            /tmp/noema-run-002-ci/trial_metadata.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Install existing validation test dependency
         run: python -m pip install 'cryptography>=42,<47'
       - name: Run existing validation suite
