@@ -34,6 +34,15 @@ class PropositionTests(unittest.TestCase):
         validate_expression(proposition("magnitude"))
         validate_expression(proposition("ran"))
 
+    def test_alarm_event_type_predicate(self):
+        alarm_event = {"kind": "event_description",
+                       "satisfies": proposition("alarm", type="alarm_z")}
+        validate_expression(alarm_event)
+        validate_expression({"kind": "causal_relation", "cause": event(),
+                             "effect": alarm_event})
+        with self.assertRaises(ValueError):
+            validate_expression(proposition("alarm", type=""))
+
     def test_ran_requires_experiment_and_run_roles(self):
         for roles in ({"experiment": "e"}, {"run": "r2"}, {"experiment": "e", "scope": "r2"}):
             with self.subTest(roles=roles), self.assertRaises(ValueError):
