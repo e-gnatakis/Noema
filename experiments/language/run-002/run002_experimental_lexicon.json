@@ -256,6 +256,12 @@
             "types": [
               "value"
             ]
+          },
+          "preferred": {
+            "cardinality": "optional",
+            "types": [
+              "builtin"
+            ]
           }
         }
       }
