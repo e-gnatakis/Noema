@@ -3,7 +3,7 @@
   (acts
     (act a1 (speaker a) (op OPEN) (item #i1) (author a)
       (body (rel open_truth
-        (subject (pred ran (experiment e) (scope r2)))
+        (subject (pred ran (experiment e) (run r2)))
         (value (alt true false))
         (preferred not_asserted)))))
 )
