@@ -79,8 +79,8 @@ def score_capture(
         if (not isinstance(row["repetition"], int) or isinstance(row["repetition"], bool)
                 or row["repetition"] < 1):
             raise ValueError(f"{trial_id}: repetition must be a positive integer")
-        if row["gold"].get("profile") != PROFILE:
-            raise ValueError(f"{trial_id}: unexpected gold target profile")
+        if not isinstance(row["gold"], dict) or row["gold"].get("profile") != PROFILE:
+            raise ValueError(f"{trial_id}: unexpected or malformed gold target")
         validate_run002_target(row["gold"])
         key_by_id[trial_id] = row
     if set(key_by_id) != set(expected_ids):
