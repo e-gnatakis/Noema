@@ -254,7 +254,7 @@
               "kind": "proposition",
               "predicate": "reduce",
               "roles": {
-                "theme": "hf"
+                "theme": "rp_new"
               }
             }
           },
@@ -297,7 +297,7 @@
               "kind": "proposition",
               "predicate": "reduce",
               "roles": {
-                "theme": "hf"
+                "theme": "rp_new"
               }
             }
           },
@@ -312,14 +312,8 @@
               "predicate": "magnitude",
               "roles": {
                 "theme": {
-                  "kind": "event_description",
-                  "satisfies": {
-                    "kind": "proposition",
-                    "predicate": "reduce",
-                    "roles": {
-                      "theme": "hf"
-                    }
-                  }
+                  "kind": "item_reference",
+                  "id": "i1"
                 },
                 "value": {
                   "kind": "quantity",
