@@ -5,3 +5,4 @@
       (body (pred reduce (theme hf))))
     (act a2 (speaker a) (op ASSERT) (item #i2) (author a)
       (body (rel magnitude (theme #i1) (value unknown)))))
+)
