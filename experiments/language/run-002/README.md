@@ -83,12 +83,12 @@ Do not expose the private answer key during capture. Score only after all intend
 After capture, run the structural batch scorer against the exact packet file, matching trial metadata, private answer key, and raw response JSONL:
 
 ```bash
-python experiments/language/run-002/run002_batch_score.py \\
-  --packets /path/to/decoder_packets.jsonl \\
-  --metadata /path/to/trial_metadata.json \\
-  --answer-key /private/path/to/answer_key.json \\
-  --frozen-gold experiments/language/run-002/gold-targets-0.1.json \\
-  --responses /path/to/responses-grok.jsonl \\
+python experiments/language/run-002/run002_batch_score.py \
+  --packets /path/to/decoder_packets.jsonl \
+  --metadata /path/to/trial_metadata.json \
+  --answer-key /private/path/to/answer_key.json \
+  --frozen-gold experiments/language/run-002/gold-targets-0.1.json \
+  --responses /path/to/responses-grok.jsonl \
   --output /private/path/to/responses-grok.scores.json
 ```
 
