@@ -161,7 +161,7 @@ def build_trials(
         "gold_profile": frozen_gold["profile"],
         "target_profile": frozen_gold["target_profile"],
         "instruction_sha256": hashlib.sha256(INSTRUCTION.encode("utf-8")).hexdigest(),
-        "packet_set_sha256": hashlib.sha256(("".join(_json_text(packet) + "\\n" for packet in packets)).encode("utf-8")).hexdigest(),
+        "packet_set_sha256": hashlib.sha256(("".join(_json_text(packet) + "\n" for packet in packets)).encode("utf-8")).hexdigest(),
         "representation_corpus_sha256": hashlib.sha256(_json_text(corpus).encode("utf-8")).hexdigest(),
         "frozen_gold_sha256": hashlib.sha256(_json_text(frozen_gold).encode("utf-8")).hexdigest(),
         "answer_key_separation": "answer_key.json is private scoring material and must never be provided to decoders",
