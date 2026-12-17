@@ -14,7 +14,7 @@ MAX_NESTING_DEPTH = 12
 PREDICATE_ROLES = {
     "reduce": {"required": {"theme"}, "optional": {"scope"}},
     "magnitude": {"required": {"theme", "value"}, "optional": set()},
-    "ran": {"required": {"experiment", "scope"}, "optional": set()},
+    "ran": {"required": {"experiment", "run"}, "optional": set()},
 }
 
 NODE_FIELDS = {
