@@ -58,19 +58,31 @@ class PropositionTests(unittest.TestCase):
 
 class EventAndObservationTests(unittest.TestCase):
     def test_event_as_causal_source(self):
-        validate_expression({"kind": "causal_relation", "cause": event(), "effect": "alarm_z"})
+        validate_expression({"kind": "causal_relation", "cause": event(),
+                             "effect": {"kind": "concept", "value": "alarm_z"}})
 
     def test_observation_as_causal_source(self):
-        validate_expression({"kind": "causal_relation", "cause": observation(), "effect": "alarm_z"})
+        validate_expression({"kind": "causal_relation", "cause": observation(),
+                             "effect": {"kind": "concept", "value": "alarm_z"}})
+
+    def test_causal_effect_accepts_event_description(self):
+        validate_expression({"kind": "causal_relation", "cause": event(), "effect": event()})
+
+    def test_causal_effect_rejects_untyped_or_wrong_node(self):
+        for effect in ("alarm_z", proposition(), {"kind": "concept", "value": ""}):
+            with self.subTest(effect=effect), self.assertRaises(ValueError):
+                validate_expression({"kind": "causal_relation", "cause": event(), "effect": effect})
 
     def test_proposition_rejected_as_cause(self):
         with self.assertRaises(ValueError):
-            validate_expression({"kind": "causal_relation", "cause": proposition(), "effect": "alarm_z"})
+            validate_expression({"kind": "causal_relation", "cause": proposition(),
+                                 "effect": {"kind": "concept", "value": "alarm_z"}})
 
     def test_communicative_act_rejected_as_cause(self):
         act = {"kind": "communicative_act", "act": "assert", "speaker": "a", "content": proposition()}
         with self.assertRaises(ValueError):
-            validate_expression({"kind": "causal_relation", "cause": act, "effect": "alarm_z"})
+            validate_expression({"kind": "causal_relation", "cause": act,
+                                 "effect": {"kind": "concept", "value": "alarm_z"}})
 
     def test_event_and_observation_scopes_remain_separate(self):
         expr = {"kind": "causal_relation",
@@ -161,10 +173,16 @@ class SchemaAndDepthTests(unittest.TestCase):
             {"kind": "causal_relation", "cause": event(), "effect": "alarm", "extra": 1},
             {"kind": "item_reference", "id": "i", "extra": 1},
             {"kind": "quantity", "value": 1, "unit": "u", "extra": 1},
+            {"kind": "concept", "value": "alarm_z", "extra": 1},
         ]
         for expr in examples:
             with self.subTest(kind=expr["kind"]), self.assertRaises(ValueError):
                 validate_expression(expr)
+
+    def test_typed_concept(self):
+        validate_expression({"kind": "concept", "value": "alarm_z"})
+        with self.assertRaises(ValueError):
+            validate_expression({"kind": "concept", "value": " "})
 
     def test_unknown_nested_node_rejected(self):
         with self.assertRaises(ValueError):
