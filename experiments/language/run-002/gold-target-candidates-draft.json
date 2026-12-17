@@ -29,8 +29,14 @@
                 }
               },
               "effect": {
-                "kind": "concept",
-                "value": "alarm_z"
+                "kind": "event_description",
+                "satisfies": {
+                  "kind": "proposition",
+                  "predicate": "alarm",
+                  "roles": {
+                    "type": "alarm_z"
+                  }
+                }
               }
             }
           }
@@ -68,8 +74,14 @@
                 }
               },
               "effect": {
-                "kind": "concept",
-                "value": "alarm_z"
+                "kind": "event_description",
+                "satisfies": {
+                  "kind": "proposition",
+                  "predicate": "alarm",
+                  "roles": {
+                    "type": "alarm_z"
+                  }
+                }
               }
             }
           }
