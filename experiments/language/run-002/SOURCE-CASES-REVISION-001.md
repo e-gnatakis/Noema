@@ -20,7 +20,7 @@ SX: `fixtures/A1.sx`
 
 SX: `fixtures/A2.sx`
 
-The effect `alarm_z` is provisionally a concept/category, not a separately identified alarm occurrence. The event and observation constructors are explicitly distinct. The event descriptions in these cases do not carry persistent IDs.
+The effect is an alarm event whose type is `alarm_z`; `alarm_z` is the event's type label, not the effect itself. The alarm event has no persistent event ID. The event and observation constructors are explicitly distinct, and neither causal source receives a synthetic identity.
 
 ## Pair B — independent scope attachment
 
