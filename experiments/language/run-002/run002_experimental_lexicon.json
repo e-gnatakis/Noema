@@ -154,6 +154,16 @@
             ]
           }
         }
+      },
+      "alarm": {
+        "roles": {
+          "type": {
+            "cardinality": "required",
+            "types": [
+              "concept"
+            ]
+          }
+        }
       }
     },
     "relations": {
@@ -168,7 +178,8 @@
           "effect": {
             "cardinality": "required",
             "types": [
-              "concept"
+              "concept",
+              "term"
             ]
           },
           "value": {
