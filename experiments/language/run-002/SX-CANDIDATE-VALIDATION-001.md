@@ -14,16 +14,16 @@ The test contract expects all ten frames to parse and pass frame validation. C1 
 
 The experimental registry is copied from `net_ops_02` and changes only its own isolated copy:
 - Adds scope `r1`, concepts `alarm_z`, `e`, and `units`, and value atom `3`.
-- Broadens `cause.agent` to accept a nested term and `cause.effect` to accept a concept.
+- Broadens `cause.agent` to accept a nested term and `cause.effect` to accept a concept or nested event term.
 - Broadens `magnitude.theme` to accept an item reference or nested term; `magnitude.value` to accept a value or nested term.
-- Adds typed `ran(experiment, run)` and `quantity(amount, unit)` predicates.
+- Adds typed `ran(experiment, run)`, `alarm(type)`, and `quantity(amount, unit)` predicates.
 - Adds `open_truth(subject, value[, preferred])` for E2's unresolved Boolean alternatives and explicit no-preference state.
 
 No change is made to `lexicons/net_ops_02.json`, the SX parser, or the public lexical validator.
 
 ## Pair mappings
 
-- **A1/A2:** `cause.agent` contains either an explicit `event` constructor wrapping the `reduce` content or an explicit `observe` constructor. The observation constructor carries an explicit `participant(id a)` observer and an explicit `event` argument. These constructors exist only in the experimental registry.
+- **A1/A2:** `cause.agent` contains either an explicit `event` constructor wrapping the `reduce` content or an explicit `observe` constructor. The observation constructor carries an explicit `participant(id a)` observer and an explicit `event` argument. Both share the same effect event `event(content=alarm(type=alarm_z))`; `alarm_z` is a category label, not the event itself. These constructors exist only in the experimental registry.
 - **B1/B2:** `observe.event` contains an `event` wrapper whose `content` is `reduce` with its event scope; `observe.scope` carries the observation scope. The two scopes remain independently attached.
 - **C1/D1:** `magnitude.theme` references the source-provided item `#i1`; `unknown` remains a declared semantic value.
 - **C2:** `magnitude.theme` contains an explicit `event(content=reduce)` expression and no event/item identifier. It does not claim cross-record co-reference with the earlier assertion.
