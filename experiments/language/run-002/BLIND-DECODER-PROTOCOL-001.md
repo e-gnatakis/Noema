@@ -33,6 +33,8 @@ The generator writes files only. It does not call models.
 
 ## Isolation requirements
 
+Before using a provider/account configuration, apply [CONTEXT-ISOLATION-ADDENDUM-001.md](CONTEXT-ISOLATION-ADDENDUM-001.md). A fresh conversation alone is not proof of account-context isolation. Record unavailable or uninspectable provider controls as unknown; do not retroactively label earlier exploratory outputs as contaminated or strictly isolated.
+
 1. Use a fresh independent conversation for every packet. Do not run multiple packets in one conversation.
 2. Submit the packet's instruction and message verbatim. Do not paraphrase, coach, repair, or retry a response silently.
 3. Do not expose the answer key, frozen gold, case names, representation labels, other packets, or alternate encodings of the same case.
