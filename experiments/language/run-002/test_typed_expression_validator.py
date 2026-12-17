@@ -7,7 +7,7 @@ from typed_expression_validator import MAX_NESTING_DEPTH, validate_expression
 
 def proposition(predicate="reduce", **roles):
     defaults = {"reduce": {"theme": "hf"}, "magnitude": {"theme": "hf", "value": "unknown"},
-                "experiment": {"id": "exp-1", "run": "run-1"}}
+                "ran": {"experiment": "exp-1", "scope": "run-1"}}
     return {"kind": "proposition", "predicate": predicate, "roles": roles or defaults[predicate]}
 
 
@@ -30,9 +30,14 @@ class PropositionTests(unittest.TestCase):
         validate_expression(proposition())
         validate_expression(proposition("reduce", theme="hf", scope="r2"))
 
-    def test_magnitude_and_experiment(self):
+    def test_magnitude_and_ran(self):
         validate_expression(proposition("magnitude"))
-        validate_expression(proposition("experiment"))
+        validate_expression(proposition("ran"))
+
+    def test_ran_requires_experiment_and_scope_roles(self):
+        for roles in ({"experiment": "e"}, {"scope": "r2"}, {"experiment": "e", "run": "r2"}):
+            with self.subTest(roles=roles), self.assertRaises(ValueError):
+                validate_expression(proposition("ran", **roles))
 
     def test_nested_event_theme(self):
         validate_expression(proposition("magnitude", theme=event(), value={"kind": "quantity", "value": 3, "unit": "units"}))
