@@ -62,6 +62,27 @@ class CandidateSXValidationTests(unittest.TestCase):
             self.assertEqual(field(event_content, "scope"), event_scope)
             self.assertEqual(field(obs, "scope"), observation_scope)
 
+    def test_d1_d2_hold_item_reference_constant_and_change_only_magnitude(self):
+        def magnitude(case_id):
+            tree = load_tree(case_id)
+            acts = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")
+            first_body = next(x for x in acts[1] if isinstance(x, list) and x and x[0] == "body")
+            second_body = next(x for x in acts[2] if isinstance(x, list) and x and x[0] == "body")
+            reduce_expr = next(x for x in first_body[1:] if isinstance(x, list))
+            magnitude_expr = next(x for x in second_body[1:] if isinstance(x, list))
+            theme = next(x for x in magnitude_expr[2:] if isinstance(x, list) and x[0] == "theme")[1]
+            value = next(x for x in magnitude_expr[2:] if isinstance(x, list) and x[0] == "value")[1]
+            return reduce_expr, theme, value
+        d1_reduce, d1_theme, d1_value = magnitude("D1")
+        d2_reduce, d2_theme, d2_value = magnitude("D2")
+        self.assertEqual(d1_reduce, d2_reduce)
+        self.assertEqual(d1_reduce[1], "reduce")
+        self.assertEqual(next(x for x in d1_reduce[2:] if x[0] == "theme")[1], "rp_new")
+        self.assertEqual(d1_theme, ["theme", "#i1"])
+        self.assertEqual(d2_theme, ["theme", "#i1"])
+        self.assertEqual(d1_value, ["value", "unknown"])
+        self.assertEqual(d2_value[1][1], "quantity")
+
     def test_e1_asserted_proposition_matches_e2_open_subject(self):
         def body(tree):
             act = next(x for x in tree if isinstance(x, list) and x and x[0] == "acts")[1]
