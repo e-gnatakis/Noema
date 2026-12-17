@@ -39,7 +39,7 @@ In B1, event scope is r2 and observation scope is r1. In B2, event scope is r1 a
 ## Pair C — explicit item reference vs event expression
 
 ### C1
-> Participant a asserts item i1 that hf decreased. Participant a asserts item i2 that the magnitude of item i1 is unknown.
+> Participant a asserts item i1 that rp_new decreased. Participant a asserts item i2 that the magnitude of item i1 is unknown.
 
 SX: `fixtures/C1.sx`
 
@@ -50,7 +50,7 @@ SX: `fixtures/C2.sx`
 
 C2 deliberately does not use “that decrease” or otherwise assert cross-record co-reference. The nested event expression is not an alias for item i1.
 
-## Pair D — unknown magnitude vs known quantity without event identity
+## Pair D — unknown vs known quantity for the same referenced item
 
 ### D1
 > Participant a asserts item i1 that hf decreased. Participant a asserts item i2 that the magnitude of item i1 is unknown.
@@ -58,11 +58,11 @@ C2 deliberately does not use “that decrease” or otherwise assert cross-recor
 SX: `fixtures/D1.sx`
 
 ### D2
-> Participant a asserts item i1 that hf decreased. Participant a asserts item i2 that a decrease of hf has magnitude 3 units. The source supplies no separate item reference for the decrease event in item i2.
+> Participant a asserts item i1 that rp_new decreased. Participant a asserts item i2 that the magnitude of item i1 is 3 units.
 
 SX: `fixtures/D2.sx`
 
-The assertion items i1 and i2 are supplied identifiers. Neither is used as an event identifier in the magnitude expression. The unit label “units” is opaque and provisional.
+Both D1 and D2 use the same source-provided item reference i1 as the magnitude theme. Only the magnitude value changes: unknown in D1, a typed quantity of 3 units in D2. The unit label “units” is opaque and provisional.
 
 ## Pair E — incomplete assertion vs unresolved truth
 
@@ -83,7 +83,7 @@ E1's `complete no` qualifies the assertion record. E2 uses an `OPEN` item and an
 - A: structurally represented by distinct `event` and `observe` constructors; alarm effect type is provisional.
 - B: both scopes are explicitly and independently attached.
 - C: source wording avoids unsupported anaphoric co-reference; item reference and event expression are distinct.
-- D: known item identity/unknown magnitude is contrasted with a typed event expression/known quantity; no event ID is fabricated.
+- D: the same item reference is held constant while the magnitude changes from unknown to a known quantity.
 - E: incomplete assertion and unresolved truth have distinct SX forms; the precise E2 open-item interpretation remains a semantic question.
 
 These are controlled source prompts for the next target-mapping review. Do not generate gold targets or decoder packets until the remaining semantic questions are resolved.
