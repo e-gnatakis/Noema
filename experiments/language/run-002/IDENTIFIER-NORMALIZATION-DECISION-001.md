@@ -1,6 +1,6 @@
 # Run 002 — Source-Identifier Normalization Decision 001
 
-**Status:** Required protocol correction before any further official Run 002 capture.
+**Status:** Implemented as instruction 0.2 and capture-validator version 0.2 on this branch; CI and fresh packet generation remain pending.
 **Scope:** Semantic-target normalization of source act IDs and item-reference syntax.
 **Does not modify:** Frozen gold 0.1, raw conversational outputs, the public SX/0.2 grammar, or the experimental lexicon.
 
