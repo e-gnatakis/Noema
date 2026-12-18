@@ -31,7 +31,7 @@ One repetition produces 10 cases × 3 representations = **30 packets per decoder
 
 The generator writes files only. It does not call models.
 
-## Isolation requirements
+## Normalized identifier policy (instruction 0.2)\n\nThe shared decoder instruction is versioned as `NOEMA-RUN-002-INSTRUCTION/0.2`. It explicitly requires `act_id:null` for every record because source act labels are representation-local syntax, and removes exactly one leading SX reference marker `#` from item identifiers (for example, `#i1` becomes `i1`). All other item-ID characters are preserved. The capture validator accepts only prompt version 0.2; instruction 0.1 outputs must not be mixed into this run.\n\n## Isolation requirements
 
 Before using a provider/account configuration, apply [CONTEXT-ISOLATION-ADDENDUM-001.md](CONTEXT-ISOLATION-ADDENDUM-001.md). A fresh conversation alone is not proof of account-context isolation. Record unavailable or uninspectable provider controls as unknown; do not retroactively label earlier exploratory outputs as contaminated or strictly isolated.
 
