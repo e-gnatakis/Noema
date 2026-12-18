@@ -60,7 +60,7 @@ Each line must be one JSON object with exactly these fields:
   "trial_id": "R2T00001",
   "model_id": "provider/model-as-displayed",
   "model_version": "exact-version-or-null",
-  "prompt_version": "NOEMA-RUN-002-INSTRUCTION/0.1",
+  "prompt_version": "NOEMA-RUN-002-INSTRUCTION/0.2",
   "prompt_sha256": "64-character instruction SHA-256 from trial_metadata.json",
   "packet_sha256": "64-character SHA-256 of the exact trial packet object",
   "decoding": {},
