@@ -1,0 +1,21 @@
+(frame (profile NOEMA-SX/0.2) (context pilot) (message D2)
+  (participants a)
+  (lexicon run002_experimental_01)
+  (acts
+    (act a1
+      (speaker a)
+      (op ASSERT)
+      (item #i1)
+      (author a)
+      (body
+        (pred reduce (theme rp_new))))
+    (act a2
+      (speaker a)
+      (op ASSERT)
+      (item #i2)
+      (author a)
+      (body
+        (rel magnitude
+          (theme #i1)
+          (value (pred quantity (amount 3) (unit units)))))))
+)

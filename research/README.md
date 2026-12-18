@@ -35,3 +35,7 @@ Do not request private chain-of-thought, hidden prompts, private memory, or unpu
 ## Current study
 
 The B11 four-candidate review is provisionally complete. It compares four specific encodings of the same synthetic dialogue. It does not establish a winning representation family or empirical cross-model performance. See the [public B11 packet](../experiments/public/NOEMA-B11-COMPLETE-INDEPENDENT-REVIEW-PACKET-v0.3.md) and [current status](../STATUS.md).
+
+## Formal methods feasibility
+
+- [Rattle / AnTT feasibility and integration plan](formal-methods/RATTLE-ANTT-FEASIBILITY-001.md): an optional, no-cost research track to test formal proofs of selected NOEMA semantic invariants. It is not a runtime dependency, and no proof or toolchain installation is claimed yet.

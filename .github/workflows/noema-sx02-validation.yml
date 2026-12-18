@@ -4,14 +4,17 @@ on:
   push:
     branches:
       - research/noema-sx-02-unified-candidate
+      - fix/semantic-target-proposition-validation
   pull_request:
     branches:
       - main
+      - research/noema-sx-02-unified-candidate
   workflow_dispatch:
 
 jobs:
   validator-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

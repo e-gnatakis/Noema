@@ -1,0 +1,9 @@
+(frame (profile NOEMA-SX/0.2) (context pilot) (message E2)
+  (participants a) (lexicon run002_experimental_01)
+  (acts
+    (act a1 (speaker a) (op OPEN) (item #i1) (author a)
+      (body (rel open_truth
+        (subject (pred ran (experiment e) (run r2)))
+        (value (alt true false))
+        (preferred not_asserted)))))
+)
