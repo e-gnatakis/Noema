@@ -1,7 +1,7 @@
 # NOEMA
 
 <p align="center">
-  <img src="assets/noema-banner.svg" alt="NOEMA — an evolving language for meaning, representation and computation" width="100%">
+  <img src="assets/noema-banner.svg" alt="NOEMA — an AI-native communication language" width="100%">
 </p>
 
 **An AI-native communication language for artificial systems.**
