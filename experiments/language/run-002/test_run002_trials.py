@@ -53,6 +53,13 @@ class Run002TrialGenerationTests(unittest.TestCase):
         self.assertEqual(e2["speech_act"], "open")
         self.assertEqual(e2["truth_space"], {"alternatives": [True, False], "preferred": None})
 
+    def test_instruction_0_2_identifier_normalization_contract(self):
+        self.assertIn("set act_id:null for every record", INSTRUCTION)
+        self.assertIn("record item identifiers and nested item_reference.id values", INSTRUCTION)
+        self.assertIn("removing exactly one leading SX reference marker #", INSTRUCTION)
+        self.assertIn("preserve all remaining identifier characters exactly", INSTRUCTION)
+        self.assertIn("Do not invent or merge IDs", INSTRUCTION)
+
     def test_one_repetition_generates_thirty_blind_packets(self):
         packets, key, metadata = build_trials(CORPUS, GOLD, RUN002_DIR, repeats=1, seed=20261217)
         self.assertEqual(len(packets), 30)
