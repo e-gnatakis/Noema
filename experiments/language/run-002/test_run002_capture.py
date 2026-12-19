@@ -117,6 +117,15 @@ class Run002CaptureTests(unittest.TestCase):
                 self.packets, self.metadata, self.responses, allow_partial=True
             )
 
+    def test_instruction_0_1_prompt_version_is_rejected(self):
+        row = self.row(1)
+        row["prompt_version"] = "NOEMA-RUN-002-INSTRUCTION/0.1"
+        self.write_rows([row])
+        with self.assertRaisesRegex(ValueError, "unexpected prompt_version"):
+            validate_capture(
+                self.packets, self.metadata, self.responses, allow_partial=True
+            )
+
     def test_prompt_hash_must_match_metadata(self):
         row = self.row(1)
         row["prompt_sha256"] = "b" * 64
