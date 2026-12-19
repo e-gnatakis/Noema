@@ -1,6 +1,6 @@
 # Run 002 — Source-Identifier Normalization Decision 001
 
-**Status:** Implemented as instruction 0.2 and capture-validator version 0.2 on this branch; CI and fresh packet generation remain pending.
+**Status:** Implemented and validated on PR #33. The focused Run 002 suite passed 105 tests, the existing validation suite passed 238 tests, and the 30-packet Instruction 0.2 set is frozen in `PACKET-FREEZE-001.md`.
 **Scope:** Semantic-target normalization of source act IDs and item-reference syntax.
 **Does not modify:** Frozen gold 0.1, raw conversational outputs, the public SX/0.2 grammar, or the experimental lexicon.
 
@@ -27,7 +27,7 @@ This is a target-normalization rule for Run 002, not a change to the meaning or 
 
 - Do not silently edit `gold-targets-0.1.json`; its freeze remains historically intact.
 - Instruction 0.1 captures remain exploratory and must not be presented as clean official structural scores under the conflicting rule.
-- Before further official decoding, publish a versioned instruction 0.2, update the capture validator's accepted prompt version, regenerate the packet set and metadata, and record new hashes.
+- Instruction 0.2 is published, the capture validator accepts only 0.2, and the regenerated 30-packet set and its hashes are recorded in `PACKET-FREEZE-001.md`.
 - Re-run the affected decoder blocks under fresh conversations using the same regenerated packet set. Do not mix instruction 0.1 and 0.2 outputs in one scored comparison.
 - Preserve all earlier outputs as immutable exploratory observations; they may still inform qualitative error analysis with the identifier discrepancy explicitly excluded.
 
