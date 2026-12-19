@@ -31,7 +31,11 @@ One repetition produces 10 cases × 3 representations = **30 packets per decoder
 
 The generator writes files only. It does not call models.
 
-## Normalized identifier policy (instruction 0.2)\n\nThe shared decoder instruction is versioned as `NOEMA-RUN-002-INSTRUCTION/0.2`. It explicitly requires `act_id:null` for every record because source act labels are representation-local syntax, and removes exactly one leading SX reference marker `#` from item identifiers (for example, `#i1` becomes `i1`). All other item-ID characters are preserved. The capture validator accepts only prompt version 0.2; instruction 0.1 outputs must not be mixed into this run.\n\n## Isolation requirements
+## Normalized identifier policy (instruction 0.2)
+
+The shared decoder instruction is versioned as `NOEMA-RUN-002-INSTRUCTION/0.2`. It requires `act_id: null` for every record because source act labels are representation-local syntax. It removes exactly one leading SX reference marker `#` from both record `item` fields and nested `item_reference.id` values (for example, `#i1` becomes `i1`). All remaining identifier characters are preserved exactly. The capture validator accepts only prompt version 0.2; instruction 0.1 outputs must not be mixed into this run.
+
+## Isolation requirements
 
 Before using a provider/account configuration, apply [CONTEXT-ISOLATION-ADDENDUM-001.md](CONTEXT-ISOLATION-ADDENDUM-001.md). A fresh conversation alone is not proof of account-context isolation. Record unavailable or uninspectable provider controls as unknown; do not retroactively label earlier exploratory outputs as contaminated or strictly isolated.
 
@@ -118,7 +122,8 @@ Structural scoring is not a full semantic-equivalence theory. Invalid output sho
 
 - Gold targets: frozen by internal maintainer adjudication.
 - SX parser/frame/experimental-lexicon checks: passed.
-- Run 002 unit tests and existing repository validation: passed in CI.
+- Baseline Run 002 unit tests and repository validation passed in CI before the identifier-normalization correction.
+- Instruction 0.2 on PR #33: automated CI not yet run; prior baseline results do not validate this branch.
 - Decoder packets: generator implemented and tested; generation is a local operator step.
 - External model execution: not performed.
 - Response capture and scoring: not performed.
