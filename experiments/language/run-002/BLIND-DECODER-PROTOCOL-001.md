@@ -31,6 +31,10 @@ One repetition produces 10 cases × 3 representations = **30 packets per decoder
 
 The generator writes files only. It does not call models.
 
+## Normalized identifier policy (instruction 0.2)
+
+The shared decoder instruction is versioned as `NOEMA-RUN-002-INSTRUCTION/0.2`. It requires `act_id: null` for every record because source act labels are representation-local syntax. It removes exactly one leading SX reference marker `#` from both record `item` fields and nested `item_reference.id` values (for example, `#i1` becomes `i1`). All remaining identifier characters are preserved exactly. The capture validator accepts only prompt version 0.2; instruction 0.1 outputs must not be mixed into this run.
+
 ## Isolation requirements
 
 Before using a provider/account configuration, apply [CONTEXT-ISOLATION-ADDENDUM-001.md](CONTEXT-ISOLATION-ADDENDUM-001.md). A fresh conversation alone is not proof of account-context isolation. Record unavailable or uninspectable provider controls as unknown; do not retroactively label earlier exploratory outputs as contaminated or strictly isolated.
@@ -60,7 +64,7 @@ Each line must be one JSON object with exactly these fields:
   "trial_id": "R2T00001",
   "model_id": "provider/model-as-displayed",
   "model_version": "exact-version-or-null",
-  "prompt_version": "NOEMA-RUN-002-INSTRUCTION/0.1",
+  "prompt_version": "NOEMA-RUN-002-INSTRUCTION/0.2",
   "prompt_sha256": "64-character instruction SHA-256 from trial_metadata.json",
   "packet_sha256": "64-character SHA-256 of the exact trial packet object",
   "decoding": {},
@@ -118,7 +122,8 @@ Structural scoring is not a full semantic-equivalence theory. Invalid output sho
 
 - Gold targets: frozen by internal maintainer adjudication.
 - SX parser/frame/experimental-lexicon checks: passed.
-- Run 002 unit tests and existing repository validation: passed in CI.
-- Decoder packets: generator implemented and tested; generation is a local operator step.
-- External model execution: not performed.
+- Baseline Run 002 unit tests and repository validation passed in CI before the identifier-normalization correction.
+- Instruction 0.2 on PR #33: CI passed (105 focused Run 002 tests and 238 existing validation tests); the 30-packet set is generated and frozen in `PACKET-FREEZE-001.md`.
+- Decoder packets: 30 Instruction 0.2 packets generated, hash-verified, and frozen; see `PACKET-FREEZE-001.md`.
+- External model execution under instruction 0.2: not yet performed; the 30 packets are ready for blind decoding.
 - Response capture and scoring: not performed.

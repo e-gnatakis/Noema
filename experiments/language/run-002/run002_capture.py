@@ -17,7 +17,7 @@ REQUIRED_FIELDS = {
     "trial_id", "model_id", "model_version", "prompt_version",
     "prompt_sha256", "packet_sha256", "decoding", "timestamp_utc", "raw_output",
 }
-PROMPT_VERSION = "NOEMA-RUN-002-INSTRUCTION/0.1"
+PROMPT_VERSION = "NOEMA-RUN-002-INSTRUCTION/0.2"
 TRIALS_PROFILE = "NOEMA-RUN-002-BLIND-TRIALS/0.1"
 
 
