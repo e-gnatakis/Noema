@@ -124,6 +124,6 @@ Structural scoring is not a full semantic-equivalence theory. Invalid output sho
 - SX parser/frame/experimental-lexicon checks: passed.
 - Baseline Run 002 unit tests and repository validation passed in CI before the identifier-normalization correction.
 - Instruction 0.2 on PR #33: automated CI not yet run; prior baseline results do not validate this branch.
-- Decoder packets: generator implemented and tested; generation is a local operator step.
-- External model execution: not performed.
+- Decoder packets: 30 Instruction 0.2 packets generated, hash-verified, and frozen; see `PACKET-FREEZE-001.md`.
+- External model execution under instruction 0.2: not yet performed; the 30 packets are ready for blind decoding.
 - Response capture and scoring: not performed.
