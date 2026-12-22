@@ -2,6 +2,8 @@
 
 **Status:** Research-only experimental validator. This is not a public NOEMA standard, a ratified profile, or proof of semantic equivalence.
 
+**Blind packet review.** Freeze 001 embeds case labels inside the ten SX messages. See [Masked candidate 001](MASKED-CANDIDATE-001.md) for a separate, tested option before new collection.
+
 ## Purpose
 
 This isolated validator provides a strict structural contract for the contrastive-semantics Run 002 pilot. It does not modify the public NOEMA-SX/0.2 parser or lexical registry, or `NOEMA-SEMANTIC-TARGET/0.1`.
