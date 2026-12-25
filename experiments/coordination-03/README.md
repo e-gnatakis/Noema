@@ -57,3 +57,36 @@ All cells are warm / cold bytes. The 0.2 column is a historical or development r
 The known Greek D case improved by 116 bytes in both warm/cold totals. The new E/F examples were smaller than both positional JSON and English; actual live03 was 33 warm / 58 cold bytes smaller than English and 62 warm / 72 cold bytes smaller than positional JSON. This limited sample supports only deterministic byte-cost gains for the tested structure, not general compression, token efficiency, semantic superiority, agent autonomy, or scientific truth. Real task roundtrips are distinct from blinded independent interpretation. Further independent review, broader task coverage, authentication and policy enforcement remain required.
 
 No codebook/model adaptation or external service was invoked by the codec.
+
+## Inspect a local native transcript
+
+```sh
+cat > transcript.sx <<'EOF'
+(hello NOEMA-COORD/0.3 sample sender reviewer)
+(q sample m1 q1 sender reviewer inspect fixture (constraints "Read only"))
+(r sample m2 r1 reviewer sender q1 complete (counts (n rows 1 1)) (artifacts) (sources https://example.org/fixture) (limitations "Example only") (blockers))
+EOF
+python experiments/coordination-03/coord_cli.py check transcript.sx --require-replies
+python experiments/coordination-03/coord_cli.py decode-exchange transcript.sx
+```
+
+The first command reports the exact raw input SHA-256, byte length, profile,
+participants, message and request/reply counts, pending request act IDs and
+recorded reply statuses; the second adds normalized messages. Both write one
+JSON object to stdout; the local input is not modified. A reply is correlated
+to its earlier request and cannot be replayed. A request-only transcript is
+valid but reports pending requests; `--require-replies` rejects any pending
+request. A partial or unable reply still answers a request; it does not
+establish successful work. This command checks protocol structure, not
+evidence truth, identity, authorization or scientific validity.
+
+Input is the canonical hello followed by 1–128 canonical native frames,
+each separated by one LF; optional single terminal LF is allowed and included
+in the input hash/length. No empty lines, CRLF, alternate version or implicit
+plaintext fallback. Each frame is limited to 16 KiB, and total input to
+129 × (16 KiB + 1). Read a regular local file, or use `-` (stdin, default).
+The regular-file reader rejects symlinks/nonregular leaves and checks
+descriptor identity and nonblocking open where available. Controlled local
+inputs only, not a filesystem sandbox. Invalid input exits 2 with no stdout.
+The codec/CLI does not execute a task, open source URLs, grant authority,
+or claim authentication. No protocol version change.
