@@ -25,6 +25,21 @@ def _canonical_json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+def canonical_execution_conditions(conditions: Any) -> str:
+    """Canonical representation of observed condition metadata, not hidden settings."""
+    if not isinstance(conditions, dict) or set(conditions) != {"model_version", "decoding"}:
+        raise ValueError("execution_conditions must contain model_version and decoding")
+    version = conditions["model_version"]
+    if version is not None and (not isinstance(version, str) or not version.strip()):
+        raise ValueError("model_version must be a non-empty observed string or null")
+    if not isinstance(conditions["decoding"], dict):
+        raise ValueError("decoding must be an object")
+    try:
+        return _canonical_json(conditions)
+    except (ValueError, TypeError) as exc:
+        raise ValueError("decoding must contain finite JSON values") from exc
+
+
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for line_number, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -84,6 +99,8 @@ def validate_capture(
         raise ValueError("instruction hash does not match the shared decoder packet instruction")
     seen: set[str] = set()
     model_ids: set[str] = set()
+    block_conditions: str | None = None
+    block_version: str | None = None
     for index, row in enumerate(rows, 1):
         missing = REQUIRED_FIELDS - set(row)
         extra = set(row) - REQUIRED_FIELDS
@@ -113,8 +130,14 @@ def validate_capture(
             raise ValueError(f"line {index}: prompt_sha256 does not match trial metadata")
         if row["packet_sha256"] != packet_hashes[trial_id]:
             raise ValueError(f"line {index}: packet_sha256 does not match the exact decoder packet")
-        if not isinstance(row["decoding"], dict):
-            raise ValueError(f"line {index}: decoding must be an object")
+        conditions = canonical_execution_conditions({"model_version": version, "decoding": row["decoding"]})
+        if block_conditions is None:
+            block_conditions = conditions
+            block_version = version
+        elif version != block_version:
+            raise ValueError("one response file must contain one consistent model_version")
+        elif conditions != block_conditions:
+            raise ValueError("one response file must contain one consistent decoding configuration")
         if not isinstance(row["raw_output"], str):
             raise ValueError(f"line {index}: raw_output must be the exact response string")
 
@@ -136,14 +159,17 @@ def validate_capture(
         raise ValueError(f"capture is incomplete: {len(missing_ids)} trial(s) missing")
 
     raw_bytes = responses_path.read_bytes()
+    assert block_conditions is not None
     return {
-        "profile": "NOEMA-RUN-002-CAPTURE-VALIDATION/0.1",
+        "profile": "NOEMA-RUN-002-CAPTURE-VALIDATION/0.2",
         "valid": True,
         "complete": not missing_ids,
         "expected_trials": len(expected_ids),
         "captured_trials": len(rows),
         "missing_trials": missing_ids,
         "model_id": next(iter(model_ids)),
+        "execution_conditions": json.loads(block_conditions),
+        "execution_conditions_sha256": hashlib.sha256(block_conditions.encode("utf-8")).hexdigest(),
         "instruction_sha256": metadata["instruction_sha256"],
         "packet_set_sha256": packet_set_sha256,
         "raw_response_file": str(responses_path),

@@ -144,6 +144,46 @@ class Run002CaptureTests(unittest.TestCase):
                 self.packets, self.metadata, self.responses, allow_partial=True
             )
 
+    def test_mixed_model_versions_rejected(self):
+        rows = [self.row(1), self.row(2)]
+        rows[0]["model_version"] = "observed-v1"
+        rows[1]["model_version"] = "observed-v2"
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "consistent model_version"):
+            validate_capture(self.packets, self.metadata, self.responses, allow_partial=True)
+
+    def test_unknown_and_observed_model_versions_not_pooled(self):
+        rows = [self.row(1), self.row(2)]
+        rows[1]["model_version"] = "observed-v1"
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "consistent model_version"):
+            validate_capture(self.packets, self.metadata, self.responses, allow_partial=True)
+
+    def test_mixed_decoding_conditions_rejected(self):
+        rows = [self.row(1), self.row(2)]
+        rows[1]["decoding"]["effort"] = "high"
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "consistent decoding"):
+            validate_capture(self.packets, self.metadata, self.responses, allow_partial=True)
+
+    def test_order_independent_decoding_and_observed_version_preserved(self):
+        rows = [self.row(1), self.row(2), self.row(3)]
+        for row in rows:
+            row["model_version"] = "observed-v1"
+        rows[1]["decoding"] = dict(reversed(list(rows[1]["decoding"].items())))
+        self.write_rows(rows)
+        result = validate_capture(self.packets, self.metadata, self.responses)
+        self.assertEqual(result["execution_conditions"], {
+            "model_version": "observed-v1", "decoding": rows[0]["decoding"]})
+
+    def test_nonfinite_decoding_metadata_rejected(self):
+        rows = [self.row(1), self.row(2)]
+        for row in rows:
+            row["decoding"]["temperature"] = float("nan")
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "finite JSON"):
+            validate_capture(self.packets, self.metadata, self.responses, allow_partial=True)
+
     def test_timestamp_must_explicitly_be_utc(self):
         row = self.row(1)
         row["timestamp_utc"] = "2026-12-17T19:00:00+02:00"

@@ -22,7 +22,7 @@ from run002_masked import masked_trials
 
 RUN_DIR = Path(__file__).resolve().parent
 
-BATCH_PROFILE = "NOEMA-RUN-002-BATCH-SCORE/0.1"
+BATCH_PROFILE = "NOEMA-RUN-002-BATCH-SCORE/0.2"
 
 
 def _canonical(value: Any) -> str:
@@ -241,6 +241,8 @@ def score_capture(
         "profile": BATCH_PROFILE,
         "valid": True,
         "model_id": capture["model_id"],
+        "execution_conditions": capture["execution_conditions"],
+        "execution_conditions_sha256": capture["execution_conditions_sha256"],
         "capture_complete": capture["complete"],
         "expected_trials": capture["expected_trials"],
         "captured_trials": capture["captured_trials"],

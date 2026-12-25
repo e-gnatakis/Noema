@@ -98,6 +98,10 @@ class Run002BatchScoreTests(unittest.TestCase):
         self.assertEqual(noema["scored"], 0)
         self.assertIsNone(noema["mean_f1_among_scored"])
         self.assertFalse(report["semantic_equivalence_established"])
+        self.assertEqual(report["execution_conditions"], {
+            "model_version": None, "decoding": {"interface": "web_ui", "settings_exposed": False}})
+        self.assertEqual(report["execution_conditions_sha256"], hashlib.sha256(
+            canonical(report["execution_conditions"]).encode()).hexdigest())
 
     def test_partial_capture_requires_explicit_flag(self):
         with self.assertRaisesRegex(ValueError, "incomplete"):

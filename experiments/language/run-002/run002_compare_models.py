@@ -8,12 +8,14 @@ not evidence of semantic equivalence.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
 
-BATCH_PROFILE = "NOEMA-RUN-002-BATCH-SCORE/0.1"
-COMPARE_PROFILE = "NOEMA-RUN-002-MODEL-COMPARISON/0.1"
+from run002_batch_score import BATCH_PROFILE
+from run002_capture import canonical_execution_conditions
+COMPARE_PROFILE = "NOEMA-RUN-002-MODEL-COMPARISON/0.2"
 STATUSES = {"scored", "malformed_json", "invalid_target", "missing"}
 FINGERPRINTS = (
     "instruction_sha256", "packet_set_sha256", "frozen_gold_sha256",
@@ -43,6 +45,11 @@ def compare_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
         if not isinstance(model_id, str) or not model_id.strip() or model_id in model_ids:
             raise ValueError("model IDs must be unique non-empty strings")
         model_ids.add(model_id)
+        conditions = report.get("execution_conditions")
+        canonical = canonical_execution_conditions(conditions)
+        conditions_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        if conditions_hash != report.get("execution_conditions_sha256"):
+            raise ValueError(f"{model_id}: execution condition hash does not match metadata")
         fingerprints = {key: report.get(key) for key in FINGERPRINTS}
         if any(not isinstance(value, str) or not value for value in fingerprints.values()):
             raise ValueError(f"{model_id}: report is missing experiment fingerprints")
@@ -85,7 +92,9 @@ def compare_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
             reference_trials = mapping
         elif mapping != reference_trials:
             raise ValueError(f"{model_id}: trial-to-case/representation mapping differs")
-        normalized.append({"model_id": model_id, "trials": trial_map})
+        normalized.append({"model_id": model_id, "trials": trial_map,
+                           "execution_conditions": json.loads(canonical),
+                           "execution_conditions_sha256": conditions_hash})
 
     assert reference_trials is not None
     representations = sorted({value[2] for value in reference_trials.values()})
@@ -168,6 +177,16 @@ def compare_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
         "experiment_fingerprints": reference_fingerprints,
         "expected_trials": len(reference_trials),
         "models": by_model,
+        "execution_conditions_by_model": {
+            model["model_id"]: {
+                "execution_conditions": model["execution_conditions"],
+                "execution_conditions_sha256": model["execution_conditions_sha256"],
+            } for model in normalized
+        },
+        "execution_conditions_note": (
+            "Recorded settings are checked for consistency within a model block. "
+            "They do not establish which hidden settings were used, nor equality across providers."
+        ),
         "cross_model": cross_model,
         "semantic_equivalence_established": False,
     }

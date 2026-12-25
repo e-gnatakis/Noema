@@ -1,5 +1,7 @@
 """Tests for cross-model Run 002 score comparison."""
 import copy
+import hashlib
+import json
 import unittest
 
 from run002_compare_models import compare_reports, BATCH_PROFILE
@@ -34,8 +36,12 @@ def make_report(model_id, statuses, exact_values, f1_values):
                 "f1": f1_values[trial_id],
             })
         rows.append(row)
+    conditions = {"model_version": None, "decoding": {"interface": "web_ui", "settings_exposed": False}}
     return {
         "profile": BATCH_PROFILE,
+        "execution_conditions": conditions,
+        "execution_conditions_sha256": hashlib.sha256(json.dumps(conditions, sort_keys=True,
+                      separators=(",", ":"), ensure_ascii=False).encode()).hexdigest(),
         "valid": True,
         "model_id": model_id,
         **FINGERPRINTS,
@@ -77,6 +83,23 @@ class Run002ModelComparisonTests(unittest.TestCase):
         self.assertEqual(sx["partially_scored_trials"], 1)
         self.assertEqual(result["models"]["claude"]["noema_sx_0_2"]["malformed_json"], 1)
         self.assertFalse(result["semantic_equivalence_established"])
+
+    def test_conditions_preserved_in_comparison(self):
+        result = compare_reports(self.reports)
+        self.assertEqual(result["execution_conditions_by_model"]["claude"]["execution_conditions"],
+                         self.reports[0]["execution_conditions"])
+
+    def test_tampered_conditions_rejected(self):
+        reports = copy.deepcopy(self.reports)
+        reports[1]["execution_conditions"]["decoding"]["effort"] = "high"
+        with self.assertRaisesRegex(ValueError, "condition hash"):
+            compare_reports(reports)
+
+    def test_old_report_requires_regeneration(self):
+        reports = copy.deepcopy(self.reports)
+        reports[0]["profile"] = "NOEMA-RUN-002-BATCH-SCORE/0.1"
+        with self.assertRaisesRegex(ValueError, "valid Run 002 batch-score report"):
+            compare_reports(reports)
 
     def test_different_packet_set_is_rejected(self):
         reports = copy.deepcopy(self.reports)
