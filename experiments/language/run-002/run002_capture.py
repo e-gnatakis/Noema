@@ -13,6 +13,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from run002_integrity import strict_file, strict_jsonl, write_new_report
+
 REQUIRED_FIELDS = {
     "trial_id", "model_id", "model_version", "prompt_version",
     "prompt_sha256", "packet_sha256", "decoding", "timestamp_utc", "raw_output",
@@ -40,31 +42,16 @@ def canonical_execution_conditions(conditions: Any) -> str:
         raise ValueError("decoding must contain finite JSON values") from exc
 
 
-def _read_jsonl(path: Path) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-    for line_number, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if not raw_line.strip():
-            raise ValueError(f"line {line_number}: blank lines are not allowed")
-        try:
-            value = json.loads(raw_line)
-        except json.JSONDecodeError as exc:
-            raise ValueError(f"line {line_number}: invalid JSON: {exc.msg}") from exc
-        if not isinstance(value, dict):
-            raise ValueError(f"line {line_number}: each row must be a JSON object")
-        rows.append(value)
-    return rows
-
-
-def validate_capture(
+def read_capture_snapshot(
     packets_path: Path,
     metadata_path: Path,
     responses_path: Path,
     *,
     allow_partial: bool = False,
-) -> dict[str, Any]:
-    """Validate response rows against decoder packets and trial metadata."""
-    packets = _read_jsonl(packets_path)
-    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+) -> tuple[dict[str, Any], list, dict, list]:
+    """Validate and return exactly the packet/metadata/raw rows used for hashes."""
+    packets = strict_jsonl(packets_path.read_bytes())
+    metadata = strict_file(metadata_path)
     if not isinstance(metadata, dict) or metadata.get("profile") != TRIALS_PROFILE:
         raise ValueError("unsupported or missing Run 002 trial metadata profile")
     if metadata.get("instruction_sha256") is None:
@@ -81,7 +68,8 @@ def validate_capture(
     if metadata.get("trial_count") != len(expected_ids):
         raise ValueError("metadata trial_count does not match decoder packet count")
 
-    rows = _read_jsonl(responses_path)
+    raw_bytes = responses_path.read_bytes()
+    rows = strict_jsonl(raw_bytes)
     if not rows:
         raise ValueError("response capture must contain at least one row")
 
@@ -158,10 +146,9 @@ def validate_capture(
     if missing_ids and not allow_partial:
         raise ValueError(f"capture is incomplete: {len(missing_ids)} trial(s) missing")
 
-    raw_bytes = responses_path.read_bytes()
     assert block_conditions is not None
-    return {
-        "profile": "NOEMA-RUN-002-CAPTURE-VALIDATION/0.2",
+    report = {
+        "profile": "NOEMA-RUN-002-CAPTURE-VALIDATION/0.3",
         "valid": True,
         "complete": not missing_ids,
         "expected_trials": len(expected_ids),
@@ -179,6 +166,16 @@ def validate_capture(
         "scoring_performed": False,
     }
 
+    return report, packets, metadata, rows
+
+
+def validate_capture(packets_path: Path, metadata_path: Path, responses_path: Path, *,
+                     allow_partial: bool = False) -> dict[str, Any]:
+    """Validate capture without modifying inputs or rescanning response bytes."""
+    report, _, _, _ = read_capture_snapshot(packets_path, metadata_path, responses_path,
+                                             allow_partial=allow_partial)
+    return report
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -193,10 +190,7 @@ def main() -> None:
         args.packets, args.metadata, args.responses,
         allow_partial=args.allow_partial,
     )
-    args.report.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    write_new_report(args.report, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

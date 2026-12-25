@@ -144,6 +144,24 @@ class Run002CaptureTests(unittest.TestCase):
                 self.packets, self.metadata, self.responses, allow_partial=True
             )
 
+    def test_duplicate_response_model_version_rejected(self):
+        raw = self.responses.read_text().replace('"model_version":null',
+                                                  '"model_version":"v1","model_version":null', 1)
+        self.responses.write_text(raw)
+        with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+            validate_capture(self.packets, self.metadata, self.responses)
+
+    def test_duplicate_packet_and_metadata_fields_rejected(self):
+        before = self.packets.read_text()
+        self.packets.write_text('{"trial_id":"wrong",' + before[1:])
+        with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+            validate_capture(self.packets, self.metadata, self.responses)
+        self.packets.write_text(before)
+        meta = self.metadata.read_text()
+        self.metadata.write_text('{"profile":"fake",' + meta[1:])
+        with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+            validate_capture(self.packets, self.metadata, self.responses)
+
     def test_mixed_model_versions_rejected(self):
         rows = [self.row(1), self.row(2)]
         rows[0]["model_version"] = "observed-v1"
@@ -181,7 +199,7 @@ class Run002CaptureTests(unittest.TestCase):
         for row in rows:
             row["decoding"]["temperature"] = float("nan")
         self.write_rows(rows)
-        with self.assertRaisesRegex(ValueError, "finite JSON"):
+        with self.assertRaisesRegex(ValueError, "non-standard JSON constant"):
             validate_capture(self.packets, self.metadata, self.responses, allow_partial=True)
 
     def test_timestamp_must_explicitly_be_utc(self):

@@ -26,7 +26,7 @@ For an intentionally partial capture, add `--allow-partial`. A partial report li
 The validator checks:
 
 - Packet IDs are present, unique, and consistent with metadata `trial_count`.
-- Every captured row has exactly the required protocol fields; unknown fields are rejected.
+- Every captured row has exactly the required protocol fields; unknown fields are rejected. Duplicate members at any depth, non-finite values and invalid UTF-8 fail parsing.
 - Trial IDs belong to the generated packet set and are not duplicated.
 - One response file contains exactly one consistent `model_id`, observed `model_version` (including null), and canonical `decoding` object. Mixed known/unknown version or settings belong to separate blocks, not one pooled result.
 - `model_version` is either a non-empty observed version string or null.
@@ -35,7 +35,7 @@ The validator checks:
 - Capture timestamps are valid ISO 8601 UTC timestamps with an explicit UTC offset.
 - Complete captures contain every expected trial ID unless partial mode is explicitly selected.
 
-Capture Validation 0.2 reports the observed execution conditions and their canonical SHA-256 in addition to the original response file hash and byte length. Batch Score 0.2 propagates both; Model Comparison 0.2 verifies the condition hash and displays conditions per model. Legacy 0.1 batch reports must be regenerated from raw captures, not edited to fabricate metadata. A condition hash checks internal consistency, not provider attestation or equality of hidden settings. The tool does not rewrite, normalize, repair, or score the raw response file.
+Capture Validation 0.3 reports the observed execution conditions and their canonical SHA-256 in addition to the original response file hash and byte length. Batch Score 0.3 propagates both; Model Comparison 0.3 requires recomputation from raw capture artifacts, then displays conditions per model. Legacy 0.1/0.2 batch reports must be regenerated from raw captures, not edited to fabricate metadata. A condition hash checks internal consistency, not provider attestation or equality of hidden settings. The tool parses and hashes the same raw snapshot. The new report must be created exclusively at a previously nonexistent path; aliases and existing paths are rejected. The tool does not rewrite, normalize, repair, or score the raw response file.
 
 ## Integrity boundary
 

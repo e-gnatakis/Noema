@@ -14,28 +14,21 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from run002_capture import validate_capture
+from run002_capture import read_capture_snapshot
+from run002_integrity import strict_file, strict_json, write_new_report
 from run002_score import score_run002_reconstruction
 from run002_semantic_target import PROFILE, validate_run002_target
 from run002_trials import build_trials
-from run002_masked import masked_trials
+from run002_masked import masked_trials, ORIGINAL, FROZEN_GOLD, CORPUS
 
 RUN_DIR = Path(__file__).resolve().parent
 
-BATCH_PROFILE = "NOEMA-RUN-002-BATCH-SCORE/0.2"
+BATCH_PROFILE = "NOEMA-RUN-002-BATCH-SCORE/0.3"
 
 
 def _canonical(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True,
                       separators=(",", ":"), allow_nan=False)
-
-
-def _reject_constant(value: str) -> None:
-    raise ValueError(f"non-standard JSON constant {value} is not permitted")
-
-
-def _load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _verify_generated_mapping(metadata, packet_rows, key_by_id, frozen_gold):
@@ -44,19 +37,25 @@ def _verify_generated_mapping(metadata, packet_rows, key_by_id, frozen_gold):
     Comparing gold by case alone cannot detect swapped case/representation assignments.
     The original and masked packet revisions are unchanged.
     """
+    if hashlib.sha256(_canonical(frozen_gold).encode("utf-8")).hexdigest() != FROZEN_GOLD:
+        raise ValueError("caller gold differs from independently pinned frozen gold")
+    corpus = strict_file(RUN_DIR / "representations-0.1.json")
+    if hashlib.sha256(_canonical(corpus).encode("utf-8")).hexdigest() != CORPUS:
+        raise ValueError("bundled corpus differs from independently pinned corpus")
     revision = metadata.get("packet_revision")
     if revision == "run002-masked-candidate-001":
         packets, key_rows, regenerated = masked_trials()
+        if regenerated["packet_set_sha256"] != "f225645c8d962d47f1e873c1fa604d2fbd83d9e52d96eb14627fbbf352cfcb92":
+            raise ValueError("masked candidate differs from pinned packet set")
+        scope = "masked-candidate-001-not-ratified"
     elif "packet_revision" not in metadata:
-        seed = metadata.get("seed")
-        repeats = metadata.get("repeats_per_case_per_representation")
-        if type(seed) is not int or type(repeats) is not int or repeats < 1:
-            raise ValueError("trial metadata must have integer seed and positive repeats")
-        if repeats * 30 != len(packet_rows):
-            raise ValueError("metadata repeats do not match packet count")
-        corpus = _load_json(RUN_DIR / "representations-0.1.json")
+        if type(metadata.get("seed")) is not int or metadata["seed"] != 20261217 or type(metadata.get("repeats_per_case_per_representation")) is not int or metadata["repeats_per_case_per_representation"] != 1:
+            raise ValueError("nonofficial seed or repetition count: exploratory generation is not admitted for scoring")
         packets, key_rows, regenerated = build_trials(corpus, frozen_gold, RUN_DIR,
-                                                        repeats=repeats, seed=seed)
+                                                        repeats=1, seed=20261217)
+        if regenerated["packet_set_sha256"] != ORIGINAL:
+            raise ValueError("original packet set differs from Freeze 001")
+        scope = "packet-freeze-001"
     else:
         raise ValueError("unsupported Run 002 packet revision")
     if _canonical(metadata) != _canonical(regenerated):
@@ -66,6 +65,7 @@ def _verify_generated_mapping(metadata, packet_rows, key_by_id, frozen_gold):
     expected = {row["trial_id"]: row for row in key_rows}
     if _canonical(key_by_id) != _canonical(expected):
         raise ValueError("answer-key trial mapping does not match regenerated mapping")
+    return scope
 
 
 def score_capture(
@@ -78,12 +78,11 @@ def score_capture(
     allow_partial: bool = False,
 ) -> dict[str, Any]:
     """Validate capture integrity, then classify and score every expected trial."""
-    capture = validate_capture(
+    capture, packet_rows, metadata, response_rows = read_capture_snapshot(
         packets_path, metadata_path, responses_path, allow_partial=allow_partial
     )
-    metadata = _load_json(metadata_path)
-    answer_key = _load_json(answer_key_path)
-    frozen_gold = _load_json(frozen_gold_path)
+    answer_key = strict_file(answer_key_path)
+    frozen_gold = strict_file(frozen_gold_path)
     if not isinstance(frozen_gold, dict) or frozen_gold.get("status") != "frozen_maintainer_adjudication":
         raise ValueError("frozen gold file is missing or is not in frozen status")
     frozen_gold_hash = hashlib.sha256(_canonical(frozen_gold).encode("utf-8")).hexdigest()
@@ -97,10 +96,6 @@ def score_capture(
     if not isinstance(key_rows, list):
         raise ValueError("answer-key trials must be an array")
 
-    packet_rows = [
-        json.loads(line)
-        for line in packets_path.read_text(encoding="utf-8").splitlines()
-    ]
     expected_ids = [packet["trial_id"] for packet in packet_rows]
     if len(key_rows) != len(expected_ids):
         raise ValueError("answer key must contain exactly one row per generated packet")
@@ -139,12 +134,7 @@ def score_capture(
     if set(key_by_id) != set(expected_ids):
         raise ValueError("answer-key trial IDs do not match generated packet IDs")
 
-    _verify_generated_mapping(metadata, packet_rows, key_by_id, frozen_gold)
-
-    response_rows = [
-        json.loads(line)
-        for line in responses_path.read_text(encoding="utf-8").splitlines()
-    ]
+    scoring_scope = _verify_generated_mapping(metadata, packet_rows, key_by_id, frozen_gold)
     responses_by_id = {row["trial_id"]: row for row in response_rows}
     results: list[dict[str, Any]] = []
     summaries: dict[str, dict[str, Any]] = defaultdict(lambda: {
@@ -174,7 +164,7 @@ def score_capture(
         raw_output = response["raw_output"]
         raw_hash = hashlib.sha256(raw_output.encode("utf-8")).hexdigest()
         try:
-            prediction = json.loads(raw_output, parse_constant=_reject_constant)
+            prediction = strict_json(raw_output)
         except (json.JSONDecodeError, ValueError) as exc:
             summary["malformed_json"] += 1
             results.append({
@@ -253,6 +243,7 @@ def score_capture(
         "representation_corpus_sha256": metadata.get("representation_corpus_sha256"),
         "raw_response_sha256": capture["raw_response_sha256"],
         "scoring_method": "NOEMA-RUN-002-STRUCTURAL-SCORE/0.1",
+        "scoring_scope": scoring_scope,
         "semantic_equivalence_established": False,
         "representation_summaries": representation_summaries,
         "trial_results": results,
@@ -274,7 +265,7 @@ def main() -> None:
         allow_partial=args.allow_partial,
     )
     serialized = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
-    args.output.write_text(serialized, encoding="utf-8")
+    write_new_report(args.output, serialized)
     print(serialized, end="")
 
 

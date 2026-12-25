@@ -1,11 +1,11 @@
 """Generate the Run 002 masked candidate separately from Packet Freeze 001."""
 import argparse
 from hashlib import sha256
-import json
 from pathlib import Path
 import re
 
 from run002_trials import build_trials, _json_text
+from run002_integrity import strict_file
 
 ROOT = Path(__file__).resolve().parent
 ORIGINAL = "61c9311cedff8b87ffec1774cc68291fdd4708c4bbe8e1880eae27d2fcd768fb"
@@ -29,8 +29,8 @@ def check_labels(packets, labels):
 
 
 def masked_trials():
-    corpus = json.loads((ROOT / "representations-0.1.json").read_text(encoding="utf-8"))
-    gold = json.loads((ROOT / "gold-targets-0.1.json").read_text(encoding="utf-8"))
+    corpus = strict_file(ROOT / "representations-0.1.json")
+    gold = strict_file(ROOT / "gold-targets-0.1.json")
     original, key, meta = build_trials(corpus, gold, ROOT, repeats=1, seed=20261217)
     if (sha256(packet_bytes(original)).hexdigest() != ORIGINAL
             or meta["frozen_gold_sha256"] != FROZEN_GOLD

@@ -4,6 +4,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from run002_capture import PROMPT_VERSION, TRIALS_PROFILE
@@ -125,6 +126,60 @@ class Run002BatchScoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "answer-key gold does not match frozen gold"):
             self.score(allow_partial=True)
 
+    def test_changed_checked_out_corpus_rejected_independent_of_metadata(self):
+        corpus = json.loads((RUN_DIR / "representations-0.1.json").read_text())
+        corpus["cases"][0]["english"] += " changed"
+        (self.root / "representations-0.1.json").write_text(json.dumps(corpus))
+        with patch("run002_batch_score.RUN_DIR", self.root):
+            with self.assertRaisesRegex(ValueError, "independently pinned corpus"):
+                self.score(allow_partial=True)
+
+    def test_regenerated_nonofficial_seed_not_admitted(self):
+        corpus = json.loads((RUN_DIR / "representations-0.1.json").read_text())
+        packets, key, meta = build_trials(corpus, GOLD_FILE, RUN_DIR, seed=20261218)
+        self.packets_path.write_text("".join(canonical(packet) + "\n" for packet in packets))
+        self.metadata_path.write_text(json.dumps(meta))
+        self.answer_path.write_text(json.dumps({"metadata": meta, "trials": key}))
+        self.packets, self.metadata = packets, meta
+        self.write_responses([self.response(packets[0]["trial_id"], "test refusal")])
+        with self.assertRaisesRegex(ValueError, "nonofficial seed"):
+            self.score(allow_partial=True)
+
+    def test_changed_gold_with_regenerated_key_and_metadata_rejected(self):
+        changed = copy.deepcopy(GOLD_FILE)
+        target = next(x["target"] for x in changed["cases"] if x["id"] == "A1")
+        target["records"][0]["content"]["cause"]["satisfies"]["roles"]["theme"] = "qa-changed"
+        corpus = json.loads((RUN_DIR / "representations-0.1.json").read_text())
+        packets, key, meta = build_trials(corpus, changed, RUN_DIR, seed=20261217)
+        self.assertEqual(packets, self.packets)
+        self.frozen_gold_path.write_text(json.dumps(changed))
+        self.metadata_path.write_text(json.dumps(meta))
+        self.answer_path.write_text(json.dumps({"metadata": meta, "trials": key}))
+        with self.assertRaisesRegex(ValueError, "independently pinned frozen gold"):
+            self.score(allow_partial=True)
+
+    def test_duplicate_answer_key_and_gold_members_rejected(self):
+        before = self.answer_path.read_text()
+        self.answer_path.write_text('{"trials":[],' + before[1:])
+        with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+            self.score(allow_partial=True)
+        self.answer_path.write_text(before)
+        gold = self.frozen_gold_path.read_text()
+        self.frozen_gold_path.write_text('{"status":"fake",' + gold[1:])
+        with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+            self.score(allow_partial=True)
+
+    def test_duplicate_raw_output_member_classified_malformed_not_scored(self):
+        rows = list(self.responses)
+        rows[0] = self.response(self.ids["controlled_english"],
+                                '{"profile":"wrong",' + json.dumps(GOLD)[1:])
+        self.write_responses(rows)
+        report = self.score(allow_partial=True)
+        result = next(row for row in report["trial_results"]
+                      if row["trial_id"] == self.ids["controlled_english"])
+        self.assertEqual(result["status"], "malformed_json")
+        self.assertIn("duplicate JSON member", result["error"])
+
     def test_swapped_valid_gold_cases_are_rejected(self):
         rows = copy.deepcopy(self.key_rows)
         left = rows[0]
@@ -150,7 +205,7 @@ class Run002BatchScoreTests(unittest.TestCase):
         changed = dict(self.metadata, seed=self.metadata["seed"] + 1)
         self.metadata_path.write_text(json.dumps(changed))
         self.answer_path.write_text(json.dumps({"metadata": changed, "trials": self.key_rows}))
-        with self.assertRaisesRegex(ValueError, "metadata does not match regenerated"):
+        with self.assertRaisesRegex(ValueError, "nonofficial seed"):
             self.score(allow_partial=True)
 
     def test_answer_key_row_order_does_not_change_mapping(self):
