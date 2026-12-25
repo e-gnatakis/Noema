@@ -10,6 +10,8 @@ import sys
 from codec import (BOOK_RAW, BOOK_SHA, MAX_BYTES, VERSION, canonical,
                    decode, decode_batch, encode, encode_batch)
 
+from human_render import render
+
 MAX_SOURCE_BYTES = 1024 * 1024
 
 
@@ -61,9 +63,13 @@ def read_input(path, limit):
     return raw
 
 
+def parse_source(raw):
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields,
+                      parse_constant=reject_constant)
+
+
 def check_source(raw, batch):
-    value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields,
-                       parse_constant=reject_constant)
+    value = parse_source(raw)
     pack, unpack = (encode_batch, decode_batch) if batch else (encode, decode)
     source = canonical(value)
     wire = pack(value)
@@ -76,15 +82,21 @@ def check_source(raw, batch):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("method", choices=("encode", "decode", "check"))
+    parser.add_argument("method", choices=("encode", "decode", "check", "render"))
     parser.add_argument("input", nargs="?", default="-", help="local file or - (stdin)")
     parser.add_argument("--batch", action="store_true", help="ordered list of 1–100 semantic targets")
+    parser.add_argument("--from-wire", action="store_true", help="render a canonical compact wire packet")
     args = parser.parse_args(argv)
+    if args.from_wire and args.method != "render":
+        parser.error("--from-wire is only for render")
     try:
-        raw = read_input(args.input, MAX_BYTES if args.method == "decode" else MAX_SOURCE_BYTES)
+        raw = read_input(args.input, MAX_BYTES if args.method == "decode" or args.from_wire else MAX_SOURCE_BYTES)
         if args.method == "decode":
             unpack = decode_batch if args.batch else decode
             result = canonical(unpack(raw))
+        elif args.method == "render":
+            unpack = decode_batch if args.batch else decode
+            result = render(unpack(raw) if args.from_wire else parse_source(raw), args.batch)
         else:
             source, wire, count = check_source(raw, args.batch)
             if args.method == "encode":
