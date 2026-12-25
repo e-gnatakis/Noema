@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import stat
 import sys
@@ -30,10 +31,31 @@ def read_input(path, limit):
         raw = sys.stdin.buffer.read(limit + 1)
     else:
         path = Path(path)
-        if path.is_symlink() or not stat.S_ISREG(path.stat().st_mode):
+        before = path.lstat()
+        if not stat.S_ISREG(before.st_mode):
             raise ValueError("expected regular input file")
-        with path.open("rb") as stream:
-            raw = stream.read(limit + 1)
+        # A regular path may become a symlink/FIFO after lstat. Never block
+        # opening a replaced FIFO, and inspect the actual descriptor before
+        # reading. Windows lacks POSIX FIFO creation and some open flags.
+        if hasattr(os, "mkfifo") and not hasattr(os, "O_NONBLOCK"):
+            raise ValueError("safe file open unavailable; use stdin")
+        flags = (os.O_RDONLY | getattr(os, "O_BINARY", 0)
+                 | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+        fd = os.open(path, flags)
+        try:
+            actual = os.fstat(fd)
+            current = path.lstat()
+            identities = {(s.st_dev, s.st_ino) for s in (before, actual, current)}
+            if (not stat.S_ISREG(actual.st_mode) or not stat.S_ISREG(current.st_mode)
+                    or len(identities) != 1):
+                raise ValueError("input file replaced")
+            if actual.st_size > limit:
+                raise ValueError("input byte limit")
+            # Keep ownership explicit so every validation/read error closes fd.
+            with os.fdopen(fd, "rb", closefd=False) as stream:
+                raw = stream.read(limit + 1)
+        finally:
+            os.close(fd)
     if len(raw) > limit:
         raise ValueError("input byte limit")
     return raw

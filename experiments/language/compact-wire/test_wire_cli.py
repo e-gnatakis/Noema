@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -82,6 +83,80 @@ class WireCLI(unittest.TestCase):
             link.symlink_to(path)
             self.rejected(run("encode", b"", str(link)))
             self.rejected(run("encode", b"", work))
+
+
+    @unittest.skipUnless(hasattr(os, "mkfifo") and hasattr(os, "O_NONBLOCK"),
+                         "POSIX FIFO test")
+    def test_swap_regular_to_fifo_before_open(self):
+        # Hook both old Path.open and new os.open so this exact race
+        # reproduces on the former implementation (bounded subprocess).
+        script = """
+import os, sys
+from pathlib import Path
+from unittest.mock import patch
+import wire_cli
+path = Path(sys.argv[1])
+real_open, real_path_open = os.open, Path.open
+swapped = False
+def swap(candidate):
+    global swapped
+    if Path(candidate) == path and not swapped:
+        swapped = True
+        path.unlink()
+        os.mkfifo(path)
+def opening(candidate, *args, **kwargs):
+    swap(candidate)
+    return real_open(candidate, *args, **kwargs)
+def path_open(candidate, *args, **kwargs):
+    swap(candidate)
+    return real_path_open(candidate, *args, **kwargs)
+with patch.object(os, "open", opening), patch.object(Path, "open", path_open):
+    try:
+        wire_cli.main(["check", str(path)])
+    except SystemExit as exc:
+        assert swapped
+        raise
+raise AssertionError("replaced FIFO was not rejected")
+"""
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "target.json"
+            path.write_bytes(canonical(target()))
+            result = subprocess.run([sys.executable, "-c", script, str(path)],
+                                    cwd=HERE, capture_output=True, timeout=5)
+            self.rejected(result)
+
+
+    def test_replace_regular_with_another_regular_before_open(self):
+        from unittest.mock import patch
+        import wire_cli
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "target.json"
+            replacement = path.with_name("replacement.json")
+            path.write_bytes(canonical(target()))
+            replacement.write_bytes(canonical(target("flow")))
+            original_open = os.open
+            def swap(candidate, flags):
+                replacement.replace(path)
+                return original_open(candidate, flags)
+            with patch.object(os, "open", swap), self.assertRaises(ValueError):
+                wire_cli.read_input(str(path), 1024 * 1024)
+
+
+    def test_replace_regular_with_symlink_before_open(self):
+        from unittest.mock import patch
+        import wire_cli
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "target.json"
+            target_path = path.with_name("other.json")
+            path.write_bytes(canonical(target()))
+            target_path.write_bytes(canonical(target("flow")))
+            original_open = os.open
+            def swap(candidate, flags):
+                path.unlink()
+                path.symlink_to(target_path)
+                return original_open(candidate, flags)
+            with patch.object(os, "open", swap), self.assertRaises((ValueError, OSError)):
+                wire_cli.read_input(str(path), 1024 * 1024)
 
 
 if __name__ == "__main__":
