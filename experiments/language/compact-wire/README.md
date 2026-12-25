@@ -47,3 +47,24 @@ duplicate fields and nonfinite numbers. Source limit is 1 MiB, wire limit
 64 KiB. The CLI writes only stdout (shell redirection destinations are the
 caller's responsibility). No model, network, arbitrary execution, or
 natural-language translation is available; this is not a ratified protocol.
+
+### Optional human-readable inspection
+
+```sh
+python wire_cli.py render target.json
+python wire_cli.py render packet.wire --from-wire
+```
+
+Add `--batch` to inspect ordered batches. The renderer accepts only a validated
+Run002 semantic target (including valid non-null act IDs outside the compact
+subset) or a strictly decoded compact wire packet. It displays the attributed
+speaker and author, source identifiers/roles, distinct observation and event
+scopes, references, quantities, explicit completeness, and open alternatives.
+For example, the humidity sample above is rendered as an assertion by
+`"observer"` of proposition `"reduce"` with role `"theme"` and source atom
+`"humidity"`. Unspecified completeness remains unspecified; source atom
+`"unknown"` is not replaced by a guessed number. Labels are quoted and escaped
+to distinguish source text from explanatory labels (including controls and
+non-ASCII characters). The result is explanatory, noncanonical text, not
+evidence of truth, natural-language translation or a reversible serialization.
+Output is bounded to 8 MiB and, unlike encode/decode, ends with a newline.
