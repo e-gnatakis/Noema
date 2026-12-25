@@ -17,3 +17,33 @@ From this directory: `python -m unittest -v test_codec.py`; `python measure.py`.
 |Total|669|2110|1645|810|
 
 Single wire loses to English on five of six cases, wins one; it uses fewer bytes than both displayed JSON baselines. Revision: batch sharing full version/codebook pin yields 474 bytes (six messages) with the same targets, versus English 669. Cold transfer cost adds exact 975 codebook bytes: single series 1785, batch 1449; cold batch still loses English and beats only these JSON totals, not necessarily other compact encodings. Comparators receive shared schema out-of-band; supplied codebook bytes exclude Python interpreter/implementation and existing target-schema documentation, just as baseline byte totals exclude implementation and grammar. Prompt legend for model decoding is not measured or validated for this candidate. No token counts, speed, fidelity, generalization, or quality superiority claimed. This is an engineering result on six structured cases; independent held-out semantic/decoder evaluation remains necessary.
+
+## Local transport CLI (research subset)
+
+From this directory, write a structured semantic object (not arbitrary prose) to
+`target.json`, for example:
+
+```json
+{"profile":"NOEMA-RUN-002-SEMANTIC-TARGET/0.1","participants":["observer"],"records":[{"type":"assertion","act_id":null,"speaker":"observer","author":"observer","item":"v","content":{"kind":"proposition","predicate":"reduce","roles":{"theme":"humidity"}}}]}
+```
+
+```sh
+python wire_cli.py check target.json
+python wire_cli.py encode target.json > packet.wire
+python wire_cli.py decode packet.wire > restored.json
+```
+
+Input may be a regular local file or `-` (stdin, default); add `--batch` to
+all three commands for an ordered JSON list of 1–100 semantic objects.
+`encode` emits the canonical wire bytes and `decode` emits canonical target
+JSON bytes, both **without a trailing newline**. `check` emits a deterministic
+JSON report with the input, canonical target and wire byte counts, cold wire +
+codebook byte count, codebook and wire SHA-256, and exact canonical roundtrip.
+Byte counts exclude transport framing and are not model token counts.
+Exit 0 means the requested local operation succeeded; invalid, unsupported,
+oversized or noncanonical wire input exits 2 without stdout. Source input
+accepts insignificant whitespace and object-key reordering, but rejects
+duplicate fields and nonfinite numbers. Source limit is 1 MiB, wire limit
+64 KiB. The CLI writes only stdout (shell redirection destinations are the
+caller's responsibility). No model, network, arbitrary execution, or
+natural-language translation is available; this is not a ratified protocol.
