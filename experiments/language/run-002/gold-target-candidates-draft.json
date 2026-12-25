@@ -1,0 +1,400 @@
+{
+  "profile": "NOEMA-RUN-002-GOLD-DRAFT/0.1",
+  "status": "draft_not_frozen",
+  "cases": [
+    {
+      "id": "A1",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "causal_relation",
+              "cause": {
+                "kind": "event_description",
+                "satisfies": {
+                  "kind": "proposition",
+                  "predicate": "reduce",
+                  "roles": {
+                    "theme": "hf"
+                  }
+                }
+              },
+              "effect": {
+                "kind": "event_description",
+                "satisfies": {
+                  "kind": "proposition",
+                  "predicate": "alarm",
+                  "roles": {
+                    "type": "alarm_z"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "causal_relation",
+              "cause": {
+                "kind": "observation_act_description",
+                "observer": "a",
+                "observed": {
+                  "kind": "event_description",
+                  "satisfies": {
+                    "kind": "proposition",
+                    "predicate": "reduce",
+                    "roles": {
+                      "theme": "hf"
+                    }
+                  }
+                }
+              },
+              "effect": {
+                "kind": "event_description",
+                "satisfies": {
+                  "kind": "proposition",
+                  "predicate": "alarm",
+                  "roles": {
+                    "type": "alarm_z"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B1",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "observation_act_description",
+              "observer": "a",
+              "observed": {
+                "kind": "event_description",
+                "satisfies": {
+                  "kind": "proposition",
+                  "predicate": "reduce",
+                  "roles": {
+                    "theme": "hf",
+                    "scope": "r2"
+                  }
+                }
+              },
+              "scope": "r1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B2",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "observation_act_description",
+              "observer": "a",
+              "observed": {
+                "kind": "event_description",
+                "satisfies": {
+                  "kind": "proposition",
+                  "predicate": "reduce",
+                  "roles": {
+                    "theme": "hf",
+                    "scope": "r1"
+                  }
+                }
+              },
+              "scope": "r2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "C1",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "reduce",
+              "roles": {
+                "theme": "hf"
+              }
+            }
+          },
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i2",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "magnitude",
+              "roles": {
+                "theme": {
+                  "kind": "item_reference",
+                  "id": "i1"
+                },
+                "value": "unknown"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "reduce",
+              "roles": {
+                "theme": "hf"
+              }
+            }
+          },
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i2",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "magnitude",
+              "roles": {
+                "theme": {
+                  "kind": "event_description",
+                  "satisfies": {
+                    "kind": "proposition",
+                    "predicate": "reduce",
+                    "roles": {
+                      "theme": "hf"
+                    }
+                  }
+                },
+                "value": "unknown"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "D1",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "reduce",
+              "roles": {
+                "theme": "rp_new"
+              }
+            }
+          },
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i2",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "magnitude",
+              "roles": {
+                "theme": {
+                  "kind": "item_reference",
+                  "id": "i1"
+                },
+                "value": "unknown"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "reduce",
+              "roles": {
+                "theme": "rp_new"
+              }
+            }
+          },
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i2",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "magnitude",
+              "roles": {
+                "theme": {
+                  "kind": "item_reference",
+                  "id": "i1"
+                },
+                "value": {
+                  "kind": "quantity",
+                  "value": 3,
+                  "unit": "units"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "E1",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "assertion",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "ran",
+              "roles": {
+                "experiment": "e",
+                "run": "r2"
+              }
+            },
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "target": {
+        "profile": "NOEMA-RUN-002-SEMANTIC-TARGET/0.1",
+        "participants": [
+          "a"
+        ],
+        "records": [
+          {
+            "type": "open_item",
+            "act_id": null,
+            "speaker": "a",
+            "item": "i1",
+            "author": "a",
+            "content": {
+              "kind": "proposition",
+              "predicate": "ran",
+              "roles": {
+                "experiment": "e",
+                "run": "r2"
+              }
+            },
+            "truth_alternatives": [
+              true,
+              false
+            ],
+            "preferred_alternative": null
+          }
+        ]
+      }
+    }
+  ]
+}
