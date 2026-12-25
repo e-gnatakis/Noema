@@ -17,6 +17,10 @@ from typing import Any
 from run002_capture import validate_capture
 from run002_score import score_run002_reconstruction
 from run002_semantic_target import PROFILE, validate_run002_target
+from run002_trials import build_trials
+from run002_masked import masked_trials
+
+RUN_DIR = Path(__file__).resolve().parent
 
 BATCH_PROFILE = "NOEMA-RUN-002-BATCH-SCORE/0.1"
 
@@ -32,6 +36,36 @@ def _reject_constant(value: str) -> None:
 
 def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _verify_generated_mapping(metadata, packet_rows, key_by_id, frozen_gold):
+    """Regenerate the trial mapping from the versioned corpus and verify all bindings.
+
+    Comparing gold by case alone cannot detect swapped case/representation assignments.
+    The original and masked packet revisions are unchanged.
+    """
+    revision = metadata.get("packet_revision")
+    if revision == "run002-masked-candidate-001":
+        packets, key_rows, regenerated = masked_trials()
+    elif "packet_revision" not in metadata:
+        seed = metadata.get("seed")
+        repeats = metadata.get("repeats_per_case_per_representation")
+        if type(seed) is not int or type(repeats) is not int or repeats < 1:
+            raise ValueError("trial metadata must have integer seed and positive repeats")
+        if repeats * 30 != len(packet_rows):
+            raise ValueError("metadata repeats do not match packet count")
+        corpus = _load_json(RUN_DIR / "representations-0.1.json")
+        packets, key_rows, regenerated = build_trials(corpus, frozen_gold, RUN_DIR,
+                                                        repeats=repeats, seed=seed)
+    else:
+        raise ValueError("unsupported Run 002 packet revision")
+    if _canonical(metadata) != _canonical(regenerated):
+        raise ValueError("trial metadata does not match regenerated corpus and revision")
+    if _canonical(packet_rows) != _canonical(packets):
+        raise ValueError("decoder packets do not match regenerated trial packets")
+    expected = {row["trial_id"]: row for row in key_rows}
+    if _canonical(key_by_id) != _canonical(expected):
+        raise ValueError("answer-key trial mapping does not match regenerated mapping")
 
 
 def score_capture(
@@ -104,6 +138,8 @@ def score_capture(
         key_by_id[trial_id] = row
     if set(key_by_id) != set(expected_ids):
         raise ValueError("answer-key trial IDs do not match generated packet IDs")
+
+    _verify_generated_mapping(metadata, packet_rows, key_by_id, frozen_gold)
 
     response_rows = [
         json.loads(line)

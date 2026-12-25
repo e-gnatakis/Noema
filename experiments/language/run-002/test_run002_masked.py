@@ -91,6 +91,15 @@ class MaskedTests(unittest.TestCase):
             report = score_capture(packets, metadata, out / "private/answer_key.json", GOLD, responses)
             self.assertTrue(report["capture_complete"])
             self.assertEqual([x["status"] for x in report["trial_results"]], ["malformed_json"] * 30)
+            answer = out / "private/answer_key.json"
+            changed = read(answer)
+            first = changed["trials"][0]
+            second = next(row for row in changed["trials"] if row["case_id"] == first["case_id"]
+                          and row["representation"] != first["representation"])
+            first["representation"], second["representation"] = second["representation"], first["representation"]
+            answer.write_text(_json_text(changed))
+            with self.assertRaisesRegex(ValueError, "trial mapping"):
+                score_capture(packets, metadata, answer, GOLD, responses)
             rows[0]["trial_id"] = self.old[0]["trial_id"]
             responses.write_bytes(packet_bytes(rows))
             with self.assertRaisesRegex(ValueError, "unknown trial_id"):

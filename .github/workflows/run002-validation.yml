@@ -5,6 +5,7 @@ on:
     branches:
       - fix/semantic-target-proposition-validation
       - research/run002-normalization-correction
+      - research/run002-masked-integrity
     paths:
       - "experiments/language/run-002/**"
       - "tools/noema_sx02_validate.py"
@@ -16,6 +17,7 @@ on:
     branches:
       - main
       - fix/semantic-target-proposition-validation
+      - research/run002-masked-packet-candidate
     paths:
       - "experiments/language/run-002/**"
       - "tools/noema_sx02_validate.py"
