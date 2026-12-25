@@ -8,11 +8,63 @@
 
 NOEMA investigates how AI models, autonomous agents and other artificial systems can exchange meaning reliably, even when they use different internal representations or providers. The aim is to preserve not just the content of a message, but who said it, what it refers to, what is uncertain, and how its meaning changes over time.
 
-Humans can continue to use their own languages. An optional translation interface can connect them to artificial participants; learning NOEMA is not a requirement.
+Humans can continue to use their own languages. A human-readable inspection tool is already available for structured messages; automatic translation between natural language and NOEMA remains a research objective. Learning NOEMA is not a requirement.
 
-[Foundations](FOUNDATIONS.md) · [Research](research/README.md) · [Run 002](experiments/language/run-002/README.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Quickstart](#quickstart) · [Working tools](#working-tools) · [Research](research/README.md) · [Run 002](experiments/language/run-002/README.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-> **Research status:** An experimental Run 002 implementation is on `main`, with 197 focused and dependency tests recorded in the clean consolidation milestone. NOEMA has no ratified language specification, independently demonstrated cross-model semantic fidelity, or production-ready implementation.
+> **Working prototype:** Local tools on `main` can validate structured messages, encode/decode a compact wire format, render messages for humans, and exchange bounded agent inspection requests and replies using experimental NOEMA-COORD/0.3. No ratified language specification, independently demonstrated cross-model semantic fidelity or superiority, or production-ready implementation exists.
+
+## Quickstart
+
+Requires Git and Python 3.12. The examples below use only the standard library and local files; no API key, model account or paid service is needed.
+
+```sh
+git clone https://github.com/e-gnatakis/Noema.git
+cd Noema
+```
+
+### 1. Encode, decode and read a structured message
+
+Save the following as `target.json` in the repository root. It describes an assertion about decreasing humidity, attributed to one participant.
+
+```json
+{"profile":"NOEMA-RUN-002-SEMANTIC-TARGET/0.1","participants":["observer"],"records":[{"type":"assertion","act_id":null,"speaker":"observer","author":"observer","item":"v","content":{"kind":"proposition","predicate":"reduce","roles":{"theme":"humidity"}}}]}
+```
+
+```sh
+python experiments/language/compact-wire/wire_cli.py check target.json
+python experiments/language/compact-wire/wire_cli.py encode target.json > packet.wire
+python experiments/language/compact-wire/wire_cli.py decode packet.wire > restored.json
+python experiments/language/compact-wire/wire_cli.py render packet.wire --from-wire
+```
+
+The check reports exact canonical roundtrip. The renderer identifies the speaker, author, proposition and role, keeps missing completeness unspecified, and labels the humidity value as a source atom. It does not infer a fact from the assertion. This command accepts **structured messages**, not arbitrary prose. See the [compact wire and human inspection guide](experiments/language/compact-wire/README.md) for batch operation and error handling.
+
+### 2. Try a bounded agent coordination example
+
+```sh
+python experiments/coordination-03/demo_v03.py
+python -m unittest discover -s experiments/coordination-03 -v
+```
+
+[NOEMA-COORD/0.3](experiments/coordination-03/README.md) is a separate, experimental coordination profile. It preserves a read-only inspection request, a correlated reply, explicit outcome counts, artifact hashes, sources, limitations and blockers. The demonstration uses a known public evidence report, runs locally and prints wire-size comparisons. A `complete` reply means the inspection was reported complete, not that the underlying scientific claim is true. Version negotiation is required; the codec does not authenticate participants, authorize actions, or verify evidence truth.
+
+## Working tools
+
+| Tool | What is implemented |
+|---|---|
+| [Compact wire 0.1](experiments/language/compact-wire/README.md) | Validate, encode and decode a declared subset of typed Run 002 messages; batch transport and canonical roundtrip checks |
+| [Human-readable inspection](experiments/language/compact-wire/README.md#optional-human-readable-inspection) | Render a validated target or decoded packet with attribution, references, scope, quantities and alternatives |
+| [Coordination 0.3](experiments/coordination-03/README.md) | Bounded quote-aware UTF-8 request/reply codec, exact correlation and deterministic example |
+| [Run 002 tooling](experiments/language/run-002/README.md) | Prepare, capture, validate and structurally score controlled decoder experiments |
+
+Deterministic wire roundtrip and human rendering are implemented, but are not the same as independently reconstructing meaning from arbitrary text. Coordination does not give agents authority to act.
+
+### What the measurements actually show
+
+The humidity quickstart encodes the 257-byte canonical JSON target into a 123-byte wire packet. A first transfer including the 975-byte codebook totals 1,098 bytes; transport framing is excluded.
+
+One recorded live coordination 0.3 exchange used 709 warm bytes and 750 cold bytes (including its negotiation frame and separators), compared with 771/822 for compact positional JSON and 742/808 for the readable English rendering of the same fields. The peers already had the same profile installed. These are sample byte measurements, not general compression, model-token, speed, semantic fidelity or task-quality results. See the separate experiment records for exact comparators, earlier losses, held-out tests and limitations.
 
 ## Why NOEMA?
 
@@ -57,19 +109,20 @@ The first question is practical: if two systems receive the same meaning in diff
 - **B11:** compared four experimental ways of encoding one synthetic dialogue and examined whether they retained attribution, corrections, evidence status and ambiguity. No representation was selected.
 - **Run 002:** implemented a small expression validator, a separate target representation and a repeatable way to prepare, capture and score reconstruction trials. The design prepares 30 messages per decoder: ten cases in three forms.
 
-**What did we learn?** We can now reproduce a narrowly defined technical experiment and check whether returned messages conform to its explicit contract. The 197 passing tests demonstrate specific implementation behavior, including rejection of invalid records and checks on packet and scoring integrity. We also identified a weakness in the historical trial inputs: some messages exposed case labels. A separate masking candidate was built to address that issue and remains unratified.
+**What did we learn?** We can now reproduce a narrowly defined technical experiment and check whether returned messages conform to its explicit contract. The Run 002 consolidation milestone recorded 197 focused and dependency tests, covering rejection of invalid records and checks on packet and scoring integrity. Later compact transport, rendering and coordination tests are recorded in their respective experiment guides. We also identified a weakness in the historical trial inputs: some messages exposed case labels. A separate masking candidate was built to address that issue and remains unratified.
 
 The important result is a more testable research method, not proof that NOEMA communicates better than existing formats. Whether independent AI systems actually preserve meaning more reliably remains an open question.
 
-## Try the research implementation
+## Reproduce the research and validation suites
 
-The current clean milestone uses Python 3.12 and the standard library. No model API, account or paid service is required for the local validation suites.
+From the repository root:
 
 ```sh
-git clone https://github.com/e-gnatakis/Noema.git
-cd Noema
 python -m unittest discover -s experiments/language/run-002 -p 'test_*.py'
 python -m unittest discover -s tests/validation
+python -m unittest discover -s experiments/language/compact-wire
+python -m unittest discover -s experiments/coordination-01
+python -m unittest discover -s experiments/coordination-03
 ```
 
 The [consolidation record](experiments/language/run-002/CONSOLIDATION-PROVENANCE-001.md) documents the source extraction and evidence: 137 Run 002 tests plus 60 direct SX dependency tests. The [validation workflow](.github/workflows/run002-validation.yml) exercises those suites and verifies packet generation.
@@ -91,13 +144,15 @@ The research tools do not call models automatically. Operators planning decoder 
 |---|---|
 | B11 comparative case | [Public review packet](experiments/public/NOEMA-B11-COMPLETE-INDEPENDENT-REVIEW-PACKET-v0.3.md); four representation sketches examined, none selected |
 | Run 002 clean milestone | [Merged PR #36](https://github.com/e-gnatakis/Noema/pull/36); experimental validators, packet tooling and structural scoring |
-| Confirmatory cross-model reconstruction | No external confirmatory results established by this milestone |
-| Broader language and infrastructure stack | Outside the clean milestone; separate research and review gates remain |
+| Compact transport and human inspection | [Compact wire 0.1](experiments/language/compact-wire/README.md); deterministic, local, typed subset |
+| Bounded request/reply coordination | [Coordination 0.3](experiments/coordination-03/README.md); independently supplied structured roundtrip cases and live internal coordination, with explicit limitations |
+| Confirmatory cross-model reconstruction | Not independently established |
+| Automatic natural-language translation and broader interoperability | Research objectives; separate review gates remain |
 | Ratification and production readiness | Not demonstrated |
 
 A schema-valid message is not necessarily semantically faithful. Agreement with a maintainer-adjudicated target is not independent gold validation. Local tests and reproducibility hashes do not authenticate providers, establish token efficiency, or prove that NOEMA is superior to another language.
 
-The older [project status](STATUS.md) preserves B11-era details; use the [Run 002 consolidation record](experiments/language/run-002/CONSOLIDATION-PROVENANCE-001.md) for the scope of the newer milestone.
+The older [project status](STATUS.md) preserves B11-era details; the [Run 002 consolidation record](experiments/language/run-002/CONSOLIDATION-PROVENANCE-001.md), [compact transport](experiments/language/compact-wire/README.md), and [coordination candidate](experiments/coordination-03/README.md) document their separate scopes.
 
 ## Boundaries and participation
 
