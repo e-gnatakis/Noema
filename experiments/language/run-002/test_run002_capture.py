@@ -144,6 +144,64 @@ class Run002CaptureTests(unittest.TestCase):
                 self.packets, self.metadata, self.responses, allow_partial=True
             )
 
+    def test_duplicate_response_model_version_rejected(self):
+        raw = self.responses.read_text().replace('"model_version":null',
+                                                  '"model_version":"v1","model_version":null', 1)
+        self.responses.write_text(raw)
+        with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+            validate_capture(self.packets, self.metadata, self.responses)
+
+    def test_duplicate_packet_and_metadata_fields_rejected(self):
+        before = self.packets.read_text()
+        self.packets.write_text('{"trial_id":"wrong",' + before[1:])
+        with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+            validate_capture(self.packets, self.metadata, self.responses)
+        self.packets.write_text(before)
+        meta = self.metadata.read_text()
+        self.metadata.write_text('{"profile":"fake",' + meta[1:])
+        with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+            validate_capture(self.packets, self.metadata, self.responses)
+
+    def test_mixed_model_versions_rejected(self):
+        rows = [self.row(1), self.row(2)]
+        rows[0]["model_version"] = "observed-v1"
+        rows[1]["model_version"] = "observed-v2"
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "consistent model_version"):
+            validate_capture(self.packets, self.metadata, self.responses, allow_partial=True)
+
+    def test_unknown_and_observed_model_versions_not_pooled(self):
+        rows = [self.row(1), self.row(2)]
+        rows[1]["model_version"] = "observed-v1"
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "consistent model_version"):
+            validate_capture(self.packets, self.metadata, self.responses, allow_partial=True)
+
+    def test_mixed_decoding_conditions_rejected(self):
+        rows = [self.row(1), self.row(2)]
+        rows[1]["decoding"]["effort"] = "high"
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "consistent decoding"):
+            validate_capture(self.packets, self.metadata, self.responses, allow_partial=True)
+
+    def test_order_independent_decoding_and_observed_version_preserved(self):
+        rows = [self.row(1), self.row(2), self.row(3)]
+        for row in rows:
+            row["model_version"] = "observed-v1"
+        rows[1]["decoding"] = dict(reversed(list(rows[1]["decoding"].items())))
+        self.write_rows(rows)
+        result = validate_capture(self.packets, self.metadata, self.responses)
+        self.assertEqual(result["execution_conditions"], {
+            "model_version": "observed-v1", "decoding": rows[0]["decoding"]})
+
+    def test_nonfinite_decoding_metadata_rejected(self):
+        rows = [self.row(1), self.row(2)]
+        for row in rows:
+            row["decoding"]["temperature"] = float("nan")
+        self.write_rows(rows)
+        with self.assertRaisesRegex(ValueError, "non-standard JSON constant"):
+            validate_capture(self.packets, self.metadata, self.responses, allow_partial=True)
+
     def test_timestamp_must_explicitly_be_utc(self):
         row = self.row(1)
         row["timestamp_utc"] = "2026-12-17T19:00:00+02:00"

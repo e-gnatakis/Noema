@@ -8,12 +8,15 @@ not evidence of semantic equivalence.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
 
-BATCH_PROFILE = "NOEMA-RUN-002-BATCH-SCORE/0.1"
-COMPARE_PROFILE = "NOEMA-RUN-002-MODEL-COMPARISON/0.1"
+from run002_batch_score import BATCH_PROFILE, score_capture, _canonical
+from run002_integrity import strict_file, write_new_report
+from run002_capture import canonical_execution_conditions
+COMPARE_PROFILE = "NOEMA-RUN-002-MODEL-COMPARISON/0.3"
 STATUSES = {"scored", "malformed_json", "invalid_target", "missing"}
 FINGERPRINTS = (
     "instruction_sha256", "packet_set_sha256", "frozen_gold_sha256",
@@ -22,15 +25,33 @@ FINGERPRINTS = (
 
 
 def _load(path: Path) -> dict[str, Any]:
-    value = json.loads(path.read_text(encoding="utf-8"))
+    value = strict_file(path)
     if not isinstance(value, dict):
         raise ValueError(f"{path}: report must be a JSON object")
     return value
 
 
-def compare_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
+def compare_reports(reports: list[dict[str, Any]], *, packets_path: Path,
+                    metadata_path: Path, answer_key_path: Path, frozen_gold_path: Path,
+                    responses_paths: list[Path], allow_partial: bool = False) -> dict[str, Any]:
+    """Admit only full reports recomputed from archived artifacts and frozen inputs.
+
+    This detects report tampering; it cannot authenticate a fabricated raw capture.
+    """
     if len(reports) < 2:
         raise ValueError("at least two model reports are required")
+    if len(reports) != len(responses_paths):
+        raise ValueError("one archived response file is required per report")
+    verified = []
+    for report, response_path in zip(reports, responses_paths, strict=True):
+        if not isinstance(report, dict) or report.get("profile") != BATCH_PROFILE:
+            raise ValueError("each input must be a valid Run 002 batch-score report 0.3")
+        expected = score_capture(packets_path, metadata_path, answer_key_path,
+                                 frozen_gold_path, response_path, allow_partial=allow_partial)
+        if _canonical(report) != _canonical(expected):
+            raise ValueError("report differs from recomputed archived capture score")
+        verified.append(expected)
+    reports = verified
     model_ids: set[str] = set()
     reference_fingerprints: dict[str, Any] | None = None
     reference_trials: dict[str, tuple[Any, ...]] | None = None
@@ -43,6 +64,11 @@ def compare_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
         if not isinstance(model_id, str) or not model_id.strip() or model_id in model_ids:
             raise ValueError("model IDs must be unique non-empty strings")
         model_ids.add(model_id)
+        conditions = report.get("execution_conditions")
+        canonical = canonical_execution_conditions(conditions)
+        conditions_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        if conditions_hash != report.get("execution_conditions_sha256"):
+            raise ValueError(f"{model_id}: execution condition hash does not match metadata")
         fingerprints = {key: report.get(key) for key in FINGERPRINTS}
         if any(not isinstance(value, str) or not value for value in fingerprints.values()):
             raise ValueError(f"{model_id}: report is missing experiment fingerprints")
@@ -85,7 +111,9 @@ def compare_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
             reference_trials = mapping
         elif mapping != reference_trials:
             raise ValueError(f"{model_id}: trial-to-case/representation mapping differs")
-        normalized.append({"model_id": model_id, "trials": trial_map})
+        normalized.append({"model_id": model_id, "trials": trial_map,
+                           "execution_conditions": json.loads(canonical),
+                           "execution_conditions_sha256": conditions_hash})
 
     assert reference_trials is not None
     representations = sorted({value[2] for value in reference_trials.values()})
@@ -166,8 +194,22 @@ def compare_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
         "valid": True,
         "model_ids": sorted(model_ids),
         "experiment_fingerprints": reference_fingerprints,
+        "scoring_scope": reports[0]["scoring_scope"],
+        "raw_captures_recomputed": True,
+        "raw_response_sha256_by_model": {report["model_id"]: report["raw_response_sha256"] for report in reports},
+        "provider_authentication_established": False,
         "expected_trials": len(reference_trials),
         "models": by_model,
+        "execution_conditions_by_model": {
+            model["model_id"]: {
+                "execution_conditions": model["execution_conditions"],
+                "execution_conditions_sha256": model["execution_conditions_sha256"],
+            } for model in normalized
+        },
+        "execution_conditions_note": (
+            "Recorded settings are checked for consistency within a model block. "
+            "They do not establish which hidden settings were used, nor equality across providers."
+        ),
         "cross_model": cross_model,
         "semantic_equivalence_established": False,
     }
@@ -176,11 +218,21 @@ def compare_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports", nargs="+", required=True, type=Path)
+    parser.add_argument("--packets", required=True, type=Path)
+    parser.add_argument("--metadata", required=True, type=Path)
+    parser.add_argument("--answer-key", required=True, type=Path)
+    parser.add_argument("--frozen-gold", required=True, type=Path)
+    parser.add_argument("--responses", nargs="+", required=True, type=Path,
+                        help="raw captures in corresponding --reports order")
+    parser.add_argument("--allow-partial", action="store_true")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    result = compare_reports([_load(path) for path in args.reports])
+    result = compare_reports([_load(path) for path in args.reports], packets_path=args.packets,
+                             metadata_path=args.metadata, answer_key_path=args.answer_key,
+                             frozen_gold_path=args.frozen_gold, responses_paths=args.responses,
+                             allow_partial=args.allow_partial)
     serialized = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
-    args.output.write_text(serialized, encoding="utf-8")
+    write_new_report(args.output, serialized)
     print(serialized, end="")
 
 

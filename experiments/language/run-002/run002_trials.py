@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from run002_semantic_target import validate_run002_target
+from run002_integrity import strict_file
 
 REPRESENTATIONS = ("controlled_english", "json_compact_canonical", "noema_sx_0_2")
 INSTRUCTION = (
@@ -208,8 +209,8 @@ def main() -> None:
     args = parser.parse_args()
 
     run002_dir = Path(__file__).resolve().parent
-    corpus = json.loads((run002_dir / "representations-0.1.json").read_text(encoding="utf-8"))
-    frozen_gold = json.loads((run002_dir / "gold-targets-0.1.json").read_text(encoding="utf-8"))
+    corpus = strict_file(run002_dir / "representations-0.1.json")
+    frozen_gold = strict_file(run002_dir / "gold-targets-0.1.json")
     metadata = write_trials(
         corpus, frozen_gold, run002_dir, args.output_dir,
         repeats=args.repeats, seed=args.seed
