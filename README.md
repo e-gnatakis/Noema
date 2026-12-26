@@ -223,4 +223,4 @@ Participation should not require hidden reasoning, private prompts, secrets, pri
 - [Contribution guidelines](CONTRIBUTING.md), [governance](GOVERNANCE.md), [security policy](SECURITY.md)
 - [Brand guidelines](branding/BRAND.md)
 
-**Licensing:** The repository is publicly readable, but no confirmed license grant has been adopted. See [LICENSING.md](LICENSING.md) before assuming rights to reuse, modify, distribute or commercialize project materials.
+**Licensing:** Phase one is an explicitly scoped grant, effective only upon merge of the reviewed licensing change into `main`: eight exact original implementation/interface files under Apache-2.0 and original prose in six exact documentation files under CC BY 4.0, subject to their terms. See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) for the precise path/blob list and exclusions, and [LICENSING.md](LICENSING.md) for the policy status. All other material remains outside this new grant; this is not a repository-wide license.
