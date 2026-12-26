@@ -114,4 +114,14 @@ class ContractTests(unittest.TestCase):
   self.assertEqual(spec['$schema'],'https://json-schema.org/draft/2020-12/schema')
   defs=spec['$defs'];self.assertEqual(set(defs['report']['required']),set(p.FIELDS));self.assertEqual(set(defs['receivingReport']['required']),set(p.FIELDS)|{'disposition'})
   self.assertFalse(defs['report']['additionalProperties']);self.assertFalse(defs['boundEnvelope']['additionalProperties'])
+ def test_native_embedded_null_is_not_object(self):
+  b=materialize({'edits':[]})
+  replacements=[(' + null + 4 + 12',' + " null " + 4 + 12'),(' + - + null + "{',' + - + " null " + "{')]
+  for old,new in replacements:
+   with self.subTest(field=old):
+    self.assertEqual(b['wire'].count(old),1)
+    w=b['wire'].replace(old,new,1)
+    # Lexically canonical row wire remains valid; the typed report contract must reject alternate embedded null.
+    self.assertTrue(p.row.expand(b['prior'],b['schema'],w))
+    with self.assertRaises(ValueError):p.validate_native(b['manifest'],b['prior'],b['schema'],w)
 if __name__=='__main__':unittest.main()
