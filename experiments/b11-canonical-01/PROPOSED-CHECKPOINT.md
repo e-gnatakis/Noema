@@ -124,6 +124,7 @@ No fact may be inferred merely from presence of its corresponding objects.
 | narrow-assertion | asserts | participant=C,proposition=P2,source_turn=t3 | t3 |
 | describes-observation | describes | proposition=P2,observation=O2 | t3 |
 | run-scope | recorded_in | observation=O2,run=RUN2 | t3 |
+| recorded-scope-limit | reported_recording_scope_limited_to | proposition=P2,observation=O2,run=RUN2 | t3 |
 | independent-check-absent | not_independently_verified | proposition=P2 | eb |
 | correction-proposal | correction_proposed | event_id=B11:corr:1,author=C,tracked_participant=A,target_context_id=B11:claim-slot:staging-reduction,old_version_ref=claim_1,proposed_replacement_ref=claim_2,source_turn=t3 | t3 |
 | causal-open | open_causal_question | question=Q1,status=open | t3 |
@@ -152,6 +153,12 @@ No fact may be inferred merely from presence of its corresponding objects.
 | excludes-original | excludes | current_referent_set=B11:current:8,excluded_version_ref=claim_1 | t8 |
 | nonendorsement-current | does_not_endorse | participant=B,target=B11:current:8 | t8 |
 | current-report | reports_current | report_id=B11:report:2,reporter=B,content_ref=B11:current:8,source_turn=t8 | t8 |
+
+The reported_recording_scope_limited_to fact preserves C's explicit t3
+recording-scope restriction (Run 2 only, not across staging); it cannot
+assert no actual reduction in another run or resolve other-run alternatives.
+This additional source distinction was identified independently during
+preimplementation review and was added before author fixture creation.
 
 Explicit roles of object references, case-local identity, fixed exact values
 and source origins in these tables are validation requirements. Predicates
