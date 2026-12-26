@@ -65,3 +65,5 @@ For a reusable handoff combining independent task and evidence verdicts, see the
 The [independent JavaScript receipt consumer](receipt-interop.md) checks cross-runtime canonical hashes and recorded-state consistency, not SX/count replay or authenticity.
 
 The [independent JavaScript discourse decoder](discourse-interop.md) implements exact canonical SX and typed ledger state, with frozen valid/invalid conformance and an explicit interoperability boundary. Neither reference proves truth or authorizes execution.
+
+An [actual Palmer cross-project handoff](palmer-handoff.md) uses the merged LibraryOfAlexandriAI public research packet, native SX, exact local evidence comparison, Python replay and independent JS decoding/integrity. It counts artifact path membership only, not scientific truth.
