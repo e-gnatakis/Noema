@@ -6,7 +6,7 @@ See [the frozen specification](SPECIFICATION.md) for wire and normalized grammar
 
 ## Quickstart
 
-Requires Python 3.12; standard library only. Use the profile /0.2 explicitly.
+Requires Python 3.12 or Node.js 22; standard runtime libraries only. Use the profile /0.2 explicitly. The Python examples below also have an [independent JavaScript codec](quantity-interop.md).
 
 ```sh
 python experiments/discourse-02/quantity_cli.py both <<'SX'
@@ -45,4 +45,4 @@ python experiments/discourse-02/freeze_quantity_vectors.py | cmp - experiments/d
 python -m unittest discover -s experiments/discourse-02 -v
 ```
 
-This implementation is Python only at this stage. Independent cross-runtime decoding of the new /0.2 profile and broader semantic/agent interoperability studies are future work. The original /0.1 JavaScript parser must reject the new header; no cross-runtime claim is made for /0.2. These are bounded conformance results, not foundation-model comparison, scientific verification, broad language superiority or a production-ready standard.
+A [separate JavaScript /0.2 codec](quantity-interop.md) now implements exact BigInt rational validation, canonical encode/decode, ledger state and explicit legacy-only projection. It matches the original frozen quantity cases, complete Python reference outputs, all 63 legacy vectors and separate differential tests. The original /0.1 JavaScript parser still rejects the new header. Wider independent implementations and semantic/agent studies remain future work; these are bounded cross-runtime codec conformance results, not foundation-model comparison, scientific verification, broad language superiority or a production-ready standard.
