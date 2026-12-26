@@ -1,9 +1,0 @@
-(frame (profile NOEMA-SX/0.2) (context pilot) (message B1)
-  (participants a) (lexicon run002_experimental_01)
-  (acts
-    (act a1 (speaker a) (op ASSERT) (item #i1) (author a)
-      (body (pred observe
-        (observer (pred participant (id a)))
-        (event (pred event (content (pred reduce (theme hf) (scope r2)))))
-        (scope r1)))))
-)
