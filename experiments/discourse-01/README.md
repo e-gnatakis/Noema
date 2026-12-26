@@ -55,3 +55,5 @@ See [Diagnostic 001](fresh-diagnostic-001.md), a new independently authored and 
 See also [Multiparty grammar reuse A/B](multiparty-reuse-001.md), measuring actual pinned public-artifact inspections and complete grammar distribution overhead across all three forms.
 
 See [Actual-artifact quality diagnostic](quality-actual-001.md) for a held-out conditional evidence task with free new IDs and a preserved semantic failure despite structural validity.
+
+See [Explicit task-contract checking and repair](task-contract.md) for a separate validator that catches valid-but-wrong task-specific terms without claiming truth or authority.
