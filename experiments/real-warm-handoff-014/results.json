@@ -1,0 +1,492 @@
+{
+  "profile": "NOEMA-REAL-WARM-HANDOFF/014",
+  "packet_sha256": "64257f16295fc2d5b813a092c267470d92639ffb8488483b218ff27dc8e41833",
+  "carrier_projections_exact": true,
+  "source_acquisition_shared_once_bytes": 3902,
+  "arms": {
+    "native": {
+      "phases": {
+        "setup": {
+          "components": [
+            {
+              "direction": "sent",
+              "bytes": 1767,
+              "sha256": "648c62fa88365833e8b0a33dec86b745d4aca62a120d1e37f0e9d6776bda5b6a",
+              "o200k_proxy_tokens": 439
+            },
+            {
+              "direction": "received",
+              "bytes": 9,
+              "sha256": "5d8db6b13b8f849dcd723e33b252ed38ac72350e7488c7ebfebef629b518ab01",
+              "o200k_proxy_tokens": 2
+            }
+          ],
+          "total": {
+            "bytes": 1776,
+            "o200k_proxy_tokens": 441
+          },
+          "retries": 0
+        },
+        "batch1": {
+          "components": [
+            {
+              "direction": "sent",
+              "bytes": 235,
+              "sha256": "ec70666f80d2005d6450454e55bcb5760cbb3639b4a2d6483d14927c2601c10a",
+              "o200k_proxy_tokens": 75
+            },
+            {
+              "direction": "received",
+              "bytes": 737,
+              "sha256": "b8cb394a3313aee12d3f59af7a8925e0131218bea483db6a64d8bcdaaa7159db",
+              "o200k_proxy_tokens": 232
+            }
+          ],
+          "total": {
+            "bytes": 972,
+            "o200k_proxy_tokens": 307
+          },
+          "retries": 0
+        },
+        "batch2": {
+          "components": [
+            {
+              "direction": "sent",
+              "bytes": 248,
+              "sha256": "7d4c539a085e4c66657e2b1e18d2965c40eab1eabd3c5ecaaef27793975abd87",
+              "o200k_proxy_tokens": 72
+            },
+            {
+              "direction": "received",
+              "bytes": 759,
+              "sha256": "0043e9dbdece89af4a45dd3ed2bd6726d7c95dab95eb0caa3a1a1245d19841c5",
+              "o200k_proxy_tokens": 228
+            }
+          ],
+          "total": {
+            "bytes": 1007,
+            "o200k_proxy_tokens": 300
+          },
+          "retries": 0
+        }
+      },
+      "cold_first_batch": {
+        "bytes": 2748,
+        "o200k_proxy_tokens": 748
+      },
+      "warm_second_batch": {
+        "bytes": 1007,
+        "o200k_proxy_tokens": 300
+      },
+      "full_two_batches": {
+        "bytes": 3755,
+        "o200k_proxy_tokens": 1048
+      },
+      "quality": {
+        "ack_exact": true,
+        "batch1": {
+          "valid_shape": true,
+          "exact_sender_projection": true,
+          "exact_records": 2
+        },
+        "batch2": {
+          "valid_shape": true,
+          "exact_sender_projection": true,
+          "exact_records": 2
+        }
+      },
+      "fallback_used": false,
+      "decoded_records": [
+        {
+          "id": "c1",
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "strict-rounding-candidate",
+            "target": "0.995479004577296"
+          },
+          "predicate": "strict-rounding-accepted",
+          "subject": "0.995479004577296",
+          "polarity": "affirm",
+          "evidence": [
+            "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          ]
+        },
+        {
+          "id": "c2",
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "strict-rounding-candidate",
+            "target": "0.995479004577297"
+          },
+          "predicate": "strict-rounding-accepted",
+          "subject": "0.995479004577297",
+          "polarity": "deny",
+          "evidence": [
+            "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          ]
+        },
+        {
+          "id": "c3",
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "study",
+            "target": "Longley-intercept"
+          },
+          "predicate": "native-profile-executed",
+          "subject": "Longley-replay",
+          "polarity": "deny",
+          "evidence": [
+            "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          ]
+        },
+        {
+          "id": "c4",
+          "actor": "LibraryOfAlexandriAI",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "provider-query",
+            "target": "OpenAlex-field-3100"
+          },
+          "predicate": "provider-total-known",
+          "subject": "OpenAlex-field-3100-pilot",
+          "polarity": "deny",
+          "evidence": [
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/9bd0f5557b88af16e949d6a71cd30785efdb48b1/examples/paper-inbox/actual-pilot-network-unavailable.json"
+          ]
+        }
+      ]
+    },
+    "json": {
+      "phases": {
+        "setup": {
+          "components": [
+            {
+              "direction": "sent",
+              "bytes": 1737,
+              "sha256": "c8689015e3c74a8bd2393f4a2e1e7c31ff51e071c5daaaab3d408c806d007022",
+              "o200k_proxy_tokens": 425
+            },
+            {
+              "direction": "received",
+              "bytes": 9,
+              "sha256": "5d8db6b13b8f849dcd723e33b252ed38ac72350e7488c7ebfebef629b518ab01",
+              "o200k_proxy_tokens": 2
+            }
+          ],
+          "total": {
+            "bytes": 1746,
+            "o200k_proxy_tokens": 427
+          },
+          "retries": 0
+        },
+        "batch1": {
+          "components": [
+            {
+              "direction": "sent",
+              "bytes": 421,
+              "sha256": "c0edafb4a91d3221d46b36cb3be00d3c4d09a3061f97d86963421b7c5e7a8dba",
+              "o200k_proxy_tokens": 123
+            },
+            {
+              "direction": "received",
+              "bytes": 737,
+              "sha256": "b8cb394a3313aee12d3f59af7a8925e0131218bea483db6a64d8bcdaaa7159db",
+              "o200k_proxy_tokens": 232
+            }
+          ],
+          "total": {
+            "bytes": 1158,
+            "o200k_proxy_tokens": 355
+          },
+          "retries": 0
+        },
+        "batch2": {
+          "components": [
+            {
+              "direction": "sent",
+              "bytes": 434,
+              "sha256": "ac52f5f268b359d3773d2ebb47d791745aa47d20d1ffca00ff184c1f3d6fa6bb",
+              "o200k_proxy_tokens": 122
+            },
+            {
+              "direction": "received",
+              "bytes": 759,
+              "sha256": "0043e9dbdece89af4a45dd3ed2bd6726d7c95dab95eb0caa3a1a1245d19841c5",
+              "o200k_proxy_tokens": 228
+            }
+          ],
+          "total": {
+            "bytes": 1193,
+            "o200k_proxy_tokens": 350
+          },
+          "retries": 0
+        }
+      },
+      "cold_first_batch": {
+        "bytes": 2904,
+        "o200k_proxy_tokens": 782
+      },
+      "warm_second_batch": {
+        "bytes": 1193,
+        "o200k_proxy_tokens": 350
+      },
+      "full_two_batches": {
+        "bytes": 4097,
+        "o200k_proxy_tokens": 1132
+      },
+      "quality": {
+        "ack_exact": true,
+        "batch1": {
+          "valid_shape": true,
+          "exact_sender_projection": true,
+          "exact_records": 2
+        },
+        "batch2": {
+          "valid_shape": true,
+          "exact_sender_projection": true,
+          "exact_records": 2
+        }
+      },
+      "fallback_used": false,
+      "decoded_records": [
+        {
+          "id": "c1",
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "strict-rounding-candidate",
+            "target": "0.995479004577296"
+          },
+          "predicate": "strict-rounding-accepted",
+          "subject": "0.995479004577296",
+          "polarity": "affirm",
+          "evidence": [
+            "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          ]
+        },
+        {
+          "id": "c2",
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "strict-rounding-candidate",
+            "target": "0.995479004577297"
+          },
+          "predicate": "strict-rounding-accepted",
+          "subject": "0.995479004577297",
+          "polarity": "deny",
+          "evidence": [
+            "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          ]
+        },
+        {
+          "id": "c3",
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "study",
+            "target": "Longley-intercept"
+          },
+          "predicate": "native-profile-executed",
+          "subject": "Longley-replay",
+          "polarity": "deny",
+          "evidence": [
+            "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          ]
+        },
+        {
+          "id": "c4",
+          "actor": "LibraryOfAlexandriAI",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "provider-query",
+            "target": "OpenAlex-field-3100"
+          },
+          "predicate": "provider-total-known",
+          "subject": "OpenAlex-field-3100-pilot",
+          "polarity": "deny",
+          "evidence": [
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/9bd0f5557b88af16e949d6a71cd30785efdb48b1/examples/paper-inbox/actual-pilot-network-unavailable.json"
+          ]
+        }
+      ]
+    },
+    "english": {
+      "phases": {
+        "setup": {
+          "components": [
+            {
+              "direction": "sent",
+              "bytes": 1703,
+              "sha256": "66d2e755d664c843afc792e3a2f2db094019ae9500a0c082cd2981b5e72f52fc",
+              "o200k_proxy_tokens": 407
+            },
+            {
+              "direction": "received",
+              "bytes": 9,
+              "sha256": "5d8db6b13b8f849dcd723e33b252ed38ac72350e7488c7ebfebef629b518ab01",
+              "o200k_proxy_tokens": 2
+            }
+          ],
+          "total": {
+            "bytes": 1712,
+            "o200k_proxy_tokens": 409
+          },
+          "retries": 0
+        },
+        "batch1": {
+          "components": [
+            {
+              "direction": "sent",
+              "bytes": 286,
+              "sha256": "ad3a163fbcdd44bf849cdbd1fccf2534678e2fd7b83fbed1a56201367c1085c0",
+              "o200k_proxy_tokens": 81
+            },
+            {
+              "direction": "received",
+              "bytes": 737,
+              "sha256": "b8cb394a3313aee12d3f59af7a8925e0131218bea483db6a64d8bcdaaa7159db",
+              "o200k_proxy_tokens": 232
+            }
+          ],
+          "total": {
+            "bytes": 1023,
+            "o200k_proxy_tokens": 313
+          },
+          "retries": 0
+        },
+        "batch2": {
+          "components": [
+            {
+              "direction": "sent",
+              "bytes": 296,
+              "sha256": "448b3778b2c35dcb3ef2e5e534b2240e7246739cd31606841f85607e4c567ff6",
+              "o200k_proxy_tokens": 78
+            },
+            {
+              "direction": "received",
+              "bytes": 759,
+              "sha256": "0043e9dbdece89af4a45dd3ed2bd6726d7c95dab95eb0caa3a1a1245d19841c5",
+              "o200k_proxy_tokens": 228
+            }
+          ],
+          "total": {
+            "bytes": 1055,
+            "o200k_proxy_tokens": 306
+          },
+          "retries": 0
+        }
+      },
+      "cold_first_batch": {
+        "bytes": 2735,
+        "o200k_proxy_tokens": 722
+      },
+      "warm_second_batch": {
+        "bytes": 1055,
+        "o200k_proxy_tokens": 306
+      },
+      "full_two_batches": {
+        "bytes": 3790,
+        "o200k_proxy_tokens": 1028
+      },
+      "quality": {
+        "ack_exact": true,
+        "batch1": {
+          "valid_shape": true,
+          "exact_sender_projection": true,
+          "exact_records": 2
+        },
+        "batch2": {
+          "valid_shape": true,
+          "exact_sender_projection": true,
+          "exact_records": 2
+        }
+      },
+      "fallback_used": false,
+      "decoded_records": [
+        {
+          "id": "c1",
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "strict-rounding-candidate",
+            "target": "0.995479004577296"
+          },
+          "predicate": "strict-rounding-accepted",
+          "subject": "0.995479004577296",
+          "polarity": "affirm",
+          "evidence": [
+            "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          ]
+        },
+        {
+          "id": "c2",
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "strict-rounding-candidate",
+            "target": "0.995479004577297"
+          },
+          "predicate": "strict-rounding-accepted",
+          "subject": "0.995479004577297",
+          "polarity": "deny",
+          "evidence": [
+            "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          ]
+        },
+        {
+          "id": "c3",
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "study",
+            "target": "Longley-intercept"
+          },
+          "predicate": "native-profile-executed",
+          "subject": "Longley-replay",
+          "polarity": "deny",
+          "evidence": [
+            "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          ]
+        },
+        {
+          "id": "c4",
+          "actor": "LibraryOfAlexandriAI",
+          "mode": "reported",
+          "certainty": "certain",
+          "scope": {
+            "dimension": "provider-query",
+            "target": "OpenAlex-field-3100"
+          },
+          "predicate": "provider-total-known",
+          "subject": "OpenAlex-field-3100-pilot",
+          "polarity": "deny",
+          "evidence": [
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/9bd0f5557b88af16e949d6a71cd30785efdb48b1/examples/paper-inbox/actual-pilot-network-unavailable.json"
+          ]
+        }
+      ]
+    }
+  },
+  "limits": "Visible exact application messages, excludes platform routing/hidden context, SDK framing, actual prefix caching, model/provider billing. Each phase one actual turn; warm means reuse of explicit recipient context from previous phase, not verified provider cache. Offline proxy separately tokenizes each message, not actual runtime tokens. Source acquisition shared once is separate from carrier exchanges. Scope is one bounded public-source task, not statistical independence or general superiority.",
+  "tokenizer": {
+    "version": "0.12.0",
+    "encoding": "o200k_base",
+    "network_attempts": [],
+    "byte_roundtrip_exact": true
+  }
+}
