@@ -1,0 +1,19 @@
+# Independent source/grammar author review
+
+Reviewed the pinned public synthetic packet at 3af0c188497190302f3ef152659af929a63970a4 (packet SHA-256 9f81581d785816c6eafa6a65f786e05a4632aabe69a594868312e979d314d783), working draft (SHA-256 000f0b8d5b987bf17c0bb84534aacb3ba4c0916d4be4df968775b00e13ea1e0d), and historical schema (SHA-256 e8d75da32793adbb8c7f96d94a7f179e55aeb1326831de55f8993f3c2dc8ecf4). The nine historical schema observations are diagnostics of the unmerged draft, not proof of semantic equivalence.
+
+## Source basis and limitations
+
+- Part II t1 asserts the broad policy-related reduction; t2 attributes it to A and explicitly reports B's own lack of checking. T5 separately clarifies that reporting was non-endorsement, and repeats B's self-report. Do not equate these with rejection, objective falsity or another participant's lack of checking.
+- T3 states a recorded reduction limited to run 2 rather than staging as a whole; the referent is the failed-handshake reduction from t1 (both historical annotations identify it). The policy link remains unknown. **Scope limitation must not be reduced to mere membership in Run 2 or interpreted as a negative result elsewhere.** A proposed explicit reported scope limit should preserve the exclusion of staging-wide recording without inferring any other-run observation.
+- T3 correction proposal and t4 A's explicit current-use adoption are distinct; t7 directs retention of the old version in history. Current use and history are distinct; neither establishes physical falsity nor authenticates an actor.
+- T6 reports incomplete export and unresolved magnitude, not zero magnitude nor absence of the reported recording. T7 A assigns a disputed label to the measurement pending completion of that export; the label is not a verified contradiction.
+- T8 B's current reference excludes the initial broad statement, and reports without endorsement; no attributed source participant is supplied for this report.
+- Parts I, III and IV collectively support four unresolved alternatives: other-run coverage not established versus checked; magnitude-only versus broader measurement target; unresolved pending data versus actively contested; observation plus qualification versus wider referent including the open causal question. Alternative labels are interpretations, not competing physical claims or selections. The public packet's evidence boundary establishes only absence of independent verification in the supplied material.
+- D01–D15 are reasonable finite-checkpoint design resolutions of the documented draft gaps, subject to the above recorded-scope issue. In particular P2's metric, t2 and t8 records are grounded additions, not silent v0.3.2 changes. SourceAnnotation objects index the public portions of the packet, not actual independent telemetry or private author state. Exact IDs, canonical shapes, origin sets, and unordered serialization membership are engineering conventions of this separate proposal.
+
+No candidate carrier, runtime validator, independent model comparison, underlying telemetry, general semantic conformance, or truth assessment was consulted or established by this authoring step. A finite source-case fixture tests the proposed representation, not a reconstruction benchmark.
+
+## D16 resolution accepted before fixture creation
+
+The revised proposal commit 6959c87a2b497e18d1f4cb4bfda10d582f5cab0f (SHA-256 e329b0ef8e1cb45bff8b86f0c685c37fc1d9f9cbe977ce8c9d9715b011cd6dc0) explicitly adds the t3 reported recording scope limitation with P2, O2 and RUN2. This resolves the identified omission without asserting outcomes in other runs. D16 was agreed and reviewed before writing the successful author fixture. The fixture follows the revised proposal alone: 37 objects, 38 facts, 37 object-origin records, and four unselected two-reading sets. No validator or implementation, hidden state, additional sources, or candidate carrier was consulted.
