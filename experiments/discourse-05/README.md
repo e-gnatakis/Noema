@@ -33,4 +33,4 @@ python experiments/discourse-05/freeze_causal_vectors.py | cmp - experiments/dis
 python -m unittest discover -s experiments/discourse-05 -v
 ```
 
-This is initially Python-only and bounded conformance on fictional examples. It does not complete the B11 semantic-conformance contract, whose candidate projections, plural alternatives, and participant-specific proposal/adoption remain separate work. There is no independent physical validation, authority, causal inference, broad communication superiority or ratified production language.
+The separate JavaScript implementation provides the same commands using `node experiments/discourse-05/causal_decoder.mjs`. It extends the existing direct JS ordered ledger without changing earlier profiles or Python sources. See [interop evidence](causal-interop.md). This is bounded conformance on fictional examples. It does not complete the B11 semantic-conformance contract, whose candidate projections, plural alternatives, and participant-specific proposal/adoption remain separate work. There is no independent physical validation, authority, causal inference, broad communication superiority or ratified production language.
