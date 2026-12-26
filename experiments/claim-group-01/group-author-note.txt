@@ -1,0 +1,9 @@
+Independent preimplementation author record
+Specification commit 8d4d2c9fac595dfafdcb4c12f25cf16baffc1a26
+Specification SHA256: 9120ddcfe945911fd3e4c75dc9407429647d3bba2249b6ad6d779b788dc0d3a7
+Exact grammar-only author fixture SHA256 before reference outputs: 39d53f61a4d4275eb8932aab3782fd3cf405185430af47255c7578dc5a487880
+Final fixture SHA256: 60cf8eb015cad3995b1f1bdf28184465b2148a370584a1a971bbb6c55a76a5af
+
+The fictional positive native append lines and exact compact rows were separately authored from the written grammar and manually prescribed contiguous group boundaries. Header digest and byte hashes were calculated from those exact strings, not a compressor. The 99 cases comprise 5 positive roundtrips and 94 expected ValueError controls. Native validity labels (21 explicit negatives) were cross-checked against the existing native decoder AFTER fixture generation, along with exact native roundtrip, combined normalized and full state for all positives. All verified. Negative compact syntax cases rely on the written grammar and are not runtime-validated yet.
+
+No blocking ambiguity found. Actor follows native identifier rules, not free quoted text; group scopes and evidence are mandatory prior references. Wire and native bounds coexist; the native record bound dominates achievable valid group-line totals. Bounds using compact repeats are explicitly represented by prefix + repeat*count + suffix. Python invalid Unicode cases use escaped surrogate strings in JSON; API ValueError is expected, not bytes conversion. No source was fetched or external evaluator used.
