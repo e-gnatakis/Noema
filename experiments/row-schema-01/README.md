@@ -51,3 +51,7 @@ This is only an optimistic comparison against the original **cold** baselines: 5
 ## Subsequent actual reuse trial
 
 [Real008](real-reuse-008.md) tested genuine installed-schema reuse across three separate source tasks with matched reuse opportunity for ordinary JSON and natural English. Native raw replies were smaller, but actual complete application bytes remained larger than both. Native and JSON achieved exact receiving answers; English exhibited a repeated missing identity field. No general superiority established.
+
+## Efficiency-specific preflight
+
+[Preflight 009](efficiency-preflight-009.md) reconstructed exact shared priors and used explicit shared flags across three six-report public source batches. Complete prospective application cost remained larger than compact named JSON and labeled English once installation was included. No live model trial was warranted on this evidence.
