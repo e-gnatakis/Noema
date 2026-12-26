@@ -46,6 +46,20 @@ class BranchTests(unittest.TestCase):
   for fn,args,code in tests:
    with self.subTest(code=code,value=repr(args)[:90]),self.assertRaises(p.BranchError)as e:fn(*args)
    self.assertEqual(e.exception.code,code)
+ def test_multi_condition_precedence(self):
+  prior=CASES[0]['args']['prior']
+  append='\n'.join('(scope x%d a group %s%d)'%(i,'x'*1000,i) for i in range(20))
+  packet=p.prepare(prior,'large','a',append);malformed='x'*p.MAX_PACKET_BYTES
+  self.assertGreater(len(packet.encode())+len(malformed),p.MAX_BUNDLE_BYTES)
+  with self.assertRaises(p.BranchError)as e:p.merge(prior,[packet,malformed])
+  self.assertEqual(e.exception.code,'BAD_PACKET')
+  wrong=json.dumps([p.PROFILE,'0'*64,'huge','a','\\'*p.MAX_TRANSCRIPT],ensure_ascii=False,separators=(',',':'))
+  self.assertLessEqual(len(wrong.encode()),p.MAX_PACKET_BYTES)
+  self.assertGreater(len(packet.encode())+len(wrong.encode()),p.MAX_BUNDLE_BYTES)
+  with self.assertRaises(p.BranchError)as e:p.merge(prior,[packet,wrong])
+  self.assertEqual(e.exception.code,'PRIOR_MISMATCH')
+  with self.assertRaises(p.BranchError)as e:p.merge(prior,[packet,packet])
+  self.assertEqual(e.exception.code,'BRANCH_DUPLICATE')
  def test_cli_exact_bytes_order_and_fail_closed(self):
   cli=HERE/'parallel_cli.py';c=next(x for x in CASES if x['operation']=='merge'and 'error'not in x['expected']and len(x['args']['packets'])==2);prior=c['args']['prior'];packets=c['args']['packets'];exp=c['expected']
   def run(args,data=b''):return subprocess.run([sys.executable,str(cli),*args],input=data,capture_output=True,check=False)
@@ -59,6 +73,10 @@ class BranchTests(unittest.TestCase):
    f=root/'b0.json'
    for data,code in [(b'\xff','BAD_PACKET'),(b'x'*(p.MAX_PACKET_BYTES+2),'LIMIT'),((packets[0]+'\n\n').encode(),'BAD_PACKET'),((packets[0]+' ').encode(),'BAD_PACKET')]:f.write_bytes(data);reject(run(args),code)
    f.unlink();reject(run(args),'BAD_PACKET')
+   # Earlier semantic refusal takes precedence over a later missing file.
+   x=json.loads(packets[0]);x[1]='0'*64;f.write_text(json.dumps(x,ensure_ascii=False,separators=(',',':')))
+   later=root/'b1.json';later.unlink();reject(run(args),'PRIOR_MISMATCH')
+   f.unlink()
    base.write_bytes(b'\xff');reject(run(args),'BAD_PACKET')
    base.write_bytes((prior+'\n\n').encode());reject(run(args),'BAD_PRIOR')
    base.write_bytes((prior+'\n').encode());reject(run(['prepare','--prior-file',str(base),'--branch-id','A','--speaker','a'],b'\xff'),'BAD_PACKET')
