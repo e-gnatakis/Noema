@@ -1,0 +1,2489 @@
+{
+  "profile": "NOEMA-CAUSAL-JS-REFERENCE-FREEZE/0.1",
+  "python_reference_commit": "6fde5afc51aadb2b6d53db1d1a3475dc277d22cf",
+  "causal_vectors_sha256": "282616e13c8e5405e476f8dc491e0ec2606643d42651e0861187ad25520fdef8",
+  "method": "Exact full Python reference normalized and state outputs on unchanged independently expected precode cases; frozen before JS code. Reference comparison, not new independent semantic gold or scientific truth.",
+  "cases": [
+    {
+      "name": "affirmed_report_independent_scopes_certainty",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "context",
+            "target": "sample"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "earlier"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "later"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/fictional"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Team",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "a",
+            "actor": "Witness",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Analyst",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 7,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "denied_relation_does_not_deny_anchors",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "context",
+            "target": "sample"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "earlier"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "later"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/fictional"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Team",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "a",
+            "actor": "Witness",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c4",
+            "speaker": "b",
+            "actor": "Analyst",
+            "mode": "observed",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "b",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c4": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "explicit_denied_answer_resolves_question",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "context",
+            "target": "sample"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "earlier"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "later"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/fictional"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Team",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "a",
+            "actor": "Witness",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "b",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "claim",
+            "id": "c4",
+            "speaker": "b",
+            "actor": "Analyst",
+            "mode": "observed",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "answer",
+            "id": "a1",
+            "speaker": "a",
+            "question": "q1",
+            "claim": "c4"
+          },
+          {
+            "type": "depend",
+            "id": "d1",
+            "speaker": "a",
+            "scope": "s1",
+            "target": "followup",
+            "condition": "resolved",
+            "prerequisite": "q1"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 10,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c4": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "reversed_pair_distinct_no_inferred_conflict",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "context",
+            "target": "sample"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "earlier"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "later"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/fictional"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Team",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "a",
+            "actor": "Witness",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Analyst",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c4",
+            "speaker": "b",
+            "actor": "Analyst",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c2",
+              "effect_claim": "c1",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active",
+          "c4": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "withdrawn_endpoint_before_causal_claim_and_question",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "context",
+            "target": "sample"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "earlier"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "later"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/fictional"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Team",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "a",
+            "actor": "Witness",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "withdraw",
+            "id": "w1",
+            "speaker": "b",
+            "actor": "Team",
+            "old": "c1",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Analyst",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "b",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 9,
+        "claim_states": {
+          "c1": "withdrawn",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "withdrawn",
+            "effect": "active"
+          },
+          "q1": {
+            "cause": "withdrawn",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "endpoint_correction_after_answer_keeps_exact_resolution",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "context",
+            "target": "sample"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "earlier"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "later"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/fictional"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Team",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "a",
+            "actor": "Witness",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "b",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Analyst",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "answer",
+            "id": "a1",
+            "speaker": "a",
+            "question": "q1",
+            "claim": "c3"
+          },
+          {
+            "type": "depend",
+            "id": "d1",
+            "speaker": "a",
+            "scope": "s1",
+            "target": "followup",
+            "condition": "resolved",
+            "prerequisite": "q1"
+          },
+          {
+            "type": "claim",
+            "id": "c5",
+            "speaker": "b",
+            "actor": "Team",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "correct",
+            "id": "r2",
+            "speaker": "b",
+            "actor": "Team",
+            "old": "c1",
+            "new": "c5",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 12,
+        "claim_states": {
+          "c1": "superseded",
+          "c2": "active",
+          "c3": "active",
+          "c5": "active"
+        },
+        "successors": {
+          "c1": "c5"
+        },
+        "conflict_states": {},
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "superseded",
+            "effect": "active"
+          },
+          "c3": {
+            "cause": "superseded",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "causal_correction_stales_answer_preserves_stance",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "context",
+            "target": "sample"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "earlier"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "later"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/fictional"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Team",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "a",
+            "actor": "Witness",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "b",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Analyst",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "answer",
+            "id": "a1",
+            "speaker": "a",
+            "question": "q1",
+            "claim": "c3"
+          },
+          {
+            "type": "depend",
+            "id": "d1",
+            "speaker": "a",
+            "scope": "s1",
+            "target": "followup",
+            "condition": "resolved",
+            "prerequisite": "q1"
+          },
+          {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "b",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c3",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c4",
+            "speaker": "b",
+            "actor": "Analyst",
+            "mode": "observed",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "correct",
+            "id": "r1",
+            "speaker": "a",
+            "actor": "Analyst",
+            "old": "c3",
+            "new": "c4",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 13,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "superseded",
+          "c4": "active"
+        },
+        "successors": {
+          "c3": "c4"
+        },
+        "conflict_states": {},
+        "open_states": {
+          "q1": "stale"
+        },
+        "dependency_states": {
+          "d1": "unknown"
+        },
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "superseded"
+        },
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "explicit_causal_reanswer_and_conflict",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "context",
+            "target": "sample"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "earlier"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "event",
+            "target": "later"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/fictional"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Team",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "a",
+            "actor": "Witness",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "b",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Analyst",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "answer",
+            "id": "a1",
+            "speaker": "a",
+            "question": "q1",
+            "claim": "c3"
+          },
+          {
+            "type": "depend",
+            "id": "d1",
+            "speaker": "a",
+            "scope": "s1",
+            "target": "followup",
+            "condition": "resolved",
+            "prerequisite": "q1"
+          },
+          {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "b",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c3",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c4",
+            "speaker": "b",
+            "actor": "Analyst",
+            "mode": "observed",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "conflict",
+            "id": "f1",
+            "speaker": "a",
+            "left": "c3",
+            "right": "c4"
+          },
+          {
+            "type": "correct",
+            "id": "r1",
+            "speaker": "a",
+            "actor": "Analyst",
+            "old": "c3",
+            "new": "c4",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "answer",
+            "id": "a2",
+            "speaker": "a",
+            "question": "q1",
+            "claim": "c4"
+          },
+          {
+            "type": "withdraw",
+            "id": "w2",
+            "speaker": "a",
+            "actor": "Witness",
+            "old": "c2",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "fictional",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 16,
+        "claim_states": {
+          "c1": "active",
+          "c2": "withdrawn",
+          "c3": "superseded",
+          "c4": "active"
+        },
+        "successors": {
+          "c3": "c4"
+        },
+        "conflict_states": {
+          "f1": "historical"
+        },
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "superseded"
+        },
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "active",
+            "effect": "withdrawn"
+          },
+          "c3": {
+            "cause": "active",
+            "effect": "withdrawn"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "withdrawn"
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong_outer_scope",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "forward_endpoint",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "source_endpoint",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "observation_not_occurrence",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "fact_not_occurrence",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "denied_anchor",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "identical_endpoint",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "reversed_answer",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "direct_causal_affirm_dependency",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "direct_causal_allpass_dependency",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "malformed_causal_extra_field",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "recursive_causal_endpoint",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "query_forward_endpoint",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "unbound_causal_source",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "wrong_endpoint_scope_despite_valid_references",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "uncertain_causal_answer",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_uncertain_occurrence_anchor_allowed",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "report",
+            "target": "sample-A"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-A"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-B"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "raised",
+                "subject": "input",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "changed",
+                "subject": "output",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Reporter",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 7,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "boundary_query_requires_explicit_answer",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "report",
+            "target": "sample-A"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-A"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-B"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "raised",
+                "subject": "input",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "changed",
+                "subject": "output",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Reporter",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "boundary_reverse_signature_is_distinct",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "report",
+            "target": "sample-A"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-A"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-B"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "raised",
+                "subject": "input",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "changed",
+                "subject": "output",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Reporter",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c4",
+            "speaker": "a",
+            "actor": "Reporter",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c2",
+              "effect_claim": "c1",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active",
+          "c4": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "boundary_endpoint_withdraw_does_not_stale_answer",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "report",
+            "target": "sample-A"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-A"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-B"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "raised",
+                "subject": "input",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "changed",
+                "subject": "output",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Reporter",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "answer",
+            "id": "a1",
+            "speaker": "b",
+            "question": "q1",
+            "claim": "c3"
+          },
+          {
+            "type": "depend",
+            "id": "d1",
+            "speaker": "a",
+            "scope": "s1",
+            "target": "report",
+            "condition": "resolved",
+            "prerequisite": "q1"
+          },
+          {
+            "type": "withdraw",
+            "id": "w1",
+            "speaker": "b",
+            "actor": "Author",
+            "old": "c2",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 11,
+        "claim_states": {
+          "c1": "active",
+          "c2": "withdrawn",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "withdrawn"
+          },
+          "q1": {
+            "cause": "active",
+            "effect": "withdrawn"
+          }
+        }
+      }
+    },
+    {
+      "name": "boundary_stance_on_causal_claim",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "report",
+            "target": "sample-A"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-A"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-B"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "raised",
+                "subject": "input",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "changed",
+                "subject": "output",
+                "scope": "s3"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Reporter",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c3",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "active"
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "boundary_no_self_coreference_for_identical_descriptions",
+      "valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "report",
+            "target": "sample-A"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-A"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "occurrence",
+            "target": "run-B"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "raised",
+                "subject": "input",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "raised",
+                "subject": "input",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Reporter",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 7,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "boundary_ref_to_other_relation",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_ref_to_scope",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_ref_to_source",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_missing_future_claim",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_ref_to_stance",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_duplicate_endpoint",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_query_denied_endpoint",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_quant_anchor",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_observation_anchor",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_wrong_causal_scope",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_unknown_relation_polarity",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_query_polarity_not_legal",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_relation_claim_missing_polarity",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_wrong_answer_signature",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_uncertain_answer",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_direct_all_pass",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_direct_affirm",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    },
+    {
+      "name": "boundary_wrong_actor_correction",
+      "valid": false,
+      "normalized": null,
+      "state": null
+    }
+  ]
+}
