@@ -1,0 +1,232 @@
+{
+  "profile": "NOEMA-ARCHIVE-HANDOFF/016",
+  "prior": "(hello NOEMA-DISCOURSE/0.1 antt016 a b)\n(scope s1 a tracker latest-AnTT-observed-execution)\n(source e1 a https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/docs/RESEARCH_BASIS_2026-12-26.md)\n(source e2 a https://github.com/e-gnatakis/AXIOM/blob/102f7381d6017dd063a992376c17f22838dc1225/docs/ANTT_TRUSTED_FIXTURE_EXPERIMENT.md)\n(claim c1 a AXIOM reported s1 certain (fact workflow-executed AnTT-trusted-fixture deny) (evidence e1))\n(claim c2 a AXIOM reported s1 certain (fact workflow-executed AnTT-trusted-fixture deny) (evidence e2))",
+  "prior_sha256": "fdcb92c618f46aba09c4759e28285320b0c02a150ade6de2223f9f3bd19ac39b",
+  "source_pins": {
+    "e1": {
+      "url": "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/docs/RESEARCH_BASIS_2026-12-26.md",
+      "sha256": "f2b25578015ad844a9c77790b18e3e56d4d05cb80651b651399942f32f189660",
+      "bytes": 8061,
+      "blob": "25cb5fe22ef547612f5bd1996d3030ba6c82b49f"
+    },
+    "e2": {
+      "url": "https://github.com/e-gnatakis/AXIOM/blob/102f7381d6017dd063a992376c17f22838dc1225/docs/ANTT_TRUSTED_FIXTURE_EXPERIMENT.md",
+      "sha256": "a136af710d319d4788dc755d50eb3d86b0c1bd15a9be33f31e2f4913380702b9",
+      "bytes": 5396,
+      "blob": "80e4ba8a632e3eeb988221cd705531c2759eb88b"
+    },
+    "e3": {
+      "url": "https://github.com/e-gnatakis/AXIOM/blob/749f210a8b9ae36bc9ee1f00357145f1fd723c92/research/antt-trusted-fixture/run-51921719426.json",
+      "sha256": "b072b1319825964d6126cd5b4284f67981eb88ca78e0a3a498a1f1af5b087f66",
+      "bytes": 5235,
+      "blob": "fdb3d0a1fa8528996b98349ddf378164126eb0de"
+    }
+  },
+  "independent_fixture_sha256": "7aa695a6828c99b7eeafa49824a83ce220c42cd1dcb8900399a61060b4a449c7",
+  "contract": {
+    "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+    "speaker": "b",
+    "prior_sha256": "fdcb92c618f46aba09c4759e28285320b0c02a150ade6de2223f9f3bd19ac39b",
+    "roles": [
+      {
+        "role": "tracker_scope",
+        "origin": "prior",
+        "type": "scope",
+        "id": "s1",
+        "equals": {
+          "dimension": "tracker",
+          "target": "latest-AnTT-observed-execution",
+          "speaker": "a"
+        },
+        "refs": {}
+      },
+      {
+        "role": "historical_e1",
+        "origin": "prior",
+        "type": "source",
+        "id": "e1",
+        "equals": {
+          "url": "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/docs/RESEARCH_BASIS_2026-12-26.md",
+          "speaker": "a"
+        },
+        "refs": {}
+      },
+      {
+        "role": "historical_e2",
+        "origin": "prior",
+        "type": "source",
+        "id": "e2",
+        "equals": {
+          "url": "https://github.com/e-gnatakis/AXIOM/blob/102f7381d6017dd063a992376c17f22838dc1225/docs/ANTT_TRUSTED_FIXTURE_EXPERIMENT.md",
+          "speaker": "a"
+        },
+        "refs": {}
+      },
+      {
+        "role": "designated_old",
+        "origin": "prior",
+        "type": "claim",
+        "id": "c1",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "workflow-executed",
+            "subject": "AnTT-trusted-fixture"
+          },
+          "speaker": "a"
+        },
+        "refs": {}
+      },
+      {
+        "role": "preserved_old",
+        "origin": "prior",
+        "type": "claim",
+        "id": "c2",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "workflow-executed",
+            "subject": "AnTT-trusted-fixture"
+          },
+          "speaker": "a"
+        },
+        "refs": {}
+      },
+      {
+        "role": "new_source",
+        "origin": "new",
+        "type": "source",
+        "equals": {
+          "url": "https://github.com/e-gnatakis/AXIOM/blob/749f210a8b9ae36bc9ee1f00357145f1fd723c92/research/antt-trusted-fixture/run-51921719426.json"
+        },
+        "refs": {}
+      },
+      {
+        "role": "positive_scope",
+        "origin": "new",
+        "type": "scope",
+        "equals": {
+          "dimension": "fixture",
+          "target": "positive-slow"
+        },
+        "refs": {}
+      },
+      {
+        "role": "negative_scope",
+        "origin": "new",
+        "type": "scope",
+        "equals": {
+          "dimension": "fixture",
+          "target": "negative-slow"
+        },
+        "refs": {}
+      },
+      {
+        "role": "updated_tracker",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "workflow-executed",
+            "subject": "AnTT-trusted-fixture"
+          }
+        },
+        "refs": {
+          "scope": "tracker_scope",
+          "evidence": [
+            "new_source"
+          ]
+        }
+      },
+      {
+        "role": "target_correction",
+        "origin": "new",
+        "type": "correct",
+        "equals": {
+          "actor": "AXIOM"
+        },
+        "refs": {
+          "old": "designated_old",
+          "new": "updated_tracker",
+          "evidence": [
+            "historical_e1",
+            "new_source"
+          ]
+        }
+      },
+      {
+        "role": "positive_checked",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "qualified-named-theorem-checked",
+            "subject": "axiomfixture.nat_add_zero"
+          }
+        },
+        "refs": {
+          "scope": "positive_scope",
+          "evidence": [
+            "new_source"
+          ]
+        }
+      },
+      {
+        "role": "negative_present",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "named-declaration-present",
+            "subject": "axiomfixture.nat_add_zero"
+          }
+        },
+        "refs": {
+          "scope": "negative_scope",
+          "evidence": [
+            "new_source"
+          ]
+        }
+      },
+      {
+        "role": "negative_independent",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "rejected-source-proof-independently-checked",
+            "subject": "axiomfixture.nat_add_zero"
+          }
+        },
+        "refs": {
+          "scope": "negative_scope",
+          "evidence": [
+            "new_source"
+          ]
+        }
+      }
+    ]
+  }
+}
