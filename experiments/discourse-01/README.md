@@ -67,3 +67,5 @@ The [independent JavaScript receipt consumer](receipt-interop.md) checks cross-r
 The [independent JavaScript discourse decoder](discourse-interop.md) implements exact canonical SX and typed ledger state, with frozen valid/invalid conformance and an explicit interoperability boundary. Neither reference proves truth or authorizes execution.
 
 An [actual Palmer cross-project handoff](palmer-handoff.md) uses the merged LibraryOfAlexandriAI public research packet, native SX, exact local evidence comparison, Python replay and independent JS decoding/integrity. It counts artifact path membership only, not scientific truth.
+
+For exact rational quantities with explicit uncertainty and reported provenance, see the separate experimental [NOEMA-DISCOURSE/0.2 profile](../discourse-02/README.md). /0.1 intentionally rejects its new statement/query form; legacy-only projection is explicit and exact.

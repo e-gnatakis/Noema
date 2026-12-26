@@ -6,6 +6,7 @@ on:
       - "experiments/coordination-01/**"
       - "experiments/coordination-03/**"
       - "experiments/discourse-01/**"
+      - "experiments/discourse-02/**"
       - "tools/noema_sx02_validate.py"
       - ".github/workflows/coordination-validation.yml"
 permissions:
@@ -30,3 +31,6 @@ jobs:
 
       - run: python experiments/discourse-01/freeze_discourse_vectors.py | cmp - experiments/discourse-01/discourse-vectors.json
       - run: node --test experiments/discourse-01/test_discourse_decoder.mjs
+
+      - run: python experiments/discourse-02/freeze_quantity_vectors.py | cmp - experiments/discourse-02/quantity-vectors.json
+      - run: PYTHONPATH=. python -m unittest discover -s experiments/discourse-02 -v
