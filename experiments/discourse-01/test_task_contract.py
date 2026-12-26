@@ -66,3 +66,12 @@ class ContractTests(unittest.TestCase):
   text='{"prior":'+json.dumps(P)+',"append":'+json.dumps(GOOD)+',"contract":'+json.dumps(C)+',"contract":'+json.dumps(C)+'}'
   r=subprocess.run([sys.executable,str(cli)],input=text.encode(),capture_output=True,check=False)
   self.assertEqual(r.returncode,2);self.assertEqual(r.stdout,b"")
+ def test_cli_malformed_url_surrogate_and_limit(self):
+  import subprocess,sys,json
+  from pathlib import Path
+  cli=Path(__file__).parent/"task_contract.py"
+  for url in [URL+"\ud800",URL+"x"*1025]:
+   c=copy.deepcopy(C);c["records"][0]["equals"]["url"]=url
+   text=json.dumps({"prior":P,"append":GOOD,"contract":c})
+   r=subprocess.run([sys.executable,str(cli)],input=text.encode(),capture_output=True,check=False)
+   self.assertEqual(r.returncode,2);self.assertEqual(r.stdout,b"");self.assertEqual(r.stderr,b"Invalid task contract or input\n")

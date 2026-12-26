@@ -40,7 +40,7 @@ def _validate_contract(c):
     if set(v)!=keys:raise ValueError("computed numeric/polarity values forbidden in contract selector")
     for x in v.values():lex.atom(x)
    elif k in ("scope","actor"):lex.ident(v)
-   elif k=="url":lex.url(v)
+   elif k=="url":lex.atom(v);lex.url(v)
    elif k in ENUM:
     if not isinstance(v,str) or v not in ENUM[k]:raise ValueError("invalid explicit enum selector")
    else:lex.atom(v)
@@ -120,5 +120,5 @@ def main():
   r=check_append(d["prior"],d["append"],d["contract"])
  except (ValueError,TypeError,UnicodeError,RecursionError)as e:
   print("Invalid task contract or input",file=sys.stderr);return 2
- print(json.dumps(r,ensure_ascii=False,indent=2));return 0 if r["contract_valid"] else 2
+ print(json.dumps(r,ensure_ascii=True,indent=2));return 0 if r["contract_valid"] else 2
 if __name__=="__main__":raise SystemExit(main())
