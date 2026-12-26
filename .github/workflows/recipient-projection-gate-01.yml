@@ -4,6 +4,7 @@ on:
     paths:
       - 'experiments/recipient-projection-gate-01/**'
       - 'experiments/discourse-01/**'
+      - 'experiments/coordination-03/**'
       - 'experiments/task-role-contract-02/**'
       - '.github/workflows/recipient-projection-gate-01.yml'
 permissions:
