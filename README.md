@@ -10,13 +10,13 @@ NOEMA investigates how AI models, autonomous agents and other artificial systems
 
 Humans can continue to use their own languages. A human-readable inspection tool is already available for structured messages; automatic translation between natural language and NOEMA remains a research objective. Learning NOEMA is not a requirement.
 
-[Quickstart](#quickstart) · [Working tools](#working-tools) · [Research](research/README.md) · [Run 002](experiments/language/run-002/README.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Quickstart](#quickstart) · [Working tools](#working-tools) · [Research](research/README.md) · [Run 002](experiments/language/run-002/README.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-> **Working prototype:** Local tools on `main` can validate structured messages, encode/decode a compact wire format, render messages for humans, and exchange bounded agent inspection requests and replies using experimental NOEMA-COORD/0.3. No ratified language specification, independently demonstrated cross-model semantic fidelity or superiority, or production-ready implementation exists.
+> **Working experimental tools:** Local tools on `main` can encode/decode declared structured messages, render messages for humans, exchange bounded agent inspection requests, and preserve typed discourse, correction, references and uncertainties. NOEMA-DISCOURSE/0.1 has separate Python and JavaScript decoders. The new /0.2 Python profile adds exact rational quantities. Explicit task contracts, local evidence verification and replayable receipts are optional separate layers, not truth or authority. See [current status](STATUS.md) for verified evidence and remaining limits. No ratified language, broad cross-provider semantic superiority or production-ready implementation exists.
 
 ## Quickstart
 
-Requires Git and Python 3.12. The examples below use only the standard library and local files; no API key, model account or paid service is needed.
+Requires Git and Python 3.12. Node.js 22 is optional for the separate JavaScript discourse/receipt tools. The examples below use local files and standard runtime libraries; no API key, model account or paid service is needed.
 
 ```sh
 git clone https://github.com/e-gnatakis/Noema.git
@@ -49,6 +49,19 @@ python -m unittest discover -s experiments/coordination-03 -v
 
 [NOEMA-COORD/0.3](experiments/coordination-03/README.md) is a separate, experimental coordination profile. It preserves a read-only inspection request, a correlated reply, explicit outcome counts, artifact hashes, sources, limitations and blockers. The demonstration uses a known public evidence report, runs locally and prints wire-size comparisons. A `complete` reply means the inspection was reported complete, not that the underlying scientific claim is true. Version negotiation is required; the codec does not authenticate participants, authorize actions, or verify evidence truth.
 
+### 3. Read an exact scoped quantity
+
+```sh
+python experiments/discourse-02/quantity_cli.py both <<'SX'
+(hello NOEMA-DISCOURSE/0.2 demo a b)
+(scope s1 b sample sample-A)
+(source e1 b https://example.org/study)
+(claim c1 b Lab reported s1 certain (quantity sample-mean-difference subject (rational 7 3) g (uncertainty not-stated)) (evidence e1))
+SX
+```
+
+This is a fictional reported quantity, preserving the exact fraction 7/3 g, the speaker/actor distinction, sample scope, source and uncertainty not supplied. It does not infer a fact from a report. See the [versioned quantity profile](experiments/discourse-02/README.md), including exact legacy-only projection and the actual pinned public source-report example.
+
 ## Working tools
 
 | Tool | What is implemented |
@@ -58,7 +71,11 @@ python -m unittest discover -s experiments/coordination-03 -v
 | [Coordination 0.3](experiments/coordination-03/README.md) | Bounded quote-aware UTF-8 request/reply codec, exact correlation and deterministic example |
 | [Two-turn evidence diagnostic](experiments/coordination-03/heldout/README.md) | Frozen comparison cases involving correction, disputed evidence and ambiguous units; model results not implied by the test package |
 | [Corrected two-turn screen](experiments/coordination-03/heldout-v02/README.md) | Actual synthetic coordination exchanges with corrections, dependency boundaries, failures and explicit review limits |
-| [Typed evidence discourse](experiments/discourse-01/README.md) | Separate experimental profile for attribution, correction, scope, questions and evidence prerequisites; reconstructed after workspace loss |
+| [Typed evidence discourse 0.1](experiments/discourse-01/README.md) | Separate Python and JavaScript decoders for attribution, correction, scope, conflict, questions and evidence prerequisites |
+| [Exact quantities 0.2](experiments/discourse-02/README.md) | Python versioned exact rational value, metric, subject, unit and explicit uncertainty with provenance and history |
+| [Task contract and local evidence](experiments/discourse-01/task-contract.md) | Distinguish structural validity, task compliance and bounded independent metadata count comparison; keep proof/authority separate |
+| [Replayable task receipt](experiments/discourse-01/task-receipt.md) | Exact input-bound Python replay and separate JS integrity consumer; self-hash is not authenticity |
+| [Actual cross-project handoff](experiments/discourse-01/palmer-handoff.md) | Native SX internal exchange over pinned public Library packet; independently checked literal path membership, not scientific verification |
 | [Run 002 tooling](experiments/language/run-002/README.md) | Prepare, capture, validate and structurally score controlled decoder experiments |
 
 Deterministic wire roundtrip and human rendering are implemented, but are not the same as independently reconstructing meaning from arbitrary text. Coordination does not give agents authority to act.
