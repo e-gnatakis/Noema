@@ -12,7 +12,7 @@ Humans can continue to use their own languages. A human-readable inspection tool
 
 [Quickstart](#quickstart) · [Working tools](#working-tools) · [Research](research/README.md) · [Run 002](experiments/language/run-002/README.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-> **Working experimental tools:** Local tools on `main` can encode/decode declared structured messages, render messages for humans, exchange bounded agent inspection requests, and preserve typed discourse, correction, references and uncertainties. NOEMA-DISCOURSE/0.1 has separate Python and JavaScript decoders. The new /0.2 Python profile adds exact rational quantities. Explicit task contracts, local evidence verification and replayable receipts are optional separate layers, not truth or authority. See [current status](STATUS.md) for verified evidence and remaining limits. No ratified language, broad cross-provider semantic superiority or production-ready implementation exists.
+> **Working experimental tools:** Local tools on `main` can encode/decode declared structured messages, render messages for humans, exchange bounded agent inspection requests, and preserve typed discourse, correction, references and uncertainties. NOEMA-DISCOURSE/0.1 has separate Python and JavaScript decoders. The separate /0.2 Python and JavaScript profile adds exact rational quantities. Explicit task contracts, local evidence verification and replayable receipts are optional separate layers, not truth or authority. See [current status](STATUS.md) for verified evidence and remaining limits. No ratified language, broad cross-provider semantic superiority or production-ready implementation exists.
 
 ## Quickstart
 
@@ -72,7 +72,7 @@ This is a fictional reported quantity, preserving the exact fraction 7/3 g, the 
 | [Two-turn evidence diagnostic](experiments/coordination-03/heldout/README.md) | Frozen comparison cases involving correction, disputed evidence and ambiguous units; model results not implied by the test package |
 | [Corrected two-turn screen](experiments/coordination-03/heldout-v02/README.md) | Actual synthetic coordination exchanges with corrections, dependency boundaries, failures and explicit review limits |
 | [Typed evidence discourse 0.1](experiments/discourse-01/README.md) | Separate Python and JavaScript decoders for attribution, correction, scope, conflict, questions and evidence prerequisites |
-| [Exact quantities 0.2](experiments/discourse-02/README.md) | Python versioned exact rational value, metric, subject, unit and explicit uncertainty with provenance and history |
+| [Exact quantities 0.2](experiments/discourse-02/README.md) | Separate Python and JavaScript exact rational codecs, metric, subject, unit and explicit uncertainty with provenance and history |
 | [Task contract and local evidence](experiments/discourse-01/task-contract.md) | Distinguish structural validity, task compliance and bounded independent metadata count comparison; keep proof/authority separate |
 | [Replayable task receipt](experiments/discourse-01/task-receipt.md) | Exact input-bound Python replay and separate JS integrity consumer; self-hash is not authenticity |
 | [Actual cross-project handoff](experiments/discourse-01/palmer-handoff.md) | Native SX internal exchange over pinned public Library packet; independently checked literal path membership, not scientific verification |
