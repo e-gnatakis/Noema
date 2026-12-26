@@ -1,0 +1,1755 @@
+{
+  "profile": "NOEMA-CLAIM-GROUP/0.1",
+  "spec_sha256": "9120ddcfe945911fd3e4c75dc9407429647d3bba2249b6ad6d779b788dc0d3a7",
+  "spec_commit": "8d4d2c9fac595dfafdcb4c12f25cf16baffc1a26",
+  "descriptor": "A dict with prefix,repeat,count,suffix materializes as prefix + repeat*count + suffix; otherwise exact JSON value, without encoding or LF transformation.",
+  "cases": [
+    {
+      "name": "mixed_adjacent",
+      "valid": true,
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim c2 b Lab reported s1 certain (fact ready sensor deny) (evidence e1 e2))\n(claim c3 b Lab reported s1 certain (count checks 0 0 trials) (evidence e1 e2))\n(claim c4 b Lab reported s1 certain (quantity offset sensor (rational -5 3) m (uncertainty not-stated)) (evidence e1 e2))\n(claim c5 b Lab reported s1 certain (quantity delta sensor (rational 0 1) m (uncertainty unknown)) (evidence e1 e2))\n(claim c6 b Lab reported s1 certain (quantity temp sensor (rational -1 2) C (uncertainty containing-range (rational -2 1) (rational 3 4))) (evidence e1 e2))",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)\n(r c2 f ready sensor -)\n(r c3 c checks 0 0 trials)\n(r c4 q offset sensor -5 3 m n)\n(r c5 q delta sensor 0 1 m u)\n(r c6 q temp sensor -1 2 C r -2 1 3 4)",
+      "hashes": {
+        "prior": "5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b",
+        "append": "7d96c45133c4e8b54cb9fa753263fbd614072f726ea9397b985fafdd5bbd4d92",
+        "wire": "f8c6f7e31d052b70c1bcc8d9123a14d9bd2a2e25291446925d9ef94e60080bd2",
+        "combined": "8cea8f69953f8c50cc6a273e22e0a9aa2c47f6d257b6ee1f1b5903424eb06a63"
+      },
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "alpha"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "beta"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/a"
+          },
+          {
+            "type": "source",
+            "id": "e2",
+            "speaker": "b",
+            "url": "https://example.org/b"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "enabled",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "count",
+              "metric": "checks",
+              "unit": "trials",
+              "passed": 0,
+              "total": 0
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c4",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "quantity",
+              "metric": "offset",
+              "subject": "sensor",
+              "unit": "m",
+              "value": {
+                "numerator": "-5",
+                "denominator": "3"
+              },
+              "uncertainty": {
+                "kind": "not-stated"
+              }
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c5",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "quantity",
+              "metric": "delta",
+              "subject": "sensor",
+              "unit": "m",
+              "value": {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              "uncertainty": {
+                "kind": "unknown"
+              }
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c6",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "quantity",
+              "metric": "temp",
+              "subject": "sensor",
+              "unit": "C",
+              "value": {
+                "numerator": "-1",
+                "denominator": "2"
+              },
+              "uncertainty": {
+                "kind": "containing-range",
+                "lower": {
+                  "numerator": "-2",
+                  "denominator": "1"
+                },
+                "upper": {
+                  "numerator": "3",
+                  "denominator": "4"
+                }
+              }
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 10,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active",
+          "c4": "active",
+          "c5": "active",
+          "c6": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "metadata_changes_and_nonadjacent_recurrence",
+      "valid": true,
+      "prior": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "append": "(claim c1 b Lab reported s1 certain (fact stable sensor affirm) (evidence e1 e2))\n(claim c2 b Lab reported s1 certain (fact stable sensor deny) (evidence e2 e1))\n(claim c3 b Lab reported s2 certain (fact stable sensor affirm) (evidence e1 e2))\n(claim c4 a Lab reported s2 certain (fact stable sensor affirm) (evidence e1 e2))\n(claim c5 a Other reported s2 certain (fact stable sensor affirm) (evidence e1 e2))\n(claim c6 a Other observed s2 certain (fact stable sensor affirm) (evidence e1 e2))\n(claim c7 a Other alleged s2 uncertain (fact stable sensor affirm) (evidence e1 e2))\n(claim c8 b Lab reported s1 certain (fact stable sensor affirm) (evidence e1 e2))",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 0474a1063e97ea87a28554d3e74aea72820d3432c39ab84fc9aeb55adec4d1d4)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f stable sensor +)\n(g b Lab reported s1 certain e2 e1)\n(r c2 f stable sensor -)\n(g b Lab reported s2 certain e1 e2)\n(r c3 f stable sensor +)\n(g a Lab reported s2 certain e1 e2)\n(r c4 f stable sensor +)\n(g a Other reported s2 certain e1 e2)\n(r c5 f stable sensor +)\n(g a Other observed s2 certain e1 e2)\n(r c6 f stable sensor +)\n(g a Other alleged s2 uncertain e1 e2)\n(r c7 f stable sensor +)\n(g b Lab reported s1 certain e1 e2)\n(r c8 f stable sensor +)",
+      "hashes": {
+        "prior": "0474a1063e97ea87a28554d3e74aea72820d3432c39ab84fc9aeb55adec4d1d4",
+        "append": "a87823125ee5e54984d08cfa2592e831249af658c804268d7d7277b304dd5f74",
+        "wire": "93dc05c133297012950749e7dcb53a17cec18480748daa769c061c8984d5b77f",
+        "combined": "6877373e9fee701a2e955be1a148e7883cb7bec819d1b7fd1871717d91512d5b"
+      },
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "alpha"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "beta"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/a"
+          },
+          {
+            "type": "source",
+            "id": "e2",
+            "speaker": "b",
+            "url": "https://example.org/b"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "stable",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "stable",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e2",
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s2",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "stable",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c4",
+            "speaker": "a",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s2",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "stable",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c5",
+            "speaker": "a",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s2",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "stable",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c6",
+            "speaker": "a",
+            "actor": "Other",
+            "mode": "observed",
+            "scope": "s2",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "stable",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c7",
+            "speaker": "a",
+            "actor": "Other",
+            "mode": "alleged",
+            "scope": "s2",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "stable",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c8",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "stable",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 12,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active",
+          "c4": "active",
+          "c5": "active",
+          "c6": "active",
+          "c7": "active",
+          "c8": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "unicode_exact_and_native_numeric_limits",
+      "valid": true,
+      "prior": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "append": "(claim x1 b Lab reported s1 certain (fact \"\u03bc\u03b5\u03c4\u03c1\u03ae\u03b8\u03b7\u03ba\u03b5 \u2714\" \"\u03b4\u03b5\u03af\u03b3\u03bc\u03b1 (\u0391)\" affirm) (evidence e1 e2))\n(claim x2 b Lab reported s1 certain (fact \"caf\u00e9 \\\"\u03b1\\\"\" \"cafe\u0301 / \u03b2\" deny) (evidence e1 e2))\n(claim x3 b Lab reported s1 certain (count \"\u03b4\u03bf\u03ba\u03b9\u03bc\u03ad\u03c2 \u03b5\u03c0\u03b9\u03c4\u03c5\u03c7\u03af\u03b1\u03c2\" 999999999 999999999 \"\u03b4\u03bf\u03ba\u03b9\u03bc\u03ad\u03c2 / run\") (evidence e1 e2))\n(claim x4 b Lab reported s1 certain (quantity \"\u03bc\u03b5\u03c4\u03c1\u03b9\u03ba\u03ae \u03bc\" \"\u03b4\u03b5\u03af\u03b3\u03bc\u03b1 \u03b1\" (rational 999999999999999999 1) \"\u03bc m\" (uncertainty containing-range (rational 999999999999999999 1) (rational 999999999999999999 1))) (evidence e1 e2))",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 0474a1063e97ea87a28554d3e74aea72820d3432c39ab84fc9aeb55adec4d1d4)\n(g b Lab reported s1 certain e1 e2)\n(r x1 f \"\u03bc\u03b5\u03c4\u03c1\u03ae\u03b8\u03b7\u03ba\u03b5 \u2714\" \"\u03b4\u03b5\u03af\u03b3\u03bc\u03b1 (\u0391)\" +)\n(r x2 f \"caf\u00e9 \\\"\u03b1\\\"\" \"cafe\u0301 / \u03b2\" -)\n(r x3 c \"\u03b4\u03bf\u03ba\u03b9\u03bc\u03ad\u03c2 \u03b5\u03c0\u03b9\u03c4\u03c5\u03c7\u03af\u03b1\u03c2\" 999999999 999999999 \"\u03b4\u03bf\u03ba\u03b9\u03bc\u03ad\u03c2 / run\")\n(r x4 q \"\u03bc\u03b5\u03c4\u03c1\u03b9\u03ba\u03ae \u03bc\" \"\u03b4\u03b5\u03af\u03b3\u03bc\u03b1 \u03b1\" 999999999999999999 1 \"\u03bc m\" r 999999999999999999 1 999999999999999999 1)",
+      "hashes": {
+        "prior": "0474a1063e97ea87a28554d3e74aea72820d3432c39ab84fc9aeb55adec4d1d4",
+        "append": "fe4ebcc832ed89de5b23325bc2aba8c47213cfd18e92db3a29ae8d98ae893502",
+        "wire": "3941ff71dd1ddfef707f9bcf33d88220b4c6a39a4c63613a8fb72ac2e7f0fea1",
+        "combined": "49105f6a50dea5c310ec4f71a7cba44c90454e7e797405993184204f5e5c8611"
+      },
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "alpha"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "beta"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/a"
+          },
+          {
+            "type": "source",
+            "id": "e2",
+            "speaker": "b",
+            "url": "https://example.org/b"
+          },
+          {
+            "type": "claim",
+            "id": "x1",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "\u03bc\u03b5\u03c4\u03c1\u03ae\u03b8\u03b7\u03ba\u03b5 \u2714",
+              "subject": "\u03b4\u03b5\u03af\u03b3\u03bc\u03b1 (\u0391)",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "x2",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "caf\u00e9 \"\u03b1\"",
+              "subject": "cafe\u0301 / \u03b2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "x3",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "count",
+              "metric": "\u03b4\u03bf\u03ba\u03b9\u03bc\u03ad\u03c2 \u03b5\u03c0\u03b9\u03c4\u03c5\u03c7\u03af\u03b1\u03c2",
+              "unit": "\u03b4\u03bf\u03ba\u03b9\u03bc\u03ad\u03c2 / run",
+              "passed": 999999999,
+              "total": 999999999
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "x4",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "quantity",
+              "metric": "\u03bc\u03b5\u03c4\u03c1\u03b9\u03ba\u03ae \u03bc",
+              "subject": "\u03b4\u03b5\u03af\u03b3\u03bc\u03b1 \u03b1",
+              "unit": "\u03bc m",
+              "value": {
+                "numerator": "999999999999999999",
+                "denominator": "1"
+              },
+              "uncertainty": {
+                "kind": "containing-range",
+                "lower": {
+                  "numerator": "999999999999999999",
+                  "denominator": "1"
+                },
+                "upper": {
+                  "numerator": "999999999999999999",
+                  "denominator": "1"
+                }
+              }
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "x1": "active",
+          "x2": "active",
+          "x3": "active",
+          "x4": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "prior_history_retained_no_implicit_group",
+      "valid": true,
+      "prior": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim old1 b Lab reported s1 certain (fact ready sensor affirm) (evidence e1 e2))\n(claim old2 b Lab reported s1 certain (fact ready sensor deny) (evidence e1 e2))\n(correct fix1 b Lab old1 old2 (evidence e1))\n(stance t1 a Reviewer reported s1 certain old1 withhold (evidence e2))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n(answer a1 b q1 old2)\n(depend d1 a s1 result resolved q1)",
+      "append": "(claim new1 b Lab reported s1 certain (fact ready sensor affirm) (evidence e1))",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 862ad184813ba617d6bdf7de0541b6e79237cf6c8a1197e846275f8a98b3c311)\n(g b Lab reported s1 certain e1)\n(r new1 f ready sensor +)",
+      "hashes": {
+        "prior": "862ad184813ba617d6bdf7de0541b6e79237cf6c8a1197e846275f8a98b3c311",
+        "append": "7c67b7fa387e17af05e6ab3c8edf16edbaa0405039aa1b636ed54e1d3ef3eae4",
+        "wire": "64504b22ae009a61828f900599aff6f954d1afce8448637b2de6d3e0d56409cd",
+        "combined": "79f6e9c668743e77f7f9e3df698004863d0ce6156686d2c5f5034be9d26e461e"
+      },
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "alpha"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "beta"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/a"
+          },
+          {
+            "type": "source",
+            "id": "e2",
+            "speaker": "b",
+            "url": "https://example.org/b"
+          },
+          {
+            "type": "claim",
+            "id": "old1",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "old2",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "correct",
+            "id": "fix1",
+            "speaker": "b",
+            "actor": "Lab",
+            "old": "old1",
+            "new": "old2",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "old1",
+            "stance": "withhold",
+            "evidence": [
+              "e2"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "answer",
+            "id": "a1",
+            "speaker": "b",
+            "question": "q1",
+            "claim": "old2"
+          },
+          {
+            "type": "depend",
+            "id": "d1",
+            "speaker": "a",
+            "scope": "s1",
+            "target": "result",
+            "condition": "resolved",
+            "prerequisite": "q1"
+          },
+          {
+            "type": "claim",
+            "id": "new1",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 12,
+        "claim_states": {
+          "old1": "superseded",
+          "old2": "active",
+          "new1": "active"
+        },
+        "successors": {
+          "old1": "old2"
+        },
+        "conflict_states": {},
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "superseded"
+        }
+      }
+    },
+    {
+      "name": "prior_causal_retained",
+      "valid": true,
+      "prior": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim old1 b Lab reported s1 certain (occurrence (event raised input s1) affirm) (evidence e1 e2))\n(claim old2 b Lab reported s1 certain (occurrence (event changed output s2) affirm) (evidence e1 e2))\n(claim old3 b Lab reported s1 certain (causal old1 old2 deny) (evidence e1 e2))",
+      "append": "(claim new1 b Lab reported s1 certain (quantity ratio input (rational 1 2) unit (uncertainty unknown)) (evidence e2))",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 e8d45ee6cc91c0674ad94c5d8b8bd36264c13f1f64f4851e2802a96d67e4df09)\n(g b Lab reported s1 certain e2)\n(r new1 q ratio input 1 2 unit u)",
+      "hashes": {
+        "prior": "e8d45ee6cc91c0674ad94c5d8b8bd36264c13f1f64f4851e2802a96d67e4df09",
+        "append": "699c887aba4b2d5c784d68f645e938da6b428af92a93de7921b64916bdf47f6a",
+        "wire": "e1d10c872279656effad888f1229ccc5d14a5a49c5ca8d34d7d2a7f116746710",
+        "combined": "d9168876f630ec5f952ec06d1b62a26fb25c2bd1b775f4a9c55deb586f653e1b"
+      },
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "alpha"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "run",
+            "target": "beta"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/a"
+          },
+          {
+            "type": "source",
+            "id": "e2",
+            "speaker": "b",
+            "url": "https://example.org/b"
+          },
+          {
+            "type": "claim",
+            "id": "old1",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "raised",
+                "subject": "input",
+                "scope": "s1"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "old2",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "changed",
+                "subject": "output",
+                "scope": "s2"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "old3",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "old1",
+              "effect_claim": "old2",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "new1",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "quantity",
+              "metric": "ratio",
+              "subject": "input",
+              "unit": "unit",
+              "value": {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              "uncertainty": {
+                "kind": "unknown"
+              }
+            },
+            "evidence": [
+              "e2"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "old1": "active",
+          "old2": "active",
+          "old3": "active",
+          "new1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "causal_endpoint_states": {
+          "old3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "digest_mismatch",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 0000000000000000000000000000000000000000000000000000000000000000)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "digest_uppercase",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5BA713523EB6929B20D8688577306321C4E9A93E61E8BC2F79E62C006CC9A77B)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "digest_short",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "header_wrong_profile",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.2 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "header_extra_token",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b extra)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "header_missing",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "header_repeat",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)\n(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c2 f ok a +)"
+    },
+    {
+      "name": "empty_wire",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": ""
+    },
+    {
+      "name": "header_only",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)"
+    },
+    {
+      "name": "row_before_group",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(r c1 f enabled sensor +)\n(g b Lab reported s1 certain e1 e2)"
+    },
+    {
+      "name": "empty_group_terminal",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)\n(g b Lab reported s1 certain e2)"
+    },
+    {
+      "name": "empty_group_initial",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e2)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "redundant_adjacent_groups",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)\n(g b Lab reported s1 certain e1 e2)\n(r c2 f ok a +)"
+    },
+    {
+      "name": "trailing_lf",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)\n"
+    },
+    {
+      "name": "blank_line",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "crlf",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\r\n(g b Lab reported s1 certain e1 e2)\r\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "noncanonical_spaces",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g  b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "noncanonical_tab",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r\tc1 f enabled sensor +)"
+    },
+    {
+      "name": "noncanonical_quotes",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f \"enabled\" sensor +)"
+    },
+    {
+      "name": "unknown_row_tag",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 z enabled sensor +)"
+    },
+    {
+      "name": "wrong_row_prefix",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(x c1 f enabled sensor +)"
+    },
+    {
+      "name": "row_extra_token",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor + junk)"
+    },
+    {
+      "name": "bad_polarity",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor affirm)"
+    },
+    {
+      "name": "missing_evidence",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "duplicate_evidence",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e1)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "missing_source",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 missing)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "source_wrong_kind",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain s1)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "missing_scope",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported missing certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "scope_wrong_kind",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported e1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "speaker_unknown",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g z Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "actor_bad_id",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b \"Lab A\" reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "mode_invalid",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab report s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "certainty_invalid",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 sure e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "record_id_collides_prior",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r s1 f enabled sensor +)"
+    },
+    {
+      "name": "record_id_duplicate",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "literal_unterminated",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled \"sensor +)"
+    },
+    {
+      "name": "literal_surrogate",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled \ud800 +)"
+    },
+    {
+      "name": "literal_noncanonical_unicode_escape",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled \"\\u03b1\" +)"
+    },
+    {
+      "name": "literal_control",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled \"x\\n\" +)"
+    },
+    {
+      "name": "count_pass_exceeds_total",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 c checks 3 2 tests)"
+    },
+    {
+      "name": "count_negative",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 c checks -1 2 tests)"
+    },
+    {
+      "name": "count_leading_zero",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 c checks 01 2 tests)"
+    },
+    {
+      "name": "count_overbound",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 c checks 1000000000 1000000000 tests)"
+    },
+    {
+      "name": "rational_den_zero",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 1 0 g n)"
+    },
+    {
+      "name": "rational_unreduced",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 2 4 g n)"
+    },
+    {
+      "name": "rational_negative_den",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 1 -2 g n)"
+    },
+    {
+      "name": "rational_plus_sign",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y +1 2 g n)"
+    },
+    {
+      "name": "rational_negative_zero",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y -0 1 g n)"
+    },
+    {
+      "name": "rational_too_large",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 1000000000000000000 1 g n)"
+    },
+    {
+      "name": "uncertainty_wrong_tag",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 1 2 g unknown)"
+    },
+    {
+      "name": "uncertainty_extra",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 1 2 g u 0 1)"
+    },
+    {
+      "name": "range_missing_bound",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 1 2 g r 0 1 1)"
+    },
+    {
+      "name": "range_center_outside",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 1 2 g r 2 3 1 1)"
+    },
+    {
+      "name": "range_reversed",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 1 2 g r 1 1 0 1)"
+    },
+    {
+      "name": "range_bound_unreduced",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 q x y 1 2 g r 0 2 1 1)"
+    },
+    {
+      "name": "append_empty",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": ""
+    },
+    {
+      "name": "append_hello",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))",
+      "native_combined_valid": false
+    },
+    {
+      "name": "append_lf",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n",
+      "native_combined_valid": false
+    },
+    {
+      "name": "append_double_space",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim  c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))",
+      "native_combined_valid": false
+    },
+    {
+      "name": "append_bad_count",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (count x 5 4 u) (evidence e1 e2))",
+      "native_combined_valid": false
+    },
+    {
+      "name": "append_bad_quantity",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (quantity x y (rational 4 2) g (uncertainty unknown)) (evidence e1 e2))",
+      "native_combined_valid": false
+    },
+    {
+      "name": "append_duplicate_id",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))",
+      "native_combined_valid": false
+    },
+    {
+      "name": "append_lone_surrogate",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled \udfff affirm) (evidence e1 e2))",
+      "native_combined_valid": false
+    },
+    {
+      "name": "unsupported_scope",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(scope s3 a run gamma)",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_source",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(source e3 a https://example.org/c)",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_open",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(open q1 a s1 (fact enabled sensor) unknown_evidence)",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_occurrence",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (occurrence (event raised sample s1) affirm) (evidence e1 e2))",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_observation",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (observation Monitor s2 (event raised sample s1) deny) (evidence e1 e2))",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_causal",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim old1 b Lab reported s1 certain (occurrence (event raised input s1) affirm) (evidence e1 e2))\n(claim old2 b Lab reported s1 certain (occurrence (event changed output s2) affirm) (evidence e1 e2))",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (causal old1 old2 affirm) (evidence e1 e2))",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_stance",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim old1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))",
+      "expected_error": "ValueError",
+      "append": "(stance t1 a Reviewer alleged s1 uncertain old1 withhold (evidence e1))",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_answer",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim old1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(open q1 a s1 (fact enabled sensor) unknown_evidence)",
+      "expected_error": "ValueError",
+      "append": "(answer a1 b q1 old1)",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_dependency",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim old1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))",
+      "expected_error": "ValueError",
+      "append": "(depend d1 a s1 result affirm old1)",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_withdraw",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim old1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))",
+      "expected_error": "ValueError",
+      "append": "(withdraw w1 a Lab old1 (evidence e1))",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_conflict",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim old1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim old2 b Lab reported s1 certain (fact enabled sensor deny) (evidence e1 e2))",
+      "expected_error": "ValueError",
+      "append": "(conflict z1 a old1 old2)",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_correct",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n(claim old1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim old2 b Lab reported s1 certain (fact enabled sensor deny) (evidence e1 e2))",
+      "expected_error": "ValueError",
+      "append": "(correct z1 a Lab old1 old2 (evidence e1))",
+      "native_combined_valid": true
+    },
+    {
+      "name": "unsupported_scope_then_claim",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(scope s3 a run gamma)\n(claim new1 b Lab reported s3 certain (fact enabled sensor affirm) (evidence e1 e2))",
+      "native_combined_valid": true
+    },
+    {
+      "name": "prior_unknown_profile_pack",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.6 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))"
+    },
+    {
+      "name": "prior_unknown_profile_expand",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.6 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "prior_wrong_version_pack",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.3 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))"
+    },
+    {
+      "name": "prior_wrong_version_expand",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.3 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "prior_trailing_lf_pack",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))"
+    },
+    {
+      "name": "prior_trailing_lf_expand",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)\n",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "prior_surrogate_pack",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run \ud800)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))"
+    },
+    {
+      "name": "prior_surrogate_expand",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run \ud800)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "prior_noncanonical_pack",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope  s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))"
+    },
+    {
+      "name": "prior_noncanonical_expand",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope  s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)"
+    },
+    {
+      "name": "wire_oversize_bytes",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": {
+        "prefix": "",
+        "repeat": "x",
+        "count": 2121858,
+        "suffix": ""
+      }
+    },
+    {
+      "name": "prior_oversize_bytes",
+      "valid": false,
+      "operation": "pack",
+      "prior": {
+        "prefix": "",
+        "repeat": "x",
+        "count": 2113666,
+        "suffix": ""
+      },
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))"
+    },
+    {
+      "name": "wire_frame_oversize",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": {
+        "prefix": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n(g b Lab reported s1 certain e1 e2)\n(r c1 f ",
+        "repeat": "x",
+        "count": 16385,
+        "suffix": " sensor +)"
+      }
+    },
+    {
+      "name": "wire_line_count_over_257",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": {
+        "prefix": "(cg NOEMA-CLAIM-GROUP/0.1 5ba713523eb6929b20d8688577306321c4e9a93e61e8bc2f79e62c006cc9a77b)\n",
+        "repeat": "(g b Lab reported s1 certain e1 e2)\n(r c1 f enabled sensor +)\n",
+        "count": 129,
+        "suffix": "(r c1 f enabled sensor +)"
+      }
+    },
+    {
+      "name": "combined_record_count_over_128",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": "(claim n0 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n2 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n3 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n4 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n5 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n6 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n7 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n8 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n9 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n10 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n11 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n12 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n13 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n14 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n15 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n16 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n17 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n18 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n19 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n20 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n21 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n22 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n23 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n24 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n25 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n26 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n27 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n28 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n29 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n30 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n31 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n32 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n33 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n34 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n35 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n36 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n37 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n38 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n39 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n40 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n41 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n42 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n43 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n44 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n45 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n46 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n47 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n48 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n49 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n50 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n51 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n52 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n53 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n54 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n55 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n56 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n57 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n58 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n59 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n60 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n61 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n62 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n63 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n64 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n65 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n66 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n67 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n68 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n69 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n70 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n71 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n72 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n73 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n74 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n75 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n76 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n77 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n78 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n79 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n80 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n81 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n82 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n83 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n84 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n85 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n86 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n87 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n88 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n89 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n90 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n91 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n92 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n93 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n94 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n95 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n96 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n97 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n98 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n99 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n100 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n101 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n102 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n103 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n104 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n105 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n106 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n107 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n108 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n109 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n110 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n111 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n112 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n113 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n114 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n115 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n116 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n117 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n118 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n119 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n120 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n121 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n122 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n123 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))\n(claim n124 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))",
+      "native_combined_valid": false
+    },
+    {
+      "name": "non_string_prior",
+      "valid": false,
+      "operation": "pack",
+      "prior": 42,
+      "expected_error": "ValueError",
+      "append": "(claim c1 b Lab reported s1 certain (fact enabled sensor affirm) (evidence e1 e2))"
+    },
+    {
+      "name": "non_string_append",
+      "valid": false,
+      "operation": "pack",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "append": []
+    },
+    {
+      "name": "non_string_wire",
+      "valid": false,
+      "operation": "expand",
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 b run alpha)\n(scope s2 b run beta)\n(source e1 a https://example.org/a)\n(source e2 b https://example.org/b)",
+      "expected_error": "ValueError",
+      "wire": null
+    }
+  ],
+  "native_reference": "Positive normalized and state are computed from exact manually authored native prior+append after expectations were fixed, using existing /0.4 or /0.5 decoder; no compressor implementation or reconstruction was used. native_combined_valid marks independently prespecified native-validity controls.",
+  "pre_reference_exact_fixture_sha256": "39d53f61a4d4275eb8932aab3782fd3cf405185430af47255c7578dc5a487880"
+}
