@@ -46,3 +46,6 @@ jobs:
 
       - run: python experiments/discourse-03/freeze_event_vectors.py | cmp - experiments/discourse-03/event-vectors.json
       - run: PYTHONPATH=. python -m unittest discover -s experiments/discourse-03 -v
+
+      - run: python experiments/discourse-03/freeze_js_event_reference.py | cmp - experiments/discourse-03/event-js-reference.json
+      - run: node --test experiments/discourse-03/test_event_decoder.mjs
