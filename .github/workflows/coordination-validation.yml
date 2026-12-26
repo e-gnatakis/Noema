@@ -21,3 +21,9 @@ jobs:
       - run: PYTHONPATH=. python -m unittest discover -s experiments/coordination-01 -v
       - run: PYTHONPATH=. python -m unittest discover -s experiments/coordination-03 -v
       - run: PYTHONPATH=. python -m unittest discover -s experiments/discourse-01 -v
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python experiments/discourse-01/freeze_receipt_vectors.py | cmp - experiments/discourse-01/receipt-vectors.json
+      - run: node --test experiments/discourse-01/test_receipt_consumer.mjs
