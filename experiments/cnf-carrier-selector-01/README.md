@@ -70,6 +70,8 @@ These exact machine transport comparisons do not infer model tokens, provider fe
 
 The [actual Real010 cross-project intake and equal standard gzip comparison](real-data-plane-010.md) found the raw native choice can be wrong for compressed transmission: ordinary JSON used fewer compressed bytes in the cold source case. For local known file-separated receivers, the existing direct typed contract may avoid unnecessary envelope overhead. This selector still compares raw exact bytes; it does not optimize compression or hidden installation costs. Use the smallest sufficient supported channel, including JSON where it wins, and skip model calls for deterministic work.
 
+The [offline ordinary-tokenizer proxy](tokenizer-proxy-012.md) likewise found that smaller raw bytes and payload tokens do not imply smaller full cold text: named JSON had fewer `o200k_base` proxy tokens after full required context. Three explicitly warm cases favored native. The selector still measures raw bytes only, not tokens or provider cost.
+
 ## Acceptance and boundaries
 
 The grammar and contract stay unchanged. Independent preimplementation freeze: 209 outcomes (77 exact successes, 132 refusals), checking real cache bytes and stale pins, support, both semantic/attribution results, recipient framing, exact raw package and state, malformed or tampered inputs, and coherent false metadata. A self-consistent valid but false report can pass transport/contract; the separate existing raw-report comparison can distinguish MATCH from MISMATCH or unavailable evidence. Transport digests are not signatures, authentication, mathematical proof or authorization.
