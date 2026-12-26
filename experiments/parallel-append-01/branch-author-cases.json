@@ -1,0 +1,2602 @@
+[
+  {
+    "name": "prepare_04_stance",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "packet": "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]",
+      "packet_sha256": "6d5d59a05a9238c58692fff762a5df74d300a696e89b244b159a2fd7eeeba3cd"
+    },
+    "rationale": "Exact prior and append, canonical envelope."
+  },
+  {
+    "name": "prepare_05_causal_answer",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (occurrence (event opened valve s1) affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (occurrence (event heated sample s1) affirm) (evidence e1))\n(open q1 a s1 (causal c1 c2) unknown_evidence)",
+      "branch_id": "cause",
+      "speaker": "a",
+      "append": "(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(answer x1 a q1 c3)"
+    },
+    "expected": {
+      "packet": "[\"NOEMA-PARALLEL-APPEND/0.1\",\"d3fe50891d32e42a2df6f4b9b50d89a0b58d9849714527c55afcaf8ebea9e6cb\",\"cause\",\"a\",\"(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\\n(answer x1 a q1 c3)\"]",
+      "packet_sha256": "42359a22f4e6839e035eaa2b2cee34f8e8a96aed903c2fdcb31ee0d996e6779b"
+    },
+    "rationale": "Same-append reference to c3; exact LF inside JSON string."
+  },
+  {
+    "name": "prepare_unicode_decomposed_literal",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "unicode",
+      "speaker": "a",
+      "append": "(scope u1 a label \"\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea e\u0301\")"
+    },
+    "expected": {
+      "packet": "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"unicode\",\"a\",\"(scope u1 a label \\\"\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea e\u0301\\\")\"]",
+      "packet_sha256": "1baeaf6cad99a1546eaaef180e6a694775c1ea149007d4672337e8bbb9dd78d5"
+    },
+    "rationale": "Exact prior and append, canonical envelope."
+  },
+  {
+    "name": "prepare_unicode_composed_distinct",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "unicode",
+      "speaker": "a",
+      "append": "(scope u2 a label \"\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea \u00e9\")"
+    },
+    "expected": {
+      "packet": "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"unicode\",\"a\",\"(scope u2 a label \\\"\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea \u00e9\\\")\"]",
+      "packet_sha256": "76266fe24de2625aa19e78c1daf86dc3127c9bdbc7208b8efd45315abef72251"
+    },
+    "rationale": "Exact prior and append, canonical envelope."
+  },
+  {
+    "name": "prepare_branch_namespace_overlap",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "c1",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "packet": "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"c1\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]",
+      "packet_sha256": "f997615f3269950bcd137778606f9dfabaa6b4c5045b41415bc72d1426eccb82"
+    },
+    "rationale": "Branch ID may equal existing native record ID."
+  },
+  {
+    "name": "merge_04_one",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "profile": "NOEMA-PARALLEL-APPEND/0.1",
+      "prior_sha256": "70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd",
+      "branches": [
+        {
+          "branch_id": "A",
+          "speaker": "a",
+          "packet_sha256": "6d5d59a05a9238c58692fff762a5df74d300a696e89b244b159a2fd7eeeba3cd",
+          "append_sha256": "34c55d843164836f2d659a95c917a6d9fe7323f06eded79dae6a0d32e05f78f6",
+          "record_ids": [
+            "t1"
+          ]
+        }
+      ],
+      "merged_wire": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "merged_sha256": "dd83d61d24b9ae62a5528d3f3f7b486176b7867d22aac090da58fa5d603327a4",
+      "authorization_established": false,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 6,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "active"
+        }
+      }
+    },
+    "rationale": "Exact caller order, independently valid and jointly valid."
+  },
+  {
+    "name": "merge_04_order_AB",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B\",\"b\",\"(stance t2 b Observer alleged s1 uncertain c2 endorse (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "profile": "NOEMA-PARALLEL-APPEND/0.1",
+      "prior_sha256": "70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd",
+      "branches": [
+        {
+          "branch_id": "A",
+          "speaker": "a",
+          "packet_sha256": "6d5d59a05a9238c58692fff762a5df74d300a696e89b244b159a2fd7eeeba3cd",
+          "append_sha256": "34c55d843164836f2d659a95c917a6d9fe7323f06eded79dae6a0d32e05f78f6",
+          "record_ids": [
+            "t1"
+          ]
+        },
+        {
+          "branch_id": "B",
+          "speaker": "b",
+          "packet_sha256": "ed05f1087a3c1828fce2067a5b3f479666b69ac385ee5eb864e6c8141b2cc1dd",
+          "append_sha256": "ed37fc6402111f4f5a95a4682ba46d256cafbb845a8df11fa2964382f057ae06",
+          "record_ids": [
+            "t2"
+          ]
+        }
+      ],
+      "merged_wire": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(stance t2 b Observer alleged s1 uncertain c2 endorse (evidence e1))",
+      "merged_sha256": "3a7cbd90bf797b88bc9ee3b50b460e352b5aa191b4ac92f4e69dd346c1d15aae",
+      "authorization_established": false,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "stance",
+            "id": "t2",
+            "speaker": "b",
+            "actor": "Observer",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "target_claim": "c2",
+            "stance": "endorse",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 7,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "active",
+          "t2": "active"
+        }
+      }
+    },
+    "rationale": "Exact caller order, independently valid and jointly valid."
+  },
+  {
+    "name": "merge_04_order_BA",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B\",\"b\",\"(stance t2 b Observer alleged s1 uncertain c2 endorse (evidence e1))\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "profile": "NOEMA-PARALLEL-APPEND/0.1",
+      "prior_sha256": "70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd",
+      "branches": [
+        {
+          "branch_id": "B",
+          "speaker": "b",
+          "packet_sha256": "ed05f1087a3c1828fce2067a5b3f479666b69ac385ee5eb864e6c8141b2cc1dd",
+          "append_sha256": "ed37fc6402111f4f5a95a4682ba46d256cafbb845a8df11fa2964382f057ae06",
+          "record_ids": [
+            "t2"
+          ]
+        },
+        {
+          "branch_id": "A",
+          "speaker": "a",
+          "packet_sha256": "6d5d59a05a9238c58692fff762a5df74d300a696e89b244b159a2fd7eeeba3cd",
+          "append_sha256": "34c55d843164836f2d659a95c917a6d9fe7323f06eded79dae6a0d32e05f78f6",
+          "record_ids": [
+            "t1"
+          ]
+        }
+      ],
+      "merged_wire": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n(stance t2 b Observer alleged s1 uncertain c2 endorse (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "merged_sha256": "20e5fde260af5fed7e21385d03be87300ffaf7c357f3445310327d2f86ff6b50",
+      "authorization_established": false,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "stance",
+            "id": "t2",
+            "speaker": "b",
+            "actor": "Observer",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "target_claim": "c2",
+            "stance": "endorse",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 7,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t2": "active",
+          "t1": "active"
+        }
+      }
+    },
+    "rationale": "Exact caller order, independently valid and jointly valid."
+  },
+  {
+    "name": "merge_05_order_CD",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (occurrence (event opened valve s1) affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (occurrence (event heated sample s1) affirm) (evidence e1))\n(open q1 a s1 (causal c1 c2) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"d3fe50891d32e42a2df6f4b9b50d89a0b58d9849714527c55afcaf8ebea9e6cb\",\"cause\",\"a\",\"(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\\n(answer x1 a q1 c3)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"d3fe50891d32e42a2df6f4b9b50d89a0b58d9849714527c55afcaf8ebea9e6cb\",\"stance\",\"b\",\"(stance t5 b Reviewer reported s1 certain c1 reject (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "profile": "NOEMA-PARALLEL-APPEND/0.1",
+      "prior_sha256": "d3fe50891d32e42a2df6f4b9b50d89a0b58d9849714527c55afcaf8ebea9e6cb",
+      "branches": [
+        {
+          "branch_id": "cause",
+          "speaker": "a",
+          "packet_sha256": "42359a22f4e6839e035eaa2b2cee34f8e8a96aed903c2fdcb31ee0d996e6779b",
+          "append_sha256": "c3bcd06a9ea1d3df1a3d4224043c66da2b04fcf39aedb0402bbe3383484617c1",
+          "record_ids": [
+            "c3",
+            "x1"
+          ]
+        },
+        {
+          "branch_id": "stance",
+          "speaker": "b",
+          "packet_sha256": "cdaf319b0595337bf8f582af584f8873d0352e31448d93fe7d7df345427da1c9",
+          "append_sha256": "9d23bbcb9bc006fdcba6edc5b2ee4005dfd9ab4bffe9a968cfe59931f3ff9f50",
+          "record_ids": [
+            "t5"
+          ]
+        }
+      ],
+      "merged_wire": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (occurrence (event opened valve s1) affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (occurrence (event heated sample s1) affirm) (evidence e1))\n(open q1 a s1 (causal c1 c2) unknown_evidence)\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(answer x1 a q1 c3)\n(stance t5 b Reviewer reported s1 certain c1 reject (evidence e1))",
+      "merged_sha256": "0ce38c9436b7e35901f72c0761e774aff4afd3f3749717e48a731e0ea5b810ec",
+      "authorization_established": false,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s1"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s1"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Analyst",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "answer",
+            "id": "x1",
+            "speaker": "a",
+            "question": "q1",
+            "claim": "c3"
+          },
+          {
+            "type": "stance",
+            "id": "t5",
+            "speaker": "b",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "reject",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t5": "active"
+        },
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    "rationale": "Exact caller order, independently valid and jointly valid."
+  },
+  {
+    "name": "merge_05_order_DC",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (occurrence (event opened valve s1) affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (occurrence (event heated sample s1) affirm) (evidence e1))\n(open q1 a s1 (causal c1 c2) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"d3fe50891d32e42a2df6f4b9b50d89a0b58d9849714527c55afcaf8ebea9e6cb\",\"stance\",\"b\",\"(stance t5 b Reviewer reported s1 certain c1 reject (evidence e1))\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"d3fe50891d32e42a2df6f4b9b50d89a0b58d9849714527c55afcaf8ebea9e6cb\",\"cause\",\"a\",\"(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\\n(answer x1 a q1 c3)\"]"
+      ]
+    },
+    "expected": {
+      "profile": "NOEMA-PARALLEL-APPEND/0.1",
+      "prior_sha256": "d3fe50891d32e42a2df6f4b9b50d89a0b58d9849714527c55afcaf8ebea9e6cb",
+      "branches": [
+        {
+          "branch_id": "stance",
+          "speaker": "b",
+          "packet_sha256": "cdaf319b0595337bf8f582af584f8873d0352e31448d93fe7d7df345427da1c9",
+          "append_sha256": "9d23bbcb9bc006fdcba6edc5b2ee4005dfd9ab4bffe9a968cfe59931f3ff9f50",
+          "record_ids": [
+            "t5"
+          ]
+        },
+        {
+          "branch_id": "cause",
+          "speaker": "a",
+          "packet_sha256": "42359a22f4e6839e035eaa2b2cee34f8e8a96aed903c2fdcb31ee0d996e6779b",
+          "append_sha256": "c3bcd06a9ea1d3df1a3d4224043c66da2b04fcf39aedb0402bbe3383484617c1",
+          "record_ids": [
+            "c3",
+            "x1"
+          ]
+        }
+      ],
+      "merged_wire": "(hello NOEMA-DISCOURSE/0.5 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (occurrence (event opened valve s1) affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (occurrence (event heated sample s1) affirm) (evidence e1))\n(open q1 a s1 (causal c1 c2) unknown_evidence)\n(stance t5 b Reviewer reported s1 certain c1 reject (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(answer x1 a q1 c3)",
+      "merged_sha256": "39696b37c2d30d96b57b27e1c5c12d2c30c383d8a007b9702ddca71d7a7d49e2",
+      "authorization_established": false,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "opened",
+                "subject": "valve",
+                "scope": "s1"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "occurrence",
+              "event": {
+                "kind": "event_description",
+                "predicate": "heated",
+                "subject": "sample",
+                "scope": "s1"
+              },
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "stance",
+            "id": "t5",
+            "speaker": "b",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "reject",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c3",
+            "speaker": "a",
+            "actor": "Analyst",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "causal",
+              "cause_claim": "c1",
+              "effect_claim": "c2",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "answer",
+            "id": "x1",
+            "speaker": "a",
+            "question": "q1",
+            "claim": "c3"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.5",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t5": "active"
+        },
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        }
+      }
+    },
+    "rationale": "Exact caller order, independently valid and jointly valid."
+  },
+  {
+    "name": "merge_unicode_no_normalization",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"U1\",\"a\",\"(scope u1 a label \\\"\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea e\u0301\\\")\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"U2\",\"a\",\"(scope u2 a label \\\"\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea \u00e9\\\")\"]"
+      ]
+    },
+    "expected": {
+      "profile": "NOEMA-PARALLEL-APPEND/0.1",
+      "prior_sha256": "70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd",
+      "branches": [
+        {
+          "branch_id": "U1",
+          "speaker": "a",
+          "packet_sha256": "f817d9e3a5362b8f6ad587f4c48bb369182ab10c415e86cbd41bb4ab67d1c814",
+          "append_sha256": "bf2d3ef4f1821cb431f42d8a995f4c060f311643d8681b50ad8b0c8a7b56caec",
+          "record_ids": [
+            "u1"
+          ]
+        },
+        {
+          "branch_id": "U2",
+          "speaker": "a",
+          "packet_sha256": "88ed55eb17f81149cba1760ca15d76482302cf3b87768b2b7de68d617059dc2d",
+          "append_sha256": "85fceec0e06c78daf4bf857be644626b8fecf83432a3ff53d1914a07f9ad5418",
+          "record_ids": [
+            "u2"
+          ]
+        }
+      ],
+      "merged_wire": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n(scope u1 a label \"\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea e\u0301\")\n(scope u2 a label \"\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea \u00e9\")",
+      "merged_sha256": "ba312a96fb31528283a405006e16091afbfe4536270c0ca2faed2dffe715d7f5",
+      "authorization_established": false,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "scope",
+            "id": "u1",
+            "speaker": "a",
+            "dimension": "label",
+            "target": "\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea e\u0301"
+          },
+          {
+            "type": "scope",
+            "id": "u2",
+            "speaker": "a",
+            "dimension": "label",
+            "target": "\u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \ud83e\uddea \u00e9"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 7,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    "rationale": "Exact caller order, independently valid and jointly valid."
+  },
+  {
+    "name": "merge_same_speaker_exact_record_order",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"x\",\"a\",\"(scope k1 a type one)\\n(scope k2 a type two)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"y\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "profile": "NOEMA-PARALLEL-APPEND/0.1",
+      "prior_sha256": "70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd",
+      "branches": [
+        {
+          "branch_id": "x",
+          "speaker": "a",
+          "packet_sha256": "015b45b3f837dfc013e0e7b453fbaa4cad47cce4f75063e21b8694edba8e07a9",
+          "append_sha256": "024b6f7b871b7b5613a0d9d56dac612bf07b4b4e53ec87a1b2edde263c9dead2",
+          "record_ids": [
+            "k1",
+            "k2"
+          ]
+        },
+        {
+          "branch_id": "y",
+          "speaker": "a",
+          "packet_sha256": "d3513713d1116cd02ce6a19a70e83a74d4808f1de98d224a25ceaee82f8e927d",
+          "append_sha256": "34c55d843164836f2d659a95c917a6d9fe7323f06eded79dae6a0d32e05f78f6",
+          "record_ids": [
+            "t1"
+          ]
+        }
+      ],
+      "merged_wire": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n(scope k1 a type one)\n(scope k2 a type two)\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "merged_sha256": "d2fb56cbe5adb8ca28cb00ba7f27528b45928937c5a57e7c1b5f6466440a4532",
+      "authorization_established": false,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "scope",
+            "id": "k1",
+            "speaker": "a",
+            "dimension": "type",
+            "target": "one"
+          },
+          {
+            "type": "scope",
+            "id": "k2",
+            "speaker": "a",
+            "dimension": "type",
+            "target": "two"
+          },
+          {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "active"
+        }
+      }
+    },
+    "rationale": "Exact caller order, independently valid and jointly valid."
+  },
+  {
+    "name": "merge_count16_boundary",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B0\",\"a\",\"(scope k0 a group x0)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B1\",\"a\",\"(scope k1 a group x1)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B2\",\"a\",\"(scope k2 a group x2)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B3\",\"a\",\"(scope k3 a group x3)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B4\",\"a\",\"(scope k4 a group x4)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B5\",\"a\",\"(scope k5 a group x5)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B6\",\"a\",\"(scope k6 a group x6)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B7\",\"a\",\"(scope k7 a group x7)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B8\",\"a\",\"(scope k8 a group x8)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B9\",\"a\",\"(scope k9 a group x9)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B10\",\"a\",\"(scope k10 a group x10)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B11\",\"a\",\"(scope k11 a group x11)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B12\",\"a\",\"(scope k12 a group x12)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B13\",\"a\",\"(scope k13 a group x13)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B14\",\"a\",\"(scope k14 a group x14)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B15\",\"a\",\"(scope k15 a group x15)\"]"
+      ]
+    },
+    "expected": {
+      "profile": "NOEMA-PARALLEL-APPEND/0.1",
+      "prior_sha256": "70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd",
+      "branches": [
+        {
+          "branch_id": "B0",
+          "speaker": "a",
+          "packet_sha256": "dd31b7218ef3d0afc041f91f034da29b3c1d5d52e11e0668cba82b862376c1d8",
+          "append_sha256": "49d93751b67a180c77f26c3904481786931ab3137628591f112258127be973e7",
+          "record_ids": [
+            "k0"
+          ]
+        },
+        {
+          "branch_id": "B1",
+          "speaker": "a",
+          "packet_sha256": "c174091e6e984b221967ff9994dcb9c9a214c573f08bb09568aacc8fae3b1d66",
+          "append_sha256": "c0482f7c59ae58cdebd539a524475a86814b82075967fc5d174fcf114ea2e6f9",
+          "record_ids": [
+            "k1"
+          ]
+        },
+        {
+          "branch_id": "B2",
+          "speaker": "a",
+          "packet_sha256": "8baa2b83b331aeb11c640a916508ae6dffa4af12b7b51785b26630981490a9f3",
+          "append_sha256": "0552548b8dba3ea3750714658d77136c20227776e52e231043ac8566124934bc",
+          "record_ids": [
+            "k2"
+          ]
+        },
+        {
+          "branch_id": "B3",
+          "speaker": "a",
+          "packet_sha256": "d3b3bac5de961f6fd34ebe1c32511d786af119041b77d49da4c89a8cc049fc81",
+          "append_sha256": "1dae50642b3f2b5f23ddadca8567649216e6bb3688011ce7fe32bf972889e778",
+          "record_ids": [
+            "k3"
+          ]
+        },
+        {
+          "branch_id": "B4",
+          "speaker": "a",
+          "packet_sha256": "8f4f8484a1bc06e85ec371d3c0d6ec98b38bfb35b2ab1a5fa6952b0134ba46eb",
+          "append_sha256": "5e91b4668a652427493c361b5d30641324acb9c2bab9619288bf2fcef8e22445",
+          "record_ids": [
+            "k4"
+          ]
+        },
+        {
+          "branch_id": "B5",
+          "speaker": "a",
+          "packet_sha256": "7a1388c7f427639484dfac387b26fb87df8027a45c4912e208cf2284dcddc2ff",
+          "append_sha256": "55df99f46ac55657a4901606a6b8d7fa939ae8aeeee135e59233cf4675ee0d8b",
+          "record_ids": [
+            "k5"
+          ]
+        },
+        {
+          "branch_id": "B6",
+          "speaker": "a",
+          "packet_sha256": "f9f9e937eb9894f415cb81d82b60a09f5d8f81c51f2df29225a02d5b3f331817",
+          "append_sha256": "16a6a4d264acd3afe8c6605691142afbd3cf49f0b2a5af3118359a1cbb135ac2",
+          "record_ids": [
+            "k6"
+          ]
+        },
+        {
+          "branch_id": "B7",
+          "speaker": "a",
+          "packet_sha256": "0ce271a1c975c9d7da81bdf07ea80779f5de496826434016a44fa7ce2dc6aa02",
+          "append_sha256": "4b17b140c41884214dbde5a76c0a6fba529a68e443fa592ea8af487bbd5252fc",
+          "record_ids": [
+            "k7"
+          ]
+        },
+        {
+          "branch_id": "B8",
+          "speaker": "a",
+          "packet_sha256": "b386c7f811951c21fcb133508430ebb86c277414fb25be47349d7d15696d7be8",
+          "append_sha256": "fd2aea939827ef13217ee30465e03055d78cac63941a0ad5aad72b22c670f9df",
+          "record_ids": [
+            "k8"
+          ]
+        },
+        {
+          "branch_id": "B9",
+          "speaker": "a",
+          "packet_sha256": "30886988dff4c80ee6ca4d23f426200c98c4ef85d960bd320a9c37694ff81dbe",
+          "append_sha256": "832a388e38d0b83c5c56e5139ac03c0759ddf5868d9cb9fe673f6d043d301e6c",
+          "record_ids": [
+            "k9"
+          ]
+        },
+        {
+          "branch_id": "B10",
+          "speaker": "a",
+          "packet_sha256": "9704177ddf60abab29ace51a76484f54488e68f4d917ccc0b2f94d43445f550e",
+          "append_sha256": "36c79549b5f11df505cfa63a51c5d2152e6a9c14d3b4e3bce1db3861c95b7ae3",
+          "record_ids": [
+            "k10"
+          ]
+        },
+        {
+          "branch_id": "B11",
+          "speaker": "a",
+          "packet_sha256": "3323fb004761b7659981348c6fee7896cc076cbf5f94cbcdfab69404e12c7c1e",
+          "append_sha256": "015b1f028a487a01f41b0972783fd3a4cb75b878d58510e73611182bbc43b032",
+          "record_ids": [
+            "k11"
+          ]
+        },
+        {
+          "branch_id": "B12",
+          "speaker": "a",
+          "packet_sha256": "7d3f180971891399713ee8d9c04ca76370bf3f3f97fa6840c65a7dfb32713715",
+          "append_sha256": "11c51d13c23dbfc5e343709f61528c0729a4deab0314ff5e7fa030df1a282ead",
+          "record_ids": [
+            "k12"
+          ]
+        },
+        {
+          "branch_id": "B13",
+          "speaker": "a",
+          "packet_sha256": "7b71215206382ca278483b8f651eae8e285cfb4901af5ea70ae65b13c05bdb6b",
+          "append_sha256": "48cc4b9b573ee981cc9f0256a9e7003405c3e99b7b7541510e0d0fe8da0fbc25",
+          "record_ids": [
+            "k13"
+          ]
+        },
+        {
+          "branch_id": "B14",
+          "speaker": "a",
+          "packet_sha256": "7e59eda329f365f6e75b8ca2fa151aa34a558d5d7781cd61666f8d076f87887d",
+          "append_sha256": "7b38a5120cc5e6408b015bac24f8690b8be4b5945b8aefa703a4a66f4215b780",
+          "record_ids": [
+            "k14"
+          ]
+        },
+        {
+          "branch_id": "B15",
+          "speaker": "a",
+          "packet_sha256": "28851c44c739706536637bf8c2d1918d2621fee2fe323de856f0d614408aded9",
+          "append_sha256": "4f356198ebf5e69d453830c0ca6b3bc75feb2f2472d3c2373521fe0bd10bf92b",
+          "record_ids": [
+            "k15"
+          ]
+        }
+      ],
+      "merged_wire": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n(scope k0 a group x0)\n(scope k1 a group x1)\n(scope k2 a group x2)\n(scope k3 a group x3)\n(scope k4 a group x4)\n(scope k5 a group x5)\n(scope k6 a group x6)\n(scope k7 a group x7)\n(scope k8 a group x8)\n(scope k9 a group x9)\n(scope k10 a group x10)\n(scope k11 a group x11)\n(scope k12 a group x12)\n(scope k13 a group x13)\n(scope k14 a group x14)\n(scope k15 a group x15)",
+      "merged_sha256": "51c3e3910094ce3458157f5d82f9ff382e9938f0258fbb2445610834affb2830",
+      "authorization_established": false,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "scope",
+            "id": "k0",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x0"
+          },
+          {
+            "type": "scope",
+            "id": "k1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x1"
+          },
+          {
+            "type": "scope",
+            "id": "k2",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x2"
+          },
+          {
+            "type": "scope",
+            "id": "k3",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x3"
+          },
+          {
+            "type": "scope",
+            "id": "k4",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x4"
+          },
+          {
+            "type": "scope",
+            "id": "k5",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x5"
+          },
+          {
+            "type": "scope",
+            "id": "k6",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x6"
+          },
+          {
+            "type": "scope",
+            "id": "k7",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x7"
+          },
+          {
+            "type": "scope",
+            "id": "k8",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x8"
+          },
+          {
+            "type": "scope",
+            "id": "k9",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x9"
+          },
+          {
+            "type": "scope",
+            "id": "k10",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x10"
+          },
+          {
+            "type": "scope",
+            "id": "k11",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x11"
+          },
+          {
+            "type": "scope",
+            "id": "k12",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x12"
+          },
+          {
+            "type": "scope",
+            "id": "k13",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x13"
+          },
+          {
+            "type": "scope",
+            "id": "k14",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x14"
+          },
+          {
+            "type": "scope",
+            "id": "k15",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "x15"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 21,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    "rationale": "Exact caller order, independently valid and jointly valid."
+  },
+  {
+    "name": "joint_twice_answering",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"x\",\"a\",\"(answer x1 a q1 c1)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"y\",\"b\",\"(answer x2 b q1 c2)\"]"
+      ]
+    },
+    "expected": {
+      "error": "COMBINED_INVALID"
+    },
+    "rationale": "Each branch sees unresolved q1; second answer is invalid when first remains active."
+  },
+  {
+    "name": "joint_same_old_correction",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"x\",\"a\",\"(claim c3 a Author reported s1 uncertain (fact ready sensor affirm) (evidence e1))\\n(correct r1 a Author c1 c3 (evidence e1))\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"y\",\"b\",\"(claim c4 b Author alleged s1 certain (fact ready sensor deny) (evidence e1))\\n(correct r2 b Author c1 c4 (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "COMBINED_INVALID"
+    },
+    "rationale": "Each correcting branch sees c1 active; second sees superseded c1."
+  },
+  {
+    "name": "joint_duplicate_source_url",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"x\",\"a\",\"(source e2 a https://example.org/other)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"y\",\"b\",\"(source e3 b https://example.org/other)\"]"
+      ]
+    },
+    "expected": {
+      "error": "COMBINED_INVALID"
+    },
+    "rationale": "Different IDs but same exact URL."
+  },
+  {
+    "name": "joint_duplicate_scope",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"x\",\"a\",\"(scope s2 a group other)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"y\",\"b\",\"(scope s3 b group other)\"]"
+      ]
+    },
+    "expected": {
+      "error": "COMBINED_INVALID"
+    },
+    "rationale": "Different IDs but same exact dimension and target."
+  },
+  {
+    "name": "joint_duplicate_reversed_conflict_pair",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"f\",\"a\",\"(conflict f1 a c1 c2)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"g\",\"b\",\"(conflict f2 b c2 c1)\"]"
+      ]
+    },
+    "expected": {
+      "error": "COMBINED_INVALID"
+    },
+    "rationale": "Conflict pair unordered for uniqueness, even with reversed references."
+  },
+  {
+    "name": "explicit_order_conflict_then_withdraw",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"f\",\"a\",\"(conflict f1 a c1 c2)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"w\",\"b\",\"(withdraw w1 b Author c1 (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "profile": "NOEMA-PARALLEL-APPEND/0.1",
+      "prior_sha256": "70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd",
+      "branches": [
+        {
+          "branch_id": "f",
+          "speaker": "a",
+          "packet_sha256": "cf626d029dfcde25a6ac293735933b507bb4e0166d40704f29b5134ca6d5c316",
+          "append_sha256": "03f54aa95fa00326c488f653e7a864b0969581093e633dc98a951a0c98085e49",
+          "record_ids": [
+            "f1"
+          ]
+        },
+        {
+          "branch_id": "w",
+          "speaker": "b",
+          "packet_sha256": "68e4adcb1c6893774a91f682114dd01a57d61fb06d5a8af124f97d02cbf78070",
+          "append_sha256": "0a34c320d3d2aa7a1b1f9cc917d279af5adfb52797c8c9cb6465b7535cd73ff0",
+          "record_ids": [
+            "w1"
+          ]
+        }
+      ],
+      "merged_wire": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n(conflict f1 a c1 c2)\n(withdraw w1 b Author c1 (evidence e1))",
+      "merged_sha256": "b0ccdd59e1333c9aa341b2ab9c0348559d800278a897557a8ae528258ac42198",
+      "authorization_established": false,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "a",
+            "dimension": "group",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "a",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Author",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Other",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "type": "open",
+            "id": "q1",
+            "speaker": "a",
+            "scope": "s1",
+            "query": {
+              "kind": "fact",
+              "predicate": "ready",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "conflict",
+            "id": "f1",
+            "speaker": "a",
+            "left": "c1",
+            "right": "c2"
+          },
+          {
+            "type": "withdraw",
+            "id": "w1",
+            "speaker": "b",
+            "actor": "Author",
+            "old": "c1",
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.4",
+        "context": "test",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 7,
+        "claim_states": {
+          "c1": "withdrawn",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {
+          "f1": "historical"
+        },
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    "rationale": "Conflict can be recorded when both active then becomes historical after withdrawal."
+  },
+  {
+    "name": "explicit_order_withdraw_then_conflict",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"w\",\"b\",\"(withdraw w1 b Author c1 (evidence e1))\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"f\",\"a\",\"(conflict f1 a c1 c2)\"]"
+      ]
+    },
+    "expected": {
+      "error": "COMBINED_INVALID"
+    },
+    "rationale": "Conflict requires two active claims; no automatic reorder."
+  },
+  {
+    "name": "joint_same_record_id",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"x\",\"b\",\"(scope t1 b group other)\"]"
+      ]
+    },
+    "expected": {
+      "error": "BRANCH_DUPLICATE"
+    },
+    "rationale": "Same record ID, different valid record types."
+  },
+  {
+    "name": "joint_same_branch_id",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"b\",\"(stance t2 b Observer alleged s1 uncertain c2 endorse (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "BRANCH_DUPLICATE"
+    },
+    "rationale": "Duplicate packet namespace ID regardless of disjoint native IDs."
+  },
+  {
+    "name": "cross_branch_reference_even_after_definition",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"x\",\"a\",\"(scope snew a group new)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"y\",\"b\",\"(claim cx b Other reported snew certain (fact ready sensor affirm) (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Branch y lacks snew in original prior; caller order cannot make it independently valid."
+  },
+  {
+    "name": "prior_unsupported",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.3 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PRIOR"
+    },
+    "rationale": "Profile not supported."
+  },
+  {
+    "name": "prior_trailing_LF",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PRIOR"
+    },
+    "rationale": "No trailing LF."
+  },
+  {
+    "name": "prior_noncanonical",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope  s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PRIOR"
+    },
+    "rationale": "Native frame whitespace noncanonical."
+  },
+  {
+    "name": "prior_wrong_type",
+    "operation": "prepare",
+    "args": {
+      "prior": null,
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PRIOR"
+    },
+    "rationale": "Prior must str."
+  },
+  {
+    "name": "prior_lone_surrogate",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\ud800",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PRIOR"
+    },
+    "rationale": "Invalid UTF-8 scalar."
+  },
+  {
+    "name": "bad_branch_id",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "1bad",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Identifier begins ASCII letter."
+  },
+  {
+    "name": "bad_branch_id_65",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Identifier exceeds 64 characters."
+  },
+  {
+    "name": "bad_speaker_type",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": 4,
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Speaker must str."
+  },
+  {
+    "name": "bad_branch_type",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": false,
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Branch ID must str."
+  },
+  {
+    "name": "unknown_speaker",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "c",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Speaker not declared in prior."
+  },
+  {
+    "name": "append_empty",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": ""
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Append must nonempty."
+  },
+  {
+    "name": "append_wrong_type",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": [
+        "record"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Append must str."
+  },
+  {
+    "name": "append_lone_surrogate",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\ud800"
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Malformed Unicode."
+  },
+  {
+    "name": "append_trailing_lf",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Native complete transcript contains empty terminal frame."
+  },
+  {
+    "name": "append_noncanonical_native",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance  t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Native exact frame invalid."
+  },
+  {
+    "name": "append_duplicate_prior_record",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(scope s1 a new thing)"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Native prior ID already used."
+  },
+  {
+    "name": "append_speaker_mismatch",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t2 b Observer alleged s1 uncertain c2 endorse (evidence e1))"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Declared a but record speaker b."
+  },
+  {
+    "name": "append_mixed_speaker",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(stance t2 b Observer alleged s1 uncertain c2 endorse (evidence e1))"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "One of appended records uses b."
+  },
+  {
+    "name": "append_unknown_record",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(bogus t1 a whatever)"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Unknown record kind."
+  },
+  {
+    "name": "append_hello",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(hello NOEMA-DISCOURSE/0.4 new a b)"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Hello cannot be appended as record."
+  },
+  {
+    "name": "append_05_claim_in_04",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Unsupported causal statement in /0.4."
+  },
+  {
+    "name": "append_forward_ref",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(claim k1 a Author reported snew certain (fact ready sensor affirm) (evidence e1))\n(scope snew a group new)"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Strict backward reference."
+  },
+  {
+    "name": "append_native_record_limit",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(scope k0 a new item0)\n(scope k1 a new item1)\n(scope k2 a new item2)\n(scope k3 a new item3)\n(scope k4 a new item4)\n(scope k5 a new item5)\n(scope k6 a new item6)\n(scope k7 a new item7)\n(scope k8 a new item8)\n(scope k9 a new item9)\n(scope k10 a new item10)\n(scope k11 a new item11)\n(scope k12 a new item12)\n(scope k13 a new item13)\n(scope k14 a new item14)\n(scope k15 a new item15)\n(scope k16 a new item16)\n(scope k17 a new item17)\n(scope k18 a new item18)\n(scope k19 a new item19)\n(scope k20 a new item20)\n(scope k21 a new item21)\n(scope k22 a new item22)\n(scope k23 a new item23)\n(scope k24 a new item24)\n(scope k25 a new item25)\n(scope k26 a new item26)\n(scope k27 a new item27)\n(scope k28 a new item28)\n(scope k29 a new item29)\n(scope k30 a new item30)\n(scope k31 a new item31)\n(scope k32 a new item32)\n(scope k33 a new item33)\n(scope k34 a new item34)\n(scope k35 a new item35)\n(scope k36 a new item36)\n(scope k37 a new item37)\n(scope k38 a new item38)\n(scope k39 a new item39)\n(scope k40 a new item40)\n(scope k41 a new item41)\n(scope k42 a new item42)\n(scope k43 a new item43)\n(scope k44 a new item44)\n(scope k45 a new item45)\n(scope k46 a new item46)\n(scope k47 a new item47)\n(scope k48 a new item48)\n(scope k49 a new item49)\n(scope k50 a new item50)\n(scope k51 a new item51)\n(scope k52 a new item52)\n(scope k53 a new item53)\n(scope k54 a new item54)\n(scope k55 a new item55)\n(scope k56 a new item56)\n(scope k57 a new item57)\n(scope k58 a new item58)\n(scope k59 a new item59)\n(scope k60 a new item60)\n(scope k61 a new item61)\n(scope k62 a new item62)\n(scope k63 a new item63)\n(scope k64 a new item64)\n(scope k65 a new item65)\n(scope k66 a new item66)\n(scope k67 a new item67)\n(scope k68 a new item68)\n(scope k69 a new item69)\n(scope k70 a new item70)\n(scope k71 a new item71)\n(scope k72 a new item72)\n(scope k73 a new item73)\n(scope k74 a new item74)\n(scope k75 a new item75)\n(scope k76 a new item76)\n(scope k77 a new item77)\n(scope k78 a new item78)\n(scope k79 a new item79)\n(scope k80 a new item80)\n(scope k81 a new item81)\n(scope k82 a new item82)\n(scope k83 a new item83)\n(scope k84 a new item84)\n(scope k85 a new item85)\n(scope k86 a new item86)\n(scope k87 a new item87)\n(scope k88 a new item88)\n(scope k89 a new item89)\n(scope k90 a new item90)\n(scope k91 a new item91)\n(scope k92 a new item92)\n(scope k93 a new item93)\n(scope k94 a new item94)\n(scope k95 a new item95)\n(scope k96 a new item96)\n(scope k97 a new item97)\n(scope k98 a new item98)\n(scope k99 a new item99)\n(scope k100 a new item100)\n(scope k101 a new item101)\n(scope k102 a new item102)\n(scope k103 a new item103)\n(scope k104 a new item104)\n(scope k105 a new item105)\n(scope k106 a new item106)\n(scope k107 a new item107)\n(scope k108 a new item108)\n(scope k109 a new item109)\n(scope k110 a new item110)\n(scope k111 a new item111)\n(scope k112 a new item112)\n(scope k113 a new item113)\n(scope k114 a new item114)\n(scope k115 a new item115)\n(scope k116 a new item116)\n(scope k117 a new item117)\n(scope k118 a new item118)\n(scope k119 a new item119)\n(scope k120 a new item120)\n(scope k121 a new item121)\n(scope k122 a new item122)\n(scope k123 a new item123)"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "129 total native records exceeds 128."
+  },
+  {
+    "name": "merge_not_list",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Packets list required."
+  },
+  {
+    "name": "merge_empty_list",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": []
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "At least one packet."
+  },
+  {
+    "name": "merge_packet_nonstring",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        true
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Packet must str."
+  },
+  {
+    "name": "merge_packet_noncanonical_whitespace",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\", \"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Whitespace outside strings."
+  },
+  {
+    "name": "merge_packet_trailing_LF",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]\n"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Trailing LF at API boundary."
+  },
+  {
+    "name": "merge_packet_bad_JSON",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\""
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Malformed array."
+  },
+  {
+    "name": "merge_packet_object",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "{\"profile\":\"NOEMA-PARALLEL-APPEND/0.1\"}"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Must array of five strings."
+  },
+  {
+    "name": "merge_packet_extra_value",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\",\"extra\"]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Exactly five elements."
+  },
+  {
+    "name": "merge_packet_nonstring_member",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",7]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Five strings required."
+  },
+  {
+    "name": "merge_packet_profile",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.2\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Unsupported envelope profile."
+  },
+  {
+    "name": "merge_packet_alternate_escape",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"\\u0041\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Escaped ASCII letter is noncanonical."
+  },
+  {
+    "name": "merge_packet_unicode_escaped",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"U1\",\"a\",\"(scope u1 a label \\\"\\u0395\\u03bb\\u03bb\\u03ac\\u03b4\\u03b1 \\ud83e\\uddea e\\u0301\\\")\"]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Literal Unicode must not be escaped."
+  },
+  {
+    "name": "merge_packet_bad_digest_uppercase",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445F05A5B435C1EC062C371F3FB843312137C640810B35E1A88D2921BCDDDD\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Only 64 lowercase ASCII hex digits."
+  },
+  {
+    "name": "merge_packet_bad_digest_short",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"abc\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Digest malformed."
+  },
+  {
+    "name": "merge_packet_digest_mismatch",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"0000000000000000000000000000000000000000000000000000000000000000\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "PRIOR_MISMATCH"
+    },
+    "rationale": "Digest syntactically valid but different."
+  },
+  {
+    "name": "merge_packet_unknown_speaker",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"c\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Unknown declared participant."
+  },
+  {
+    "name": "merge_packet_speaker_mismatch",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t2 b Observer alleged s1 uncertain c2 endorse (evidence e1))\"]"
+      ]
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Actual record speaker b."
+  },
+  {
+    "name": "merge_packet_lone_surrogate",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\"]\ud800"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Malformed Unicode."
+  },
+  {
+    "name": "merge_packet_empty_append",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"A\",\"a\",\"\"]"
+      ]
+    },
+    "expected": {
+      "error": "BAD_PACKET"
+    },
+    "rationale": "Nonempty append required."
+  },
+  {
+    "name": "merge_17_packets",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B0\",\"a\",\"(scope k0 a group x0)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B1\",\"a\",\"(scope k1 a group x1)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B2\",\"a\",\"(scope k2 a group x2)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B3\",\"a\",\"(scope k3 a group x3)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B4\",\"a\",\"(scope k4 a group x4)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B5\",\"a\",\"(scope k5 a group x5)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B6\",\"a\",\"(scope k6 a group x6)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B7\",\"a\",\"(scope k7 a group x7)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B8\",\"a\",\"(scope k8 a group x8)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B9\",\"a\",\"(scope k9 a group x9)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B10\",\"a\",\"(scope k10 a group x10)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B11\",\"a\",\"(scope k11 a group x11)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B12\",\"a\",\"(scope k12 a group x12)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B13\",\"a\",\"(scope k13 a group x13)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B14\",\"a\",\"(scope k14 a group x14)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B15\",\"a\",\"(scope k15 a group x15)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"B16\",\"a\",\"(scope k16 a group x16)\"]"
+      ]
+    },
+    "expected": {
+      "error": "LIMIT"
+    },
+    "rationale": "Packet count exceeds 16."
+  },
+  {
+    "name": "merge_prior_first",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)\n",
+      "packets": []
+    },
+    "expected": {
+      "error": "BAD_PRIOR"
+    },
+    "rationale": "Prior processed before zero-packets rejection."
+  },
+  {
+    "name": "oversize_prior",
+    "operation": "prepare",
+    "args": {
+      "prior": {
+        "repeat": "x",
+        "count": 2113666
+      },
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))"
+    },
+    "expected": {
+      "error": "BAD_PRIOR"
+    },
+    "rationale": "Oversized prior."
+  },
+  {
+    "name": "oversize_append",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": {
+        "repeat": "x",
+        "count": 2113666
+      }
+    },
+    "expected": {
+      "error": "LIMIT"
+    },
+    "rationale": "Append byte bound checked before native validation."
+  },
+  {
+    "name": "oversize_packet",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        {
+          "repeat": "x",
+          "count": 4228355
+        }
+      ]
+    },
+    "expected": {
+      "error": "LIMIT"
+    },
+    "rationale": "Packet byte limit takes precedence over JSON parse."
+  },
+  {
+    "name": "oversize_native_frame",
+    "operation": "prepare",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "branch_id": "A",
+      "speaker": "a",
+      "append": "(scope k1 a group \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\")"
+    },
+    "expected": {
+      "error": "BRANCH_INVALID"
+    },
+    "rationale": "Append size under append maximum but native frame exceeds native limit."
+  },
+  {
+    "name": "joint_native_record_count",
+    "operation": "merge",
+    "args": {
+      "prior": "(hello NOEMA-DISCOURSE/0.4 test a b)\n(scope s1 a group sample)\n(source e1 a https://example.org/study)\n(claim c1 a Author reported s1 certain (fact ready sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact ready sensor deny) (evidence e1))\n(open q1 a s1 (fact ready sensor) unknown_evidence)",
+      "packets": [
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"x\",\"a\",\"(scope l0 a group l0)\\n(scope l1 a group l1)\\n(scope l2 a group l2)\\n(scope l3 a group l3)\\n(scope l4 a group l4)\\n(scope l5 a group l5)\\n(scope l6 a group l6)\\n(scope l7 a group l7)\\n(scope l8 a group l8)\\n(scope l9 a group l9)\\n(scope l10 a group l10)\\n(scope l11 a group l11)\\n(scope l12 a group l12)\\n(scope l13 a group l13)\\n(scope l14 a group l14)\\n(scope l15 a group l15)\\n(scope l16 a group l16)\\n(scope l17 a group l17)\\n(scope l18 a group l18)\\n(scope l19 a group l19)\\n(scope l20 a group l20)\\n(scope l21 a group l21)\\n(scope l22 a group l22)\\n(scope l23 a group l23)\\n(scope l24 a group l24)\\n(scope l25 a group l25)\\n(scope l26 a group l26)\\n(scope l27 a group l27)\\n(scope l28 a group l28)\\n(scope l29 a group l29)\\n(scope l30 a group l30)\\n(scope l31 a group l31)\\n(scope l32 a group l32)\\n(scope l33 a group l33)\\n(scope l34 a group l34)\\n(scope l35 a group l35)\\n(scope l36 a group l36)\\n(scope l37 a group l37)\\n(scope l38 a group l38)\\n(scope l39 a group l39)\\n(scope l40 a group l40)\\n(scope l41 a group l41)\\n(scope l42 a group l42)\\n(scope l43 a group l43)\\n(scope l44 a group l44)\\n(scope l45 a group l45)\\n(scope l46 a group l46)\\n(scope l47 a group l47)\\n(scope l48 a group l48)\\n(scope l49 a group l49)\\n(scope l50 a group l50)\\n(scope l51 a group l51)\\n(scope l52 a group l52)\\n(scope l53 a group l53)\\n(scope l54 a group l54)\\n(scope l55 a group l55)\\n(scope l56 a group l56)\\n(scope l57 a group l57)\\n(scope l58 a group l58)\\n(scope l59 a group l59)\\n(scope l60 a group l60)\\n(scope l61 a group l61)\"]",
+        "[\"NOEMA-PARALLEL-APPEND/0.1\",\"70445f05a5b435c1ec062c371f3fb843312137c640810b35e1a88d2921bcdddd\",\"y\",\"b\",\"(scope r0 b group r0)\\n(scope r1 b group r1)\\n(scope r2 b group r2)\\n(scope r3 b group r3)\\n(scope r4 b group r4)\\n(scope r5 b group r5)\\n(scope r6 b group r6)\\n(scope r7 b group r7)\\n(scope r8 b group r8)\\n(scope r9 b group r9)\\n(scope r10 b group r10)\\n(scope r11 b group r11)\\n(scope r12 b group r12)\\n(scope r13 b group r13)\\n(scope r14 b group r14)\\n(scope r15 b group r15)\\n(scope r16 b group r16)\\n(scope r17 b group r17)\\n(scope r18 b group r18)\\n(scope r19 b group r19)\\n(scope r20 b group r20)\\n(scope r21 b group r21)\\n(scope r22 b group r22)\\n(scope r23 b group r23)\\n(scope r24 b group r24)\\n(scope r25 b group r25)\\n(scope r26 b group r26)\\n(scope r27 b group r27)\\n(scope r28 b group r28)\\n(scope r29 b group r29)\\n(scope r30 b group r30)\\n(scope r31 b group r31)\\n(scope r32 b group r32)\\n(scope r33 b group r33)\\n(scope r34 b group r34)\\n(scope r35 b group r35)\\n(scope r36 b group r36)\\n(scope r37 b group r37)\\n(scope r38 b group r38)\\n(scope r39 b group r39)\\n(scope r40 b group r40)\\n(scope r41 b group r41)\\n(scope r42 b group r42)\\n(scope r43 b group r43)\\n(scope r44 b group r44)\\n(scope r45 b group r45)\\n(scope r46 b group r46)\\n(scope r47 b group r47)\\n(scope r48 b group r48)\\n(scope r49 b group r49)\\n(scope r50 b group r50)\\n(scope r51 b group r51)\\n(scope r52 b group r52)\\n(scope r53 b group r53)\\n(scope r54 b group r54)\\n(scope r55 b group r55)\\n(scope r56 b group r56)\\n(scope r57 b group r57)\\n(scope r58 b group r58)\\n(scope r59 b group r59)\\n(scope r60 b group r60)\\n(scope r61 b group r61)\"]"
+      ]
+    },
+    "expected": {
+      "error": "COMBINED_INVALID"
+    },
+    "rationale": "Each ledger has 67 records; combined has 129 records, above native max."
+  }
+]
