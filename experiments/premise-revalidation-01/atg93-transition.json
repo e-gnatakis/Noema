@@ -1,0 +1,177 @@
+{
+  "prior": {
+    "state_id": "rooted-quotient-proposal-01",
+    "premises": [
+      {
+        "id": "real-r",
+        "value": "r is real"
+      },
+      {
+        "id": "root-square",
+        "value": "r^2=2"
+      },
+      {
+        "id": "irrational-r",
+        "value": "r irrational"
+      }
+    ],
+    "expression": {
+      "id": "quotient-distance-01",
+      "text": "2+r",
+      "sha256": "3573411d5c9a1e40fe78f408477be82cf3c42d00763cbe82ead2e87ef6eaa95f",
+      "requires": [
+        "real-r",
+        "root-square"
+      ]
+    },
+    "historical_artifacts": {
+      "source_commit": "94daee1339ba40c5bd40f8f3d53e334efba13f6d",
+      "metadata_sha256": "0b55a4cd7f4312c5b7680a6c225b0b52e1884e05e9cc2eee3c644ac5682ab423",
+      "report_sha256": "6348a01b6be1a9a6d8a8b724aadd41f2fcb0a986898f39bb88092b24d5292664",
+      "replay_sha256": "9d2344eb24e99dc57fa21c1f43b5af99f38fae034524b8876731b69cbc0cd4e9",
+      "status": "HISTORICAL_PROPOSAL"
+    }
+  },
+  "proposal": {
+    "predecessor_sha256": "1d126dcddf856f0209cb0d16a1c99ac60f0c2620664cd07525713af3bb9af01e",
+    "next_state_id": "coarse-unreduced-reported-02",
+    "premises": [
+      {
+        "id": "real-r",
+        "value": "r is real"
+      },
+      {
+        "id": "bounded-r",
+        "value": [
+          -2,
+          2
+        ]
+      }
+    ],
+    "premise_set_sha256": "ceab247023c102065080c6a4910a90e68ae92eadcda66142c94c78a9056ecb88",
+    "expression": {
+      "id": "unreduced-distance-02",
+      "text": "(1+r/2)^2+(r/2)^2 = 1+r+r^2/2",
+      "sha256": "dfdc56ddc90e5e0ab4929e283e9a4a9dc5f3d581655d8651a64cf66bf1410ddb",
+      "requires": [
+        "real-r",
+        "bounded-r"
+      ]
+    },
+    "validation_state": "REVALIDATED",
+    "result": {
+      "metadata_sha256": "9ee5626546ab41cb9c4fe29adf45e743b7444b34311291d78fbeb0f4405fa6e9",
+      "report_sha256": "f9432aa3a2d6944cae597230361cff9b54748199fbf09d6be02df76ad7436f26",
+      "outcome": "INCONCLUSIVE"
+    },
+    "blocker": null,
+    "truth_verified": false,
+    "authorization_established": false,
+    "canonical_promotion_authorized": false
+  },
+  "contract": {
+    "profile": "NOEMA-PREMISE-REVALIDATION/0.1",
+    "prior_state_sha256": "1d126dcddf856f0209cb0d16a1c99ac60f0c2620664cd07525713af3bb9af01e",
+    "next_state_id": "coarse-unreduced-reported-02",
+    "next_premises": [
+      {
+        "id": "real-r",
+        "value": "r is real"
+      },
+      {
+        "id": "bounded-r",
+        "value": [
+          -2,
+          2
+        ]
+      }
+    ],
+    "next_expression": {
+      "id": "unreduced-distance-02",
+      "text": "(1+r/2)^2+(r/2)^2 = 1+r+r^2/2",
+      "sha256": "dfdc56ddc90e5e0ab4929e283e9a4a9dc5f3d581655d8651a64cf66bf1410ddb",
+      "requires": [
+        "real-r",
+        "bounded-r"
+      ]
+    },
+    "literal_task_sha256": "eee42b66dfe7f8c409231a621aa41e4c7a1c4c8426d9ffcdeec63728a2c3dd26",
+    "result_binding": {
+      "metadata_role": "e2",
+      "report_role": "e3",
+      "source_commit": "42c5bb3ed5c2951b4b512cdc5416faf65612e0da",
+      "metadata_sha256": "9ee5626546ab41cb9c4fe29adf45e743b7444b34311291d78fbeb0f4405fa6e9",
+      "report_sha256": "f9432aa3a2d6944cae597230361cff9b54748199fbf09d6be02df76ad7436f26",
+      "expression_path": [
+        "coarse_control",
+        "original_squared_distance_formula"
+      ],
+      "omitted_premises_path": [
+        "coarse_control",
+        "omitted_premises"
+      ],
+      "added_premise_paths": [
+        {
+          "premise_id": "bounded-r",
+          "path": [
+            "coarse_control",
+            "r_interval"
+          ]
+        }
+      ],
+      "report_metadata_sha256_path": [
+        "source_metadata_sha256"
+      ],
+      "outcome_path": [
+        "finite_exact",
+        "coarse_unit_classification"
+      ],
+      "outcome": "INCONCLUSIVE",
+      "result_checks": [
+        {
+          "path": [
+            "finite_exact",
+            "coarse_squared_distance_interval"
+          ],
+          "value": {
+            "lower": {
+              "den": 2,
+              "num": 1
+            },
+            "upper": {
+              "den": 1,
+              "num": 5
+            }
+          }
+        }
+      ]
+    }
+  },
+  "literal_task_base_sha256": "b24851187ac9d06cac70ce78518ff06eebbcaf2d0069270c72f7684488150863",
+  "additional_checks": [
+    {
+      "claim_role": "c3",
+      "source_role": "e2",
+      "check": {
+        "path": [
+          "coarse_control",
+          "r_interval"
+        ],
+        "value": [
+          -2,
+          2
+        ]
+      }
+    },
+    {
+      "claim_role": "c4",
+      "source_role": "e3",
+      "check": {
+        "path": [
+          "source_metadata_sha256"
+        ],
+        "value": "9ee5626546ab41cb9c4fe29adf45e743b7444b34311291d78fbeb0f4405fa6e9"
+      }
+    }
+  ]
+}
