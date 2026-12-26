@@ -70,4 +70,20 @@ class ExchangeTests(unittest.TestCase):
    js=subprocess.run(['node',str(HERE/'native_exchange_receiver.mjs'),'accept','--capabilities-file',str(caps)],input=o.encode()+b'\n',capture_output=True,timeout=5);self.assertEqual(js.returncode,0,js.stderr);self.assertEqual(json.loads(js.stdout),p.accept(o,cap))
    replay=subprocess.run(cmd+['replay','--capabilities-file',str(caps),'--target-profile',target,'--receipt-file',str(receipt)],input=source.encode(),capture_output=True,timeout=5);self.assertEqual(replay.returncode,0,replay.stderr);self.assertEqual(replay.stdout,q.stdout)
    implicit=subprocess.run(cmd+['prepare','--capabilities-file',str(caps)],input=source.encode(),capture_output=True,timeout=5);self.assertEqual(implicit.returncode,2);self.assertEqual(implicit.stderr.strip(),b'TARGET_NOT_DECLARED');self.assertEqual(implicit.stdout,b'')
+ def test_cli_selected_files_and_precedence(self):
+  with tempfile.TemporaryDirectory()as d:
+   root=Path(d);missing=root/'missing';caps=root/'cap';cap=F['base']['capabilities']['only3'].encode();caps.write_bytes(cap)
+   py=[sys.executable,str(HERE/'native_exchange_cli.py')];js=['node',str(HERE/'native_exchange_receiver.mjs')]
+   def fail(cmd,raw,code):
+    result=subprocess.run(cmd,input=raw,capture_output=True,timeout=5);self.assertEqual(result.returncode,2,result.stderr);self.assertEqual(result.stdout,b'');self.assertEqual(result.stderr.decode().strip(),code)
+   raw=F['base']['wires']['legacy5'].encode()
+   for cmd in (py,js):
+    fail(cmd+['accept','--capabilities-file',str(missing)],b'invalid','BAD_NATIVE')
+    fail(cmd+['accept','--capabilities-file',str(missing)],raw,'BAD_CAPABILITIES')
+    fail(cmd+['accept','--capabilities-file',str(caps)],raw,'TARGET_NOT_DECLARED')
+   rich=F['base']['wires']['rich5'].encode()
+   fail(py+['replay','--capabilities-file',str(caps),'--target-profile','NOEMA-DISCOURSE/0.3','--receipt-file',str(missing)],rich,'LOSSY_PROJECTION')
+   fail(py+['replay','--capabilities-file',str(caps),'--target-profile','NOEMA-DISCOURSE/0.3','--receipt-file',str(missing)],raw,'RECEIPT_MISMATCH')
+   r=p.prepare(raw.decode(),cap,'NOEMA-DISCOURSE/0.3');receipt=root/'receipt';receipt.write_bytes(canonical(r).encode());caps.write_bytes(cap+b'\n')
+   fail(py+['replay','--capabilities-file',str(caps),'--target-profile','NOEMA-DISCOURSE/0.3','--receipt-file',str(receipt)],raw,'RECEIPT_MISMATCH')
 if __name__=='__main__':unittest.main()
