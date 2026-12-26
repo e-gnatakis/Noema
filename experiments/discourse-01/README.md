@@ -51,3 +51,5 @@ A separate retrospective comparison tool, `python experiments/discourse-01/recov
 ## Fresh post-recovery diagnostic
 
 See [Diagnostic 001](fresh-diagnostic-001.md), a new independently authored and durably preregistered actual internal-agent screen. It is separate from the reconstructed historical run above.
+
+See also [Multiparty grammar reuse A/B](multiparty-reuse-001.md), measuring actual pinned public-artifact inspections and complete grammar distribution overhead across all three forms.
