@@ -1,0 +1,44 @@
+{
+  "profile": "NOEMA-REAL-WARM-HELDOUT/015",
+  "oracle_sha256": "05d96a44efc16d885361b7178d4724b47a9109a416953cecfb5146a26ff7436d",
+  "task": "Determine affirm or deny for each explicit predicate and literal subject from its respective archived report, reported mode and certain stance. Distinguish invalid claim from invalid certificate, native result from independent enumeration, candidate intake from later replay, and scope coverage from general verification. No source authentication, fresh execution, scientific truth or authority inference.",
+  "scope_dimension": "evidence-task",
+  "batches": [
+    {
+      "actor": "AXIOM", "scope": "Longley-native-adjacent-lower",
+      "source": "https://github.com/e-gnatakis/AXIOM/blob/0748b419f2a177c1189e93229dc7a05dbd8e21f9/examples/longley-native-rounding/longley-adjacent-higher-false-lower-report.json",
+      "sha256": "f90cf50687fe21e6a5de7b11122de1dbc3a5b62ca01d5ce0ecfbf275e05108c1", "bytes": 661,
+      "facts": [["certificate-valid", "Longley-adjacent-higher-false-lower"], ["nonnegativity-established", "Longley-adjacent-higher-false-lower"]]
+    },
+    {
+      "actor": "LibraryOfAlexandriAI", "scope": "Pearson-selected-normal",
+      "source": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/e829f41b699935aa1ce042b1526bae0bac80d4dd/experiments/exp019-pearson-axiom/actual-recheck.json",
+      "sha256": "9ba45fd2bd53e9835350a8a13113b7b1a7d07724a38f0e64f127ed2bfc5bd7c7", "bytes": 9897,
+      "facts": [["backend-recheck-performed", "Pearson-selected-normal-association"], ["historical-raw-trace-reexecution-performed", "EXP019-historical-raw-trace"]]
+    },
+    {
+      "actor": "LibraryOfAlexandriAI", "scope": "Palmer-flipper-sample",
+      "source": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/d6263b7c58c38cc0543fba6a88053f2c7db0e702/experiments/palmer-flipper-axiom/actual-recheck.json",
+      "sha256": "c70bbee1c7fc65147cf00faa5d97ef574c3053d5b5cdc8c329d4d94c53ebc4db", "bytes": 18360,
+      "facts": [["native-assertion-accepted", "gentoo-minus-chinstrap"], ["candidate-intake-calculation-performed", "palmer-penguins-flipper-length-observed-species-means"]]
+    },
+    {
+      "actor": "LibraryOfAlexandriAI", "scope": "CODATA-display-rounding",
+      "source": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/058d0664f20fa1a4331451ede3434fec45fba5f1/experiments/codata-rounding-axiom/actual-recheck.json",
+      "sha256": "bd6ef915306b9ba48f1254248f533e50c9ebbe71c147d19962762c8ec137ca9a", "bytes": 6476,
+      "facts": [["native-assertion-accepted", "published-overlap"], ["raw-table-available-or-rechecked", "CODATA-full-raw-table"]]
+    },
+    {
+      "actor": "LibraryOfAlexandriAI", "scope": "CNF-invented-resolvent",
+      "source": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/7cf1ae2b60ef8ba96c0974d560eb96f2ab73eab4/experiments/noema-cnf-bridge/actual-recheck.json",
+      "sha256": "e4f4d40f61cd53d03762adcdb2501f94bd49c65bd9bf2bdc00bb480a2ac283fe", "bytes": 14993,
+      "facts": [["native-unsatisfiability-established", "invented-resolvent"], ["independent-satisfying-assignment-found", "invented-resolvent"]]
+    },
+    {
+      "actor": "LibraryOfAlexandriAI", "scope": "Affine-unique-case",
+      "source": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/970bcdd348fd0d98d8c219c7ed43040c27542e43/experiments/formal-affine-bundle/actual-recheck.json",
+      "sha256": "2510e299aaaa86a496418cb7a24e87d5a8f5939d60eb3d877c59ab7086ddb3f5", "bytes": 7535,
+      "facts": [["original-claim-accepted", "nullity-two-refutes-unique"], ["complete-family-established", "nullity-two-refutes-unique"]]
+    }
+  ]
+}
