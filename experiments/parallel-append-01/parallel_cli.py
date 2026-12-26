@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 from parallel_append import (BranchError, MAX_BRANCHES, MAX_TRANSCRIPT, MAX_PACKET_BYTES,
-                             MAX_BUNDLE_BYTES, prepare, merge, _prior)
+                             prepare, _prior, _merge_iter)
 
 
 def _read(stream, limit, over):
@@ -40,22 +40,16 @@ def main():
     try:
         prior = _file(args.prior_file, MAX_TRANSCRIPT, 'BAD_PRIOR')
         # Reject invalid prior before opening any selected branch file.
-        _prior(prior)
+        prior_info = _prior(prior)
         if args.command == 'prepare':
             append = _read(sys.stdin.buffer, MAX_TRANSCRIPT, 'LIMIT')
             out = prepare(prior, args.branch_id, args.speaker, append)
         else:
             if len(args.packet_file) > MAX_BRANCHES:
                 raise BranchError('LIMIT')
-            packets = []
-            size = 0
-            for path in args.packet_file:
-                packet = _file(path, MAX_PACKET_BYTES, 'LIMIT')
-                size += len(packet.encode('utf-8'))
-                if size > MAX_BUNDLE_BYTES:
-                    raise BranchError('LIMIT')
-                packets.append(packet)
-            out = json.dumps(merge(prior, packets), ensure_ascii=False, separators=(',', ':'))
+            # Read each selected file only when its explicit-order validation is reached.
+            packets = (_file(path, MAX_PACKET_BYTES, 'LIMIT') for path in args.packet_file)
+            out = json.dumps(_merge_iter(prior, prior_info, packets), ensure_ascii=False, separators=(',', ':'))
         sys.stdout.buffer.write((out + '\n').encode('utf-8'))
         return 0
     except BranchError as error:
