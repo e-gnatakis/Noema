@@ -129,14 +129,19 @@ def report_checks(p,contract,parallel,req,source,peer):
 def guard_checks(contract,parallel,guard,projection,req,fixture,peer):
     s=req['guard'];m,_=merge_both(contract,parallel,s,peer['guard'])
     raw=m['merged_wire'];ensure(raw==fixture['transcript'],'guard merged exact frozen transcript')
-    report=guard.evaluate(raw)
-    for k,v in fixture['expect'].items():ensure(contract.equal(report[k],v),'guard frozen expected field '+k)
+    report=guard.evaluate(raw);wire_sha=sha(raw)
+    expected_report={'profile':'NOEMA-DEPENDENCY-GUARD/0.1','discourse_profile':'NOEMA-DISCOURSE/0.4','context':'fictional','canonical_wire_sha256':wire_sha,**fixture['expect']}
+    ensure(contract.equal(report,expected_report),'complete frozen guard result')
     ensure(report['raw_dependency_states']['d1']=='met'and report['decisions']['d1']['guarded_state']=='blocked_live_conflict'and report['authorization_established']is False,'guard raw vs policy exact')
-    wire=projection.project(raw);replayed=projection.replay(raw,wire)
-    ensure(replayed['guarded_states']=={'d1':'blocked_live_conflict'}and replayed['authorization_established']is False,'compact replay policy')
-    wrong=projection.canonical([projection.PROFILE,report['canonical_wire_sha256'],[]])
-    applied=projection.apply(report['canonical_wire_sha256'],report['raw_dependency_states'],wrong)
-    ensure(applied['guarded_states']=={'d1':'met'}and applied['authorization_established']is False,'coherent omission illustrates apply not policy replay')
+    label='NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1'
+    expected_wire=json.dumps([label,wire_sha,['d1']],ensure_ascii=True,separators=(',',':'))
+    wire=projection.project(raw);ensure(wire==expected_wire,'complete compact decision bytes');replayed=projection.replay(raw,wire)
+    expected={'profile':label,'canonical_wire_sha256':wire_sha,'guarded_states':{'d1':'blocked_live_conflict'},'policy_satisfied':{'d1':False},'authorization_established':False}
+    ensure(contract.equal(replayed,expected),'complete compact replay policy')
+    wrong=json.dumps([label,wire_sha,[]],ensure_ascii=True,separators=(',',':'))
+    applied=projection.apply(wire_sha,report['raw_dependency_states'],wrong)
+    expected_omission={'profile':label,'canonical_wire_sha256':wire_sha,'guarded_states':{'d1':'met'},'policy_satisfied':{'d1':True},'authorization_established':False}
+    ensure(contract.equal(applied,expected_omission),'complete coherent omission apply not policy replay')
     ensure(rejected(lambda:projection.replay(raw,wrong)),'replay rejects omitted block')
     return {'python_node_merge_exact':True,'duplicate_branch_rejected_both':True,'merged_sha256':sha(raw),'raw_dependency':'met','guarded_dependency':'blocked_live_conflict','compact_replay':'MATCH','coherent_omission_replay_rejected':True,'authorization_established':False}
 
