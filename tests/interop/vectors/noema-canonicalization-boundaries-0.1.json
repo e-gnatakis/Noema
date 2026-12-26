@@ -1,0 +1,45 @@
+{
+  "profile": "NOEMA-CANONICAL-JSON-BOUNDARIES/0.1",
+  "accepted": [
+    {
+      "name": "safe-integer-boundaries",
+      "value": {
+        "max": 9007199254740991,
+        "min": -9007199254740991,
+        "zero": 0
+      },
+      "canonical": "{\"max\":9007199254740991,\"min\":-9007199254740991,\"zero\":0}"
+    },
+    {
+      "name": "escaped-string-content",
+      "value": "quote:\" slash:\\ newline:\n tab:\t",
+      "canonical": "\"quote:\\\" slash:\\\\ newline:\\n tab:\\t\""
+    },
+    {
+      "name": "empty-and-nested-values",
+      "value": {
+        "empty": "",
+        "nested": [null, true, false, {"n": -7}]
+      },
+      "canonical": "{\"empty\":\"\",\"nested\":[null,true,false,{\"n\":-7}]}"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "unsafe-positive-integer",
+      "value": 9007199254740992
+    },
+    {
+      "name": "unsafe-negative-integer",
+      "value": -9007199254740992
+    },
+    {
+      "name": "fractional-number",
+      "value": 1.5
+    },
+    {
+      "name": "lone-high-surrogate",
+      "value": "\ud800"
+    }
+  ]
+}
