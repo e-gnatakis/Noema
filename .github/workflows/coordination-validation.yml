@@ -7,6 +7,7 @@ on:
       - "experiments/coordination-03/**"
       - "experiments/discourse-01/**"
       - "experiments/discourse-02/**"
+      - "experiments/discourse-03/**"
       - "tools/noema_sx02_validate.py"
       - ".github/workflows/coordination-validation.yml"
 permissions:
@@ -42,3 +43,6 @@ jobs:
       - run: python experiments/discourse-02/export_palmer_report.py json | cmp - experiments/discourse-02/examples/palmer-reported-quantity.json
       - run: python experiments/discourse-02/quantity_cli.py decode < experiments/discourse-02/examples/palmer-reported-quantity.sx | cmp - experiments/discourse-02/examples/palmer-reported-quantity.json
       - run: node experiments/discourse-02/quantity_decoder.mjs encode < experiments/discourse-02/examples/palmer-reported-quantity.json | cmp - experiments/discourse-02/examples/palmer-reported-quantity.sx
+
+      - run: python experiments/discourse-03/freeze_event_vectors.py | cmp - experiments/discourse-03/event-vectors.json
+      - run: PYTHONPATH=. python -m unittest discover -s experiments/discourse-03 -v
