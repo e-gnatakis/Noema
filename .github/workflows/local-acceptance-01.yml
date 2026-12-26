@@ -1,0 +1,66 @@
+name: Integrated local NOEMA acceptance
+on:
+  pull_request:
+    paths:
+      - 'tools/local_acceptance.py'
+      - 'tools/local_acceptance_node.mjs'
+      - 'tools/local-acceptance-plan.json'
+      - 'tools/test_local_acceptance.py'
+      - 'tools/README.md'
+      - 'experiments/coordination-03/**'
+      - 'experiments/discourse-01/**'
+      - 'experiments/discourse-02/**'
+      - 'experiments/discourse-03/**'
+      - 'experiments/discourse-04/**'
+      - 'experiments/discourse-05/**'
+      - 'experiments/parallel-append-01/**'
+      - 'experiments/dependency-guard-01/**'
+      - 'experiments/row-schema-01/**'
+      - 'experiments/cnf-report-contract-01/**'
+      - '.github/workflows/local-acceptance-01.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/local_acceptance.py'
+      - 'tools/local_acceptance_node.mjs'
+      - 'tools/local-acceptance-plan.json'
+      - 'tools/test_local_acceptance.py'
+      - 'tools/README.md'
+      - 'experiments/coordination-03/**'
+      - 'experiments/discourse-01/**'
+      - 'experiments/discourse-02/**'
+      - 'experiments/discourse-03/**'
+      - 'experiments/discourse-04/**'
+      - 'experiments/discourse-05/**'
+      - 'experiments/parallel-append-01/**'
+      - 'experiments/dependency-guard-01/**'
+      - 'experiments/row-schema-01/**'
+      - 'experiments/cnf-report-contract-01/**'
+      - '.github/workflows/local-acceptance-01.yml'
+permissions:
+  contents: read
+jobs:
+  fresh-checkout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run integrated acceptance from fresh checkout
+        run: |
+          set -euo pipefail
+          python tools/local_acceptance.py --json | tee local-acceptance-result.json
+      - name: Check CLI, integrity and missing-runtime failures
+        run: python -m unittest discover -s tools -p test_local_acceptance.py -v
+      - name: Retain machine-readable acceptance result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: noema-local-acceptance-result
+          path: local-acceptance-result.json
+          if-no-files-found: warn
