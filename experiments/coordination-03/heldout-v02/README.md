@@ -43,3 +43,18 @@ python experiments/coordination-03/handoff_benchmark_v02.py score responses.json
 ```
 
 The manifest checksums include the immutable base scorer, revised wrapper, case file and all 18 generated prompts. Use the same response archive schema as 0.1. The raw internal dialogue and review records are retained privately, with scorer output and prompt hashes for reproduction; only aggregate observations, fictional case fixtures and test tooling are published here.
+
+### Post-freeze independent code review and separate audit
+
+The independent review reproduced nine focused tests and both original manifest files. It identified missing transitive hashes (codec/renderer), incomplete-run slot accounting, unenforced application-level clause delimiters, and ambiguous policy for a second turn after a terminal invalid first response. The frozen scorer's JSON whitespace permissiveness is intentional; the application-level reply rule is audited separately.
+
+The new non-mutating auditor records every slot even in an incomplete run, actual retry and explicitly labeled fallback usage, separate native syntax vs application line/delimiter compliance, final critical-field and alias status, and a distinct primary-semantic eligibility flag. It identifies a follow-up after a terminal malformed first reply as a protocol deviation, retaining rather than discarding observations. It never rewrites the original scores. The new dependency manifest retrospectively binds the exact imported codec, renderer, original scorer/wrapper, fixtures and manifests, plus the auditor; it is not falsely described as part of the pretrial freeze. No original prompt, alias rubric or scorer bytes changed.
+
+```sh
+python experiments/coordination-03/handoff_audit.py manifest
+python experiments/coordination-03/handoff_audit.py audit v1 responses-v1.json
+python experiments/coordination-03/handoff_audit.py audit v2 responses-v2.json
+PYTHONPATH=. python -m unittest discover -s experiments/coordination-03 -p test_handoff_audit.py -v
+```
+
+Auditing the actual private archives produced v1: 3 primary slots, 6 attempts, 3 retries, 10,668 application bytes, no final valid reply; v2: 18 slots, 18 attempts, zero retries, 41,938 application bytes, 18 final valid and critical-field-exact, 18 alias-unresolved. Neither is eligible for primary semantic comparison. Neither observed set had an explicit plaintext fallback or application-level delimiter/line/follow-up violation. The secondary reviewer judgments above remain deliberately separate. These checks are retrospective, not a new experiment.
