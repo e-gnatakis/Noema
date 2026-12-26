@@ -4,6 +4,20 @@
 
 NOEMA is an AI-native communication language. The critical path is to establish a reliable semantic model, validate representations, demonstrate cross-system communication, and then stabilize the language and its ecosystem.
 
+## Current bounded implementation crosswalk
+
+The [local acceptance command](tools/README.md) is a runnable integration gate for the implemented experimental subset, not a percent-complete estimate. The phase checklists below retain the original broader research and release criteria; a verified local capability does not automatically close an entire phase.
+
+| Area | Verified local implementation / evidence | Still open |
+|---|---|---|
+| Semantic requirements and B11 | Finite source-case canonical validator and independently authored migrated graph, DRT-like and AST carriers; explicit source fidelity distinct from cross-carrier equality | Historical candidate ratification, general semantic requirements/terminology and independent wider corpus |
+| Native language | Versioned native discourse /0.1–/0.5, exact Python/Node decode-state parity and backward projection on declared supported inputs; correction, stance, uncertainty, reported occurrence/causal distinctions | Normative language/extension policy and independent implementers beyond internal reference work |
+| Local tools | Actual native branch merge in Python/Node, typed row projection, common typed CNF report contract and exact provided report comparison; separate optional conflict policy | Broader adapters, general semantic coverage, arbitrary natural-language translation and external integration |
+| Experimental evaluation | Frozen internal cases and actual repeated collaborations; Real007/008 show unfavorable full native payload versus ordinary JSON even where exact quality matches | Blind distinct-provider replication and demonstrated general semantic/efficiency advantage; no tokenizer/provider-cost claim |
+| Integrated local validation | One selected-case offline acceptance command with pinned fixtures, matching native runtimes and explicit negative controls; missing runtime fails the acceptance gate | Production security/operations, release governance, explicit license and public interoperability decisions |
+
+Human-readable rendering is available for supported declared structures, not arbitrary prose. Reported facts, evidence pins and policy labels are not source truth, proof, authentication or permission. No new model experiment is claimed by this local gate.
+
 ## Phase 0 — Project foundations
 
 - [x] Establish the public repository and initial project documentation.
