@@ -63,8 +63,9 @@ from the older draft and will not silently change its authority.
 | D13 | T7 pending_on E2 points to incomplete export; source says pending complete export. | Keep E2 as record of incomplete export and condition kind pending_on; explicitly interpret as pending completion of that export (not present complete evidence). |
 | D14 | §7 says 18 minimum families and references nonexistent §14. | Generate actual inventory and observed counts from frozen test cases. Do not infer completion of unimplemented candidate-specific families. |
 | D15 | Canonical arrays described exact; sorting not semantic order; reading order must not select. CR8 includes exact sets of objects despite field named included_fact_refs. | In this checkpoint objects/facts/source-origin collections unordered by identity; nested readings and included references sets (no duplicates, order not semantics). Normalize deterministically by stable ID; source sequence still numeric. Keep historical CR8 field name and explicitly specify these are object refs. |
+| D16 | Independent source reviewer before author freeze identified t3 explicitly records the reduction *only* in Run 2 and not across staging; recorded_in alone expresses inclusion, not that assertion scope. | Add explicit reported_recording_scope_limited_to(proposition=P2,observation=O2,run=RUN2) at t3 as a participant-reported recording scope distinction. It does not assert no reduction in other runs, no recordings elsewhere independently known, or resolve the checked/not-established alternatives. |
 
-D05 and D07/D08 are explicit additive proposals, not silent modifications of
+D05, D07/D08 and D16 are explicit additive proposals, not silent modifications of
 v0.3.2. An alternative is to retain the literal historic schema's narrower
 scope and state that metric, t2 and t8 report are not evaluated. We recommend
 the additive checkpoint because the public source explicitly includes them;
