@@ -187,7 +187,9 @@ def _native_attr(base,claim):
 def _scalar(field,value):
     if field in INTS:
         require(matches(value,UINT));return int(value)
-    if field in OBJECTS:return None if value=='null'else strict_json(value.encode('utf-8'))
+    if field in OBJECTS:
+        if value=='null':return None
+        parsed=strict_json(value.encode('utf-8'));require(type(parsed)is dict);return parsed
     if field=='reason'and value=='null':return None
     return value
 def validate_native(manifest,prior,schema,wire):
