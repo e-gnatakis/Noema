@@ -1,0 +1,1056 @@
+{
+  "profile": "NOEMA-B11-GRAPH-MUTATION-FREEZE/0.1",
+  "author_graph_sha256": "00d7d9c5ef1b53543d3c95967fd2904115f8528da5b5811029d9384c3abaa522",
+  "grammar_sha256": "f63c8c292ad1af461b8b9c6fd37e4252bd9f3525d847ba10f27e6df7ab35f3e6",
+  "method": "Pre-adapter deterministic actual graph mutations, exact bytes and expected failed stages. Author graph derived from reviewed case, not blind inference.",
+  "cases": [
+    {
+      "name": "positive_authored_graph",
+      "operation": {
+        "kind": "same"
+      },
+      "accepted": true,
+      "required_failed_stage": null,
+      "input_sha256": "153f63b3c8ff66f934296cf89e13dc0b88253cb7e330a62815f1749a84636858",
+      "input_bytes": 31060
+    },
+    {
+      "name": "positive_local_rename_permutation",
+      "operation": {
+        "kind": "rename_permute"
+      },
+      "accepted": true,
+      "required_failed_stage": null,
+      "input_sha256": "39a419660f25f0187d26f69ea062e0d4bea5c72fa8f30ce89015a893711e8b78",
+      "input_bytes": 31079
+    },
+    {
+      "name": "missing_fact:B11:fact:broad-content",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:broad-content",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "ff9edef19a924c183719bb8f91ae7316d59dbf5f1e7b7147bacab0c8056a13ff",
+      "input_bytes": 30642
+    },
+    {
+      "name": "missing_fact:B11:fact:broad-assertion",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:broad-assertion",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "aa5f24f14fd5f8b30dec83353454893860fd65506be4fa61f4229e4f462fa8aa",
+      "input_bytes": 30620
+    },
+    {
+      "name": "missing_fact:B11:fact:initial-current",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:initial-current",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "00b00e34acbd352bbc6c352f7a12894e60119e56176696cbac79e1ed2266c194",
+      "input_bytes": 30606
+    },
+    {
+      "name": "missing_fact:B11:fact:initial-report",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:initial-report",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "309cc73be80993c3d3a492eb3101c17b46304c1fb308ddca0dadc099ce932248",
+      "input_bytes": 30461
+    },
+    {
+      "name": "missing_fact:B11:fact:not-checked-t2",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:not-checked-t2",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "f6afe9a24b9ba5f163cde5ccd7e0cc4a5fcd4e0c5472b0b66b747a5f99c94e57",
+      "input_bytes": 30658
+    },
+    {
+      "name": "missing_fact:B11:fact:narrow-content",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:narrow-content",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "111d8d1b2fc85553071a638b92562ab9ed1a924c76a677acf5fcf75eeef6e4b2",
+      "input_bytes": 30687
+    },
+    {
+      "name": "missing_fact:B11:fact:narrow-assertion",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:narrow-assertion",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "5376453872ba33ab07de3cde17fbf0f2c56b604dc75d8542f1d5e58951230f9f",
+      "input_bytes": 30619
+    },
+    {
+      "name": "missing_fact:B11:fact:describes-observation",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:describes-observation",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "c5fa30719bad09cc621d80417d29a6e47232f1d64044f55659a0561fe1bd1149",
+      "input_bytes": 30697
+    },
+    {
+      "name": "missing_fact:B11:fact:run-scope",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:run-scope",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "44b3cda777c1edbd3aeab56aa5fc5958b6814b8de7f6ce013ec0eee21969f34b",
+      "input_bytes": 30715
+    },
+    {
+      "name": "missing_fact:B11:fact:recorded-scope-limit",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:recorded-scope-limit",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "d2b629b9ba61f0a190e1bfb8b64a1a7cb79e8b596f23f38a52f3fc1a21ea01ec",
+      "input_bytes": 30595
+    },
+    {
+      "name": "missing_fact:B11:fact:independent-check-absent",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:independent-check-absent",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "96d985f8714fefd876e5471fe4d20d5d108a244e36cb50c3e408a9f6aa58f118",
+      "input_bytes": 30762
+    },
+    {
+      "name": "missing_fact:B11:fact:correction-proposal",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:correction-proposal",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "47d282d6faaf0df352cd1edda70653a64b2af3e0f70892c8f1f3068d9feabed6",
+      "input_bytes": 30241
+    },
+    {
+      "name": "missing_fact:B11:fact:causal-open",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:causal-open",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "a5080e3979cc1d30031f89f6c49ed009704df66a2e7569b0d8489d558b2ae6b3",
+      "input_bytes": 30758
+    },
+    {
+      "name": "missing_fact:B11:fact:causal-about",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:causal-about",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "bc99f64ae9f543c573ab69833f69435e9a169f94c30e08ddcd6ef756e3fafe84",
+      "input_bytes": 30663
+    },
+    {
+      "name": "missing_fact:B11:fact:scope-owner",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:scope-owner",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "70912d2fcd16a27ae2f1565bcc2151db9d62e22cd0f118b3f4592a0eb7a566f9",
+      "input_bytes": 30702
+    },
+    {
+      "name": "missing_fact:B11:fact:current-update",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:current-update",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "8b352853e52360fc613f4af57042b7d1aab1c878e2b6ecfe673e562618473109",
+      "input_bytes": 30426
+    },
+    {
+      "name": "missing_fact:B11:fact:adoption-turn",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:adoption-turn",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "91d387adb53f4272ae48435683a394bcd2dac37b6b58d927693197a1e01dd822",
+      "input_bytes": 30706
+    },
+    {
+      "name": "missing_fact:B11:fact:adoption-proposal",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:adoption-proposal",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "595f19e60628b70caf444139d039bd13d42d8f0476e6572d70bdbd11bc10c02b",
+      "input_bytes": 30692
+    },
+    {
+      "name": "missing_fact:B11:fact:causal-reaffirmed",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:causal-reaffirmed",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "ae2abbfa26842cc83740b9a682e45dcd90822d94072df54507711b4eeb603f81",
+      "input_bytes": 30698
+    },
+    {
+      "name": "missing_fact:B11:fact:nonendorsement-original",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:nonendorsement-original",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "88ce4c4aa67d5769bb6d2478543c552c885700c51864bdfed9c90391518db47a",
+      "input_bytes": 30693
+    },
+    {
+      "name": "missing_fact:B11:fact:not-checked-t5",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:not-checked-t5",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "a7534085a50ff0c6d5d1f8da44770b9684e86fb2f571473e780511c370508e70",
+      "input_bytes": 30658
+    },
+    {
+      "name": "missing_fact:B11:fact:incomplete-export",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:incomplete-export",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "edd7c6853949341df922a1d8b458cedeec855652b7c97b891762c2907654cc3c",
+      "input_bytes": 30705
+    },
+    {
+      "name": "missing_fact:B11:fact:magnitude-aspect",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:magnitude-aspect",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "0d86e3947793137437788b31fcdf498a2d188199c1919fa6bc100d100ee99f9a",
+      "input_bytes": 30707
+    },
+    {
+      "name": "missing_fact:B11:fact:magnitude-qualification",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:magnitude-qualification",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "db141c523bc0dc85bda0a084b52a8a6cd317e02e71bb4ffd8c12825fd8e59792",
+      "input_bytes": 30693
+    },
+    {
+      "name": "missing_fact:B11:fact:magnitude-of",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:magnitude-of",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "588c3263643e6834d57b35610979e60a5d7f61241026580cea5f02d6dfb8f208",
+      "input_bytes": 30701
+    },
+    {
+      "name": "missing_fact:B11:fact:magnitude-evidence",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:magnitude-evidence",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "6216d29223fa8b314f91070ad15ecab8b2a5db97b83a4effa4825fe9b1a1e299",
+      "input_bytes": 30700
+    },
+    {
+      "name": "missing_fact:B11:fact:retained-history",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:retained-history",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "254953536c8cdff96666dec8496d3467eac85a7df4102e8adc1367249ac1b229",
+      "input_bytes": 30777
+    },
+    {
+      "name": "missing_fact:B11:fact:measurement-context",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:measurement-context",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "acec3b32932b4a3a7602a1ae400a13fe4b914f0ecfceee98cb5f9f47168615b5",
+      "input_bytes": 30699
+    },
+    {
+      "name": "missing_fact:B11:fact:measurement-target",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:measurement-target",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "80a034f07393cdd1eadbe79a0cf24690b1e546624ae10302899d3d953d9afdca",
+      "input_bytes": 30699
+    },
+    {
+      "name": "missing_fact:B11:fact:target-owner",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:target-owner",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "7ab6a80950c2c22022cb3bce081f58b2ae24418ea28b6c9e06f17c05993e70ca",
+      "input_bytes": 30701
+    },
+    {
+      "name": "missing_fact:B11:fact:disputed-owner",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:disputed-owner",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "8efeb781d287d6d3269f3caa974bf68a2edbc357ada7fd6bb4913d45dc482033",
+      "input_bytes": 30699
+    },
+    {
+      "name": "missing_fact:B11:fact:attributed-status",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:attributed-status",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "acbfb78d7aa8835cc4fdf241f27fd4b279c0dfb9115d645ebac2fd9129b689f6",
+      "input_bytes": 30590
+    },
+    {
+      "name": "missing_fact:B11:fact:status-condition",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:status-condition",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "7d93a2573156aef2c3e7b50b015bce672864326c8f29fef43cd944f951cbc9e3",
+      "input_bytes": 30579
+    },
+    {
+      "name": "missing_fact:B11:fact:current-owner",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:current-owner",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "ac94aa9afdc0ec959dd6da4c591d0306e9bc72ba12f9477c0e0e53f6cc1913d3",
+      "input_bytes": 30700
+    },
+    {
+      "name": "missing_fact:B11:fact:current-reference",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:current-reference",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "9bdcc5c5dbecf40ffb863c36ad76c9bc64a395a4351371d15790790d125b7ec9",
+      "input_bytes": 30599
+    },
+    {
+      "name": "missing_fact:B11:fact:excludes-original",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:excludes-original",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "ad985ab2c30641798cc2fc2d74af2a707a5812a15c1576e1abcc852d8a764133",
+      "input_bytes": 30684
+    },
+    {
+      "name": "missing_fact:B11:fact:nonendorsement-current",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:nonendorsement-current",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "b6f35ef1ff3c3cc367ac6154fdf72780006088c6fa7995d24e7b52b10f2e1a4a",
+      "input_bytes": 30694
+    },
+    {
+      "name": "missing_fact:B11:fact:current-report",
+      "operation": {
+        "kind": "drop_node",
+        "key": "B11:fact:current-report",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_positive_completeness",
+      "input_sha256": "daa9e061abb7e015dbfa2f20d3fbc146fb68644a1ade5726a7581217ae9ea49e",
+      "input_bytes": 30533
+    },
+    {
+      "name": "drop_dangling_object",
+      "operation": {
+        "kind": "drop_node",
+        "key": "RUN2",
+        "incident": false
+      },
+      "accepted": false,
+      "required_failed_stage": "identity",
+      "input_sha256": "f75b7dfe555441334899543957e6812e8d0e7cf368bd4423ca452dfd20be0616",
+      "input_bytes": 30968
+    },
+    {
+      "name": "drop_object_and_edges",
+      "operation": {
+        "kind": "drop_node",
+        "key": "RUN2",
+        "incident": true
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "83522280c28e1106a50d03a7e4a66d98267191f34e882646db9676c7134215b3",
+      "input_bytes": 30593
+    },
+    {
+      "name": "duplicate_local_node",
+      "operation": {
+        "kind": "duplicate_node",
+        "key": "O2"
+      },
+      "accepted": false,
+      "required_failed_stage": "identity",
+      "input_sha256": "fab0bf10d80f8ae2d281289e8af03965489200dd55023cdfa3d4b95dce8cfc28",
+      "input_bytes": 31132
+    },
+    {
+      "name": "duplicate_canonical_key",
+      "operation": {
+        "kind": "duplicate_node",
+        "key": "O2",
+        "id": "newnode"
+      },
+      "accepted": false,
+      "required_failed_stage": "identity",
+      "input_sha256": "512ab1f881cfcd30187b1c05de7ce975292a8a512bff24bf69af0fdd17d9b41b",
+      "input_bytes": 31135
+    },
+    {
+      "name": "duplicate_local_edge",
+      "operation": {
+        "kind": "duplicate_edge",
+        "source": "O2",
+        "edge_kind": "role",
+        "role": "run_ref"
+      },
+      "accepted": false,
+      "required_failed_stage": "identity",
+      "input_sha256": "fb18fb834441bc59735ec87c6fb409dba58c1a018e3185f927ebfc14eb25b4df",
+      "input_bytes": 31131
+    },
+    {
+      "name": "duplicate_edge_tuple",
+      "operation": {
+        "kind": "duplicate_edge",
+        "source": "O2",
+        "edge_kind": "role",
+        "role": "run_ref",
+        "id": "newedge"
+      },
+      "accepted": false,
+      "required_failed_stage": "identity",
+      "input_sha256": "c75ef7517f83bdb23d0084a99275d701a28e57d9cf4dd114ac8fe509196e591b",
+      "input_bytes": 31134
+    },
+    {
+      "name": "local_node_edge_collision",
+      "operation": {
+        "kind": "set_node",
+        "key": "O2",
+        "field": "id",
+        "value": "e001"
+      },
+      "accepted": false,
+      "required_failed_stage": "identity",
+      "input_sha256": "c74fb2ed06f7b61137cafd1e3f6e372f9075a1f84c0d111d919fe5b1c4dddb95",
+      "input_bytes": 31060
+    },
+    {
+      "name": "dangling_edge",
+      "operation": {
+        "kind": "set_edge",
+        "source": "O2",
+        "edge_kind": "role",
+        "role": "run_ref",
+        "field": "to",
+        "value": "ghost"
+      },
+      "accepted": false,
+      "required_failed_stage": "identity",
+      "input_sha256": "077c9b729e642ec1dfbc560d3981214d5334f47d7b83918e04a21b6df61e340f",
+      "input_bytes": 31061
+    },
+    {
+      "name": "missing_required_ref",
+      "operation": {
+        "kind": "drop_edge",
+        "source": "O2",
+        "edge_kind": "role",
+        "role": "run_ref"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "9fd9fb689d504acf7c20106b2d5b1dc54554c72b4e80f7d622fd96a39f38cff0",
+      "input_bytes": 30989
+    },
+    {
+      "name": "wrong_effect_ref_kind",
+      "operation": {
+        "kind": "set_edge",
+        "source": "Q1",
+        "edge_kind": "role",
+        "role": "effect_ref",
+        "field": "to",
+        "value_key": "P2"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "cb58014e70670ac602275506528117db85f8efc6543413416dcf739ae80cc216",
+      "input_bytes": 31060
+    },
+    {
+      "name": "multiple_role_edges",
+      "operation": {
+        "kind": "add_edge",
+        "id": "newedge",
+        "source": "claim_2",
+        "edge_kind": "role",
+        "role": "introduced_by",
+        "target": "A"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "b281ade16cb9e05a6e78d17419bf135cc4f6fe76543cf4e815ef35482a0aa75d",
+      "input_bytes": 31140
+    },
+    {
+      "name": "unknown_role_edge",
+      "operation": {
+        "kind": "add_edge",
+        "id": "newedge",
+        "source": "O2",
+        "edge_kind": "role",
+        "role": "metric",
+        "target": "P2"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "122057c62e3d27c7550630f3a0f602ff305274bd49cc9e61d20d24157a1c87ae",
+      "input_bytes": 31133
+    },
+    {
+      "name": "bad_origin_role",
+      "operation": {
+        "kind": "add_edge",
+        "id": "newedge",
+        "source": "O2",
+        "edge_kind": "object_origin",
+        "role": "invented",
+        "target": "t2"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "1c3ffb7bb3e279539b75671d2efdb8cd707dff3bae696e114ee04f6ae378cfbd",
+      "input_bytes": 31144
+    },
+    {
+      "name": "missing_fact_source",
+      "operation": {
+        "kind": "drop_edge",
+        "source": "B11:fact:recorded-scope-limit",
+        "edge_kind": "fact_source",
+        "role": "source"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "8692782d86fe2c0b40356f2063e36b5771936e1eb02ca353e6a66200f10b6acb",
+      "input_bytes": 30983
+    },
+    {
+      "name": "multiple_fact_sources",
+      "operation": {
+        "kind": "add_edge",
+        "id": "newedge",
+        "source": "B11:fact:recorded-scope-limit",
+        "edge_kind": "fact_source",
+        "role": "source",
+        "target": "t4"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "9fae7190ce47eba81748b7366b7de3a624a0b608eed3c47835537399b888f79c",
+      "input_bytes": 31140
+    },
+    {
+      "name": "fact_source_wrong_kind",
+      "operation": {
+        "kind": "set_edge",
+        "source": "B11:fact:recorded-scope-limit",
+        "edge_kind": "fact_source",
+        "role": "source",
+        "field": "to",
+        "value_key": "P2"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "4ec19cfff05180f8712422d84be033b310e9539f216dd152de54d35475ceb4da",
+      "input_bytes": 31060
+    },
+    {
+      "name": "fact_source_wrong_valid_turn",
+      "operation": {
+        "kind": "set_edge",
+        "source": "B11:fact:recorded-scope-limit",
+        "edge_kind": "fact_source",
+        "role": "source",
+        "field": "to",
+        "value_key": "t4"
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_source_origins",
+      "input_sha256": "c9c5876662e1a63016a822331301a6e01cf6286ed0e1b24afde3a20af71eb7d2",
+      "input_bytes": 31060
+    },
+    {
+      "name": "missing_object_origin",
+      "operation": {
+        "kind": "drop_edge",
+        "source": "P2",
+        "edge_kind": "object_origin",
+        "role": "origin"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "a8237902b41ad1db2f57cf0561d8ffcd1062cf32d9cbc3aa996a9357ce26f658",
+      "input_bytes": 30981
+    },
+    {
+      "name": "object_origin_wrong_valid_turn",
+      "operation": {
+        "kind": "set_edge",
+        "source": "P2",
+        "edge_kind": "object_origin",
+        "role": "origin",
+        "field": "to",
+        "value_key": "t4"
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_source_origins",
+      "input_sha256": "c329c45ca284bba1bc2f22102fc007a5c00b658ae8957ff0287d50bc42a726fb",
+      "input_bytes": 31060
+    },
+    {
+      "name": "object_origin_wrong_kind",
+      "operation": {
+        "kind": "set_edge",
+        "source": "P2",
+        "edge_kind": "object_origin",
+        "role": "origin",
+        "field": "to",
+        "value_key": "P1"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "6684dc516e8e4c532d18c17e81b9bd2faab748c1ac7a67798de652924a699e04",
+      "input_bytes": 31060
+    },
+    {
+      "name": "wrong_valid_claim_ref",
+      "operation": {
+        "kind": "set_edge",
+        "source": "claim_2",
+        "edge_kind": "role",
+        "role": "content_ref",
+        "field": "to",
+        "value_key": "P1"
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_roles",
+      "input_sha256": "9cc8e5a66fef4e5585f22d2fd6de0e9588a9dd527041d5a6a2c05daca9208198",
+      "input_bytes": 31060
+    },
+    {
+      "name": "wrong_scope_limit_proposition",
+      "operation": {
+        "kind": "set_edge",
+        "source": "B11:fact:recorded-scope-limit",
+        "edge_kind": "role",
+        "role": "arguments.proposition",
+        "field": "to",
+        "value_key": "P1"
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_roles",
+      "input_sha256": "7e7daeb2aebeb5661a110ad47eda7e26739c861976b3fbd9c390621076e469bc",
+      "input_bytes": 31060
+    },
+    {
+      "name": "wrong_reading_target",
+      "operation": {
+        "kind": "set_edge",
+        "source": "B11:T7:magnitude_only",
+        "edge_kind": "role",
+        "role": "target_ref",
+        "field": "to",
+        "value_key": "BMS7"
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_roles",
+      "input_sha256": "486fb18084b35958ee7dfef2a1b8688db379b6352992a605e06e5237572e1a5d",
+      "input_bytes": 31060
+    },
+    {
+      "name": "reading_owner_missing",
+      "operation": {
+        "kind": "drop_edge",
+        "source": "T7",
+        "edge_kind": "role",
+        "role": "readings",
+        "target": "B11:T7:magnitude_only"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "a3fd26e87fcfcfb023712054de5999a8b88357fa8a117a01d93df2620c7bbf77",
+      "input_bytes": 30988
+    },
+    {
+      "name": "reading_owner_multiple",
+      "operation": {
+        "kind": "add_edge",
+        "id": "newedge",
+        "source": "D7",
+        "edge_kind": "role",
+        "role": "readings",
+        "target": "B11:T7:magnitude_only"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "96fd7238d72c8e975ab648d9a32836e6ddb2e99d6b8f19c4e86e35bde8239764",
+      "input_bytes": 31135
+    },
+    {
+      "name": "reading_origin_invented",
+      "operation": {
+        "kind": "add_edge",
+        "id": "newedge",
+        "source": "B11:T7:magnitude_only",
+        "edge_kind": "object_origin",
+        "role": "origin",
+        "target": "t7"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "ab24cc68878d6c3c7fc68bdaabafcfe1acfe85d71616f16b82cdb9b14b569512",
+      "input_bytes": 31142
+    },
+    {
+      "name": "orphan_reading",
+      "operation": {
+        "kind": "add_node",
+        "node": {
+          "id": "newnode",
+          "kind": "Reading",
+          "canonical_key": "ghostreading",
+          "attributes": {
+            "reading_label": "ghost"
+          }
+        }
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "20ba59838f0ab52777c6c97a10e7e4eaaa602694dd6bf668d7a3d679e43b8537",
+      "input_bytes": 31164
+    },
+    {
+      "name": "cr8_old_claim_invented",
+      "operation": {
+        "kind": "add_edge",
+        "id": "newedge",
+        "source": "B11:R8:observation_plus_qualification",
+        "edge_kind": "role",
+        "role": "included_fact_refs",
+        "target": "claim_1"
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_roles",
+      "input_sha256": "6b50b0277a29d84c5f5e8698a9a9d00c593b8b97ba7aed2dd6162316d2c03cd4",
+      "input_bytes": 31145
+    },
+    {
+      "name": "cr8_q1_removed",
+      "operation": {
+        "kind": "drop_edge",
+        "source": "B11:R8:plus_open_causal_question",
+        "edge_kind": "role",
+        "role": "included_fact_refs",
+        "target": "Q1"
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_roles",
+      "input_sha256": "5e3177dd3e3dc1e4b4fce59dbdda109068445678bcfa3423378f1e09e0a3e188",
+      "input_bytes": 30978
+    },
+    {
+      "name": "reading_selected_child",
+      "operation": {
+        "kind": "set_attr",
+        "key": "B11:T7:magnitude_only",
+        "field": "selected",
+        "value": "yes"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "94d78fbbd27a150f0ab65b010e0b6dff8eaab274a8b909f440eccfb9a23ff025",
+      "input_bytes": 31077
+    },
+    {
+      "name": "parent_selected",
+      "operation": {
+        "kind": "set_attr",
+        "key": "T7",
+        "field": "selected_reading",
+        "value": "B11:T7:magnitude_only"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "b1b44d6bec456bf124f450ec0e164e9e8c86e00fe5b8e11ac274213fe23e23b3",
+      "input_bytes": 31079
+    },
+    {
+      "name": "reference_hidden_as_attr",
+      "operation": {
+        "kind": "set_attr",
+        "key": "O2",
+        "field": "run_ref",
+        "value": "RUN2"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "5064dc06c06575035c149cdc563703c509a4ee5028906b0a6bef84fcea9f107c",
+      "input_bytes": 31076
+    },
+    {
+      "name": "current_report_invented_source",
+      "operation": {
+        "kind": "set_attr",
+        "key": "B11:report:2",
+        "field": "source",
+        "value": "A"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "b261d9359f5deaf2be38122abd8da30cfa8a48d97e1b085429f737f45407584e",
+      "input_bytes": 31072
+    },
+    {
+      "name": "missing_literal_predicate",
+      "operation": {
+        "kind": "del_attr",
+        "key": "B11:fact:recorded-scope-limit",
+        "field": "predicate"
+      },
+      "accepted": false,
+      "required_failed_stage": "mapping",
+      "input_sha256": "2515465788b19229827c1c97feb16b036a28688d0450e3fa5c185b3075d09d26",
+      "input_bytes": 31011
+    },
+    {
+      "name": "wrong_literal_metric",
+      "operation": {
+        "kind": "set_attr",
+        "key": "P2",
+        "field": "arguments.metric",
+        "value": "latency"
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_roles",
+      "input_sha256": "6084964d0965dbd868fa592c5e32a2f5b529cedff142b6ad8e49eb86f53bc4f3",
+      "input_bytes": 31050
+    },
+    {
+      "name": "wrong_turn_numeric_sequence",
+      "operation": {
+        "kind": "set_attr",
+        "key": "t3",
+        "field": "sequence",
+        "value": 4
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_identity",
+      "input_sha256": "fa01f4abc85fa97752761cdca1f9bc942bb80325e9a75f5d0ed7188462300f5f",
+      "input_bytes": 31060
+    },
+    {
+      "name": "premature_adoption",
+      "operation": {
+        "kind": "set_edge",
+        "source": "B11:update:1",
+        "edge_kind": "role",
+        "role": "source_turn",
+        "field": "to",
+        "value_key": "t3"
+      },
+      "accepted": false,
+      "required_failed_stage": "canonical_current_use",
+      "input_sha256": "1244034f43b4989a98763261f67ee1ba51e9738b956d481e2a13ac662de142d4",
+      "input_bytes": 31060
+    },
+    {
+      "name": "utf8",
+      "operation": {
+        "kind": "raw",
+        "name": "utf8"
+      },
+      "accepted": false,
+      "required_failed_stage": "structural",
+      "input_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+      "input_bytes": 1
+    },
+    {
+      "name": "duplicate_json",
+      "operation": {
+        "kind": "raw",
+        "name": "duplicate_json"
+      },
+      "accepted": false,
+      "required_failed_stage": "structural",
+      "input_sha256": "73d47c64cc8231e9b18a91f8c2a23b037b791cdfca1253fa8b75a29ed529b2d8",
+      "input_bytes": 29
+    },
+    {
+      "name": "nonfinite",
+      "operation": {
+        "kind": "raw",
+        "name": "nonfinite"
+      },
+      "accepted": false,
+      "required_failed_stage": "structural",
+      "input_sha256": "c238cb6e9ac5407491b0988102620ab9445290d2ed7713c516a2b28bd2388968",
+      "input_bytes": 9
+    },
+    {
+      "name": "oversize",
+      "operation": {
+        "kind": "raw",
+        "name": "oversize"
+      },
+      "accepted": false,
+      "required_failed_stage": "structural",
+      "input_sha256": "777445dfaeb10ee7ab676fc87f6911002d1293b47a1217f4d69a743afe879b58",
+      "input_bytes": 1000001
+    },
+    {
+      "name": "too_deep",
+      "operation": {
+        "kind": "raw",
+        "name": "too_deep"
+      },
+      "accepted": false,
+      "required_failed_stage": "structural",
+      "input_sha256": "9141f69529e96caa8db6218b357f341abff4e6b56a7ba2405ff3a9ec457405f9",
+      "input_bytes": 35
+    }
+  ]
+}
