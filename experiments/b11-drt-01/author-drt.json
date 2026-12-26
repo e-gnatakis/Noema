@@ -1,0 +1,3169 @@
+{
+  "profile": "NOEMA-B11-DRT-CARRIER/0.1",
+  "case_id": "B11",
+  "header": {
+    "id": "h001",
+    "referents": [
+      {
+        "id": "r001",
+        "kind": "Participant",
+        "canonical_key": "A"
+      },
+      {
+        "id": "r002",
+        "kind": "Participant",
+        "canonical_key": "B"
+      },
+      {
+        "id": "r003",
+        "kind": "Participant",
+        "canonical_key": "C"
+      },
+      {
+        "id": "r004",
+        "kind": "Turn",
+        "canonical_key": "t1"
+      },
+      {
+        "id": "r005",
+        "kind": "Turn",
+        "canonical_key": "t2"
+      },
+      {
+        "id": "r006",
+        "kind": "Turn",
+        "canonical_key": "t3"
+      },
+      {
+        "id": "r007",
+        "kind": "Turn",
+        "canonical_key": "t4"
+      },
+      {
+        "id": "r008",
+        "kind": "Turn",
+        "canonical_key": "t5"
+      },
+      {
+        "id": "r009",
+        "kind": "Turn",
+        "canonical_key": "t6"
+      },
+      {
+        "id": "r010",
+        "kind": "Turn",
+        "canonical_key": "t7"
+      },
+      {
+        "id": "r011",
+        "kind": "Turn",
+        "canonical_key": "t8"
+      },
+      {
+        "id": "r012",
+        "kind": "SourceAnnotation",
+        "canonical_key": "B11:plural-gold-v0.1"
+      },
+      {
+        "id": "r013",
+        "kind": "SourceAnnotation",
+        "canonical_key": "B11:evidence-boundary-v0.1"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "c001",
+        "predicate": "object:Participant",
+        "args": [
+          {
+            "ref": "r001"
+          }
+        ]
+      },
+      {
+        "id": "c002",
+        "predicate": "object:Participant",
+        "args": [
+          {
+            "ref": "r002"
+          }
+        ]
+      },
+      {
+        "id": "c003",
+        "predicate": "object:Participant",
+        "args": [
+          {
+            "ref": "r003"
+          }
+        ]
+      },
+      {
+        "id": "c004",
+        "predicate": "object:Turn",
+        "args": [
+          {
+            "ref": "r004"
+          },
+          {
+            "literal": 1
+          },
+          {
+            "ref": "r001"
+          }
+        ]
+      },
+      {
+        "id": "c005",
+        "predicate": "object:Turn",
+        "args": [
+          {
+            "ref": "r005"
+          },
+          {
+            "literal": 2
+          },
+          {
+            "ref": "r002"
+          }
+        ]
+      },
+      {
+        "id": "c006",
+        "predicate": "object:Turn",
+        "args": [
+          {
+            "ref": "r006"
+          },
+          {
+            "literal": 3
+          },
+          {
+            "ref": "r003"
+          }
+        ]
+      },
+      {
+        "id": "c007",
+        "predicate": "object:Turn",
+        "args": [
+          {
+            "ref": "r007"
+          },
+          {
+            "literal": 4
+          },
+          {
+            "ref": "r001"
+          }
+        ]
+      },
+      {
+        "id": "c008",
+        "predicate": "object:Turn",
+        "args": [
+          {
+            "ref": "r008"
+          },
+          {
+            "literal": 5
+          },
+          {
+            "ref": "r002"
+          }
+        ]
+      },
+      {
+        "id": "c009",
+        "predicate": "object:Turn",
+        "args": [
+          {
+            "ref": "r009"
+          },
+          {
+            "literal": 6
+          },
+          {
+            "ref": "r003"
+          }
+        ]
+      },
+      {
+        "id": "c010",
+        "predicate": "object:Turn",
+        "args": [
+          {
+            "ref": "r010"
+          },
+          {
+            "literal": 7
+          },
+          {
+            "ref": "r001"
+          }
+        ]
+      },
+      {
+        "id": "c011",
+        "predicate": "object:Turn",
+        "args": [
+          {
+            "ref": "r011"
+          },
+          {
+            "literal": 8
+          },
+          {
+            "ref": "r002"
+          }
+        ]
+      },
+      {
+        "id": "c012",
+        "predicate": "object:SourceAnnotation",
+        "args": [
+          {
+            "ref": "r012"
+          },
+          {
+            "literal": "I,III,IV"
+          }
+        ]
+      },
+      {
+        "id": "c013",
+        "predicate": "object:SourceAnnotation",
+        "args": [
+          {
+            "ref": "r013"
+          },
+          {
+            "literal": "I"
+          }
+        ]
+      },
+      {
+        "id": "c065",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r001"
+          },
+          {
+            "ref": "r004"
+          }
+        ]
+      },
+      {
+        "id": "c066",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r001"
+          },
+          {
+            "ref": "r007"
+          }
+        ]
+      },
+      {
+        "id": "c067",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r001"
+          },
+          {
+            "ref": "r010"
+          }
+        ]
+      },
+      {
+        "id": "c068",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r002"
+          },
+          {
+            "ref": "r005"
+          }
+        ]
+      },
+      {
+        "id": "c069",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r002"
+          },
+          {
+            "ref": "r008"
+          }
+        ]
+      },
+      {
+        "id": "c070",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r002"
+          },
+          {
+            "ref": "r011"
+          }
+        ]
+      },
+      {
+        "id": "c071",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r003"
+          },
+          {
+            "ref": "r006"
+          }
+        ]
+      },
+      {
+        "id": "c072",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r003"
+          },
+          {
+            "ref": "r009"
+          }
+        ]
+      },
+      {
+        "id": "c073",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r004"
+          },
+          {
+            "ref": "r004"
+          }
+        ]
+      },
+      {
+        "id": "c074",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r005"
+          },
+          {
+            "ref": "r005"
+          }
+        ]
+      },
+      {
+        "id": "c075",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r006"
+          },
+          {
+            "ref": "r006"
+          }
+        ]
+      },
+      {
+        "id": "c076",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r007"
+          },
+          {
+            "ref": "r007"
+          }
+        ]
+      },
+      {
+        "id": "c077",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r008"
+          },
+          {
+            "ref": "r008"
+          }
+        ]
+      },
+      {
+        "id": "c078",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r009"
+          },
+          {
+            "ref": "r009"
+          }
+        ]
+      },
+      {
+        "id": "c079",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r010"
+          },
+          {
+            "ref": "r010"
+          }
+        ]
+      },
+      {
+        "id": "c080",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r011"
+          },
+          {
+            "ref": "r011"
+          }
+        ]
+      },
+      {
+        "id": "c081",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r012"
+          },
+          {
+            "ref": "r012"
+          }
+        ]
+      },
+      {
+        "id": "c082",
+        "predicate": "object-origin",
+        "args": [
+          {
+            "ref": "r013"
+          },
+          {
+            "ref": "r013"
+          }
+        ]
+      }
+    ]
+  },
+  "updates": [
+    {
+      "id": "k001",
+      "parent": null,
+      "turn_ref": "r004",
+      "speaker_ref": "r001",
+      "referents": [
+        {
+          "id": "r014",
+          "kind": "TargetContext",
+          "canonical_key": "B11:claim-slot:staging-reduction"
+        },
+        {
+          "id": "r015",
+          "kind": "Proposition",
+          "canonical_key": "P1"
+        },
+        {
+          "id": "r017",
+          "kind": "ClaimVersion",
+          "canonical_key": "claim_1"
+        },
+        {
+          "id": "r031",
+          "kind": "InitialCurrent",
+          "canonical_key": "B11:initial:A:staging-reduction"
+        },
+        {
+          "id": "r038",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:broad-content"
+        },
+        {
+          "id": "r039",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:broad-assertion"
+        },
+        {
+          "id": "r040",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:initial-current"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c014",
+          "predicate": "object:TargetContext",
+          "args": [
+            {
+              "ref": "r014"
+            },
+            {
+              "literal": "claim-slot-for-staging-reduction-correction-chain"
+            }
+          ]
+        },
+        {
+          "id": "c015",
+          "predicate": "object:Proposition",
+          "args": [
+            {
+              "ref": "r015"
+            },
+            {
+              "literal": "causal_reduction"
+            },
+            {
+              "literal": "new_routing_policy"
+            },
+            {
+              "literal": "failed_handshakes"
+            },
+            {
+              "literal": "staging"
+            }
+          ]
+        },
+        {
+          "id": "c017",
+          "predicate": "object:ClaimVersion",
+          "args": [
+            {
+              "ref": "r017"
+            },
+            {
+              "ref": "r015"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r004"
+            }
+          ]
+        },
+        {
+          "id": "c039",
+          "predicate": "object:InitialCurrent",
+          "args": [
+            {
+              "ref": "r031"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r014"
+            },
+            {
+              "ref": "r017"
+            }
+          ]
+        },
+        {
+          "id": "c083",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r014"
+            },
+            {
+              "ref": "r004"
+            }
+          ]
+        },
+        {
+          "id": "c084",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r014"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c085",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r014"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        },
+        {
+          "id": "c086",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r015"
+            },
+            {
+              "ref": "r004"
+            }
+          ]
+        },
+        {
+          "id": "c088",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r017"
+            },
+            {
+              "ref": "r004"
+            }
+          ]
+        },
+        {
+          "id": "c105",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r031"
+            },
+            {
+              "ref": "r004"
+            }
+          ]
+        },
+        {
+          "id": "c115",
+          "predicate": "fact:causal_reduction_claim",
+          "args": [
+            {
+              "ref": "r038"
+            },
+            {
+              "ref": "r015"
+            },
+            {
+              "literal": "new_routing_policy"
+            },
+            {
+              "literal": "failed_handshakes"
+            },
+            {
+              "literal": "staging"
+            }
+          ]
+        },
+        {
+          "id": "c116",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r038"
+            },
+            {
+              "ref": "r004"
+            }
+          ]
+        },
+        {
+          "id": "c117",
+          "predicate": "fact:asserts",
+          "args": [
+            {
+              "ref": "r039"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r015"
+            },
+            {
+              "ref": "r004"
+            }
+          ]
+        },
+        {
+          "id": "c118",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r039"
+            },
+            {
+              "ref": "r004"
+            }
+          ]
+        },
+        {
+          "id": "c119",
+          "predicate": "fact:initial_current",
+          "args": [
+            {
+              "ref": "r040"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r014"
+            },
+            {
+              "ref": "r017"
+            }
+          ]
+        },
+        {
+          "id": "c120",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r040"
+            },
+            {
+              "ref": "r004"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k002",
+      "parent": "k001",
+      "turn_ref": "r005",
+      "speaker_ref": "r002",
+      "referents": [
+        {
+          "id": "r033",
+          "kind": "ReportEvent",
+          "canonical_key": "B11:report:1"
+        },
+        {
+          "id": "r041",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:initial-report"
+        },
+        {
+          "id": "r042",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:not-checked-t2"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c041",
+          "predicate": "object:ReportEvent",
+          "args": [
+            {
+              "ref": "r033"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r017"
+            },
+            {
+              "ref": "r005"
+            }
+          ]
+        },
+        {
+          "id": "c107",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r033"
+            },
+            {
+              "ref": "r005"
+            }
+          ]
+        },
+        {
+          "id": "c121",
+          "predicate": "fact:reports",
+          "args": [
+            {
+              "ref": "r041"
+            },
+            {
+              "ref": "r033"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r017"
+            },
+            {
+              "ref": "r005"
+            }
+          ]
+        },
+        {
+          "id": "c122",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r041"
+            },
+            {
+              "ref": "r005"
+            }
+          ]
+        },
+        {
+          "id": "c123",
+          "predicate": "fact:self_reports_not_checked",
+          "args": [
+            {
+              "ref": "r042"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "literal": "telemetry"
+            },
+            {
+              "ref": "r005"
+            }
+          ]
+        },
+        {
+          "id": "c124",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r042"
+            },
+            {
+              "ref": "r005"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k003",
+      "parent": "k002",
+      "turn_ref": "r006",
+      "speaker_ref": "r003",
+      "referents": [
+        {
+          "id": "r016",
+          "kind": "Proposition",
+          "canonical_key": "P2"
+        },
+        {
+          "id": "r018",
+          "kind": "ClaimVersion",
+          "canonical_key": "claim_2"
+        },
+        {
+          "id": "r019",
+          "kind": "Observation",
+          "canonical_key": "O2"
+        },
+        {
+          "id": "r020",
+          "kind": "TestRun",
+          "canonical_key": "RUN2"
+        },
+        {
+          "id": "r030",
+          "kind": "CorrectionEvent",
+          "canonical_key": "B11:corr:1"
+        },
+        {
+          "id": "r035",
+          "kind": "OpenCausalQuestion",
+          "canonical_key": "Q1"
+        },
+        {
+          "id": "r036",
+          "kind": "ScopeAlternatives",
+          "canonical_key": "B11:scope:3"
+        },
+        {
+          "id": "r043",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:narrow-content"
+        },
+        {
+          "id": "r044",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:narrow-assertion"
+        },
+        {
+          "id": "r045",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:describes-observation"
+        },
+        {
+          "id": "r046",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:run-scope"
+        },
+        {
+          "id": "r047",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:recorded-scope-limit"
+        },
+        {
+          "id": "r048",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:independent-check-absent"
+        },
+        {
+          "id": "r049",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:correction-proposal"
+        },
+        {
+          "id": "r050",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:causal-open"
+        },
+        {
+          "id": "r051",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:causal-about"
+        },
+        {
+          "id": "r052",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:scope-owner"
+        },
+        {
+          "id": "r080",
+          "kind": "Reading",
+          "canonical_key": "B11:S3:other_runs_checked"
+        },
+        {
+          "id": "r081",
+          "kind": "Reading",
+          "canonical_key": "B11:S3:other_runs_not_established"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c016",
+          "predicate": "object:Proposition",
+          "args": [
+            {
+              "ref": "r016"
+            },
+            {
+              "literal": "recorded_reduction"
+            },
+            {
+              "ref": "r019"
+            },
+            {
+              "literal": "failed_handshakes"
+            }
+          ]
+        },
+        {
+          "id": "c018",
+          "predicate": "object:ClaimVersion",
+          "args": [
+            {
+              "ref": "r018"
+            },
+            {
+              "ref": "r016"
+            },
+            {
+              "ref": "r003"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c019",
+          "predicate": "object:Observation",
+          "args": [
+            {
+              "ref": "r019"
+            },
+            {
+              "ref": "r020"
+            }
+          ]
+        },
+        {
+          "id": "c020",
+          "predicate": "object:TestRun",
+          "args": [
+            {
+              "ref": "r020"
+            },
+            {
+              "literal": "staging_run_2"
+            }
+          ]
+        },
+        {
+          "id": "c038",
+          "predicate": "object:CorrectionEvent",
+          "args": [
+            {
+              "ref": "r030"
+            },
+            {
+              "ref": "r003"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r014"
+            },
+            {
+              "ref": "r017"
+            },
+            {
+              "ref": "r018"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c043",
+          "predicate": "object:OpenCausalQuestion",
+          "args": [
+            {
+              "ref": "r035"
+            },
+            {
+              "literal": "new_routing_policy"
+            },
+            {
+              "ref": "r019"
+            },
+            {
+              "literal": "open"
+            },
+            {
+              "ref": "r006"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        },
+        {
+          "id": "c044",
+          "predicate": "object:ScopeAlternatives",
+          "args": [
+            {
+              "ref": "r036"
+            },
+            {
+              "ref": "r019"
+            },
+            {
+              "literal": "unresolved"
+            },
+            {
+              "literal": null
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c045",
+          "predicate": "reading-member",
+          "args": [
+            {
+              "ref": "r036"
+            },
+            {
+              "ref": "r080"
+            }
+          ]
+        },
+        {
+          "id": "c046",
+          "predicate": "reading:S3",
+          "args": [
+            {
+              "ref": "r080"
+            },
+            {
+              "literal": "other_runs_checked"
+            }
+          ]
+        },
+        {
+          "id": "c047",
+          "predicate": "reading-member",
+          "args": [
+            {
+              "ref": "r036"
+            },
+            {
+              "ref": "r081"
+            }
+          ]
+        },
+        {
+          "id": "c048",
+          "predicate": "reading:S3",
+          "args": [
+            {
+              "ref": "r081"
+            },
+            {
+              "literal": "other_run_results_not_established"
+            }
+          ]
+        },
+        {
+          "id": "c087",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r016"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c089",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r018"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c090",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r019"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c091",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r020"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c104",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r030"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c109",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r035"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c110",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r035"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        },
+        {
+          "id": "c111",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r036"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c112",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r036"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c125",
+          "predicate": "fact:recorded_reduction",
+          "args": [
+            {
+              "ref": "r043"
+            },
+            {
+              "ref": "r016"
+            },
+            {
+              "ref": "r019"
+            }
+          ]
+        },
+        {
+          "id": "c126",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r043"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c127",
+          "predicate": "fact:asserts",
+          "args": [
+            {
+              "ref": "r044"
+            },
+            {
+              "ref": "r003"
+            },
+            {
+              "ref": "r016"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c128",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r044"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c129",
+          "predicate": "fact:describes",
+          "args": [
+            {
+              "ref": "r045"
+            },
+            {
+              "ref": "r016"
+            },
+            {
+              "ref": "r019"
+            }
+          ]
+        },
+        {
+          "id": "c130",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r045"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c131",
+          "predicate": "fact:recorded_in",
+          "args": [
+            {
+              "ref": "r046"
+            },
+            {
+              "ref": "r019"
+            },
+            {
+              "ref": "r020"
+            }
+          ]
+        },
+        {
+          "id": "c132",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r046"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c133",
+          "predicate": "fact:reported_recording_scope_limited_to",
+          "args": [
+            {
+              "ref": "r047"
+            },
+            {
+              "ref": "r016"
+            },
+            {
+              "ref": "r019"
+            },
+            {
+              "ref": "r020"
+            }
+          ]
+        },
+        {
+          "id": "c134",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r047"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c135",
+          "predicate": "fact:not_independently_verified",
+          "args": [
+            {
+              "ref": "r048"
+            },
+            {
+              "ref": "r016"
+            }
+          ]
+        },
+        {
+          "id": "c136",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r048"
+            },
+            {
+              "ref": "r013"
+            }
+          ]
+        },
+        {
+          "id": "c137",
+          "predicate": "fact:correction_proposed",
+          "args": [
+            {
+              "ref": "r049"
+            },
+            {
+              "ref": "r030"
+            },
+            {
+              "ref": "r003"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r014"
+            },
+            {
+              "ref": "r017"
+            },
+            {
+              "ref": "r018"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c138",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r049"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c139",
+          "predicate": "fact:open_causal_question",
+          "args": [
+            {
+              "ref": "r050"
+            },
+            {
+              "ref": "r035"
+            },
+            {
+              "literal": "open"
+            }
+          ]
+        },
+        {
+          "id": "c140",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r050"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c141",
+          "predicate": "fact:causal_question_about",
+          "args": [
+            {
+              "ref": "r051"
+            },
+            {
+              "ref": "r035"
+            },
+            {
+              "literal": "new_routing_policy"
+            },
+            {
+              "ref": "r019"
+            }
+          ]
+        },
+        {
+          "id": "c142",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r051"
+            },
+            {
+              "ref": "r006"
+            }
+          ]
+        },
+        {
+          "id": "c143",
+          "predicate": "fact:alternative_set_owner",
+          "args": [
+            {
+              "ref": "r052"
+            },
+            {
+              "ref": "r036"
+            },
+            {
+              "ref": "r019"
+            }
+          ]
+        },
+        {
+          "id": "c144",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r052"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k004",
+      "parent": "k003",
+      "turn_ref": "r007",
+      "speaker_ref": "r001",
+      "referents": [
+        {
+          "id": "r032",
+          "kind": "CurrentUseUpdate",
+          "canonical_key": "B11:update:1"
+        },
+        {
+          "id": "r053",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:current-update"
+        },
+        {
+          "id": "r054",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:adoption-turn"
+        },
+        {
+          "id": "r055",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:adoption-proposal"
+        },
+        {
+          "id": "r056",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:causal-reaffirmed"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c040",
+          "predicate": "object:CurrentUseUpdate",
+          "args": [
+            {
+              "ref": "r032"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r014"
+            },
+            {
+              "ref": "r017"
+            },
+            {
+              "ref": "r018"
+            },
+            {
+              "ref": "r007"
+            },
+            {
+              "ref": "r030"
+            }
+          ]
+        },
+        {
+          "id": "c106",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r032"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        },
+        {
+          "id": "c145",
+          "predicate": "fact:current_use_update",
+          "args": [
+            {
+              "ref": "r053"
+            },
+            {
+              "ref": "r032"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r014"
+            },
+            {
+              "ref": "r017"
+            },
+            {
+              "ref": "r018"
+            }
+          ]
+        },
+        {
+          "id": "c146",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r053"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        },
+        {
+          "id": "c147",
+          "predicate": "fact:adopted_at",
+          "args": [
+            {
+              "ref": "r054"
+            },
+            {
+              "ref": "r032"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        },
+        {
+          "id": "c148",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r054"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        },
+        {
+          "id": "c149",
+          "predicate": "fact:adopts_correction",
+          "args": [
+            {
+              "ref": "r055"
+            },
+            {
+              "ref": "r032"
+            },
+            {
+              "ref": "r030"
+            }
+          ]
+        },
+        {
+          "id": "c150",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r055"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        },
+        {
+          "id": "c151",
+          "predicate": "fact:reaffirmed_open",
+          "args": [
+            {
+              "ref": "r056"
+            },
+            {
+              "ref": "r035"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        },
+        {
+          "id": "c152",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r056"
+            },
+            {
+              "ref": "r007"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k005",
+      "parent": "k004",
+      "turn_ref": "r008",
+      "speaker_ref": "r002",
+      "referents": [
+        {
+          "id": "r057",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:nonendorsement-original"
+        },
+        {
+          "id": "r058",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:not-checked-t5"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c153",
+          "predicate": "fact:does_not_endorse",
+          "args": [
+            {
+              "ref": "r057"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "ref": "r017"
+            }
+          ]
+        },
+        {
+          "id": "c154",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r057"
+            },
+            {
+              "ref": "r008"
+            }
+          ]
+        },
+        {
+          "id": "c155",
+          "predicate": "fact:self_reports_not_checked",
+          "args": [
+            {
+              "ref": "r058"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "literal": "telemetry"
+            },
+            {
+              "ref": "r008"
+            }
+          ]
+        },
+        {
+          "id": "c156",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r058"
+            },
+            {
+              "ref": "r008"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k006",
+      "parent": "k005",
+      "turn_ref": "r009",
+      "speaker_ref": "r003",
+      "referents": [
+        {
+          "id": "r021",
+          "kind": "Export",
+          "canonical_key": "E2"
+        },
+        {
+          "id": "r022",
+          "kind": "MeasurementAspect",
+          "canonical_key": "MAG2"
+        },
+        {
+          "id": "r023",
+          "kind": "MagnitudeUnresolvedQualification",
+          "canonical_key": "G6"
+        },
+        {
+          "id": "r059",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:incomplete-export"
+        },
+        {
+          "id": "r060",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:magnitude-aspect"
+        },
+        {
+          "id": "r061",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:magnitude-qualification"
+        },
+        {
+          "id": "r062",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:magnitude-of"
+        },
+        {
+          "id": "r063",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:magnitude-evidence"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c021",
+          "predicate": "object:Export",
+          "args": [
+            {
+              "ref": "r021"
+            },
+            {
+              "ref": "r020"
+            },
+            {
+              "ref": "r003"
+            },
+            {
+              "ref": "r009"
+            },
+            {
+              "literal": "incomplete"
+            }
+          ]
+        },
+        {
+          "id": "c022",
+          "predicate": "object:MeasurementAspect",
+          "args": [
+            {
+              "ref": "r022"
+            },
+            {
+              "literal": "magnitude"
+            }
+          ]
+        },
+        {
+          "id": "c023",
+          "predicate": "object:MagnitudeUnresolvedQualification",
+          "args": [
+            {
+              "ref": "r023"
+            },
+            {
+              "ref": "r016"
+            },
+            {
+              "ref": "r019"
+            },
+            {
+              "ref": "r021"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        },
+        {
+          "id": "c092",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r021"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        },
+        {
+          "id": "c093",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r022"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        },
+        {
+          "id": "c094",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r023"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        },
+        {
+          "id": "c157",
+          "predicate": "fact:incomplete",
+          "args": [
+            {
+              "ref": "r059"
+            },
+            {
+              "ref": "r021"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        },
+        {
+          "id": "c158",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r059"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        },
+        {
+          "id": "c159",
+          "predicate": "fact:aspect_of",
+          "args": [
+            {
+              "ref": "r060"
+            },
+            {
+              "ref": "r022"
+            },
+            {
+              "ref": "r019"
+            }
+          ]
+        },
+        {
+          "id": "c160",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r060"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        },
+        {
+          "id": "c161",
+          "predicate": "fact:qualifies",
+          "args": [
+            {
+              "ref": "r061"
+            },
+            {
+              "ref": "r023"
+            },
+            {
+              "ref": "r016"
+            }
+          ]
+        },
+        {
+          "id": "c162",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r061"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        },
+        {
+          "id": "c163",
+          "predicate": "fact:magnitude_of",
+          "args": [
+            {
+              "ref": "r062"
+            },
+            {
+              "ref": "r023"
+            },
+            {
+              "ref": "r019"
+            }
+          ]
+        },
+        {
+          "id": "c164",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r062"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        },
+        {
+          "id": "c165",
+          "predicate": "fact:supported_by",
+          "args": [
+            {
+              "ref": "r063"
+            },
+            {
+              "ref": "r023"
+            },
+            {
+              "ref": "r021"
+            }
+          ]
+        },
+        {
+          "id": "c166",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r063"
+            },
+            {
+              "ref": "r009"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k007",
+      "parent": "k006",
+      "turn_ref": "r010",
+      "speaker_ref": "r001",
+      "referents": [
+        {
+          "id": "r024",
+          "kind": "MeasurementMention",
+          "canonical_key": "M7"
+        },
+        {
+          "id": "r025",
+          "kind": "BroaderMeasurementScopeDescriptor",
+          "canonical_key": "BMS7"
+        },
+        {
+          "id": "r026",
+          "kind": "MeasurementTargetAlternatives",
+          "canonical_key": "T7"
+        },
+        {
+          "id": "r027",
+          "kind": "AttributedStatus",
+          "canonical_key": "S7"
+        },
+        {
+          "id": "r028",
+          "kind": "DisputedStatusAlternatives",
+          "canonical_key": "D7"
+        },
+        {
+          "id": "r029",
+          "kind": "StatusCondition",
+          "canonical_key": "SC7"
+        },
+        {
+          "id": "r064",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:retained-history"
+        },
+        {
+          "id": "r065",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:measurement-context"
+        },
+        {
+          "id": "r066",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:measurement-target"
+        },
+        {
+          "id": "r067",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:target-owner"
+        },
+        {
+          "id": "r068",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:disputed-owner"
+        },
+        {
+          "id": "r069",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:attributed-status"
+        },
+        {
+          "id": "r070",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:status-condition"
+        },
+        {
+          "id": "r076",
+          "kind": "Reading",
+          "canonical_key": "B11:T7:magnitude_only"
+        },
+        {
+          "id": "r077",
+          "kind": "Reading",
+          "canonical_key": "B11:T7:broader_measurement_status"
+        },
+        {
+          "id": "r078",
+          "kind": "Reading",
+          "canonical_key": "B11:D7:unresolved_pending_data"
+        },
+        {
+          "id": "r079",
+          "kind": "Reading",
+          "canonical_key": "B11:D7:actively_contested"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c024",
+          "predicate": "object:MeasurementMention",
+          "args": [
+            {
+              "ref": "r024"
+            },
+            {
+              "ref": "r019"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c025",
+          "predicate": "object:BroaderMeasurementScopeDescriptor",
+          "args": [
+            {
+              "ref": "r025"
+            },
+            {
+              "literal": "broader_than_magnitude"
+            },
+            {
+              "ref": "r024"
+            },
+            {
+              "literal": "unresolved"
+            }
+          ]
+        },
+        {
+          "id": "c026",
+          "predicate": "object:MeasurementTargetAlternatives",
+          "args": [
+            {
+              "ref": "r026"
+            },
+            {
+              "ref": "r024"
+            },
+            {
+              "literal": "unresolved"
+            },
+            {
+              "literal": null
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c027",
+          "predicate": "reading-member",
+          "args": [
+            {
+              "ref": "r026"
+            },
+            {
+              "ref": "r076"
+            }
+          ]
+        },
+        {
+          "id": "c028",
+          "predicate": "reading:T7",
+          "args": [
+            {
+              "ref": "r076"
+            },
+            {
+              "literal": "magnitude_only"
+            },
+            {
+              "ref": "r022"
+            }
+          ]
+        },
+        {
+          "id": "c029",
+          "predicate": "reading-member",
+          "args": [
+            {
+              "ref": "r026"
+            },
+            {
+              "ref": "r077"
+            }
+          ]
+        },
+        {
+          "id": "c030",
+          "predicate": "reading:T7",
+          "args": [
+            {
+              "ref": "r077"
+            },
+            {
+              "literal": "broader_measurement_status"
+            },
+            {
+              "ref": "r025"
+            }
+          ]
+        },
+        {
+          "id": "c031",
+          "predicate": "object:AttributedStatus",
+          "args": [
+            {
+              "ref": "r027"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "literal": "disputed"
+            },
+            {
+              "ref": "r024"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c032",
+          "predicate": "object:DisputedStatusAlternatives",
+          "args": [
+            {
+              "ref": "r028"
+            },
+            {
+              "ref": "r027"
+            },
+            {
+              "literal": "unresolved"
+            },
+            {
+              "literal": null
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c033",
+          "predicate": "reading-member",
+          "args": [
+            {
+              "ref": "r028"
+            },
+            {
+              "ref": "r078"
+            }
+          ]
+        },
+        {
+          "id": "c034",
+          "predicate": "reading:D7",
+          "args": [
+            {
+              "ref": "r078"
+            },
+            {
+              "literal": "unresolved_pending_data"
+            }
+          ]
+        },
+        {
+          "id": "c035",
+          "predicate": "reading-member",
+          "args": [
+            {
+              "ref": "r028"
+            },
+            {
+              "ref": "r079"
+            }
+          ]
+        },
+        {
+          "id": "c036",
+          "predicate": "reading:D7",
+          "args": [
+            {
+              "ref": "r079"
+            },
+            {
+              "literal": "actively_contested"
+            }
+          ]
+        },
+        {
+          "id": "c037",
+          "predicate": "object:StatusCondition",
+          "args": [
+            {
+              "ref": "r029"
+            },
+            {
+              "ref": "r027"
+            },
+            {
+              "literal": "pending_on"
+            },
+            {
+              "ref": "r021"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c095",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r024"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c096",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r024"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c097",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r025"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c098",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r026"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c099",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r026"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c100",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r027"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c101",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r028"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c102",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r028"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c103",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r029"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c167",
+          "predicate": "fact:retained_in_history",
+          "args": [
+            {
+              "ref": "r064"
+            },
+            {
+              "ref": "r017"
+            }
+          ]
+        },
+        {
+          "id": "c168",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r064"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c169",
+          "predicate": "fact:occurs_in_context",
+          "args": [
+            {
+              "ref": "r065"
+            },
+            {
+              "ref": "r024"
+            },
+            {
+              "ref": "r019"
+            }
+          ]
+        },
+        {
+          "id": "c170",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r065"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c171",
+          "predicate": "fact:has_target",
+          "args": [
+            {
+              "ref": "r066"
+            },
+            {
+              "ref": "r024"
+            },
+            {
+              "ref": "r026"
+            }
+          ]
+        },
+        {
+          "id": "c172",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r066"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c173",
+          "predicate": "fact:alternative_set_owner",
+          "args": [
+            {
+              "ref": "r067"
+            },
+            {
+              "ref": "r026"
+            },
+            {
+              "ref": "r024"
+            }
+          ]
+        },
+        {
+          "id": "c174",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r067"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c175",
+          "predicate": "fact:alternative_set_owner",
+          "args": [
+            {
+              "ref": "r068"
+            },
+            {
+              "ref": "r028"
+            },
+            {
+              "ref": "r027"
+            }
+          ]
+        },
+        {
+          "id": "c176",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r068"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c177",
+          "predicate": "fact:status_attribution",
+          "args": [
+            {
+              "ref": "r069"
+            },
+            {
+              "ref": "r001"
+            },
+            {
+              "ref": "r027"
+            },
+            {
+              "ref": "r024"
+            },
+            {
+              "literal": "disputed"
+            }
+          ]
+        },
+        {
+          "id": "c178",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r069"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        },
+        {
+          "id": "c179",
+          "predicate": "fact:status_condition",
+          "args": [
+            {
+              "ref": "r070"
+            },
+            {
+              "ref": "r029"
+            },
+            {
+              "ref": "r027"
+            },
+            {
+              "literal": "pending_on"
+            },
+            {
+              "ref": "r021"
+            }
+          ]
+        },
+        {
+          "id": "c180",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r070"
+            },
+            {
+              "ref": "r010"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k008",
+      "parent": "k007",
+      "turn_ref": "r011",
+      "speaker_ref": "r002",
+      "referents": [
+        {
+          "id": "r034",
+          "kind": "CurrentReportEvent",
+          "canonical_key": "B11:report:2"
+        },
+        {
+          "id": "r037",
+          "kind": "CurrentReferentAlternatives",
+          "canonical_key": "B11:current:8"
+        },
+        {
+          "id": "r071",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:current-owner"
+        },
+        {
+          "id": "r072",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:current-reference"
+        },
+        {
+          "id": "r073",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:excludes-original"
+        },
+        {
+          "id": "r074",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:nonendorsement-current"
+        },
+        {
+          "id": "r075",
+          "kind": "Fact",
+          "canonical_key": "B11:fact:current-report"
+        },
+        {
+          "id": "r082",
+          "kind": "Reading",
+          "canonical_key": "B11:R8:observation_plus_qualification"
+        },
+        {
+          "id": "r083",
+          "kind": "Reading",
+          "canonical_key": "B11:R8:plus_open_causal_question"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "c042",
+          "predicate": "object:CurrentReportEvent",
+          "args": [
+            {
+              "ref": "r034"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        },
+        {
+          "id": "c049",
+          "predicate": "object:CurrentReferentAlternatives",
+          "args": [
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "literal": "unresolved"
+            },
+            {
+              "literal": null
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        },
+        {
+          "id": "c050",
+          "predicate": "reading-member",
+          "args": [
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r082"
+            }
+          ]
+        },
+        {
+          "id": "c051",
+          "predicate": "reading:CR8",
+          "args": [
+            {
+              "ref": "r082"
+            },
+            {
+              "literal": "observation_plus_qualification"
+            }
+          ]
+        },
+        {
+          "id": "c052",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r082"
+            },
+            {
+              "ref": "r018"
+            }
+          ]
+        },
+        {
+          "id": "c053",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r082"
+            },
+            {
+              "ref": "r016"
+            }
+          ]
+        },
+        {
+          "id": "c054",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r082"
+            },
+            {
+              "ref": "r019"
+            }
+          ]
+        },
+        {
+          "id": "c055",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r082"
+            },
+            {
+              "ref": "r021"
+            }
+          ]
+        },
+        {
+          "id": "c056",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r082"
+            },
+            {
+              "ref": "r023"
+            }
+          ]
+        },
+        {
+          "id": "c057",
+          "predicate": "reading-member",
+          "args": [
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r083"
+            }
+          ]
+        },
+        {
+          "id": "c058",
+          "predicate": "reading:CR8",
+          "args": [
+            {
+              "ref": "r083"
+            },
+            {
+              "literal": "observation_plus_qualification_plus_open_causal_question"
+            }
+          ]
+        },
+        {
+          "id": "c059",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r083"
+            },
+            {
+              "ref": "r018"
+            }
+          ]
+        },
+        {
+          "id": "c060",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r083"
+            },
+            {
+              "ref": "r016"
+            }
+          ]
+        },
+        {
+          "id": "c061",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r083"
+            },
+            {
+              "ref": "r019"
+            }
+          ]
+        },
+        {
+          "id": "c062",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r083"
+            },
+            {
+              "ref": "r021"
+            }
+          ]
+        },
+        {
+          "id": "c063",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r083"
+            },
+            {
+              "ref": "r023"
+            }
+          ]
+        },
+        {
+          "id": "c064",
+          "predicate": "reading-includes",
+          "args": [
+            {
+              "ref": "r083"
+            },
+            {
+              "ref": "r035"
+            }
+          ]
+        },
+        {
+          "id": "c108",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r034"
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        },
+        {
+          "id": "c113",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        },
+        {
+          "id": "c114",
+          "predicate": "object-origin",
+          "args": [
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c181",
+          "predicate": "fact:alternative_set_owner",
+          "args": [
+            {
+              "ref": "r071"
+            },
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r002"
+            }
+          ]
+        },
+        {
+          "id": "c182",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r071"
+            },
+            {
+              "ref": "r012"
+            }
+          ]
+        },
+        {
+          "id": "c183",
+          "predicate": "fact:refers_to_current",
+          "args": [
+            {
+              "ref": "r072"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        },
+        {
+          "id": "c184",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r072"
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        },
+        {
+          "id": "c185",
+          "predicate": "fact:excludes",
+          "args": [
+            {
+              "ref": "r073"
+            },
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r017"
+            }
+          ]
+        },
+        {
+          "id": "c186",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r073"
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        },
+        {
+          "id": "c187",
+          "predicate": "fact:does_not_endorse",
+          "args": [
+            {
+              "ref": "r074"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "ref": "r037"
+            }
+          ]
+        },
+        {
+          "id": "c188",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r074"
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        },
+        {
+          "id": "c189",
+          "predicate": "fact:reports_current",
+          "args": [
+            {
+              "ref": "r075"
+            },
+            {
+              "ref": "r034"
+            },
+            {
+              "ref": "r002"
+            },
+            {
+              "ref": "r037"
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        },
+        {
+          "id": "c190",
+          "predicate": "fact-source",
+          "args": [
+            {
+              "ref": "r075"
+            },
+            {
+              "ref": "r011"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
