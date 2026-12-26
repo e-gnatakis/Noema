@@ -1,0 +1,1793 @@
+[
+  {
+    "name": "no-dependencies-explicit-conflict-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"1f90a3b0401d6964f1afc51956caa259db1326a0ef30d4bb82d495c20e7220a0\",[]]"
+  },
+  {
+    "name": "no-dependencies-explicit-conflict-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"1f90a3b0401d6964f1afc51956caa259db1326a0ef30d4bb82d495c20e7220a0\",[]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "1f90a3b0401d6964f1afc51956caa259db1326a0ef30d4bb82d495c20e7220a0",
+      "guarded_states": {},
+      "policy_satisfied": {},
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "opposition-without-conflict-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"b36798a902b91f6a4f21575173ff7fbf2b8cf41c72dc8b3e5fcf6d6ac03b64ae\",[]]"
+  },
+  {
+    "name": "opposition-without-conflict-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"b36798a902b91f6a4f21575173ff7fbf2b8cf41c72dc8b3e5fcf6d6ac03b64ae\",[]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "b36798a902b91f6a4f21575173ff7fbf2b8cf41c72dc8b3e5fcf6d6ac03b64ae",
+      "guarded_states": {
+        "dZ": "met",
+        "dNeg": "unmet"
+      },
+      "policy_satisfied": {
+        "dZ": true,
+        "dNeg": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "one-block-raw-mixed-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]"
+  },
+  {
+    "name": "one-block-raw-mixed-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+      "guarded_states": {
+        "dZ": "blocked_live_conflict",
+        "dNeg": "unmet",
+        "dUncertain": "unknown",
+        "dClean": "met"
+      },
+      "policy_satisfied": {
+        "dZ": false,
+        "dNeg": false,
+        "dUncertain": false,
+        "dClean": true
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "direct-and-resolved-same-support-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(answer a1 b q1 c1)\n(depend dZ a s1 release affirm c1)\n(depend A-resolved a s1 followup resolved q1)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"6b51e7a82ce6997c8ec62c28b93af275be1f3edaeacc8e36e70c9265f10f5630\",[\"A-resolved\",\"dZ\"]]"
+  },
+  {
+    "name": "direct-and-resolved-same-support-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(answer a1 b q1 c1)\n(depend dZ a s1 release affirm c1)\n(depend A-resolved a s1 followup resolved q1)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"6b51e7a82ce6997c8ec62c28b93af275be1f3edaeacc8e36e70c9265f10f5630\",[\"A-resolved\",\"dZ\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "6b51e7a82ce6997c8ec62c28b93af275be1f3edaeacc8e36e70c9265f10f5630",
+      "guarded_states": {
+        "dZ": "blocked_live_conflict",
+        "A-resolved": "blocked_live_conflict"
+      },
+      "policy_satisfied": {
+        "dZ": false,
+        "A-resolved": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "historical-conflict-opponent-withdrawn-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(depend dZ a s1 release affirm c1)\n(withdraw w1 b Bruno c2 (evidence e1))",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"ac64906bfa8f0dc22500d5c4bc83894dfb358a7207bea4dea76c667aef231b66\",[]]"
+  },
+  {
+    "name": "historical-conflict-opponent-withdrawn-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(depend dZ a s1 release affirm c1)\n(withdraw w1 b Bruno c2 (evidence e1))",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"ac64906bfa8f0dc22500d5c4bc83894dfb358a7207bea4dea76c667aef231b66\",[]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "ac64906bfa8f0dc22500d5c4bc83894dfb358a7207bea4dea76c667aef231b66",
+      "guarded_states": {
+        "dZ": "met"
+      },
+      "policy_satisfied": {
+        "dZ": true
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "stale-answer-and-direct-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(answer a1 b q1 c1)\n(depend dZ a s1 release affirm c1)\n(depend A-resolved a s1 followup resolved q1)\n(claim c5 a Alice reported s1 certain (fact ready vial deny) (evidence e1))\n(correct r1 a Alice c1 c5 (evidence e1))",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"f5486b3407364cb1e469598729156be33408443dfad8a497e062a255b17279b9\",[]]"
+  },
+  {
+    "name": "stale-answer-and-direct-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(answer a1 b q1 c1)\n(depend dZ a s1 release affirm c1)\n(depend A-resolved a s1 followup resolved q1)\n(claim c5 a Alice reported s1 certain (fact ready vial deny) (evidence e1))\n(correct r1 a Alice c1 c5 (evidence e1))",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"f5486b3407364cb1e469598729156be33408443dfad8a497e062a255b17279b9\",[]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "f5486b3407364cb1e469598729156be33408443dfad8a497e062a255b17279b9",
+      "guarded_states": {
+        "dZ": "unknown",
+        "A-resolved": "unknown"
+      },
+      "policy_satisfied": {
+        "dZ": false,
+        "A-resolved": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "explicit-reanswer-denial-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(answer a1 b q1 c1)\n(depend A-resolved a s1 followup resolved q1)\n(claim c5 a Alice reported s1 certain (fact ready vial deny) (evidence e1))\n(correct r1 a Alice c1 c5 (evidence e1))\n(answer a2 b q1 c5)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"ff6a1815fda0f118015e70c037236f95eacd09cafd1c71ef693369a0741edb17\",[]]"
+  },
+  {
+    "name": "explicit-reanswer-denial-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(answer a1 b q1 c1)\n(depend A-resolved a s1 followup resolved q1)\n(claim c5 a Alice reported s1 certain (fact ready vial deny) (evidence e1))\n(correct r1 a Alice c1 c5 (evidence e1))\n(answer a2 b q1 c5)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"ff6a1815fda0f118015e70c037236f95eacd09cafd1c71ef693369a0741edb17\",[]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "ff6a1815fda0f118015e70c037236f95eacd09cafd1c71ef693369a0741edb17",
+      "guarded_states": {
+        "A-resolved": "met"
+      },
+      "policy_satisfied": {
+        "A-resolved": true
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "unanswered-question-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(depend A-resolved a s1 followup resolved q1)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"fa47031e02f196830bfeddfbc104cfbf14b71b1217b57937202fdf117e6d2274\",[]]"
+  },
+  {
+    "name": "unanswered-question-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(depend A-resolved a s1 followup resolved q1)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"fa47031e02f196830bfeddfbc104cfbf14b71b1217b57937202fdf117e6d2274\",[]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "fa47031e02f196830bfeddfbc104cfbf14b71b1217b57937202fdf117e6d2274",
+      "guarded_states": {
+        "A-resolved": "unknown"
+      },
+      "policy_satisfied": {
+        "A-resolved": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "allpass-live-count-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (count checks 7 7 tests) (evidence e1))\n(claim c2 b Bruno reported s1 certain (count checks 6 7 tests) (evidence e1))\n(conflict f1 a c1 c2)\n(depend dZ a s1 release all-pass c1)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"ac1ce410d5bde9a562a7f8daf93f5140f2330579f35bb15482bc7a3bf50a8820\",[\"dZ\"]]"
+  },
+  {
+    "name": "allpass-live-count-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (count checks 7 7 tests) (evidence e1))\n(claim c2 b Bruno reported s1 certain (count checks 6 7 tests) (evidence e1))\n(conflict f1 a c1 c2)\n(depend dZ a s1 release all-pass c1)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"ac1ce410d5bde9a562a7f8daf93f5140f2330579f35bb15482bc7a3bf50a8820\",[\"dZ\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "ac1ce410d5bde9a562a7f8daf93f5140f2330579f35bb15482bc7a3bf50a8820",
+      "guarded_states": {
+        "dZ": "blocked_live_conflict"
+      },
+      "policy_satisfied": {
+        "dZ": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "causal-resolved-05-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.5 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (occurrence (event opened valve s1) affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (occurrence (event heated sample s1) affirm) (evidence e1))\n(claim c3 a Alice reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(claim c4 b Bruno reported s1 certain (causal c1 c2 deny) (evidence e1))\n(conflict f1 a c3 c4)\n(open q1 a s1 (causal c1 c2) unknown_evidence)\n(answer a1 a q1 c3)\n(depend A-resolved a s1 followup resolved q1)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"6326948d709b821a87b06f6a2a81efd9709d9ddd62998ab26de29a5dfba0cf2e\",[\"A-resolved\"]]"
+  },
+  {
+    "name": "causal-resolved-05-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.5 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (occurrence (event opened valve s1) affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (occurrence (event heated sample s1) affirm) (evidence e1))\n(claim c3 a Alice reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(claim c4 b Bruno reported s1 certain (causal c1 c2 deny) (evidence e1))\n(conflict f1 a c3 c4)\n(open q1 a s1 (causal c1 c2) unknown_evidence)\n(answer a1 a q1 c3)\n(depend A-resolved a s1 followup resolved q1)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"6326948d709b821a87b06f6a2a81efd9709d9ddd62998ab26de29a5dfba0cf2e\",[\"A-resolved\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "6326948d709b821a87b06f6a2a81efd9709d9ddd62998ab26de29a5dfba0cf2e",
+      "guarded_states": {
+        "A-resolved": "blocked_live_conflict"
+      },
+      "policy_satisfied": {
+        "A-resolved": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "uncertain-support-with-live-conflict-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 uncertain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(depend dZ a s1 release affirm c1)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"e0e38c2229e980c0525faef1608a6177ba587f61347a766001f301d6d2103f7a\",[]]"
+  },
+  {
+    "name": "uncertain-support-with-live-conflict-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 uncertain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(depend dZ a s1 release affirm c1)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"e0e38c2229e980c0525faef1608a6177ba587f61347a766001f301d6d2103f7a\",[]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "e0e38c2229e980c0525faef1608a6177ba587f61347a766001f301d6d2103f7a",
+      "guarded_states": {
+        "dZ": "unknown"
+      },
+      "policy_satisfied": {
+        "dZ": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "resolved-denial-still-blocked-project",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(answer a1 b q1 c2)\n(depend A-resolved a s1 followup resolved q1)\n(depend dNeg b s1 release affirm c2)",
+    "expected": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"e15736fc4f19f0567341cecdcd41d4a6230454624030846cf247995391a7ce52\",[\"A-resolved\"]]"
+  },
+  {
+    "name": "resolved-denial-still-blocked-replay",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact ready vial) unknown_evidence)\n(answer a1 b q1 c2)\n(depend A-resolved a s1 followup resolved q1)\n(depend dNeg b s1 release affirm c2)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"e15736fc4f19f0567341cecdcd41d4a6230454624030846cf247995391a7ce52\",[\"A-resolved\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "e15736fc4f19f0567341cecdcd41d4a6230454624030846cf247995391a7ce52",
+      "guarded_states": {
+        "A-resolved": "blocked_live_conflict",
+        "dNeg": "unmet"
+      },
+      "policy_satisfied": {
+        "A-resolved": false,
+        "dNeg": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "mixed-exact-copy",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+      "guarded_states": {
+        "dZ": "blocked_live_conflict",
+        "dNeg": "unmet",
+        "dUncertain": "unknown",
+        "dClean": "met"
+      },
+      "policy_satisfied": {
+        "dZ": false,
+        "dNeg": false,
+        "dUncertain": false,
+        "dClean": true
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "apply-coherent-omit-real-block",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+      "guarded_states": {
+        "dZ": "met",
+        "dNeg": "unmet",
+        "dUncertain": "unknown",
+        "dClean": "met"
+      },
+      "policy_satisfied": {
+        "dZ": true,
+        "dNeg": false,
+        "dUncertain": false,
+        "dClean": true
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "replay-reject-coherent-omit-real-block",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "apply-coherent-add-clean-met-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dClean\",\"dZ\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+      "guarded_states": {
+        "dZ": "blocked_live_conflict",
+        "dNeg": "unmet",
+        "dUncertain": "unknown",
+        "dClean": "blocked_live_conflict"
+      },
+      "policy_satisfied": {
+        "dZ": false,
+        "dNeg": false,
+        "dUncertain": false,
+        "dClean": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "replay-reject-coherent-add-clean-met-id",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dClean\",\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "apply-coherent-substitute-clean-met-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dClean\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+      "guarded_states": {
+        "dZ": "met",
+        "dNeg": "unmet",
+        "dUncertain": "unknown",
+        "dClean": "blocked_live_conflict"
+      },
+      "policy_satisfied": {
+        "dZ": true,
+        "dNeg": false,
+        "dUncertain": false,
+        "dClean": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "replay-reject-coherent-substitute-clean-met-id",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dClean\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "empty-map",
+    "operation": "apply",
+    "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "known_raw_states": {},
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",[]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "guarded_states": {},
+      "policy_satisfied": {},
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "128-max-length-identifiers",
+    "operation": "apply",
+    "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "known_raw_states": {
+      "A000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A002xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A003xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A004xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A005xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A006xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A007xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A008xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A009xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A010xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A011xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A012xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A013xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A014xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A015xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A016xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A017xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A018xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A019xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A020xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A021xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A022xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A023xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A024xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A025xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A026xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A027xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A028xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A029xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A030xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A031xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A032xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A033xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A034xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A035xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A036xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A037xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A038xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A039xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A040xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A041xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A042xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A043xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A044xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A045xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A046xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A047xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A048xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A049xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A050xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A051xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A052xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A053xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A054xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A055xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A056xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A057xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A058xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A059xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A060xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A061xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A062xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A063xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A064xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A065xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A066xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A067xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A068xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A069xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A070xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A071xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A072xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A073xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A074xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A075xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A076xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A077xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A078xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A079xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A080xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A081xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A082xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A083xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A084xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A085xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A086xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A087xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A088xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A089xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A090xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A091xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A092xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A093xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A094xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A095xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A096xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A097xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A098xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A099xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A100xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A101xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A102xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A103xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A104xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A105xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A106xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A107xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A108xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A109xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A110xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A111xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A112xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A113xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A114xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A115xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A116xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A117xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A118xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A119xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A120xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A121xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A122xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A123xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A124xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A125xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A126xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met",
+      "A127xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",[\"A000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A002xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A003xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A004xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A005xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A006xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A007xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A008xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A009xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A010xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A011xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A012xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A013xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A014xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A015xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A016xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A017xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A018xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A019xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A020xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A021xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A022xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A023xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A024xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A025xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A026xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A027xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A028xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A029xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A030xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A031xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A032xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A033xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A034xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A035xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A036xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A037xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A038xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A039xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A040xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A041xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A042xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A043xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A044xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A045xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A046xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A047xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A048xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A049xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A050xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A051xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A052xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A053xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A054xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A055xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A056xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A057xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A058xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A059xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A060xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A061xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A062xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A063xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A064xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A065xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A066xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A067xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A068xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A069xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A070xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A071xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A072xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A073xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A074xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A075xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A076xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A077xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A078xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A079xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A080xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A081xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A082xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A083xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A084xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A085xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A086xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A087xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A088xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A089xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A090xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A091xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A092xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A093xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A094xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A095xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A096xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A097xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A098xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A099xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A100xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A101xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A102xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A103xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A104xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A105xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A106xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A107xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A108xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A109xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A110xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A111xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A112xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A113xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A114xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A115xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A116xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A117xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A118xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A119xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A120xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A121xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A122xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A123xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A124xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A125xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A126xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"A127xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "guarded_states": {
+        "A000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A002xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A003xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A004xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A005xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A006xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A007xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A008xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A009xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A010xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A011xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A012xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A013xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A014xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A015xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A016xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A017xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A018xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A019xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A020xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A021xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A022xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A023xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A024xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A025xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A026xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A027xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A028xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A029xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A030xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A031xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A032xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A033xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A034xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A035xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A036xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A037xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A038xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A039xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A040xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A041xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A042xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A043xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A044xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A045xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A046xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A047xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A048xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A049xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A050xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A051xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A052xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A053xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A054xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A055xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A056xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A057xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A058xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A059xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A060xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A061xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A062xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A063xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A064xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A065xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A066xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A067xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A068xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A069xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A070xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A071xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A072xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A073xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A074xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A075xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A076xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A077xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A078xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A079xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A080xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A081xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A082xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A083xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A084xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A085xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A086xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A087xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A088xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A089xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A090xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A091xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A092xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A093xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A094xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A095xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A096xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A097xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A098xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A099xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A100xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A101xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A102xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A103xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A104xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A105xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A106xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A107xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A108xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A109xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A110xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A111xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A112xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A113xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A114xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A115xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A116xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A117xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A118xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A119xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A120xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A121xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A122xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A123xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A124xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A125xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A126xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict",
+        "A127xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "blocked_live_conflict"
+      },
+      "policy_satisfied": {
+        "A000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A002xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A003xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A004xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A005xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A006xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A007xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A008xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A009xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A010xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A011xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A012xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A013xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A014xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A015xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A016xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A017xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A018xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A019xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A020xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A021xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A022xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A023xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A024xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A025xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A026xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A027xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A028xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A029xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A030xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A031xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A032xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A033xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A034xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A035xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A036xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A037xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A038xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A039xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A040xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A041xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A042xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A043xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A044xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A045xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A046xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A047xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A048xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A049xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A050xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A051xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A052xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A053xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A054xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A055xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A056xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A057xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A058xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A059xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A060xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A061xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A062xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A063xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A064xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A065xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A066xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A067xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A068xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A069xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A070xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A071xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A072xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A073xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A074xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A075xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A076xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A077xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A078xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A079xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A080xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A081xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A082xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A083xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A084xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A085xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A086xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A087xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A088xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A089xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A090xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A091xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A092xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A093xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A094xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A095xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A096xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A097xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A098xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A099xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A100xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A101xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A102xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A103xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A104xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A105xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A106xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A107xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A108xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A109xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A110xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A111xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A112xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A113xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A114xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A115xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A116xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A117xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A118xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A119xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A120xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A121xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A122xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A123xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A124xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A125xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A126xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false,
+        "A127xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "ascii-case-sensitive-sort",
+    "operation": "apply",
+    "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "known_raw_states": {
+      "A": "met",
+      "A-": "met",
+      "A0": "met",
+      "A_": "met",
+      "a": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",[\"A\",\"A-\",\"A0\",\"A_\",\"a\"]]",
+    "expected": {
+      "profile": "NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1",
+      "canonical_wire_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "guarded_states": {
+        "A": "blocked_live_conflict",
+        "A-": "blocked_live_conflict",
+        "A0": "blocked_live_conflict",
+        "A_": "blocked_live_conflict",
+        "a": "blocked_live_conflict"
+      },
+      "policy_satisfied": {
+        "A": false,
+        "A-": false,
+        "A0": false,
+        "A_": false,
+        "a": false
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "reject-digest-mismatch",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"0000000000000000000000000000000000000000000000000000000000000000\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-uppercase-wire-hash",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93D2DB599AE38D01F84130C312724D74EACCBF24A3D6A3C5C7F1011C31CBFA26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-short-wire-hash",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa2\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-nonhex-wire-hash",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"g3d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-numeric-wire-hash",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",5,[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-unknown-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"missing\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-unmet-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dNeg\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-unknown-state-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dUncertain\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-duplicate-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\",\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-unsorted-ids",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\",\"dClean\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-empty-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-digit-first-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"1bad\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-punctuation-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"bad.id\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-long-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"Azzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-nonascii-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"\\u00e9\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-nonstring-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[1]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-boolean-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[true]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-null-id",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[null]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-id-list-not-array",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",{\"dZ\":true}]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-too-many-ids",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"A000\",\"A001\",\"A002\",\"A003\",\"A004\",\"A005\",\"A006\",\"A007\",\"A008\",\"A009\",\"A010\",\"A011\",\"A012\",\"A013\",\"A014\",\"A015\",\"A016\",\"A017\",\"A018\",\"A019\",\"A020\",\"A021\",\"A022\",\"A023\",\"A024\",\"A025\",\"A026\",\"A027\",\"A028\",\"A029\",\"A030\",\"A031\",\"A032\",\"A033\",\"A034\",\"A035\",\"A036\",\"A037\",\"A038\",\"A039\",\"A040\",\"A041\",\"A042\",\"A043\",\"A044\",\"A045\",\"A046\",\"A047\",\"A048\",\"A049\",\"A050\",\"A051\",\"A052\",\"A053\",\"A054\",\"A055\",\"A056\",\"A057\",\"A058\",\"A059\",\"A060\",\"A061\",\"A062\",\"A063\",\"A064\",\"A065\",\"A066\",\"A067\",\"A068\",\"A069\",\"A070\",\"A071\",\"A072\",\"A073\",\"A074\",\"A075\",\"A076\",\"A077\",\"A078\",\"A079\",\"A080\",\"A081\",\"A082\",\"A083\",\"A084\",\"A085\",\"A086\",\"A087\",\"A088\",\"A089\",\"A090\",\"A091\",\"A092\",\"A093\",\"A094\",\"A095\",\"A096\",\"A097\",\"A098\",\"A099\",\"A100\",\"A101\",\"A102\",\"A103\",\"A104\",\"A105\",\"A106\",\"A107\",\"A108\",\"A109\",\"A110\",\"A111\",\"A112\",\"A113\",\"A114\",\"A115\",\"A116\",\"A117\",\"A118\",\"A119\",\"A120\",\"A121\",\"A122\",\"A123\",\"A124\",\"A125\",\"A126\",\"A127\",\"A128\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-alternate-profile",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.2\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-extra-element",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"],null]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-missing-element",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\"]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-object-wire",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "{\"profile\":\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"digest\":\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",\"ids\":[\"dZ\"]}",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-invalid-json",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-trailing-json-value",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]][]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-leading-space",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": " [\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-interior-whitespace",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\", \"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\", [\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-trailing-lf",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]\n",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-escaped-alias",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"\\u0064Z\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-lone-surrogate",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "\ud800",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-oversized-wire",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-null-wire",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": null,
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-numeric-wire",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": 1,
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-expected-short-digest",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa2",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-expected-uppercase-digest",
+    "operation": "apply",
+    "expected_digest": "93D2DB599AE38D01F84130C312724D74EACCBF24A3D6A3C5C7F1011C31CBFA26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-expected-nonhex",
+    "operation": "apply",
+    "expected_digest": "g3d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-expected-null",
+    "operation": "apply",
+    "expected_digest": null,
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-expected-number",
+    "operation": "apply",
+    "expected_digest": 7,
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-list",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": [
+      "dZ",
+      "dNeg",
+      "dUncertain",
+      "dClean"
+    ],
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-null",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": null,
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-string",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": "met",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-nonmet-override",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "unknown",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-unsupported-state",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "blocked_live_conflict"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-state-case",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "MET"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-state-number",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": 1
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-state-bool",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": true
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-state-null",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": null
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-state-object",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": {
+        "state": "met"
+      }
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-invalid-key",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met",
+      "bad.id": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-nonascii-key",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met",
+      "\u00e9": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-too-long-key",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "dZ": "met",
+      "dNeg": "unmet",
+      "dUncertain": "unknown",
+      "dClean": "met",
+      "Azzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "reject-raw-129-mappings",
+    "operation": "apply",
+    "expected_digest": "93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26",
+    "known_raw_states": {
+      "A000": "met",
+      "A001": "met",
+      "A002": "met",
+      "A003": "met",
+      "A004": "met",
+      "A005": "met",
+      "A006": "met",
+      "A007": "met",
+      "A008": "met",
+      "A009": "met",
+      "A010": "met",
+      "A011": "met",
+      "A012": "met",
+      "A013": "met",
+      "A014": "met",
+      "A015": "met",
+      "A016": "met",
+      "A017": "met",
+      "A018": "met",
+      "A019": "met",
+      "A020": "met",
+      "A021": "met",
+      "A022": "met",
+      "A023": "met",
+      "A024": "met",
+      "A025": "met",
+      "A026": "met",
+      "A027": "met",
+      "A028": "met",
+      "A029": "met",
+      "A030": "met",
+      "A031": "met",
+      "A032": "met",
+      "A033": "met",
+      "A034": "met",
+      "A035": "met",
+      "A036": "met",
+      "A037": "met",
+      "A038": "met",
+      "A039": "met",
+      "A040": "met",
+      "A041": "met",
+      "A042": "met",
+      "A043": "met",
+      "A044": "met",
+      "A045": "met",
+      "A046": "met",
+      "A047": "met",
+      "A048": "met",
+      "A049": "met",
+      "A050": "met",
+      "A051": "met",
+      "A052": "met",
+      "A053": "met",
+      "A054": "met",
+      "A055": "met",
+      "A056": "met",
+      "A057": "met",
+      "A058": "met",
+      "A059": "met",
+      "A060": "met",
+      "A061": "met",
+      "A062": "met",
+      "A063": "met",
+      "A064": "met",
+      "A065": "met",
+      "A066": "met",
+      "A067": "met",
+      "A068": "met",
+      "A069": "met",
+      "A070": "met",
+      "A071": "met",
+      "A072": "met",
+      "A073": "met",
+      "A074": "met",
+      "A075": "met",
+      "A076": "met",
+      "A077": "met",
+      "A078": "met",
+      "A079": "met",
+      "A080": "met",
+      "A081": "met",
+      "A082": "met",
+      "A083": "met",
+      "A084": "met",
+      "A085": "met",
+      "A086": "met",
+      "A087": "met",
+      "A088": "met",
+      "A089": "met",
+      "A090": "met",
+      "A091": "met",
+      "A092": "met",
+      "A093": "met",
+      "A094": "met",
+      "A095": "met",
+      "A096": "met",
+      "A097": "met",
+      "A098": "met",
+      "A099": "met",
+      "A100": "met",
+      "A101": "met",
+      "A102": "met",
+      "A103": "met",
+      "A104": "met",
+      "A105": "met",
+      "A106": "met",
+      "A107": "met",
+      "A108": "met",
+      "A109": "met",
+      "A110": "met",
+      "A111": "met",
+      "A112": "met",
+      "A113": "met",
+      "A114": "met",
+      "A115": "met",
+      "A116": "met",
+      "A117": "met",
+      "A118": "met",
+      "A119": "met",
+      "A120": "met",
+      "A121": "met",
+      "A122": "met",
+      "A123": "met",
+      "A124": "met",
+      "A125": "met",
+      "A126": "met",
+      "A127": "met",
+      "A128": "met"
+    },
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "project-reject-old-profile",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.3 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-invalid-prior-old-profile",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.3 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "project-reject-future-profile",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.6 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-invalid-prior-future-profile",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.6 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "project-reject-missing-reference",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c999)",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-invalid-prior-missing-reference",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c999)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "project-reject-wrong-support-type",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm e1)",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-invalid-prior-wrong-support-type",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm e1)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "project-reject-terminal-lf",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)\n",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-invalid-prior-terminal-lf",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)\n",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "project-reject-noncanonical-spaces",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope  s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-invalid-prior-noncanonical-spaces",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope  s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "project-reject-malformed-unicode",
+    "operation": "project",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\ud800",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-invalid-prior-malformed-unicode",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\ud800",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-noncanonical-wire",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"93d2db599ae38d01f84130c312724d74eaccbf24a3d6a3c5c7f1011c31cbfa26\",[\"dZ\"]]\n",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-wrong-digest",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "wire": "[\"NOEMA-DEPENDENCY-GUARD-DECISIONS/0.1\",\"0000000000000000000000000000000000000000000000000000000000000000\",[\"dZ\"]]",
+    "error": "ValueError"
+  },
+  {
+    "name": "replay-reject-malformed-wire",
+    "operation": "replay",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 projection a b)\n(scope s1 a sample vial-X)\n(source e1 a https://example.org/project-demo)\n(claim c1 a Alice reported s1 certain (fact ready vial affirm) (evidence e1))\n(claim c2 b Bruno reported s1 certain (fact ready vial deny) (evidence e1))\n(conflict f1 a c1 c2)\n(claim c3 a Alice reported s1 uncertain (fact stable vial affirm) (evidence e1))\n(claim c4 a Alice reported s1 certain (fact sealed vial affirm) (evidence e1))\n(depend dZ a s1 release affirm c1)\n(depend dNeg b s1 release affirm c2)\n(depend dUncertain a s1 release affirm c3)\n(depend dClean a s1 release affirm c4)",
+    "wire": "[not-json]",
+    "error": "ValueError"
+  }
+]
