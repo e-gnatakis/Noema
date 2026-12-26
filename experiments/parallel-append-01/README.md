@@ -38,3 +38,17 @@ python -m unittest discover -s experiments/parallel-append-01 -v
 ```
 
 This interface provides bounded, explicit composition, not arbitrary merge, consensus, concurrency isolation, identity, release approval or general NOEMA superiority. No private research transcript is published.
+
+## Independent Node runtime
+
+The same exact branch envelope and failure contract are implemented in `parallel_append.mjs` using the existing independent JavaScript native /0.4 and /0.5 decoders. No Python subprocess, provider call or external dependencies in the Node runtime. The Python API and CLI, older native codecs, branch author fixture and original full guard are unchanged.
+
+```sh
+# Same arguments and input as the Python command above.
+node experiments/parallel-append-01/parallel_append.mjs merge --prior-file prior.sx --packet-file first.json --packet-file second.json
+node --test experiments/parallel-append-01/test_parallel_js.mjs
+```
+
+The Python exact output reference was frozen before Node code at `34bc9c38c2e13219dba53951875bf851d09e1d8e`, SHA-256 `5339ef5e607572b47d814c3c0e8e07b5a4431f42be23076be9967a65b9263ad4`. All 72 original frozen exact outcomes and three explicit corrected precedence controls matched. Extra tests include exact Unicode/scalar rejection, 30 caller-order controls, independent but jointly invalid branches, byte-exact CLI packet output, malformed UTF-8/BOM, and prior-first/lazy per-packet refusal before later missing file access. Four new Node groups and 53 preceding JS native/receipt groups passed together (57 total); previous five Python branch groups still pass and reference regeneration is byte-identical.
+
+The Node implementation replayed the actual recorded Real006 native append projections from all three source representations. Exact merged native bytes, normalized state, packet/append hashes and ordered receipt IDs matched the original trial and subsequent Python branch replay; explicit reverse order retained the same distinct digest in both runtimes. Native projections of the positional JSON and controlled English experimental replies were prepared with the frozen Real006 representation parser, not a new free-text or JSON translator. This is a deterministic offline cross-runtime check, not another agent trial, performance gain or authority decision.
