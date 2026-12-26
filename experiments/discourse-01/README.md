@@ -59,3 +59,5 @@ See [Actual-artifact quality diagnostic](quality-actual-001.md) for a held-out c
 See [Explicit task-contract checking and repair](task-contract.md) for a separate validator that catches valid-but-wrong task-specific terms without claiming truth or authority.
 
 For bounded independently computed metadata counts against caller-pinned local JSON bytes, see [offline pinned count comparison](evidence-count.md). This is separate from task contracts, scientific proof validation and authorization.
+
+For a reusable handoff combining independent task and evidence verdicts, see the [replayable bound task receipt](task-receipt.md). It binds the unique new claim rather than a prior accepted claim and never grants authority.
