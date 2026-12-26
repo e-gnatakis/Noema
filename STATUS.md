@@ -59,3 +59,7 @@ B11 compares four candidate representations of one synthetic eight-turn dialogue
 - Natural-language translation without arbitrary-text parsing claims, security/release hardening, external maintainership and adopted license/governance. [LICENSING.md](LICENSING.md) remains a proposal and is not a license grant.
 
 See the [roadmap](ROADMAP.md) for phase exit criteria. A test count is evidence for its scoped behavior, not a percentage of research completion.
+
+## Separate finite B11 canonical checkpoint
+
+[Executable proposed checkpoint /0.1](experiments/b11-canonical-01/README.md) checks an independently reviewed synthetic source-case fixture (37 objects, 38 facts, 37 object origins). 172 preimplementation mutation controls: 2 accepted,170 rejected at expected stages. This is separate from the still-open #26/#29 historical draft contract; it does not establish their conformance, candidate carrier provenance, model ranking, general semantic fidelity or telemetry truth. Actual A/B/C projection and trace validation remain open.
