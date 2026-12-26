@@ -81,6 +81,7 @@ This is a fictional reported quantity, preserving the exact fraction 7/3 g, the 
 | [Compact guard decision projection](experiments/dependency-guard-01/DECISION-PROJECTION-SPEC.md) | Optional digest-bound blocked IDs over known raw dependency state; shape/binding check distinct from full local policy replay |
 | [Real006 parallel-source review](experiments/discourse-05/real-parallel-006.md) | Twelve actual exact replies over two separately inspected public artifacts; compact projection added 416 bytes without a fidelity gain |
 | [Native parallel append](experiments/parallel-append-01/README.md) | Exact prior-bound individual and combined validation in Python and independent Node; explicit branch order, no automatic merge or permission |
+| [Real007 natural-format comparison](experiments/discourse-05/real-natural-007.md) | Equal 54/54 source fields; native used 61.49% more full bytes than ordinary JSON and 79.91% more than natural English in this task |
 | [B11 finite canonical checkpoint](experiments/b11-canonical-01/README.md) | Source-case semantic validator for exact required records, source roles, unresolved alternatives and participant adoption/history; no candidate-carrier conformance |
 | [B11 migrated graph carrier](experiments/b11-graph-01/README.md) | Actual graph-only canonical projection and resolved local role/reading/source traces; finite migrated profile, not historical Candidate A conformance |
 | [B11 migrated DRT-like carrier](experiments/b11-drt-01/README.md) | Actual ordered update chain and positional conditions reconstruct finite canonical checkpoint with local provenance trace; no historical Candidate B conformance |
@@ -97,7 +98,7 @@ Deterministic wire roundtrip and human rendering are implemented, but are not th
 
 The humidity quickstart encodes the 257-byte canonical JSON target into a 123-byte wire packet. A first transfer including the 975-byte codebook totals 1,098 bytes; transport framing is excluded.
 
-One recorded live coordination 0.3 exchange used 709 warm bytes and 750 cold bytes (including its negotiation frame and separators), compared with 771/822 for compact positional JSON and 742/808 for the readable English rendering of the same fields. The peers already had the same profile installed. These are sample byte measurements, not general compression, model-token, speed, semantic fidelity or task-quality results. See the separate experiment records for exact comparators, earlier losses, held-out tests and limitations.
+One recorded live coordination 0.3 exchange used 709 warm bytes and 750 cold bytes (including its negotiation frame and separators), compared with 771/822 for compact positional JSON and 742/808 for the readable English rendering of the same fields. The peers already had the same profile installed. These are sample byte measurements, not general compression, model-token, speed, semantic fidelity or task-quality results. The later [Real007 natural-format comparison](experiments/discourse-05/real-natural-007.md) found equal fidelity but substantially larger native application payload than genuinely natural English and ordinary named-field JSON; the earlier bounded savings do not generalize. See the separate experiment records for exact comparators, earlier losses, held-out tests and limitations.
 
 ## Why NOEMA?
 
