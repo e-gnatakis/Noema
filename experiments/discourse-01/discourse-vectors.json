@@ -1,0 +1,2731 @@
+{
+  "profile": "NOEMA-DISCOURSE-INTEROP-FREEZE/0.1",
+  "reference_commit": "4cf55df2013b355a3f2a2cbab14c8274ba0e7648",
+  "method": "Independent grammar-only authored cases + explicit lexical boundary generator. Python exact normalization and ledger observation frozen before independent JS decoder. Expected/reference disagreements retained; all fictional.",
+  "cases": [
+    {
+      "name": "external-actor-distinct-from-speaker",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(source e b https://example.org/report)\n(claim c b ExternalLab reported s uncertain (fact calibrated sensor affirm) (evidence e))",
+      "meaning": "Speaker b attributes an uncertain affirmative statement to ExternalLab without establishing authorization or truth.",
+      "author": "grammar-only-independent",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s",
+            "speaker": "a",
+            "dimension": "dataset",
+            "target": "Alpha"
+          },
+          {
+            "type": "source",
+            "id": "e",
+            "speaker": "b",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "claim",
+            "id": "c",
+            "speaker": "b",
+            "actor": "ExternalLab",
+            "mode": "reported",
+            "scope": "s",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "calibrated",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 3,
+        "claim_states": {
+          "c": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "live-conflict-and-withdrawal",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(source e a https://example.org/report)\n(claim c1 a LabA observed s certain (count passed 8 10 tests) (evidence e))\n(claim c2 b LabB reported s certain (count passed 9 10 tests) (evidence e))\n(conflict f a c1 c2)\n(withdraw w b LabA c1 (evidence e))",
+      "meaning": "Two active incompatible reports establish a conflict; subsequent withdrawal preserves the history without requiring speaker b to equal LabA.",
+      "author": "grammar-only-independent",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s",
+            "speaker": "a",
+            "dimension": "dataset",
+            "target": "Alpha"
+          },
+          {
+            "type": "source",
+            "id": "e",
+            "speaker": "a",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "LabA",
+            "mode": "observed",
+            "scope": "s",
+            "certainty": "certain",
+            "statement": {
+              "kind": "count",
+              "metric": "passed",
+              "unit": "tests",
+              "passed": 8,
+              "total": 10
+            },
+            "evidence": [
+              "e"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "LabB",
+            "mode": "reported",
+            "scope": "s",
+            "certainty": "certain",
+            "statement": {
+              "kind": "count",
+              "metric": "passed",
+              "unit": "tests",
+              "passed": 9,
+              "total": 10
+            },
+            "evidence": [
+              "e"
+            ]
+          },
+          {
+            "type": "conflict",
+            "id": "f",
+            "speaker": "a",
+            "left": "c1",
+            "right": "c2"
+          },
+          {
+            "type": "withdraw",
+            "id": "w",
+            "speaker": "b",
+            "actor": "LabA",
+            "old": "c1",
+            "evidence": [
+              "e"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 6,
+        "claim_states": {
+          "c1": "withdrawn",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {
+          "f": "historical"
+        },
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "correction-stales-answer",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(source e a https://example.org/report)\n(open q a s (fact calibrated sensor) unknown_evidence)\n(claim c1 b Lab reported s certain (fact calibrated sensor affirm) (evidence e))\n(answer r b q c1)\n(claim c2 a Lab reported s certain (fact calibrated sensor deny) (evidence e))\n(correct x a Lab c1 c2 (evidence e))",
+      "meaning": "The original answer becomes stale following correction; the replacement is not automatically a new answer.",
+      "author": "grammar-only-independent",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s",
+            "speaker": "a",
+            "dimension": "dataset",
+            "target": "Alpha"
+          },
+          {
+            "type": "source",
+            "id": "e",
+            "speaker": "a",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "open",
+            "id": "q",
+            "speaker": "a",
+            "scope": "s",
+            "query": {
+              "kind": "fact",
+              "predicate": "calibrated",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "calibrated",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e"
+            ]
+          },
+          {
+            "type": "answer",
+            "id": "r",
+            "speaker": "b",
+            "question": "q",
+            "claim": "c1"
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "a",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "calibrated",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e"
+            ]
+          },
+          {
+            "type": "correct",
+            "id": "x",
+            "speaker": "a",
+            "actor": "Lab",
+            "old": "c1",
+            "new": "c2",
+            "evidence": [
+              "e"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 7,
+        "claim_states": {
+          "c1": "superseded",
+          "c2": "active"
+        },
+        "successors": {
+          "c1": "c2"
+        },
+        "conflict_states": {},
+        "open_states": {
+          "q": "stale"
+        },
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "unknown-dependency-prerequisites",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(source e a https://example.org/report)\n(open q a s (fact calibrated sensor) unknown_evidence)\n(claim c1 a Lab reported s certain (count passed 0 0 tests) (evidence e))\n(claim c2 b Lab reported s uncertain (fact calibrated sensor affirm) (evidence e))\n(depend d1 a s release resolved q)\n(depend d2 a s release all-pass c1)\n(depend d3 b s release affirm c2)",
+      "meaning": "The unanswered question, zero denominator and uncertain claim separately leave all three dependencies unknown.",
+      "author": "grammar-only-independent",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s",
+            "speaker": "a",
+            "dimension": "dataset",
+            "target": "Alpha"
+          },
+          {
+            "type": "source",
+            "id": "e",
+            "speaker": "a",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "open",
+            "id": "q",
+            "speaker": "a",
+            "scope": "s",
+            "query": {
+              "kind": "fact",
+              "predicate": "calibrated",
+              "subject": "sensor"
+            },
+            "reason": "unknown_evidence"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s",
+            "certainty": "certain",
+            "statement": {
+              "kind": "count",
+              "metric": "passed",
+              "unit": "tests",
+              "passed": 0,
+              "total": 0
+            },
+            "evidence": [
+              "e"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "Lab",
+            "mode": "reported",
+            "scope": "s",
+            "certainty": "uncertain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "calibrated",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e"
+            ]
+          },
+          {
+            "type": "depend",
+            "id": "d1",
+            "speaker": "a",
+            "scope": "s",
+            "target": "release",
+            "condition": "resolved",
+            "prerequisite": "q"
+          },
+          {
+            "type": "depend",
+            "id": "d2",
+            "speaker": "a",
+            "scope": "s",
+            "target": "release",
+            "condition": "all-pass",
+            "prerequisite": "c1"
+          },
+          {
+            "type": "depend",
+            "id": "d3",
+            "speaker": "b",
+            "scope": "s",
+            "target": "release",
+            "condition": "affirm",
+            "prerequisite": "c2"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q": "unresolved"
+        },
+        "dependency_states": {
+          "d1": "unknown",
+          "d2": "unknown",
+          "d3": "unknown"
+        },
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "answer-does-not-adjudicate-conflict",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(source e a https://example.org/report)\n(open q a s (fact calibrated sensor) clarify_scope)\n(claim c1 a LabA observed s certain (fact calibrated sensor affirm) (evidence e))\n(claim c2 b LabB observed s certain (fact calibrated sensor deny) (evidence e))\n(conflict f a c1 c2)\n(answer r b q c1)\n(depend d a s release resolved q)",
+      "meaning": "The recorded answer satisfies the exact resolution dependency but leaves the competing report and conflict intact.",
+      "author": "grammar-only-independent",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s",
+            "speaker": "a",
+            "dimension": "dataset",
+            "target": "Alpha"
+          },
+          {
+            "type": "source",
+            "id": "e",
+            "speaker": "a",
+            "url": "https://example.org/report"
+          },
+          {
+            "type": "open",
+            "id": "q",
+            "speaker": "a",
+            "scope": "s",
+            "query": {
+              "kind": "fact",
+              "predicate": "calibrated",
+              "subject": "sensor"
+            },
+            "reason": "clarify_scope"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "a",
+            "actor": "LabA",
+            "mode": "observed",
+            "scope": "s",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "calibrated",
+              "subject": "sensor",
+              "polarity": "affirm"
+            },
+            "evidence": [
+              "e"
+            ]
+          },
+          {
+            "type": "claim",
+            "id": "c2",
+            "speaker": "b",
+            "actor": "LabB",
+            "mode": "observed",
+            "scope": "s",
+            "certainty": "certain",
+            "statement": {
+              "kind": "fact",
+              "predicate": "calibrated",
+              "subject": "sensor",
+              "polarity": "deny"
+            },
+            "evidence": [
+              "e"
+            ]
+          },
+          {
+            "type": "conflict",
+            "id": "f",
+            "speaker": "a",
+            "left": "c1",
+            "right": "c2"
+          },
+          {
+            "type": "answer",
+            "id": "r",
+            "speaker": "b",
+            "question": "q",
+            "claim": "c1"
+          },
+          {
+            "type": "depend",
+            "id": "d",
+            "speaker": "a",
+            "scope": "s",
+            "target": "release",
+            "condition": "resolved",
+            "prerequisite": "q"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 8,
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {
+          "f": "live"
+        },
+        "open_states": {
+          "q": "resolved"
+        },
+        "dependency_states": {
+          "d": "met"
+        },
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "conflict-scope-mismatch",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 a dataset Alpha)\n(scope s2 a dataset Beta)\n(source e a https://example.org/report)\n(claim c1 a Lab observed s1 certain (fact calibrated sensor affirm) (evidence e))\n(claim c2 b Lab observed s2 certain (fact calibrated sensor deny) (evidence e))\n(conflict f a c1 c2)",
+      "meaning": "Claims in different scopes cannot form the specified conflict.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "conflict-signature-mismatch",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(source e a https://example.org/report)\n(claim c1 a Lab observed s certain (count passed 8 10 tests) (evidence e))\n(claim c2 b Lab observed s certain (count failed 2 10 tests) (evidence e))\n(conflict f a c1 c2)",
+      "meaning": "Different count metrics have mismatched signatures.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "wrong-actor-withdrawal",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(source e a https://example.org/report)\n(claim c a LabA reported s certain (fact calibrated sensor affirm) (evidence e))\n(withdraw w b LabB c (evidence e))",
+      "meaning": "The withdrawal attributes the action to the wrong actor.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "correction-scope-mismatch",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 a dataset Alpha)\n(scope s2 a dataset Beta)\n(source e a https://example.org/report)\n(claim c1 a Lab reported s1 certain (fact calibrated sensor affirm) (evidence e))\n(claim c2 b Lab reported s2 certain (fact calibrated sensor deny) (evidence e))\n(correct x b Lab c1 c2 (evidence e))",
+      "meaning": "A correction cannot replace a claim with a differently scoped statement.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "answer-uncertain-claim",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(source e a https://example.org/report)\n(open q a s (fact calibrated sensor) unknown_evidence)\n(claim c b Lab reported s uncertain (fact calibrated sensor affirm) (evidence e))\n(answer r b q c)",
+      "meaning": "An answer requires a certain matching active claim.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "forward-source-reference",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(claim c a Lab reported s certain (fact calibrated sensor affirm) (evidence e))\n(source e a https://example.org/report)",
+      "meaning": "Evidence references a source that is declared only afterward.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "duplicate-cross-type-id",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope x a dataset Alpha)\n(source x b https://example.org/report)",
+      "meaning": "Distinct records cannot reuse the same ID.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "evidence-refers-to-scope",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(claim c a Lab reported s certain (fact calibrated sensor affirm) (evidence s))",
+      "meaning": "A backward reference to a scope is not a source reference.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "empty-evidence",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n(claim c a Lab reported s certain (fact calibrated sensor affirm) (evidence))",
+      "meaning": "Claims require at least one source.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "trailing-lf",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s a dataset Alpha)\n",
+      "meaning": "The library transcript ends with a prohibited trailing LF.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "undeclared-speaker",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s c dataset Alpha)",
+      "meaning": "Speaker c was not declared in the session header.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "invalid-id-syntax",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope 1s a dataset Alpha)",
+      "meaning": "A record ID must begin with an ASCII letter.",
+      "author": "grammar-only-independent",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "two-participants",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)",
+      "meaning": "two-participants",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "registry",
+            "target": "sample"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 1,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "sixteen-participants",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b p0 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13)\n(scope s1 b registry sample)",
+      "meaning": "sixteen-participants",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b",
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "registry",
+            "target": "sample"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b",
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13"
+        ],
+        "record_count": 1,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "seventeen-participants",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b p0 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14)\n(scope s1 b registry sample)",
+      "meaning": "seventeen-participants",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "duplicate-participants",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b a)\n(scope s1 b registry sample)",
+      "meaning": "duplicate-participants",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "one-participant",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo b)\n(scope s1 b registry sample)",
+      "meaning": "one-participant",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "max-records",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg t1)\n(scope s2 b reg t2)\n(scope s3 b reg t3)\n(scope s4 b reg t4)\n(scope s5 b reg t5)\n(scope s6 b reg t6)\n(scope s7 b reg t7)\n(scope s8 b reg t8)\n(scope s9 b reg t9)\n(scope s10 b reg t10)\n(scope s11 b reg t11)\n(scope s12 b reg t12)\n(scope s13 b reg t13)\n(scope s14 b reg t14)\n(scope s15 b reg t15)\n(scope s16 b reg t16)\n(scope s17 b reg t17)\n(scope s18 b reg t18)\n(scope s19 b reg t19)\n(scope s20 b reg t20)\n(scope s21 b reg t21)\n(scope s22 b reg t22)\n(scope s23 b reg t23)\n(scope s24 b reg t24)\n(scope s25 b reg t25)\n(scope s26 b reg t26)\n(scope s27 b reg t27)\n(scope s28 b reg t28)\n(scope s29 b reg t29)\n(scope s30 b reg t30)\n(scope s31 b reg t31)\n(scope s32 b reg t32)\n(scope s33 b reg t33)\n(scope s34 b reg t34)\n(scope s35 b reg t35)\n(scope s36 b reg t36)\n(scope s37 b reg t37)\n(scope s38 b reg t38)\n(scope s39 b reg t39)\n(scope s40 b reg t40)\n(scope s41 b reg t41)\n(scope s42 b reg t42)\n(scope s43 b reg t43)\n(scope s44 b reg t44)\n(scope s45 b reg t45)\n(scope s46 b reg t46)\n(scope s47 b reg t47)\n(scope s48 b reg t48)\n(scope s49 b reg t49)\n(scope s50 b reg t50)\n(scope s51 b reg t51)\n(scope s52 b reg t52)\n(scope s53 b reg t53)\n(scope s54 b reg t54)\n(scope s55 b reg t55)\n(scope s56 b reg t56)\n(scope s57 b reg t57)\n(scope s58 b reg t58)\n(scope s59 b reg t59)\n(scope s60 b reg t60)\n(scope s61 b reg t61)\n(scope s62 b reg t62)\n(scope s63 b reg t63)\n(scope s64 b reg t64)\n(scope s65 b reg t65)\n(scope s66 b reg t66)\n(scope s67 b reg t67)\n(scope s68 b reg t68)\n(scope s69 b reg t69)\n(scope s70 b reg t70)\n(scope s71 b reg t71)\n(scope s72 b reg t72)\n(scope s73 b reg t73)\n(scope s74 b reg t74)\n(scope s75 b reg t75)\n(scope s76 b reg t76)\n(scope s77 b reg t77)\n(scope s78 b reg t78)\n(scope s79 b reg t79)\n(scope s80 b reg t80)\n(scope s81 b reg t81)\n(scope s82 b reg t82)\n(scope s83 b reg t83)\n(scope s84 b reg t84)\n(scope s85 b reg t85)\n(scope s86 b reg t86)\n(scope s87 b reg t87)\n(scope s88 b reg t88)\n(scope s89 b reg t89)\n(scope s90 b reg t90)\n(scope s91 b reg t91)\n(scope s92 b reg t92)\n(scope s93 b reg t93)\n(scope s94 b reg t94)\n(scope s95 b reg t95)\n(scope s96 b reg t96)\n(scope s97 b reg t97)\n(scope s98 b reg t98)\n(scope s99 b reg t99)\n(scope s100 b reg t100)\n(scope s101 b reg t101)\n(scope s102 b reg t102)\n(scope s103 b reg t103)\n(scope s104 b reg t104)\n(scope s105 b reg t105)\n(scope s106 b reg t106)\n(scope s107 b reg t107)\n(scope s108 b reg t108)\n(scope s109 b reg t109)\n(scope s110 b reg t110)\n(scope s111 b reg t111)\n(scope s112 b reg t112)\n(scope s113 b reg t113)\n(scope s114 b reg t114)\n(scope s115 b reg t115)\n(scope s116 b reg t116)\n(scope s117 b reg t117)\n(scope s118 b reg t118)\n(scope s119 b reg t119)\n(scope s120 b reg t120)\n(scope s121 b reg t121)\n(scope s122 b reg t122)\n(scope s123 b reg t123)\n(scope s124 b reg t124)\n(scope s125 b reg t125)\n(scope s126 b reg t126)\n(scope s127 b reg t127)\n(scope s128 b reg t128)",
+      "meaning": "max-records",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t1"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t2"
+          },
+          {
+            "type": "scope",
+            "id": "s3",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t3"
+          },
+          {
+            "type": "scope",
+            "id": "s4",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t4"
+          },
+          {
+            "type": "scope",
+            "id": "s5",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t5"
+          },
+          {
+            "type": "scope",
+            "id": "s6",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t6"
+          },
+          {
+            "type": "scope",
+            "id": "s7",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t7"
+          },
+          {
+            "type": "scope",
+            "id": "s8",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t8"
+          },
+          {
+            "type": "scope",
+            "id": "s9",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t9"
+          },
+          {
+            "type": "scope",
+            "id": "s10",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t10"
+          },
+          {
+            "type": "scope",
+            "id": "s11",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t11"
+          },
+          {
+            "type": "scope",
+            "id": "s12",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t12"
+          },
+          {
+            "type": "scope",
+            "id": "s13",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t13"
+          },
+          {
+            "type": "scope",
+            "id": "s14",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t14"
+          },
+          {
+            "type": "scope",
+            "id": "s15",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t15"
+          },
+          {
+            "type": "scope",
+            "id": "s16",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t16"
+          },
+          {
+            "type": "scope",
+            "id": "s17",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t17"
+          },
+          {
+            "type": "scope",
+            "id": "s18",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t18"
+          },
+          {
+            "type": "scope",
+            "id": "s19",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t19"
+          },
+          {
+            "type": "scope",
+            "id": "s20",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t20"
+          },
+          {
+            "type": "scope",
+            "id": "s21",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t21"
+          },
+          {
+            "type": "scope",
+            "id": "s22",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t22"
+          },
+          {
+            "type": "scope",
+            "id": "s23",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t23"
+          },
+          {
+            "type": "scope",
+            "id": "s24",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t24"
+          },
+          {
+            "type": "scope",
+            "id": "s25",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t25"
+          },
+          {
+            "type": "scope",
+            "id": "s26",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t26"
+          },
+          {
+            "type": "scope",
+            "id": "s27",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t27"
+          },
+          {
+            "type": "scope",
+            "id": "s28",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t28"
+          },
+          {
+            "type": "scope",
+            "id": "s29",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t29"
+          },
+          {
+            "type": "scope",
+            "id": "s30",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t30"
+          },
+          {
+            "type": "scope",
+            "id": "s31",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t31"
+          },
+          {
+            "type": "scope",
+            "id": "s32",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t32"
+          },
+          {
+            "type": "scope",
+            "id": "s33",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t33"
+          },
+          {
+            "type": "scope",
+            "id": "s34",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t34"
+          },
+          {
+            "type": "scope",
+            "id": "s35",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t35"
+          },
+          {
+            "type": "scope",
+            "id": "s36",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t36"
+          },
+          {
+            "type": "scope",
+            "id": "s37",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t37"
+          },
+          {
+            "type": "scope",
+            "id": "s38",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t38"
+          },
+          {
+            "type": "scope",
+            "id": "s39",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t39"
+          },
+          {
+            "type": "scope",
+            "id": "s40",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t40"
+          },
+          {
+            "type": "scope",
+            "id": "s41",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t41"
+          },
+          {
+            "type": "scope",
+            "id": "s42",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t42"
+          },
+          {
+            "type": "scope",
+            "id": "s43",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t43"
+          },
+          {
+            "type": "scope",
+            "id": "s44",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t44"
+          },
+          {
+            "type": "scope",
+            "id": "s45",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t45"
+          },
+          {
+            "type": "scope",
+            "id": "s46",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t46"
+          },
+          {
+            "type": "scope",
+            "id": "s47",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t47"
+          },
+          {
+            "type": "scope",
+            "id": "s48",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t48"
+          },
+          {
+            "type": "scope",
+            "id": "s49",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t49"
+          },
+          {
+            "type": "scope",
+            "id": "s50",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t50"
+          },
+          {
+            "type": "scope",
+            "id": "s51",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t51"
+          },
+          {
+            "type": "scope",
+            "id": "s52",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t52"
+          },
+          {
+            "type": "scope",
+            "id": "s53",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t53"
+          },
+          {
+            "type": "scope",
+            "id": "s54",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t54"
+          },
+          {
+            "type": "scope",
+            "id": "s55",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t55"
+          },
+          {
+            "type": "scope",
+            "id": "s56",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t56"
+          },
+          {
+            "type": "scope",
+            "id": "s57",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t57"
+          },
+          {
+            "type": "scope",
+            "id": "s58",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t58"
+          },
+          {
+            "type": "scope",
+            "id": "s59",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t59"
+          },
+          {
+            "type": "scope",
+            "id": "s60",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t60"
+          },
+          {
+            "type": "scope",
+            "id": "s61",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t61"
+          },
+          {
+            "type": "scope",
+            "id": "s62",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t62"
+          },
+          {
+            "type": "scope",
+            "id": "s63",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t63"
+          },
+          {
+            "type": "scope",
+            "id": "s64",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t64"
+          },
+          {
+            "type": "scope",
+            "id": "s65",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t65"
+          },
+          {
+            "type": "scope",
+            "id": "s66",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t66"
+          },
+          {
+            "type": "scope",
+            "id": "s67",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t67"
+          },
+          {
+            "type": "scope",
+            "id": "s68",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t68"
+          },
+          {
+            "type": "scope",
+            "id": "s69",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t69"
+          },
+          {
+            "type": "scope",
+            "id": "s70",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t70"
+          },
+          {
+            "type": "scope",
+            "id": "s71",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t71"
+          },
+          {
+            "type": "scope",
+            "id": "s72",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t72"
+          },
+          {
+            "type": "scope",
+            "id": "s73",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t73"
+          },
+          {
+            "type": "scope",
+            "id": "s74",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t74"
+          },
+          {
+            "type": "scope",
+            "id": "s75",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t75"
+          },
+          {
+            "type": "scope",
+            "id": "s76",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t76"
+          },
+          {
+            "type": "scope",
+            "id": "s77",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t77"
+          },
+          {
+            "type": "scope",
+            "id": "s78",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t78"
+          },
+          {
+            "type": "scope",
+            "id": "s79",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t79"
+          },
+          {
+            "type": "scope",
+            "id": "s80",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t80"
+          },
+          {
+            "type": "scope",
+            "id": "s81",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t81"
+          },
+          {
+            "type": "scope",
+            "id": "s82",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t82"
+          },
+          {
+            "type": "scope",
+            "id": "s83",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t83"
+          },
+          {
+            "type": "scope",
+            "id": "s84",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t84"
+          },
+          {
+            "type": "scope",
+            "id": "s85",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t85"
+          },
+          {
+            "type": "scope",
+            "id": "s86",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t86"
+          },
+          {
+            "type": "scope",
+            "id": "s87",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t87"
+          },
+          {
+            "type": "scope",
+            "id": "s88",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t88"
+          },
+          {
+            "type": "scope",
+            "id": "s89",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t89"
+          },
+          {
+            "type": "scope",
+            "id": "s90",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t90"
+          },
+          {
+            "type": "scope",
+            "id": "s91",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t91"
+          },
+          {
+            "type": "scope",
+            "id": "s92",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t92"
+          },
+          {
+            "type": "scope",
+            "id": "s93",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t93"
+          },
+          {
+            "type": "scope",
+            "id": "s94",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t94"
+          },
+          {
+            "type": "scope",
+            "id": "s95",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t95"
+          },
+          {
+            "type": "scope",
+            "id": "s96",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t96"
+          },
+          {
+            "type": "scope",
+            "id": "s97",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t97"
+          },
+          {
+            "type": "scope",
+            "id": "s98",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t98"
+          },
+          {
+            "type": "scope",
+            "id": "s99",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t99"
+          },
+          {
+            "type": "scope",
+            "id": "s100",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t100"
+          },
+          {
+            "type": "scope",
+            "id": "s101",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t101"
+          },
+          {
+            "type": "scope",
+            "id": "s102",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t102"
+          },
+          {
+            "type": "scope",
+            "id": "s103",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t103"
+          },
+          {
+            "type": "scope",
+            "id": "s104",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t104"
+          },
+          {
+            "type": "scope",
+            "id": "s105",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t105"
+          },
+          {
+            "type": "scope",
+            "id": "s106",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t106"
+          },
+          {
+            "type": "scope",
+            "id": "s107",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t107"
+          },
+          {
+            "type": "scope",
+            "id": "s108",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t108"
+          },
+          {
+            "type": "scope",
+            "id": "s109",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t109"
+          },
+          {
+            "type": "scope",
+            "id": "s110",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t110"
+          },
+          {
+            "type": "scope",
+            "id": "s111",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t111"
+          },
+          {
+            "type": "scope",
+            "id": "s112",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t112"
+          },
+          {
+            "type": "scope",
+            "id": "s113",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t113"
+          },
+          {
+            "type": "scope",
+            "id": "s114",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t114"
+          },
+          {
+            "type": "scope",
+            "id": "s115",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t115"
+          },
+          {
+            "type": "scope",
+            "id": "s116",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t116"
+          },
+          {
+            "type": "scope",
+            "id": "s117",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t117"
+          },
+          {
+            "type": "scope",
+            "id": "s118",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t118"
+          },
+          {
+            "type": "scope",
+            "id": "s119",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t119"
+          },
+          {
+            "type": "scope",
+            "id": "s120",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t120"
+          },
+          {
+            "type": "scope",
+            "id": "s121",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t121"
+          },
+          {
+            "type": "scope",
+            "id": "s122",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t122"
+          },
+          {
+            "type": "scope",
+            "id": "s123",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t123"
+          },
+          {
+            "type": "scope",
+            "id": "s124",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t124"
+          },
+          {
+            "type": "scope",
+            "id": "s125",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t125"
+          },
+          {
+            "type": "scope",
+            "id": "s126",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t126"
+          },
+          {
+            "type": "scope",
+            "id": "s127",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t127"
+          },
+          {
+            "type": "scope",
+            "id": "s128",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t128"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 128,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "too-many-records",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg t1)\n(scope s2 b reg t2)\n(scope s3 b reg t3)\n(scope s4 b reg t4)\n(scope s5 b reg t5)\n(scope s6 b reg t6)\n(scope s7 b reg t7)\n(scope s8 b reg t8)\n(scope s9 b reg t9)\n(scope s10 b reg t10)\n(scope s11 b reg t11)\n(scope s12 b reg t12)\n(scope s13 b reg t13)\n(scope s14 b reg t14)\n(scope s15 b reg t15)\n(scope s16 b reg t16)\n(scope s17 b reg t17)\n(scope s18 b reg t18)\n(scope s19 b reg t19)\n(scope s20 b reg t20)\n(scope s21 b reg t21)\n(scope s22 b reg t22)\n(scope s23 b reg t23)\n(scope s24 b reg t24)\n(scope s25 b reg t25)\n(scope s26 b reg t26)\n(scope s27 b reg t27)\n(scope s28 b reg t28)\n(scope s29 b reg t29)\n(scope s30 b reg t30)\n(scope s31 b reg t31)\n(scope s32 b reg t32)\n(scope s33 b reg t33)\n(scope s34 b reg t34)\n(scope s35 b reg t35)\n(scope s36 b reg t36)\n(scope s37 b reg t37)\n(scope s38 b reg t38)\n(scope s39 b reg t39)\n(scope s40 b reg t40)\n(scope s41 b reg t41)\n(scope s42 b reg t42)\n(scope s43 b reg t43)\n(scope s44 b reg t44)\n(scope s45 b reg t45)\n(scope s46 b reg t46)\n(scope s47 b reg t47)\n(scope s48 b reg t48)\n(scope s49 b reg t49)\n(scope s50 b reg t50)\n(scope s51 b reg t51)\n(scope s52 b reg t52)\n(scope s53 b reg t53)\n(scope s54 b reg t54)\n(scope s55 b reg t55)\n(scope s56 b reg t56)\n(scope s57 b reg t57)\n(scope s58 b reg t58)\n(scope s59 b reg t59)\n(scope s60 b reg t60)\n(scope s61 b reg t61)\n(scope s62 b reg t62)\n(scope s63 b reg t63)\n(scope s64 b reg t64)\n(scope s65 b reg t65)\n(scope s66 b reg t66)\n(scope s67 b reg t67)\n(scope s68 b reg t68)\n(scope s69 b reg t69)\n(scope s70 b reg t70)\n(scope s71 b reg t71)\n(scope s72 b reg t72)\n(scope s73 b reg t73)\n(scope s74 b reg t74)\n(scope s75 b reg t75)\n(scope s76 b reg t76)\n(scope s77 b reg t77)\n(scope s78 b reg t78)\n(scope s79 b reg t79)\n(scope s80 b reg t80)\n(scope s81 b reg t81)\n(scope s82 b reg t82)\n(scope s83 b reg t83)\n(scope s84 b reg t84)\n(scope s85 b reg t85)\n(scope s86 b reg t86)\n(scope s87 b reg t87)\n(scope s88 b reg t88)\n(scope s89 b reg t89)\n(scope s90 b reg t90)\n(scope s91 b reg t91)\n(scope s92 b reg t92)\n(scope s93 b reg t93)\n(scope s94 b reg t94)\n(scope s95 b reg t95)\n(scope s96 b reg t96)\n(scope s97 b reg t97)\n(scope s98 b reg t98)\n(scope s99 b reg t99)\n(scope s100 b reg t100)\n(scope s101 b reg t101)\n(scope s102 b reg t102)\n(scope s103 b reg t103)\n(scope s104 b reg t104)\n(scope s105 b reg t105)\n(scope s106 b reg t106)\n(scope s107 b reg t107)\n(scope s108 b reg t108)\n(scope s109 b reg t109)\n(scope s110 b reg t110)\n(scope s111 b reg t111)\n(scope s112 b reg t112)\n(scope s113 b reg t113)\n(scope s114 b reg t114)\n(scope s115 b reg t115)\n(scope s116 b reg t116)\n(scope s117 b reg t117)\n(scope s118 b reg t118)\n(scope s119 b reg t119)\n(scope s120 b reg t120)\n(scope s121 b reg t121)\n(scope s122 b reg t122)\n(scope s123 b reg t123)\n(scope s124 b reg t124)\n(scope s125 b reg t125)\n(scope s126 b reg t126)\n(scope s127 b reg t127)\n(scope s128 b reg t128)\n(scope s129 b reg t129)",
+      "meaning": "too-many-records",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "max-id",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss b reg t)",
+      "meaning": "max-id",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "t"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 1,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "too-long-id",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss b reg t)",
+      "meaning": "too-long-id",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "unicode-text-1024-codepoints",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀)",
+      "meaning": "unicode-text-1024-codepoints",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 1,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "unicode-text-too-long",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀)",
+      "meaning": "unicode-text-too-long",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "nfc-nfd-distinct",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg café)\n(scope s2 b reg café)",
+      "meaning": "nfc-nfd-distinct",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "café"
+          },
+          {
+            "type": "scope",
+            "id": "s2",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "café"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 2,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "required-quoted-unicode",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg \"café (sample) 😀\")",
+      "meaning": "required-quoted-unicode",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "reg",
+            "target": "café (sample) 😀"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 1,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "quoted-bare-noncanonical",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg \"sample\")",
+      "meaning": "quoted-bare-noncanonical",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "noncanonical-escape",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg \"café \\u0028sample)\")",
+      "meaning": "noncanonical-escape",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "whitespace-only-text",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg \" \")",
+      "meaning": "whitespace-only-text",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "extra-space",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope  s1 b registry sample)",
+      "meaning": "extra-space",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "tab-separator",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope\ts1 b registry sample)",
+      "meaning": "tab-separator",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "trailing-newline",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n",
+      "meaning": "trailing-newline",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "blank-line",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n\n(scope s1 b registry sample)",
+      "meaning": "blank-line",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "DEL",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)",
+      "meaning": "DEL",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "max-count",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/study)\n(claim c1 b b observed s1 certain (count matches 999999999 999999999 records) (evidence e1))",
+      "meaning": "max-count",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "registry",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/study"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "b",
+            "mode": "observed",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "count",
+              "metric": "matches",
+              "unit": "records",
+              "passed": 999999999,
+              "total": 999999999
+            },
+            "evidence": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 3,
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "count-too-large",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/study)\n(claim c1 b b observed s1 certain (count matches 1000000000 1000000000 records) (evidence e1))",
+      "meaning": "count-too-large",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "count-leading-zero",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/study)\n(claim c1 b b observed s1 certain (count matches 01 2 records) (evidence e1))",
+      "meaning": "count-leading-zero",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "count-plus",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/study)\n(claim c1 b b observed s1 certain (count matches  +1 2 records) (evidence e1))",
+      "meaning": "count-plus",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "count-negative",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/study)\n(claim c1 b b observed s1 certain (count matches -1 2 records) (evidence e1))",
+      "meaning": "count-negative",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "count-passed-exceeds-total",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/study)\n(claim c1 b b observed s1 certain (count matches 3 2 records) (evidence e1))",
+      "meaning": "count-passed-exceeds-total",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "evidence-16",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/study/1)\n(source e2 b https://example.org/study/2)\n(source e3 b https://example.org/study/3)\n(source e4 b https://example.org/study/4)\n(source e5 b https://example.org/study/5)\n(source e6 b https://example.org/study/6)\n(source e7 b https://example.org/study/7)\n(source e8 b https://example.org/study/8)\n(source e9 b https://example.org/study/9)\n(source e10 b https://example.org/study/10)\n(source e11 b https://example.org/study/11)\n(source e12 b https://example.org/study/12)\n(source e13 b https://example.org/study/13)\n(source e14 b https://example.org/study/14)\n(source e15 b https://example.org/study/15)\n(source e16 b https://example.org/study/16)\n(claim c1 b b observed s1 certain (count matches 1 2 records) (evidence e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15 e16))",
+      "meaning": "evidence-16",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "registry",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/study/1"
+          },
+          {
+            "type": "source",
+            "id": "e2",
+            "speaker": "b",
+            "url": "https://example.org/study/2"
+          },
+          {
+            "type": "source",
+            "id": "e3",
+            "speaker": "b",
+            "url": "https://example.org/study/3"
+          },
+          {
+            "type": "source",
+            "id": "e4",
+            "speaker": "b",
+            "url": "https://example.org/study/4"
+          },
+          {
+            "type": "source",
+            "id": "e5",
+            "speaker": "b",
+            "url": "https://example.org/study/5"
+          },
+          {
+            "type": "source",
+            "id": "e6",
+            "speaker": "b",
+            "url": "https://example.org/study/6"
+          },
+          {
+            "type": "source",
+            "id": "e7",
+            "speaker": "b",
+            "url": "https://example.org/study/7"
+          },
+          {
+            "type": "source",
+            "id": "e8",
+            "speaker": "b",
+            "url": "https://example.org/study/8"
+          },
+          {
+            "type": "source",
+            "id": "e9",
+            "speaker": "b",
+            "url": "https://example.org/study/9"
+          },
+          {
+            "type": "source",
+            "id": "e10",
+            "speaker": "b",
+            "url": "https://example.org/study/10"
+          },
+          {
+            "type": "source",
+            "id": "e11",
+            "speaker": "b",
+            "url": "https://example.org/study/11"
+          },
+          {
+            "type": "source",
+            "id": "e12",
+            "speaker": "b",
+            "url": "https://example.org/study/12"
+          },
+          {
+            "type": "source",
+            "id": "e13",
+            "speaker": "b",
+            "url": "https://example.org/study/13"
+          },
+          {
+            "type": "source",
+            "id": "e14",
+            "speaker": "b",
+            "url": "https://example.org/study/14"
+          },
+          {
+            "type": "source",
+            "id": "e15",
+            "speaker": "b",
+            "url": "https://example.org/study/15"
+          },
+          {
+            "type": "source",
+            "id": "e16",
+            "speaker": "b",
+            "url": "https://example.org/study/16"
+          },
+          {
+            "type": "claim",
+            "id": "c1",
+            "speaker": "b",
+            "actor": "b",
+            "mode": "observed",
+            "scope": "s1",
+            "certainty": "certain",
+            "statement": {
+              "kind": "count",
+              "metric": "matches",
+              "unit": "records",
+              "passed": 1,
+              "total": 2
+            },
+            "evidence": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15",
+              "e16"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 18,
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "evidence-17",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/study/1)\n(source e2 b https://example.org/study/2)\n(source e3 b https://example.org/study/3)\n(source e4 b https://example.org/study/4)\n(source e5 b https://example.org/study/5)\n(source e6 b https://example.org/study/6)\n(source e7 b https://example.org/study/7)\n(source e8 b https://example.org/study/8)\n(source e9 b https://example.org/study/9)\n(source e10 b https://example.org/study/10)\n(source e11 b https://example.org/study/11)\n(source e12 b https://example.org/study/12)\n(source e13 b https://example.org/study/13)\n(source e14 b https://example.org/study/14)\n(source e15 b https://example.org/study/15)\n(source e16 b https://example.org/study/16)\n(source e17 b https://example.org/study/17)\n(claim c1 b b observed s1 certain (count matches 1 2 records) (evidence e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15 e16 e17))",
+      "meaning": "evidence-17",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-port443",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org:443/a)",
+      "meaning": "https-port443",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "registry",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org:443/a"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 2,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "ipv4-valid",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://127.0.0.1/path)",
+      "meaning": "ipv4-valid",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "registry",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://127.0.0.1/path"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 2,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "ipv4-leading-zero",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://127.00.0.1/path)",
+      "meaning": "ipv4-leading-zero",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "ipv4-short",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://127.0.1/path)",
+      "meaning": "ipv4-short",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-unicode-path",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/café)",
+      "meaning": "https-unicode-path",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "registry",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/café"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 2,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-percent-good",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/%2F)",
+      "meaning": "https-percent-good",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "registry",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/%2F"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 2,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-percent-invalid",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/%2)",
+      "meaning": "https-percent-invalid",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "http",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b http://example.org/study)",
+      "meaning": "http",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-query",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/x?a=1)",
+      "meaning": "https-query",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-fragment",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org/x#y)",
+      "meaning": "https-fragment",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-userinfo",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://user@example.org/study)",
+      "meaning": "https-userinfo",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-port-other",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://example.org:8080/a)",
+      "meaning": "https-port-other",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-host-no-dot",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b https://localhost/a)",
+      "meaning": "https-host-no-dot",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "https-quoted-parentheses",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b registry sample)\n(source e1 b \"https://example.org/a(b)\")",
+      "meaning": "https-quoted-parentheses",
+      "author": "boundary-generator",
+      "reference_valid": true,
+      "normalized": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "records": [
+          {
+            "type": "scope",
+            "id": "s1",
+            "speaker": "b",
+            "dimension": "registry",
+            "target": "sample"
+          },
+          {
+            "type": "source",
+            "id": "e1",
+            "speaker": "b",
+            "url": "https://example.org/a(b)"
+          }
+        ]
+      },
+      "state": {
+        "profile": "NOEMA-DISCOURSE/0.1",
+        "context": "demo",
+        "participants": [
+          "a",
+          "b"
+        ],
+        "record_count": 2,
+        "claim_states": {},
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "frame-too-large",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)",
+      "meaning": "frame-too-large",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "depth-too-large",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(scope s1 b reg ((((((((((x)))))))))))",
+      "meaning": "depth-too-large",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    },
+    {
+      "name": "unknown-record",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.1 demo a b)\n(authorize x b s1)",
+      "meaning": "unknown-record",
+      "author": "boundary-generator",
+      "reference_valid": false,
+      "normalized": null,
+      "state": null,
+      "expected_agrees_reference": true
+    }
+  ]
+}

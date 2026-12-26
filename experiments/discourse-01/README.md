@@ -63,3 +63,5 @@ For bounded independently computed metadata counts against caller-pinned local J
 For a reusable handoff combining independent task and evidence verdicts, see the [replayable bound task receipt](task-receipt.md). It binds the unique new claim rather than a prior accepted claim and never grants authority.
 
 The [independent JavaScript receipt consumer](receipt-interop.md) checks cross-runtime canonical hashes and recorded-state consistency, not SX/count replay or authenticity.
+
+The [independent JavaScript discourse decoder](discourse-interop.md) implements exact canonical SX and typed ledger state, with frozen valid/invalid conformance and an explicit interoperability boundary. Neither reference proves truth or authorizes execution.

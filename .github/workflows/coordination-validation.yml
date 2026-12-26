@@ -27,3 +27,6 @@ jobs:
           node-version: "22"
       - run: python experiments/discourse-01/freeze_receipt_vectors.py | cmp - experiments/discourse-01/receipt-vectors.json
       - run: node --test experiments/discourse-01/test_receipt_consumer.mjs
+
+      - run: python experiments/discourse-01/freeze_discourse_vectors.py | cmp - experiments/discourse-01/discourse-vectors.json
+      - run: node --test experiments/discourse-01/test_discourse_decoder.mjs
