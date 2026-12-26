@@ -14,15 +14,11 @@ Existing native frame (16,384 UTF-8 bytes), token/depth, record (128) and transc
 
 ```text
 (rs NOEMA-ROW-SCHEMA/0.1)
-(t R (f claim_id (v 1) (v 2)) (f proof-status (v 3) (v 4)))
-(t Q (q count sensor (v 1) (v 2) (v 3) readings n))
-```
-
-The example shows the frame syntax only; a **valid schema lists templates in strictly ascending ASCII template-ID order**, so the Q line would precede R. Template IDs are unique native identifiers; one line per template. The illustrative Q template is not valid because the subject position is a required slot, not the literal `sensor`; a valid Q line is:
-
-```text
 (t Q (q count (v 1) (v 2) (v 3) readings n))
+(t R (f claim_id (v 1) (v 2)) (f proof-status (v 3) (v 4)))
 ```
+
+Templates are listed in strictly ascending ASCII template-ID order; IDs are unique native identifiers; one line per template. The example is valid schema syntax with dynamic subjects/polarities/numerators/denominators.
 
 Each `(v N)` is an explicit typed dynamic slot reference, not a literal value. Slot numbers are canonical positive decimal 1..256, with first appearances exactly 1,2,... (no gaps or unused slots). Repeated slot reference is allowed only with identical expected slot type; values must then be byte-identical across its appearances. No implicit reuse from equal values.
 
