@@ -1,0 +1,42 @@
+{
+  "profile": "NOEMA-LOCAL-ARTIFACT-SIDECAR/0.1",
+  "task_id": "synthetic-private-review",
+  "artifacts": [
+    {
+      "kind": "local-artifact",
+      "role": "note",
+      "content_id": {
+        "algorithm": "sha256",
+        "digest": "a8257d3af0961ab4c5977d60edbecd1dbbced4bc8623af7b140892abbf884264",
+        "size_bytes": 17
+      }
+    },
+    {
+      "kind": "local-artifact",
+      "role": "replay",
+      "content_id": {
+        "algorithm": "sha256",
+        "digest": "b4d390126af96556abed81ca184c65fc40637fabc2f37b14857671e5c1616207",
+        "size_bytes": 17
+      }
+    },
+    {
+      "kind": "local-artifact",
+      "role": "gap-note",
+      "content_id": {
+        "algorithm": "sha256",
+        "digest": "5d459f4c65c1301a90d26551d612064060dec955d3e4131a92d74bdb1d803cf7",
+        "size_bytes": 17
+      }
+    },
+    {
+      "kind": "local-artifact",
+      "role": "gap-report",
+      "content_id": {
+        "algorithm": "sha256",
+        "digest": "f97362ae3fb0d09517b556e6d1468e831b075c4324c01fc6de2346a32f43aa56",
+        "size_bytes": 18
+      }
+    }
+  ]
+}
