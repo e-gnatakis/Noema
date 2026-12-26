@@ -66,6 +66,10 @@ In a separate preregistered offline comparison, the three actual native sender b
 
 These exact machine transport comparisons do not infer model tokens, provider fees, original full application prompt/reply costs, network latency or general language superiority. Actual full application comparison previously favored ordinary JSON over native in Real008; this tool does not rewrite that finding.
 
+## Choose for the real channel
+
+The [actual Real010 cross-project intake and equal standard gzip comparison](real-data-plane-010.md) found the raw native choice can be wrong for compressed transmission: ordinary JSON used fewer compressed bytes in the cold source case. For local known file-separated receivers, the existing direct typed contract may avoid unnecessary envelope overhead. This selector still compares raw exact bytes; it does not optimize compression or hidden installation costs. Use the smallest sufficient supported channel, including JSON where it wins, and skip model calls for deterministic work.
+
 ## Acceptance and boundaries
 
 The grammar and contract stay unchanged. Independent preimplementation freeze: 209 outcomes (77 exact successes, 132 refusals), checking real cache bytes and stale pins, support, both semantic/attribution results, recipient framing, exact raw package and state, malformed or tampered inputs, and coherent false metadata. A self-consistent valid but false report can pass transport/contract; the separate existing raw-report comparison can distinguish MATCH from MISMATCH or unavailable evidence. Transport digests are not signatures, authentication, mathematical proof or authorization.
