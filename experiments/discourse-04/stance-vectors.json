@@ -1,0 +1,835 @@
+{
+  "profile": "NOEMA-STANCE-CONFORMANCE-FREEZE/0.1",
+  "spec_commit": "fd53935e486ac33b6f7475ca1c6b4a4fdbef158c",
+  "spec_sha256": "132ed83a8c2be68aa32bd08d5230d8d90bf6fe16535995d42eff23296bac09d4",
+  "method": "Independent written grammar labels/normalized stance/state and explicit boundary expectations before any implementation. All fictional. Legacy corpora frozen separately. No inferred endorsement or runtime code used.",
+  "cases": [
+    {
+      "name": "legacy_absence_is_not_withhold",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))",
+      "expect": {
+        "stances": {},
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "certain_explicit_withhold",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 uncertain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "stance_target_states": {
+          "t1": "active"
+        },
+        "authorization_established": false
+      },
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "multiple_endorse_reject_and_withhold_without_inference",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(source e2 a https://example.org/reviewer)\n(claim c1 b Author observed s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer alleged s1 uncertain c1 endorse (evidence e2 e1))\n(stance t2 b Critic observed s1 certain c1 reject (evidence e2))\n(stance t3 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(stance t4 a Reviewer alleged s1 uncertain c1 endorse (evidence e2 e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "target_claim": "c1",
+            "stance": "endorse",
+            "evidence": [
+              "e2",
+              "e1"
+            ]
+          },
+          "t2": {
+            "type": "stance",
+            "id": "t2",
+            "speaker": "b",
+            "actor": "Critic",
+            "mode": "observed",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "reject",
+            "evidence": [
+              "e2"
+            ]
+          },
+          "t3": {
+            "type": "stance",
+            "id": "t3",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          },
+          "t4": {
+            "type": "stance",
+            "id": "t4",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "target_claim": "c1",
+            "stance": "endorse",
+            "evidence": [
+              "e2",
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "stance_target_states": {
+          "t1": "active",
+          "t2": "active",
+          "t3": "active",
+          "t4": "active"
+        },
+        "authorization_established": false
+      },
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "before_and_after_correction_no_successor_endorsement",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 endorse (evidence e1))\n(claim c2 b Author reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(correct r1 b Author c1 c2 (evidence e1))\n(stance t2 a Reviewer reported s1 uncertain c1 reject (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "endorse",
+            "evidence": [
+              "e1"
+            ]
+          },
+          "t2": {
+            "type": "stance",
+            "id": "t2",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "target_claim": "c1",
+            "stance": "reject",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "superseded",
+          "c2": "active"
+        },
+        "successors": {
+          "c1": "c2"
+        },
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "stance_target_states": {
+          "t1": "superseded",
+          "t2": "superseded"
+        },
+        "authorization_established": false
+      },
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "before_and_after_withdrawal",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 reject (evidence e1))\n(withdraw w1 b Author c1 (evidence e1))\n(stance t2 a Reviewer observed s1 uncertain c1 withhold (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "reject",
+            "evidence": [
+              "e1"
+            ]
+          },
+          "t2": {
+            "type": "stance",
+            "id": "t2",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "observed",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "withdrawn"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "stance_target_states": {
+          "t1": "withdrawn",
+          "t2": "withdrawn"
+        },
+        "authorization_established": false
+      },
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "observation_observer_actor_speaker_and_stance_actor_distinct",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b report A)\n(scope s2 b event B)\n(scope s3 b observation C)\n(source e1 b https://example.org/report)\n(claim c1 b Team reported s1 certain (occurrence (event changed sample s2) affirm) (evidence e1))\n(claim c2 b Team reported s1 certain (observation Lab s3 (event changed sample s2) deny) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c2 endorse (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c2",
+            "stance": "endorse",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "stance_target_states": {
+          "t1": "active"
+        },
+        "authorization_established": false
+      },
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "explicit_stance_does_not_change_live_conflict_answer_or_dependency",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 a Critic reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 b c1 c2)\n(open q1 a s1 (fact calibrated sensor) unknown_evidence)\n(answer a1 b q1 c1)\n(depend d1 a s1 c2 affirm c1)\n(stance t1 a Reviewer reported s1 certain c1 reject (evidence e1))\n(stance t2 b Reviewer reported s1 certain c2 endorse (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "reject",
+            "evidence": [
+              "e1"
+            ]
+          },
+          "t2": {
+            "type": "stance",
+            "id": "t2",
+            "speaker": "b",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c2",
+            "stance": "endorse",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active"
+        },
+        "successors": {},
+        "conflict_states": {
+          "f1": "live"
+        },
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "stance_target_states": {
+          "t1": "active",
+          "t2": "active"
+        },
+        "authorization_established": false
+      },
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "quantity_stance_does_not_answer_open_query",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (quantity difference sample (rational -2 3) g (uncertainty unknown)) (evidence e1))\n(open q1 a s1 (quantity difference sample g) unknown_evidence)\n(stance t1 a Reviewer alleged s1 uncertain c1 endorse (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "alleged",
+            "scope": "s1",
+            "certainty": "uncertain",
+            "target_claim": "c1",
+            "stance": "endorse",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "stance_target_states": {
+          "t1": "active"
+        },
+        "authorization_established": false
+      },
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "wrong_outer_scope_even_if_nested_event_scope",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b report A)\n(scope s2 b event B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event changed sample s2) affirm) (evidence e1))\n(stance t1 a Reviewer reported s2 certain c1 endorse (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "forward_target_claim",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(stance t1 a Reviewer reported s1 certain c1 endorse (evidence e1))\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "missing_target_claim",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(stance t1 a Reviewer reported s1 certain missing reject (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "source_is_not_claim_target",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(stance t1 a Reviewer reported s1 certain e1 endorse (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "missing_stance_evidence",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 endorse (evidence))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "duplicate_stance_evidence",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 endorse (evidence e1 e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "forward_stance_evidence",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 endorse (evidence e2))\n(source e2 b https://example.org/reviewer)",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "unknown_stance_token",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 neutral (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "invalid_actor_id",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a 7Reviewer reported s1 certain c1 endorse (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "undeclared_stance_speaker",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 z Reviewer reported s1 certain c1 endorse (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "stance_cannot_be_correction_replacement",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Author reported s1 certain c1 reject (evidence e1))\n(correct r1 b Author c1 t1 (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "stance_cannot_be_withdrawn",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 endorse (evidence e1))\n(withdraw w1 a Reviewer t1 (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "stance_is_not_conflicting_claim",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 reject (evidence e1))\n(conflict f1 b c1 t1)",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "stance_is_not_query_answer_claim",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(open q1 a s1 (fact calibrated sensor) unknown_evidence)\n(stance t1 a Reviewer reported s1 certain c1 endorse (evidence e1))\n(answer a1 b q1 t1)",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "stance_is_not_direct_dependency_claim",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 endorse (evidence e1))\n(depend d1 b s1 c1 affirm t1)",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "older_version_rejects_stance",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.3 demo a b)\n(scope s1 b sample A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "expect": null,
+      "author": "grammar-only-independent"
+    },
+    {
+      "name": "no-stance-view",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))",
+      "expect": {
+        "stances": {},
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      },
+      "author": "boundary-generator"
+    },
+    {
+      "name": "historical-target-after-withdrawal",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(withdraw w1 a Author c1 (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "withdrawn"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "withdrawn"
+        }
+      },
+      "author": "boundary-generator"
+    },
+    {
+      "name": "quantity-target-attitude-not-truth",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (quantity sample-metric subject (rational 1 3) g (uncertainty not-stated)) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "active"
+        }
+      },
+      "author": "boundary-generator"
+    },
+    {
+      "name": "occurrence-target-reject-not-denial",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event moved sample s1) affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 reject (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "reject",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "active"
+        }
+      },
+      "author": "boundary-generator"
+    },
+    {
+      "name": "duplicate-reports-separate-ids",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(stance t2 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          },
+          "t2": {
+            "type": "stance",
+            "id": "t2",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "active",
+          "t2": "active"
+        }
+      },
+      "author": "boundary-generator"
+    },
+    {
+      "name": "stance-evidence-16",
+      "valid": true,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(source e2 b https://example.org/s/2)\n(source e3 b https://example.org/s/3)\n(source e4 b https://example.org/s/4)\n(source e5 b https://example.org/s/5)\n(source e6 b https://example.org/s/6)\n(source e7 b https://example.org/s/7)\n(source e8 b https://example.org/s/8)\n(source e9 b https://example.org/s/9)\n(source e10 b https://example.org/s/10)\n(source e11 b https://example.org/s/11)\n(source e12 b https://example.org/s/12)\n(source e13 b https://example.org/s/13)\n(source e14 b https://example.org/s/14)\n(source e15 b https://example.org/s/15)\n(source e16 b https://example.org/s/16)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15 e16))",
+      "expect": {
+        "stances": {
+          "t1": {
+            "type": "stance",
+            "id": "t1",
+            "speaker": "a",
+            "actor": "Reviewer",
+            "mode": "reported",
+            "scope": "s1",
+            "certainty": "certain",
+            "target_claim": "c1",
+            "stance": "withhold",
+            "evidence": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15",
+              "e16"
+            ]
+          }
+        },
+        "claim_states": {
+          "c1": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "active"
+        }
+      },
+      "author": "boundary-generator"
+    },
+    {
+      "name": "stance-evidence-17",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(source e2 b https://example.org/s/2)\n(source e3 b https://example.org/s/3)\n(source e4 b https://example.org/s/4)\n(source e5 b https://example.org/s/5)\n(source e6 b https://example.org/s/6)\n(source e7 b https://example.org/s/7)\n(source e8 b https://example.org/s/8)\n(source e9 b https://example.org/s/9)\n(source e10 b https://example.org/s/10)\n(source e11 b https://example.org/s/11)\n(source e12 b https://example.org/s/12)\n(source e13 b https://example.org/s/13)\n(source e14 b https://example.org/s/14)\n(source e15 b https://example.org/s/15)\n(source e16 b https://example.org/s/16)\n(source e17 b https://example.org/s/17)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15 e16 e17))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "duplicate-stance-evidence",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1 e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "source-not-target-claim",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain e1 withhold (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "stance-not-target-claim",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(stance t2 a Reviewer reported s1 certain t1 withhold (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "target-claim-forward",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "scope-mismatch",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(scope s2 b sample other)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s2 certain c1 withhold (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "scope-wrong-kind",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported e1 certain c1 withhold (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "evidence-forward",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e2))\n(source e2 b https://example.org/other)",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "evidence-wrong-kind",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence c1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "unknown-stance-token",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 nonendorse (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "stance-missing-evidence",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold)",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "stance-record-id-collision",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance c1 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "direct-affirm-stance",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(depend d1 b s1 review affirm t1)",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "direct-resolved-stance",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(depend d1 b s1 review resolved t1)",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "withdraw-stance-record",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(withdraw w1 b Reviewer t1 (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "correct-to-stance-record",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(correct r1 a Author c1 t1 (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "answer-from-stance",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.4 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(open q1 a s1 (fact calibrated sensor) unknown_evidence)\n(answer r1 b q1 t1)",
+      "expect": null,
+      "author": "boundary-generator"
+    },
+    {
+      "name": "old-profile-stance",
+      "valid": false,
+      "transcript": "(hello NOEMA-DISCOURSE/0.3 demo a b)\n(scope s1 b sample sample-A)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))",
+      "expect": null,
+      "author": "boundary-generator"
+    }
+  ]
+}
