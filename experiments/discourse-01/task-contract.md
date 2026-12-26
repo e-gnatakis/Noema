@@ -10,6 +10,8 @@ A contract has exact root fields `profile`, `speaker`, `records`. `profile` is N
 
 The current restriction to one rule per record kind means this is not a full arbitrary-task specification engine: multiple same-kind claims/sources, combined prior+new evidence lists or arbitrary role graphs need a future version. It is not a general satisfiability solver. A caller must derive the contract from explicit task instructions and known evidence availability, not from hidden expected answers. An allowed claim about a count is a shape/metadata constraint; the checker deliberately does not know the correct count. This division makes feedback inspectable and useful without masquerading as a scientific oracle.
 
+The subsequent [bounded task role-reference contract /0.1](../task-role-contract-01/README.md) addresses repeated scope/source/claim roles, exact prior digest and prior+new ordered evidence on the existing discourse grammar. It refuses overlapping independent anchors rather than solving arbitrary graphs; this original /0.2 checker remains unchanged.
+
 ## Run a fictional example
 
 ```sh
