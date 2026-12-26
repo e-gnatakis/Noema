@@ -39,4 +39,4 @@ python experiments/discourse-04/freeze_stance_vectors.py | cmp - experiments/dis
 python -m unittest discover -s experiments/discourse-04 -v
 ```
 
-This version is initially Python-only. Separate JS implementation and actual explicit self-reported stance studies are future work. These are bounded conformance results, not proof of scientific truth, independent authority, cross-provider superiority, consensus or a ratified production language.
+A separate JavaScript implementation provides the same commands using `node experiments/discourse-04/stance_decoder.mjs`. It extends the earlier native JS direct event reducer, independently of the Python stance-filter/prior-reducer design. See [interop evidence](stance-interop.md). Actual explicit self-reported stance studies remain future work. These are bounded conformance results, not proof of scientific truth, independent authority, cross-provider superiority, consensus or a ratified production language.
