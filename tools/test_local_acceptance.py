@@ -28,4 +28,22 @@ class LocalAcceptance(unittest.TestCase):
   cmd=[sys.executable,str(p.ROOT/'tools/local_acceptance.py')]
   a=subprocess.run(cmd+['--json'],capture_output=True,timeout=40);self.assertEqual(a.returncode,0,a.stderr);self.assertEqual(json.loads(a.stdout)['status'],'PASS')
   b=subprocess.run(cmd,capture_output=True,timeout=40);self.assertEqual(b.returncode,0,b.stderr);self.assertIn(b'NOEMA local experimental acceptance: PASS',b.stdout);self.assertIn(b'NOT ESTABLISHED:',b.stdout)
+ def test_wrong_compact_replay_fields_cannot_pass_gate(self):
+  from unittest.mock import patch
+  original=p.codecs
+  for field in ('canonical_wire_sha256','policy_satisfied'):
+   with self.subTest(field=field):
+    def altered(root):
+     modules=list(original(root));projection=modules[-1];replay=projection.replay
+     def bad(raw,wire):
+      out=replay(raw,wire)
+      if field=='canonical_wire_sha256':out[field]='0'*64
+      else:out[field]={'d1':True}
+      return out
+     projection.replay=bad
+     return tuple(modules)
+    with patch.object(p,'codecs',side_effect=altered):out=p.run()
+    self.assertEqual(out['status'],'FAIL',out)
+    self.assertEqual(out['checks'][-1]['name'],'guard-policy-pipeline')
+    self.assertEqual(out['checks'][-1]['status'],'FAIL')
 if __name__=='__main__':unittest.main()
