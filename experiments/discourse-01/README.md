@@ -57,3 +57,5 @@ See also [Multiparty grammar reuse A/B](multiparty-reuse-001.md), measuring actu
 See [Actual-artifact quality diagnostic](quality-actual-001.md) for a held-out conditional evidence task with free new IDs and a preserved semantic failure despite structural validity.
 
 See [Explicit task-contract checking and repair](task-contract.md) for a separate validator that catches valid-but-wrong task-specific terms without claiming truth or authority.
+
+For bounded independently computed metadata counts against caller-pinned local JSON bytes, see [offline pinned count comparison](evidence-count.md). This is separate from task contracts, scientific proof validation and authorization.
