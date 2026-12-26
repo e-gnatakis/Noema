@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'experiments/task-role-contract-02/**'
+      - 'experiments/antt-archive-handoff-016/task.json'
+      - 'experiments/antt-archive-handoff-016/author-cases.json'
+      - 'experiments/antt-archive-handoff-016/handoff.py'
       - 'experiments/task-role-contract-01/**'
       - 'experiments/discourse-01/**'
       - 'experiments/coordination-03/**'

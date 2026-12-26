@@ -33,3 +33,13 @@ Development execution on the relevant pinned fixture snapshot used Python 3.12.1
 - A ratified language standard, explicit release/license/governance decisions, production deployment, authentication, source truth, or authority to act.
 
 See the [current status](../STATUS.md) and [roadmap](../ROADMAP.md). Local acceptance is an engineering gate, not a promise of universal semantic performance or production readiness.
+
+## JSON-first task role-reference gate
+
+For an agent that already has normalized DISCOURSE/0.1 record objects and a task author's exact existing /0.2 contract, run the [existing role checker with --typed-json](../experiments/task-role-contract-02/README.md#json-first-agent-consumers):
+
+```sh
+python experiments/task-role-contract-02/task_role_contract.py --typed-json < typed-task.json
+```
+
+This is an opt-in input adapter with the unchanged exact canonical native prior pin and role result; no custom native wire assembly is needed. Default native mode remains supported. The role check does not validate archive literal values, source truth or authority. See the [bounded exact specification](../experiments/task-role-contract-02/typed-json.md).
