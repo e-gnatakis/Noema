@@ -1,0 +1,2637 @@
+{
+  "note": "Independent synthetic correction request; reserved example.org references, not a real scientific correction. Expected contract results written from frozen specification; unchanged discourse structural cases independently checked prior to implementation.",
+  "spec_sha256": "2653bdabca5477f5cc993311f813a456901d19ff75eedd72ab46faff2c42248e",
+  "cases": [
+    {
+      "name": "baseline_exact_old_claim",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": true,
+        "errors": [],
+        "role_bindings": {
+          "scope": "s1",
+          "oldsource": "e1",
+          "oldclaim": "c1",
+          "revision": "e3",
+          "replacement": "c3",
+          "repair": "k1"
+        },
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "crossed_prior_claim",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c2 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "REFERENCE_MISMATCH",
+            "role": "repair",
+            "field": "old",
+            "expected_roles": [
+              "oldclaim"
+            ],
+            "observed": "c2"
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "fresh_ids",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source revision9 b https://example.org/revision)\n(claim replacement9 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence revision9))\n(correct fix9 b Reporter c1 replacement9 (evidence e1 revision9))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": true,
+        "errors": [],
+        "role_bindings": {
+          "scope": "s1",
+          "oldsource": "e1",
+          "oldclaim": "c1",
+          "revision": "revision9",
+          "replacement": "replacement9",
+          "repair": "fix9"
+        },
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "wrong_correct_evidence_order",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e3 e1))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "REFERENCE_MISMATCH",
+            "role": "repair",
+            "field": "evidence",
+            "expected_roles": [
+              "oldsource",
+              "revision"
+            ],
+            "observed": [
+              "e3",
+              "e1"
+            ]
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "wrong_correct_evidence_source",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e2 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "REFERENCE_MISMATCH",
+            "role": "repair",
+            "field": "evidence",
+            "expected_roles": [
+              "oldsource",
+              "revision"
+            ],
+            "observed": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "wrong_replacement_evidence",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e2))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "REFERENCE_MISMATCH",
+            "role": "replacement",
+            "field": "evidence",
+            "expected_roles": [
+              "revision"
+            ],
+            "observed": [
+              "e2"
+            ]
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "multiple_independent_ref_mismatches",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e2))\n(correct k1 b Reporter c2 c3 (evidence e3 e2))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "REFERENCE_MISMATCH",
+            "role": "replacement",
+            "field": "evidence",
+            "expected_roles": [
+              "revision"
+            ],
+            "observed": [
+              "e2"
+            ]
+          },
+          {
+            "code": "REFERENCE_MISMATCH",
+            "role": "repair",
+            "field": "old",
+            "expected_roles": [
+              "oldclaim"
+            ],
+            "observed": "c2"
+          },
+          {
+            "code": "REFERENCE_MISMATCH",
+            "role": "repair",
+            "field": "evidence",
+            "expected_roles": [
+              "oldsource",
+              "revision"
+            ],
+            "observed": [
+              "e3",
+              "e2"
+            ]
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "missing_repair",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "ROLE_CARDINALITY_MISMATCH",
+            "role": "repair",
+            "expected": 1,
+            "observed": 0
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "extra_record",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))\n(source e4 b https://example.org/extra)",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "UNEXPECTED_RECORDS",
+            "observed": 1
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "prior_wrong_selector",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Other",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": true,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "PRIOR_ROLE_MISMATCH",
+            "role": "oldclaim"
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "prior_exact_digest_stale",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two-v2)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": false,
+        "structural_valid": null,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "PRIOR_MISMATCH"
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "correction_wrong_actor_structural",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Other c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": false,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "STRUCTURAL_INVALID"
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "correction_undefined_target_structural",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c9 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": false,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "STRUCTURAL_INVALID"
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "correction_redundant_structural",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": false,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "STRUCTURAL_INVALID"
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "correction_duplicate_evidence_structural",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e1))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": false,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "STRUCTURAL_INVALID"
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "correction_reversed_history_structural",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c3 c1 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "prior_binding_match": true,
+        "structural_valid": false,
+        "contract_valid": false,
+        "errors": [
+          {
+            "code": "STRUCTURAL_INVALID"
+          }
+        ],
+        "role_bindings": {},
+        "truth_verified": false,
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "old_role_must_prior_claim",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "replacement",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      }
+    },
+    {
+      "name": "new_role_must_new_claim",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "oldclaim",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      }
+    },
+    {
+      "name": "correction_evidence_must_source",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldclaim",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      }
+    },
+    {
+      "name": "correction_duplicate_evidence_role",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "revision",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      }
+    },
+    {
+      "name": "prior_claim_refs_closed_empty",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope"
+              }
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      }
+    },
+    {
+      "name": "prior_claim_cannot_embed_polarity_truth",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha",
+                  "polarity": "affirm"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      }
+    },
+    {
+      "name": "correction_selector_cannot_match_reference",
+      "input": {
+        "prior": "(hello NOEMA-DISCOURSE/0.1 revision a b)\n(scope s1 a dataset alpha)\n(source e1 a https://example.org/report-one)\n(source e2 a https://example.org/report-two)\n(claim c1 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e1))\n(claim c2 a Reporter reported s1 certain (fact reproducible alpha affirm) (evidence e2))",
+        "append": "(source e3 b https://example.org/revision)\n(claim c3 b Reporter reported s1 certain (fact reproducible alpha deny) (evidence e3))\n(correct k1 b Reporter c1 c3 (evidence e1 e3))",
+        "contract": {
+          "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+          "speaker": "b",
+          "prior_sha256": "78c4ea8231b146c35eaf7ec3a23b1912036b173a1d2c0b633a0ae3ece4a18bc2",
+          "roles": [
+            {
+              "role": "scope",
+              "origin": "prior",
+              "type": "scope",
+              "id": "s1",
+              "equals": {
+                "speaker": "a",
+                "dimension": "dataset",
+                "target": "alpha"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldsource",
+              "origin": "prior",
+              "type": "source",
+              "id": "e1",
+              "equals": {
+                "speaker": "a",
+                "url": "https://example.org/report-one"
+              },
+              "refs": {}
+            },
+            {
+              "role": "oldclaim",
+              "origin": "prior",
+              "type": "claim",
+              "id": "c1",
+              "equals": {
+                "speaker": "a",
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {}
+            },
+            {
+              "role": "revision",
+              "origin": "new",
+              "type": "source",
+              "equals": {
+                "url": "https://example.org/revision"
+              },
+              "refs": {}
+            },
+            {
+              "role": "replacement",
+              "origin": "new",
+              "type": "claim",
+              "equals": {
+                "actor": "Reporter",
+                "mode": "reported",
+                "certainty": "certain",
+                "statement": {
+                  "kind": "fact",
+                  "predicate": "reproducible",
+                  "subject": "alpha"
+                }
+              },
+              "refs": {
+                "scope": "scope",
+                "evidence": [
+                  "revision"
+                ]
+              }
+            },
+            {
+              "role": "repair",
+              "origin": "new",
+              "type": "correct",
+              "equals": {
+                "actor": "Reporter",
+                "old": "c1"
+              },
+              "refs": {
+                "old": "oldclaim",
+                "new": "replacement",
+                "evidence": [
+                  "oldsource",
+                  "revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      }
+    }
+  ]
+}
