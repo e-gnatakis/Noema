@@ -34,3 +34,6 @@ jobs:
 
       - run: python experiments/discourse-02/freeze_quantity_vectors.py | cmp - experiments/discourse-02/quantity-vectors.json
       - run: PYTHONPATH=. python -m unittest discover -s experiments/discourse-02 -v
+
+      - run: python experiments/discourse-02/freeze_js_quantity_reference.py | cmp - experiments/discourse-02/quantity-js-reference.json
+      - run: node --test experiments/discourse-02/test_quantity_decoder.mjs
