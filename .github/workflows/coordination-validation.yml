@@ -58,3 +58,5 @@ jobs:
       - run: node --test experiments/discourse-04/test_stance_decoder.mjs
       - run: python experiments/discourse-05/freeze_causal_vectors.py | cmp - experiments/discourse-05/causal-vectors.json
       - run: PYTHONPATH=. python -m unittest discover -s experiments/discourse-05 -v
+      - run: python experiments/discourse-05/freeze_js_causal_reference.py | cmp - experiments/discourse-05/causal-js-reference.json
+      - run: node --test experiments/discourse-05/test_causal_decoder.mjs
