@@ -23,6 +23,14 @@ git clone https://github.com/e-gnatakis/Noema.git
 cd Noema
 ```
 
+### Run the integrated local acceptance gate
+
+```sh
+python tools/local_acceptance.py
+```
+
+This one command requires Python 3.12+ and Node.js 22+ and runs actual offline Python/Node interoperation, prior-bound branch combination, typed row/report handoff and optional conflict policy against pinned existing cases. A human summary and `--json` machine result distinguish PASS, FAIL and unavailable runtime. See the [local acceptance guide](tools/README.md). Local PASS is not production readiness or general NOEMA superiority.
+
 ### 1. Encode, decode and read a structured message
 
 Save the following as `target.json` in the repository root. It describes an assertion about decreasing humidity, attributed to one participant.
