@@ -116,7 +116,7 @@
         "append_sha256": "8dc57a455feb7d7a6895b72846185f50e45f9c8f419650dd5fc161e364bcace1"
       }
     ],
-    "expected": "Python and Node exact packets and full merged state, original ordered row repack exact, bound native/ordinary JSON identical independent normalized result, raw report comparison MATCH. Duplicate branch refused in both; reverse branch order valid native but wrong contract case order (row/contract refuse). Coherent false count still valid common, recorded comparison MISMATCH; missing explicit claim identity rejected; no proof/auth."
+    "expected": "Python and Node exact packets and full merged state, original ordered row repack exact, bound native/ordinary JSON identical independent normalized result, raw report comparison MATCH. Duplicate branch refused in both; reverse branch order valid native and valid row pack/expand, different exact wire, but explicit bound CNF contract refuses wrong case order. Coherent false count still valid common, recorded comparison MISMATCH; missing explicit claim identity rejected; no proof/auth."
   },
   "guard_flow": {
     "fixture": "experiments/dependency-guard-01/guard-vectors.json",
