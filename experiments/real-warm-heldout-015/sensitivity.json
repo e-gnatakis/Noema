@@ -1,0 +1,211 @@
+{
+  "profile": "NOEMA-REAL-WARM-HELDOUT-015-COMPACT-SENSITIVITY/0.1",
+  "actual_response_archive_sha256": "ceeb61310c6585a4a93731622d3c202b3d3e190d9f7f629327b2346d1bdec36a",
+  "arms": {
+    "native": {
+      "actual_sent_only": {
+        "bytes": 4711,
+        "o200k_proxy_tokens": 1253
+      },
+      "actual_full": {
+        "bytes": 9817,
+        "o200k_proxy_tokens": 2771
+      },
+      "counterfactual_common_compact_full": {
+        "bytes": 9817,
+        "o200k_proxy_tokens": 2771
+      },
+      "actual_reply_format_delta": {
+        "bytes": 0,
+        "o200k_proxy_tokens": 0
+      },
+      "counterfactual_cumulative_through_batch": {
+        "batch1": {
+          "bytes": 4085,
+          "o200k_proxy_tokens": 1117
+        },
+        "batch2": {
+          "bytes": 5263,
+          "o200k_proxy_tokens": 1448
+        },
+        "batch3": {
+          "bytes": 6455,
+          "o200k_proxy_tokens": 1801
+        },
+        "batch4": {
+          "bytes": 7567,
+          "o200k_proxy_tokens": 2122
+        },
+        "batch5": {
+          "bytes": 8699,
+          "o200k_proxy_tokens": 2454
+        },
+        "batch6": {
+          "bytes": 9817,
+          "o200k_proxy_tokens": 2771
+        }
+      },
+      "counterfactual_warm_marginal_batches": {
+        "batch2": {
+          "bytes": 1178,
+          "o200k_proxy_tokens": 331
+        },
+        "batch3": {
+          "bytes": 1192,
+          "o200k_proxy_tokens": 353
+        },
+        "batch4": {
+          "bytes": 1112,
+          "o200k_proxy_tokens": 321
+        },
+        "batch5": {
+          "bytes": 1132,
+          "o200k_proxy_tokens": 332
+        },
+        "batch6": {
+          "bytes": 1118,
+          "o200k_proxy_tokens": 317
+        }
+      }
+    },
+    "json": {
+      "actual_sent_only": {
+        "bytes": 4546,
+        "o200k_proxy_tokens": 1246
+      },
+      "actual_full": {
+        "bytes": 9652,
+        "o200k_proxy_tokens": 2764
+      },
+      "counterfactual_common_compact_full": {
+        "bytes": 9652,
+        "o200k_proxy_tokens": 2764
+      },
+      "actual_reply_format_delta": {
+        "bytes": 0,
+        "o200k_proxy_tokens": 0
+      },
+      "counterfactual_cumulative_through_batch": {
+        "batch1": {
+          "bytes": 3905,
+          "o200k_proxy_tokens": 1083
+        },
+        "batch2": {
+          "bytes": 5100,
+          "o200k_proxy_tokens": 1424
+        },
+        "batch3": {
+          "bytes": 6309,
+          "o200k_proxy_tokens": 1785
+        },
+        "batch4": {
+          "bytes": 7438,
+          "o200k_proxy_tokens": 2114
+        },
+        "batch5": {
+          "bytes": 8556,
+          "o200k_proxy_tokens": 2449
+        },
+        "batch6": {
+          "bytes": 9652,
+          "o200k_proxy_tokens": 2764
+        }
+      },
+      "counterfactual_warm_marginal_batches": {
+        "batch2": {
+          "bytes": 1195,
+          "o200k_proxy_tokens": 341
+        },
+        "batch3": {
+          "bytes": 1209,
+          "o200k_proxy_tokens": 361
+        },
+        "batch4": {
+          "bytes": 1129,
+          "o200k_proxy_tokens": 329
+        },
+        "batch5": {
+          "bytes": 1118,
+          "o200k_proxy_tokens": 335
+        },
+        "batch6": {
+          "bytes": 1096,
+          "o200k_proxy_tokens": 315
+        }
+      }
+    },
+    "english": {
+      "actual_sent_only": {
+        "bytes": 3849,
+        "o200k_proxy_tokens": 1047
+      },
+      "actual_full": {
+        "bytes": 9933,
+        "o200k_proxy_tokens": 3009
+      },
+      "counterfactual_common_compact_full": {
+        "bytes": 8955,
+        "o200k_proxy_tokens": 2565
+      },
+      "actual_reply_format_delta": {
+        "bytes": 978,
+        "o200k_proxy_tokens": 444
+      },
+      "counterfactual_cumulative_through_batch": {
+        "batch1": {
+          "bytes": 3795,
+          "o200k_proxy_tokens": 1052
+        },
+        "batch2": {
+          "bytes": 4869,
+          "o200k_proxy_tokens": 1357
+        },
+        "batch3": {
+          "bytes": 5957,
+          "o200k_proxy_tokens": 1684
+        },
+        "batch4": {
+          "bytes": 6965,
+          "o200k_proxy_tokens": 1979
+        },
+        "batch5": {
+          "bytes": 7971,
+          "o200k_proxy_tokens": 2281
+        },
+        "batch6": {
+          "bytes": 8955,
+          "o200k_proxy_tokens": 2565
+        }
+      },
+      "counterfactual_warm_marginal_batches": {
+        "batch2": {
+          "bytes": 1074,
+          "o200k_proxy_tokens": 305
+        },
+        "batch3": {
+          "bytes": 1088,
+          "o200k_proxy_tokens": 327
+        },
+        "batch4": {
+          "bytes": 1008,
+          "o200k_proxy_tokens": 295
+        },
+        "batch5": {
+          "bytes": 1006,
+          "o200k_proxy_tokens": 302
+        },
+        "batch6": {
+          "bytes": 984,
+          "o200k_proxy_tokens": 284
+        }
+      }
+    }
+  },
+  "limits": "Counterfactual only: replaces the six actual semantic-equivalent reply strings with a common deterministic compact JSON rendering, retains actual setup/ACK/request texts, does not replace or alter observed results, no new agent/model invocation. Actual sender-only figures omit replies and are explicitly not full exchange costs.",
+  "tokenizer": {
+    "version": "0.12.0",
+    "encoding": "o200k_base",
+    "network_attempts": [],
+    "byte_roundtrip_exact": true
+  }
+}
