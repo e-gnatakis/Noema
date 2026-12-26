@@ -1,4 +1,5 @@
 """Bounded correction-target contract over the unchanged DISCOURSE/0.1 ledger."""
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -162,13 +163,47 @@ def check_append(prior, append, contract):
     return base.result(True, True, errors, {name: record['id'] for name, record in matched.items()})
 
 
-def main():
+def check_typed_append(prior, append, contract):
+    """Apply the existing role gate to exact normalized DISCOURSE/0.1 records.
+
+    The caller's prior pin still binds canonical native bytes, never JSON
+    serialization. This adapter does not generate or replace a prior pin.
+    """
+    validate_contract(contract)
+    try:
+        require(type(prior) is dict)
+        participants = prior.get('participants')
+        records = prior.get('records')
+        require(type(participants) is list and 2 <= len(participants) <= 16)
+        require(type(records) is list and 1 <= len(records) <= 128)
+        prior_wire = discourse.encode_transcript(prior)
+        prior_bytes = base._bounded_text(prior_wire)
+    except (ValueError, TypeError, UnicodeError, OverflowError, RecursionError):
+        return base.result(None, False, [{'code': 'STRUCTURAL_INVALID'}])
+    if hashlib.sha256(prior_bytes).hexdigest() != contract['prior_sha256']:
+        return base.result(False, None, [{'code': 'PRIOR_MISMATCH'}])
+    try:
+        require(type(append) is list and 1 <= len(append) <= 128 - len(records))
+        complete = discourse.encode_transcript({**prior, 'records': records + append})
+        prefix = prior_wire + '\n'
+        require(complete.startswith(prefix))
+        append_wire = complete[len(prefix):]
+    except (ValueError, TypeError, UnicodeError, OverflowError, RecursionError):
+        return base.result(True, False, [{'code': 'STRUCTURAL_INVALID'}])
+    return check_append(prior_wire, append_wire, contract)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Existing /0.2 task role-reference gate')
+    parser.add_argument('--typed-json', action='store_true',
+                        help='prior is a normalized DISCOURSE/0.1 object; append is its ordered record list')
+    args = parser.parse_args(argv)
     try:
         raw = sys.stdin.buffer.read(base.MAX_INPUT + 1)
         require(len(raw) <= base.MAX_INPUT)
         data = json.loads(raw.decode('utf-8'), object_pairs_hook=base.unique_pairs, parse_constant=base.reject_constant)
         closed(data, ('prior', 'append', 'contract'))
-        checked = check_append(**data)
+        checked = check_typed_append(**data) if args.typed_json else check_append(**data)
     except (ValueError, TypeError, UnicodeError, RecursionError, OverflowError):
         print('Invalid task role contract or input', file=sys.stderr)
         return 2
