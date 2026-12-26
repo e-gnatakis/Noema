@@ -1,0 +1,20 @@
+name: Real warm handoff 014 replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/real-warm-handoff-014/**'
+      - 'experiments/discourse-01/**'
+      - 'experiments/coordination-03/**'
+      - '.github/workflows/real-warm-handoff-014.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-visible-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s experiments/real-warm-handoff-014 -v
