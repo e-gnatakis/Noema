@@ -1,0 +1,30 @@
+name: Source literal guard 01
+on:
+  pull_request:
+    paths:
+      - 'experiments/source-literal-guard-01/**'
+      - 'experiments/task-role-contract-02/**'
+      - 'experiments/task-role-contract-01/**'
+      - 'experiments/discourse-01/**'
+      - 'experiments/coordination-03/**'
+      - '.github/workflows/source-literal-guard-01.yml'
+permissions:
+  contents: read
+jobs:
+  exact-source-literal-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fetch only two pinned original project-produced source artifacts
+        run: |
+          mkdir -p "${RUNNER_TEMP}/literal01"
+          curl --fail --silent --show-error --max-time 60 'https://raw.githubusercontent.com/e-gnatakis/AXIOM/42c5bb3ed5c2951b4b512cdc5416faf65612e0da/research/atg-unit-distance-bridge/source-metadata.json' -o "${RUNNER_TEMP}/literal01/e2"
+          curl --fail --silent --show-error --max-time 60 'https://raw.githubusercontent.com/e-gnatakis/AXIOM/42c5bb3ed5c2951b4b512cdc5416faf65612e0da/research/atg-unit-distance-bridge/report.json' -o "${RUNNER_TEMP}/literal01/e3"
+      - name: Exact source-literal guard, negative controls and CLI
+        run: |
+          NOEMA_LITERAL_SOURCE_DIR="${RUNNER_TEMP}/literal01" python -B -m unittest discover -s experiments/source-literal-guard-01 -v
+      - run: python -B -m unittest discover -s experiments/task-role-contract-02 -v
+      - run: python -B -m unittest discover -s experiments/task-role-contract-01 -v
