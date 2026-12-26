@@ -117,6 +117,12 @@ def merge(prior, packets):
     prior_bytes, codec, base, digest = _prior(prior)
     _require(type(packets) is list and bool(packets), 'BAD_PACKET')
     _require(len(packets) <= MAX_BRANCHES, 'LIMIT')
+    return _merge_iter(prior, (prior_bytes, codec, base, digest), iter(packets))
+
+
+def _merge_iter(prior, prior_info, packets):
+    # CLI supplies a lazy local-file iterator so earlier refusals occur before later file reads.
+    prior_bytes, codec, base, digest = prior_info
     ids = set()
     branch_ids = set()
     receipts = []
@@ -125,14 +131,14 @@ def merge(prior, packets):
     bundle_size = 0
     for raw in packets:
         packet_bytes = _text(raw, 'BAD_PACKET', 'LIMIT', MAX_PACKET_BYTES)
-        bundle_size += len(packet_bytes)
-        _require(bundle_size <= MAX_BUNDLE_BYTES, 'LIMIT')
         packet_digest, branch, speaker, append, packet_sha = _packet(raw, packet_bytes)
         _require(packet_digest == digest, 'PRIOR_MISMATCH')
         _require(speaker in base['participants'], 'BAD_PACKET')
         _require(branch not in branch_ids, 'BRANCH_DUPLICATE')
         append_bytes, record_ids = _append(append, codec, base, prior, prior_bytes, speaker)
         _require(not (set(record_ids) & ids), 'BRANCH_DUPLICATE')
+        bundle_size += len(packet_bytes)
+        _require(bundle_size <= MAX_BUNDLE_BYTES, 'LIMIT')
         native_size += 1 + len(append_bytes)
         _require(native_size <= MAX_TRANSCRIPT, 'LIMIT')
         ids.update(record_ids)
