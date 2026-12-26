@@ -58,6 +58,7 @@ python -m unittest discover -s experiments/coordination-03 -v
 | [Coordination 0.3](experiments/coordination-03/README.md) | Bounded quote-aware UTF-8 request/reply codec, exact correlation and deterministic example |
 | [Two-turn evidence diagnostic](experiments/coordination-03/heldout/README.md) | Frozen comparison cases involving correction, disputed evidence and ambiguous units; model results not implied by the test package |
 | [Corrected two-turn screen](experiments/coordination-03/heldout-v02/README.md) | Actual synthetic coordination exchanges with corrections, dependency boundaries, failures and explicit review limits |
+| [Typed evidence discourse](experiments/discourse-01/README.md) | Separate experimental profile for attribution, correction, scope, questions and evidence prerequisites; reconstructed after workspace loss |
 | [Run 002 tooling](experiments/language/run-002/README.md) | Prepare, capture, validate and structurally score controlled decoder experiments |
 
 Deterministic wire roundtrip and human rendering are implemented, but are not the same as independently reconstructing meaning from arbitrary text. Coordination does not give agents authority to act.

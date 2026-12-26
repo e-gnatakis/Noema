@@ -1,0 +1,47 @@
+# NOEMA-DISCOURSE/0.1 (experimental typed evidence ledger)
+
+This separate version is not a change to COORD/0.3 or Run 002. It preserves attributed actor separately from transmitting speaker, scoped count or fact, explicit polarity and qualified/unqualified reported stance, source references, reported conflict without fabricated dispute, correction/withdrawal history, unknown/open questions, matching answers and reported dependencies.
+
+## Grammar and semantics
+
+Canonical one-line S-expression frames separated by LF, strictly no empty frame or trailing LF in the library. IDs are ASCII letters followed by 0–63 ASCII letters/digits/underscore/hyphen. Text is a nonempty bounded Unicode atom or canonical JSON-quoted string (COORD/0.3 lexical contract). Max 128 records, 16 KiB per frame. A session is headed by `(hello NOEMA-DISCOURSE/0.1 CONTEXT PARTICIPANT PARTICIPANT...)` (2–16 distinct participants). Every record has unique ID and declared speaker. Every reference points backward.
+
+```
+(scope ID SPEAKER DIMENSION TARGET)
+(source ID SPEAKER HTTPS-URL)
+(claim ID SPEAKER ACTOR MODE SCOPE CERTAINTY STATEMENT (evidence SOURCE-ID...))
+(conflict ID SPEAKER LEFT RIGHT)
+(correct ID SPEAKER ACTOR OLD NEW (evidence SOURCE-ID...))
+(withdraw ID SPEAKER ACTOR OLD (evidence SOURCE-ID...))
+(open ID SPEAKER SCOPE QUERY REASON)
+(answer ID SPEAKER QUESTION CLAIM)
+(depend ID SPEAKER SCOPE TARGET CONDITION PREREQUISITE)
+STATEMENT = (count METRIC PASSED TOTAL UNIT) | (fact PREDICATE SUBJECT affirm|deny)
+QUERY = (count METRIC UNIT) | (fact PREDICATE SUBJECT)
+MODE = alleged | observed | reported
+CERTAINTY = certain | uncertain
+REASON = clarify_scope | unknown_evidence
+CONDITION = all-pass | affirm | resolved
+```
+
+Source references are syntactic, not opened or authenticated. Certainty is reported stance, not truth. Claims must cite at least one source; scoped facts and counts preserve explicit polarity or exact bounded integer values. Conflict records require active claims with matching scope and statement signature but differing values; they never assert dispute intent. Correction requires same attributed actor, scope and signature, later active replacement with changed value/mode/stance. Withdrawal requires matching attributed actor. Both preserve history. The sender is not assumed to be the external actor or authorized agent. A question may be answered by an active certain matching claim; its answer becomes stale if that claim becomes inactive. Dependencies reference exact claims/questions, not automatic substitutions; inactive/uncertain/zero-denominator prerequisites are unknown. Met means only a specific recorded prerequisite, not overall consistency, proof, release approval or authority.
+
+## Try it
+
+```sh
+python experiments/discourse-01/discourse_cli.py check <<'EOF'
+(hello NOEMA-DISCOURSE/0.1 demo a b)
+(scope s1 b group G)
+(source e1 b https://example.org/study/one)
+(claim c1 b A alleged s1 certain (count matches 5 5 observations) (evidence e1))
+(claim c2 b B observed s1 certain (count matches 4 5 observations) (evidence e1))
+(conflict f1 b c1 c2)
+EOF
+python -m unittest discover -s experiments/discourse-01 -v
+```
+
+`decode` produces normalized JSON; `render` provides human-readable output. No execution, authentication or scientific verification.
+
+## Recovery boundary
+
+An earlier local implementation and frozen synthetic two-case internal-agent diagnostic ran before the cloud computer restarted. The recorded actual trial produced 12/12 exact native normalized replies, 6/6 complete pairs, application bytes 8202 SX / 8706 positional JSON / 8803 controlled English. Original manifest SHA-256 79f5406ec9c86be6d619e53bbbdcf81a68696dc8b8117a8d787fb325ea23d077; exact raw relays were recovered privately. Uncommitted original code/scorer/manifest files disappeared in the restart. This is a reconstructed implementation, not a byte-identical recovery or renewed benchmark claim. New independent review and fresh verification are required; do not infer general superiority.

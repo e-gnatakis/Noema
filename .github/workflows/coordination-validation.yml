@@ -5,6 +5,7 @@ on:
     paths:
       - "experiments/coordination-01/**"
       - "experiments/coordination-03/**"
+      - "experiments/discourse-01/**"
       - "tools/noema_sx02_validate.py"
       - ".github/workflows/coordination-validation.yml"
 permissions:
@@ -19,3 +20,4 @@ jobs:
           python-version: "3.12"
       - run: PYTHONPATH=. python -m unittest discover -s experiments/coordination-01 -v
       - run: PYTHONPATH=. python -m unittest discover -s experiments/coordination-03 -v
+      - run: PYTHONPATH=. python -m unittest discover -s experiments/discourse-01 -v
