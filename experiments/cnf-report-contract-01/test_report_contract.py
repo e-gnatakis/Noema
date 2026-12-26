@@ -98,4 +98,20 @@ class ContractTests(unittest.TestCase):
    prior_first(['native','--manifest-file',str(m),'--prior-file',str(root/'missing'),'--schema-file',str(schema)])
    schema.write_bytes(b'bad')
    prior_first(['native','--manifest-file',str(m),'--prior-file',str(prior),'--schema-file',str(schema)])
+ def test_strict_api_types_and_schema_inventory(self):
+  b=materialize({'edits':[]})
+  for bad in [None,'{}',bytearray(b'{}'),[],{},memoryview(b'{}')]:
+   with self.assertRaises(ValueError):p.validate_reports(bad,b['reports'])
+   with self.assertRaises(ValueError):p.validate_reports(b['manifest'],bad)
+   with self.assertRaises(ValueError):p.validate_answer(b['manifest'],bad)
+   with self.assertRaises(ValueError):p.validate_bound_json(b['manifest'],bad)
+   with self.assertRaises(ValueError):p.validate_native(b['manifest'],b['prior'],b['schema'],bad)
+  r=p.validate_reports(b['manifest'],b['reports'])
+  for bad in [None,[],{'unknown':b'{}'},{next(iter(b['raw_reports'])):'not bytes'}]:
+   with self.assertRaises(ValueError):p.compare_reports(b['manifest'],r,bad)
+  self.assertEqual(p.compare_reports(b['manifest'],r,{})['overall'],'UNAVAILABLE')
+  spec=json.loads((HERE/'report-fields.schema.json').read_text())
+  self.assertEqual(spec['$schema'],'https://json-schema.org/draft/2020-12/schema')
+  defs=spec['$defs'];self.assertEqual(set(defs['report']['required']),set(p.FIELDS));self.assertEqual(set(defs['receivingReport']['required']),set(p.FIELDS)|{'disposition'})
+  self.assertFalse(defs['report']['additionalProperties']);self.assertFalse(defs['boundEnvelope']['additionalProperties'])
 if __name__=='__main__':unittest.main()
