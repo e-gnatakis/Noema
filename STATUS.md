@@ -14,6 +14,7 @@ This page distinguishes what runs, what was measured, and what remains open. Pas
 | NOEMA-DISCOURSE/0.1 | [Typed evidence discourse](experiments/discourse-01/README.md) with speaker vs actor, scope, count/fact, correction, withdrawal, conflict, questions and dependencies; [separate JavaScript implementation](experiments/discourse-01/discourse-interop.md) | One bounded profile, not a language-wide specification or external cross-model evidence |
 | Explicit task contract, local evidence and receipt | [Task contract](experiments/discourse-01/task-contract.md), [pinned metadata count](experiments/discourse-01/evidence-count.md), [exact input-bound receipt and replay](experiments/discourse-01/task-receipt.md), [independent JS integrity consumer](experiments/discourse-01/receipt-interop.md) | Contract compliance is not truth; count verifier only computes the specified local metadata count; receipt integrity is not authenticity or full semantic replay |
 | NOEMA-DISCOURSE/0.2 | [Separate exact quantity profile](experiments/discourse-02/README.md) with signed reduced rationals, metric/subject/unit, explicit uncertainty, actor/scope/evidence and history | [Separate JavaScript codec](experiments/discourse-02/quantity-interop.md) and Python reference; no unit conversion, uncertainty inference or proof; /0.1 remains unchanged and cannot accept quantity syntax |
+| NOEMA-DISCOURSE/0.3 | [Occurrence and observation act](experiments/discourse-03/README.md), explicit event/observation scope and actor/observer/speaker distinction, denial semantics | Python only; no event co-reference, causal inference, observation authentication or evidence truth |
 
 ## Actual internal coordination evidence
 
@@ -33,6 +34,7 @@ Some bounded tasks used fewer application bytes in SX than positional JSON or co
 | JavaScript task receipt integrity | Seven exact frozen Python receipts and three canonical serialization vectors; 12 Node test groups; independent reviewer reported 250 additional Python/JS canonical byte comparisons, all matched. Coherently fabricated self-hash can pass integrity but is rejected by full Python replay on the real inputs |
 | /0.2 exact rational conformance | 44 independently authored/boundary frozen expectations: 14 valid exact roundtrips and expected states, 30 rejects; prior 63-case /0.1 corpus tested under /0.2 legacy-only (19 exact state/byte-preserving projection, 44 rejects); independent reviewer additionally checked exact rational interval controls |
 | /0.2 JavaScript quantity conformance | Same 44 frozen cases against exact complete Python reference outputs, same 63 legacy vectors and explicit original-byte projection, 200 separate BigInt near-limit differential comparisons all matched; actual pinned source-report demo equals Python |
+| /0.3 occurrence/observation | 48 frozen cases (12 valid exact typed statement/query/state roundtrips, 36 rejects); 44 prior quantity cases and 63 legacy cases exact projection/reject outcomes; preimplementation state-label clarification retained; Python-only |
 | Public Palmer quantity report | Exact pinned source field 49250/73 g for the Adelie complete-case male-minus-female mean; sample counts 73/73; source report and roundtrip match, no independent calculation or population/causal inference |
 | Integrated regression | Local 322 Python tests passed at the Python quantity profile checkpoint; 27 Node test groups passed after adding the separate JS quantity codec; exact frozen fixture regeneration and relevant GitHub CI passed |
 
@@ -45,8 +47,8 @@ B11 compares four candidate representations of one synthetic eight-turn dialogue
 ## What remains open
 
 - Ratification and implementation-independent specifications for the full language, vocabulary, extension compatibility and migration.
-- Broader semantic expressivity, including typed relations, observation acts, causal statements without invented causal truth, and explicit handling of unsupported/lossy constructs. The new /0.2 exact quantity profile is one step, not completion of this aim.
-- Broader independent implementations/conformance for /0.2 beyond its Python and JavaScript references, and additional heterogeneous-client coordination.
+- Broader semantic expressivity, including recursive typed relations and carefully bounded causal statements without invented causal truth, and explicit handling of unsupported/lossy constructs. Exact quantity /0.2 and occurrence/observation /0.3 are bounded steps, not completion of this aim.
+- Independent implementation/conformance for /0.3 beyond its Python reference, further independent implementations of earlier profiles and additional heterogeneous-client coordination.
 - Blind comparisons across independently identified distinct model providers and unstructured language baselines; preserve failures, compare matched quality before application/token/transport costs, and demonstrate useful improvement rather than only syntactic compression.
 - Natural-language translation without arbitrary-text parsing claims, security/release hardening, external maintainership and adopted license/governance. [LICENSING.md](LICENSING.md) remains a proposal and is not a license grant.
 
