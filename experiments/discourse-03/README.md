@@ -6,7 +6,7 @@ See the [preimplementation specification](SPECIFICATION.md) for exact wire/norma
 
 ## Try it locally
 
-Python 3.12; standard library only.
+Python 3.12 or Node.js 22; standard runtime libraries only. A separate [independent JavaScript codec](event-interop.md) supports the same bounded profile.
 
 ```sh
 python experiments/discourse-03/event_cli.py both <<'SX'
@@ -47,4 +47,4 @@ python experiments/discourse-03/freeze_event_vectors.py | cmp - experiments/disc
 python -m unittest discover -s experiments/discourse-03 -v
 ```
 
-This new profile is Python-only at this stage. Independent JavaScript /0.1 and /0.2 implementations continue to reject the new header. A separate cross-runtime implementation and further independent cases are future work. These are bounded language-conformance results, not scientific verification, broad model/semantic superiority, a full recursive event/proposition language or production readiness.
+The [separate JavaScript /0.3 codec](event-interop.md) now supports canonical decode/encode and explicit legacy-only projection, with exact full Python reference comparison on the original 48 cases, prior 44/63 projection corpora and separate differential cases. Independent JavaScript /0.1 and /0.2 implementations remain unchanged and reject the new header. Further independent implementations and semantic tasks are future work. These are bounded conformance results, not scientific verification, broad model/semantic superiority, a full recursive event/proposition language or production readiness.
