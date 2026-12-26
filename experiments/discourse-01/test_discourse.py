@@ -23,3 +23,13 @@ class TestDiscourse(unittest.TestCase):
  def test_encode_exact(self):
   from discourse import encode_transcript
   self.assertEqual(encode_transcript(decode_transcript(BASE)),BASE)
+ def test_reported_resolution_can_coexist_with_conflict(self):
+  raw=tx(BASE,"(conflict f1 b c1 c2)","(open o1 b s1 (count matches observations) unknown_evidence)","(answer a1 b o1 c2)","(depend d1 b s1 gate resolved o1)")
+  r=inspect_transcript(raw);self.assertEqual(r["conflict_states"]["f1"],"live");self.assertEqual(r["open_states"]["o1"],"resolved");self.assertEqual(r["dependency_states"]["d1"],"met");self.assertFalse(r["authorization_established"])
+ def test_cli_render_preserves_evidence_and_current_states(self):
+  import subprocess,sys
+  from pathlib import Path
+  raw=tx(BASE,"(conflict f1 b c1 c2)","(open o1 b s1 (count matches observations) unknown_evidence)","(answer a1 b o1 c2)","(depend d1 b s1 gate resolved o1)","(withdraw w1 b B c2 (evidence e1))")
+  r=subprocess.run([sys.executable,str(Path(__file__).parent/"discourse_cli.py"),"render"],input=raw.encode(),capture_output=True,check=True)
+  s=r.stdout.decode()
+  for expected in ("evidence=e1","b records reported values differ","state=historical","reported answer state=stale","recorded prerequisite=unknown","No authority established"):self.assertIn(expected,s)

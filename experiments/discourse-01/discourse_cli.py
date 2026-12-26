@@ -15,8 +15,10 @@ def main():
    lines=[]
    for x in d["records"]:
     k=x["type"]
-    if k=="claim":lines.append(f'{x["id"]}: {x["speaker"]} attributes to {x["actor"]} a {x["mode"]} {x["certainty"]} claim in scope {x["scope"]}: {x["statement"]}; state={r["claim_states"][x["id"]]}.')
-    elif k=="conflict":lines.append(f'{x["id"]}: reported values differ ({x["left"]}, {x["right"]}); not a dispute event.')
+    if k=="claim":lines.append(f'{x["id"]}: {x["speaker"]} attributes to {x["actor"]} a {x["mode"]} {x["certainty"]} claim in scope {x["scope"]}: {x["statement"]}; evidence={", ".join(x["evidence"])}; state={r["claim_states"][x["id"]]}.')
+    elif k=="conflict":lines.append(f'{x["id"]}: {x["speaker"]} records reported values differ ({x["left"]}, {x["right"]}); not a dispute event; state={r["conflict_states"][x["id"]]}.')
+    elif k=="open":lines.append(f'{x["id"]}: {x["speaker"]} query {x["query"]} in {x["scope"]}, reason={x["reason"]}; reported answer state={r["open_states"][x["id"]]}.')
+    elif k=="depend":lines.append(f'{x["id"]}: {x["speaker"]} reports {x["target"]} in {x["scope"]} requires {x["condition"]} {x["prerequisite"]}; recorded prerequisite={r["dependency_states"][x["id"]]}.')
     else:lines.append(f'{x["id"]}: {k} '+json.dumps({k:v for k,v in x.items()if k not in("id","type")},ensure_ascii=False))
    lines.append("No authority established; sources, identity and scientific truth not verified.")
    out="\n".join(lines)

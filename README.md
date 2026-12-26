@@ -126,6 +126,7 @@ python -m unittest discover -s tests/validation
 python -m unittest discover -s experiments/language/compact-wire
 python -m unittest discover -s experiments/coordination-01
 python -m unittest discover -s experiments/coordination-03
+python -m unittest discover -s experiments/discourse-01
 ```
 
 The [consolidation record](experiments/language/run-002/CONSOLIDATION-PROVENANCE-001.md) documents the source extraction and evidence: 137 Run 002 tests plus 60 direct SX dependency tests. The [validation workflow](.github/workflows/run002-validation.yml) exercises those suites and verifies packet generation.
