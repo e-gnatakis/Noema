@@ -1,0 +1,24 @@
+name: B11 cross-carrier comparison validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "experiments/b11-cross-carrier-01/**"
+      - "experiments/b11-canonical-01/**"
+      - "experiments/b11-graph-01/**"
+      - "experiments/b11-drt-01/**"
+      - "experiments/b11-ast-01/**"
+      - ".github/workflows/b11-comparison-validation.yml"
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python experiments/b11-cross-carrier-01/freeze_comparison_plan.py | cmp - experiments/b11-cross-carrier-01/comparison-plan.json
+      - run: python experiments/b11-cross-carrier-01/compare_carriers.py | cmp - experiments/b11-cross-carrier-01/actual-comparison-report.json
+      - run: python -m unittest discover -s experiments/b11-cross-carrier-01 -v
