@@ -1,0 +1,8 @@
+{
+  "two_exact_signature_conflicts_and_denied_answer": {
+    "conflict_states": {"f1": "live", "f2": "live"}
+  },
+  "open_observation_question_without_matching_answer": {
+    "open_states": {"q1": "unresolved"}
+  }
+}
