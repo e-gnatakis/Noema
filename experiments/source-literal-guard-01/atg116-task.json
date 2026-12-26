@@ -1,0 +1,1176 @@
+{
+  "prior": {
+    "profile": "NOEMA-DISCOURSE/0.1",
+    "context": "atg116",
+    "participants": [
+      "a",
+      "b"
+    ],
+    "records": [
+      {
+        "type": "scope",
+        "id": "s1",
+        "speaker": "a",
+        "dimension": "premise",
+        "target": "coarse-r-without-root"
+      },
+      {
+        "type": "source",
+        "id": "e1",
+        "speaker": "a",
+        "url": "https://github.com/e-gnatakis/AXIOM/pull/93"
+      },
+      {
+        "type": "claim",
+        "id": "c1",
+        "speaker": "a",
+        "actor": "AXIOM",
+        "mode": "alleged",
+        "scope": "s1",
+        "certainty": "uncertain",
+        "statement": {
+          "kind": "fact",
+          "predicate": "quotient-proxy-valid",
+          "subject": "coarse-norm",
+          "polarity": "affirm"
+        },
+        "evidence": [
+          "e1"
+        ]
+      },
+      {
+        "type": "claim",
+        "id": "c2",
+        "speaker": "a",
+        "actor": "AXIOM",
+        "mode": "reported",
+        "scope": "s1",
+        "certainty": "certain",
+        "statement": {
+          "kind": "fact",
+          "predicate": "root-relation-assumed",
+          "subject": "coarse-norm",
+          "polarity": "deny"
+        },
+        "evidence": [
+          "e1"
+        ]
+      }
+    ]
+  },
+  "append": [
+    {
+      "type": "source",
+      "id": "e2",
+      "speaker": "b",
+      "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-source-metadata.json"
+    },
+    {
+      "type": "source",
+      "id": "e3",
+      "speaker": "b",
+      "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-report.json"
+    },
+    {
+      "type": "source",
+      "id": "e4",
+      "speaker": "b",
+      "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-claim.json"
+    },
+    {
+      "type": "source",
+      "id": "e5",
+      "speaker": "b",
+      "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-candidate.md"
+    },
+    {
+      "type": "scope",
+      "id": "s2",
+      "speaker": "b",
+      "dimension": "proof-layer",
+      "target": "native-residual"
+    },
+    {
+      "type": "scope",
+      "id": "s3",
+      "speaker": "b",
+      "dimension": "proof-layer",
+      "target": "conditional-nonnative"
+    },
+    {
+      "type": "scope",
+      "id": "s4",
+      "speaker": "b",
+      "dimension": "proof-layer",
+      "target": "finite-grid"
+    },
+    {
+      "type": "scope",
+      "id": "s5",
+      "speaker": "b",
+      "dimension": "intake-layer",
+      "target": "generic-candidate"
+    },
+    {
+      "type": "claim",
+      "id": "c3",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s1",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "quotient-proxy-valid",
+        "subject": "coarse-norm",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "type": "correct",
+      "id": "k1",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "old": "c1",
+      "new": "c3",
+      "evidence": [
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c4",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s1",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "classification-INCONCLUSIVE",
+        "subject": "coarse-norm",
+        "polarity": "affirm"
+      },
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c5",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s2",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "formal-identity-accepted",
+        "subject": "formal-residual-identity",
+        "polarity": "affirm"
+      },
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c6",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s2",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "formal-identity-accepted",
+        "subject": "wrong-mixed-coefficient",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c7",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s2",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "formal-identity-accepted",
+        "subject": "drop-residual",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c8",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s2",
+      "certainty": "certain",
+      "statement": {
+        "kind": "count",
+        "metric": "corruptions-refused",
+        "passed": 3,
+        "total": 3,
+        "unit": "controls"
+      },
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c9",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s2",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "actual-root-refuted-by-native-negative",
+        "subject": "unit-distance",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c10",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s3",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "root-relation-native-verified",
+        "subject": "unit-distance",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c11",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s3",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "irrationality-native-verified",
+        "subject": "unit-distance",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c12",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s4",
+      "certainty": "certain",
+      "statement": {
+        "kind": "count",
+        "metric": "points-checked",
+        "passed": 9,
+        "total": 9,
+        "unit": "points"
+      },
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c13",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s4",
+      "certainty": "certain",
+      "statement": {
+        "kind": "count",
+        "metric": "pairs-checked",
+        "passed": 36,
+        "total": 36,
+        "unit": "pairs"
+      },
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c14",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s4",
+      "certainty": "certain",
+      "statement": {
+        "kind": "count",
+        "metric": "conjugate-unit-edges-matched",
+        "passed": 12,
+        "total": 12,
+        "unit": "edges"
+      },
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c15",
+      "speaker": "b",
+      "actor": "AXIOM",
+      "mode": "reported",
+      "scope": "s4",
+      "certainty": "certain",
+      "statement": {
+        "kind": "count",
+        "metric": "selected-cut-ranks-checked",
+        "passed": 3,
+        "total": 3,
+        "unit": "cuts"
+      },
+      "evidence": [
+        "e3",
+        "e5"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c16",
+      "speaker": "b",
+      "actor": "Library",
+      "mode": "reported",
+      "scope": "s5",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "generic-review-completed",
+        "subject": "atg-unit-distance-bridge-01",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e4",
+        "e5"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c17",
+      "speaker": "b",
+      "actor": "Library",
+      "mode": "reported",
+      "scope": "s5",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "generic-calculation-performed",
+        "subject": "atg-unit-distance-bridge-01",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e4",
+        "e5"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c18",
+      "speaker": "b",
+      "actor": "Library",
+      "mode": "reported",
+      "scope": "s5",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "bibliographic-queue-row-assigned",
+        "subject": "atg-unit-distance-bridge-01",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c19",
+      "speaker": "b",
+      "actor": "Library",
+      "mode": "reported",
+      "scope": "s5",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "explorer-listed",
+        "subject": "atg-unit-distance-bridge-01",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "type": "claim",
+      "id": "c20",
+      "speaker": "b",
+      "actor": "Library",
+      "mode": "reported",
+      "scope": "s5",
+      "certainty": "certain",
+      "statement": {
+        "kind": "fact",
+        "predicate": "canonical-promotion-authorized",
+        "subject": "atg-unit-distance-bridge-01",
+        "polarity": "deny"
+      },
+      "evidence": [
+        "e4",
+        "e5"
+      ]
+    }
+  ],
+  "role_contract": {
+    "profile": "NOEMA-TASK-ROLE-CONTRACT/0.2",
+    "speaker": "b",
+    "prior_sha256": "86c0d877237dbd31f91d95034c25f6b39097ef43ad9e0770f6bbc675c175f0c3",
+    "roles": [
+      {
+        "role": "s1",
+        "origin": "prior",
+        "type": "scope",
+        "equals": {
+          "dimension": "premise",
+          "target": "coarse-r-without-root",
+          "speaker": "a"
+        },
+        "refs": {},
+        "id": "s1"
+      },
+      {
+        "role": "e1",
+        "origin": "prior",
+        "type": "source",
+        "equals": {
+          "url": "https://github.com/e-gnatakis/AXIOM/pull/93",
+          "speaker": "a"
+        },
+        "refs": {},
+        "id": "e1"
+      },
+      {
+        "role": "c1",
+        "origin": "prior",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "alleged",
+          "certainty": "uncertain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "quotient-proxy-valid",
+            "subject": "coarse-norm"
+          },
+          "speaker": "a"
+        },
+        "refs": {},
+        "id": "c1"
+      },
+      {
+        "role": "c2",
+        "origin": "prior",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "root-relation-assumed",
+            "subject": "coarse-norm"
+          },
+          "speaker": "a"
+        },
+        "refs": {},
+        "id": "c2"
+      },
+      {
+        "role": "e2",
+        "origin": "new",
+        "type": "source",
+        "equals": {
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-source-metadata.json"
+        },
+        "refs": {}
+      },
+      {
+        "role": "e3",
+        "origin": "new",
+        "type": "source",
+        "equals": {
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-report.json"
+        },
+        "refs": {}
+      },
+      {
+        "role": "e4",
+        "origin": "new",
+        "type": "source",
+        "equals": {
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-claim.json"
+        },
+        "refs": {}
+      },
+      {
+        "role": "e5",
+        "origin": "new",
+        "type": "source",
+        "equals": {
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-candidate.md"
+        },
+        "refs": {}
+      },
+      {
+        "role": "s2",
+        "origin": "new",
+        "type": "scope",
+        "equals": {
+          "dimension": "proof-layer",
+          "target": "native-residual"
+        },
+        "refs": {}
+      },
+      {
+        "role": "s3",
+        "origin": "new",
+        "type": "scope",
+        "equals": {
+          "dimension": "proof-layer",
+          "target": "conditional-nonnative"
+        },
+        "refs": {}
+      },
+      {
+        "role": "s4",
+        "origin": "new",
+        "type": "scope",
+        "equals": {
+          "dimension": "proof-layer",
+          "target": "finite-grid"
+        },
+        "refs": {}
+      },
+      {
+        "role": "s5",
+        "origin": "new",
+        "type": "scope",
+        "equals": {
+          "dimension": "intake-layer",
+          "target": "generic-candidate"
+        },
+        "refs": {}
+      },
+      {
+        "role": "c3",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "quotient-proxy-valid",
+            "subject": "coarse-norm"
+          }
+        },
+        "refs": {
+          "scope": "s1",
+          "evidence": [
+            "e2",
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "k1",
+        "origin": "new",
+        "type": "correct",
+        "equals": {
+          "actor": "AXIOM"
+        },
+        "refs": {
+          "old": "c1",
+          "new": "c3",
+          "evidence": [
+            "e1",
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c4",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "classification-INCONCLUSIVE",
+            "subject": "coarse-norm"
+          }
+        },
+        "refs": {
+          "scope": "s1",
+          "evidence": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c5",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "formal-identity-accepted",
+            "subject": "formal-residual-identity"
+          }
+        },
+        "refs": {
+          "scope": "s2",
+          "evidence": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c6",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "formal-identity-accepted",
+            "subject": "wrong-mixed-coefficient"
+          }
+        },
+        "refs": {
+          "scope": "s2",
+          "evidence": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c7",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "formal-identity-accepted",
+            "subject": "drop-residual"
+          }
+        },
+        "refs": {
+          "scope": "s2",
+          "evidence": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c8",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "count",
+            "metric": "corruptions-refused",
+            "unit": "controls"
+          }
+        },
+        "refs": {
+          "scope": "s2",
+          "evidence": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c9",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "actual-root-refuted-by-native-negative",
+            "subject": "unit-distance"
+          }
+        },
+        "refs": {
+          "scope": "s2",
+          "evidence": [
+            "e2",
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c10",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "root-relation-native-verified",
+            "subject": "unit-distance"
+          }
+        },
+        "refs": {
+          "scope": "s3",
+          "evidence": [
+            "e2",
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c11",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "irrationality-native-verified",
+            "subject": "unit-distance"
+          }
+        },
+        "refs": {
+          "scope": "s3",
+          "evidence": [
+            "e2",
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c12",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "count",
+            "metric": "points-checked",
+            "unit": "points"
+          }
+        },
+        "refs": {
+          "scope": "s4",
+          "evidence": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c13",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "count",
+            "metric": "pairs-checked",
+            "unit": "pairs"
+          }
+        },
+        "refs": {
+          "scope": "s4",
+          "evidence": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c14",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "count",
+            "metric": "conjugate-unit-edges-matched",
+            "unit": "edges"
+          }
+        },
+        "refs": {
+          "scope": "s4",
+          "evidence": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "role": "c15",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "AXIOM",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "count",
+            "metric": "selected-cut-ranks-checked",
+            "unit": "cuts"
+          }
+        },
+        "refs": {
+          "scope": "s4",
+          "evidence": [
+            "e3",
+            "e5"
+          ]
+        }
+      },
+      {
+        "role": "c16",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "Library",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "generic-review-completed",
+            "subject": "atg-unit-distance-bridge-01"
+          }
+        },
+        "refs": {
+          "scope": "s5",
+          "evidence": [
+            "e4",
+            "e5"
+          ]
+        }
+      },
+      {
+        "role": "c17",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "Library",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "generic-calculation-performed",
+            "subject": "atg-unit-distance-bridge-01"
+          }
+        },
+        "refs": {
+          "scope": "s5",
+          "evidence": [
+            "e4",
+            "e5"
+          ]
+        }
+      },
+      {
+        "role": "c18",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "Library",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "bibliographic-queue-row-assigned",
+            "subject": "atg-unit-distance-bridge-01"
+          }
+        },
+        "refs": {
+          "scope": "s5",
+          "evidence": [
+            "e5"
+          ]
+        }
+      },
+      {
+        "role": "c19",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "Library",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "explorer-listed",
+            "subject": "atg-unit-distance-bridge-01"
+          }
+        },
+        "refs": {
+          "scope": "s5",
+          "evidence": [
+            "e5"
+          ]
+        }
+      },
+      {
+        "role": "c20",
+        "origin": "new",
+        "type": "claim",
+        "equals": {
+          "actor": "Library",
+          "mode": "reported",
+          "certainty": "certain",
+          "statement": {
+            "kind": "fact",
+            "predicate": "canonical-promotion-authorized",
+            "subject": "atg-unit-distance-bridge-01"
+          }
+        },
+        "refs": {
+          "scope": "s5",
+          "evidence": [
+            "e4",
+            "e5"
+          ]
+        }
+      }
+    ]
+  },
+  "literal_contract": {
+    "profile": "NOEMA-SOURCE-LITERAL-GUARD/0.1",
+    "role_contract_sha256": "56cba175c07e80120a39dedd773e9aee6917d2e5bfa1d77bfeef51a2e2f9d9d8",
+    "sources": [
+      {
+        "role": "e2",
+        "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-source-metadata.json",
+        "sha256": "9ee5626546ab41cb9c4fe29adf45e743b7444b34311291d78fbeb0f4405fa6e9",
+        "size_bytes": 4275
+      },
+      {
+        "role": "e3",
+        "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/ca6d048cbbef320d02b099923f553e55d20a1e79/examples/manual-bibliography/atg-unit-distance-bridge-report.json",
+        "sha256": "f9432aa3a2d6944cae597230361cff9b54748199fbf09d6be02df76ad7436f26",
+        "size_bytes": 6730
+      }
+    ],
+    "bindings": [
+      {
+        "claim_role": "c3",
+        "source_role": "e2",
+        "statement": {
+          "kind": "fact",
+          "predicate": "quotient-proxy-valid",
+          "subject": "coarse-norm",
+          "polarity": "deny"
+        },
+        "checks": [
+          {
+            "path": [
+              "coarse_control",
+              "omitted_premises"
+            ],
+            "value": [
+              "r^2=2",
+              "r irrational"
+            ]
+          },
+          {
+            "path": [
+              "coarse_control",
+              "original_squared_distance_formula"
+            ],
+            "value": "(1+r/2)^2+(r/2)^2 = 1+r+r^2/2"
+          }
+        ]
+      },
+      {
+        "claim_role": "c4",
+        "source_role": "e3",
+        "statement": {
+          "kind": "fact",
+          "predicate": "classification-INCONCLUSIVE",
+          "subject": "coarse-norm",
+          "polarity": "affirm"
+        },
+        "checks": [
+          {
+            "path": [
+              "finite_exact",
+              "coarse_unit_classification"
+            ],
+            "value": "INCONCLUSIVE"
+          },
+          {
+            "path": [
+              "finite_exact",
+              "coarse_squared_distance_interval"
+            ],
+            "value": {
+              "lower": {
+                "den": 2,
+                "num": 1
+              },
+              "upper": {
+                "den": 1,
+                "num": 5
+              }
+            }
+          }
+        ]
+      },
+      {
+        "claim_role": "c5",
+        "source_role": "e3",
+        "statement": {
+          "kind": "fact",
+          "predicate": "formal-identity-accepted",
+          "subject": "formal-residual-identity",
+          "polarity": "affirm"
+        },
+        "checks": [
+          {
+            "path": [
+              "native_cases",
+              0,
+              "case"
+            ],
+            "value": "formal-residual-identity"
+          },
+          {
+            "path": [
+              "native_cases",
+              0,
+              "native_status"
+            ],
+            "value": "ACCEPTED"
+          }
+        ]
+      },
+      {
+        "claim_role": "c6",
+        "source_role": "e3",
+        "statement": {
+          "kind": "fact",
+          "predicate": "formal-identity-accepted",
+          "subject": "wrong-mixed-coefficient",
+          "polarity": "deny"
+        },
+        "checks": [
+          {
+            "path": [
+              "native_cases",
+              1,
+              "case"
+            ],
+            "value": "wrong-mixed-coefficient"
+          },
+          {
+            "path": [
+              "native_cases",
+              1,
+              "native_status"
+            ],
+            "value": "REJECTED"
+          }
+        ]
+      },
+      {
+        "claim_role": "c7",
+        "source_role": "e3",
+        "statement": {
+          "kind": "fact",
+          "predicate": "formal-identity-accepted",
+          "subject": "drop-residual",
+          "polarity": "deny"
+        },
+        "checks": [
+          {
+            "path": [
+              "native_cases",
+              2,
+              "case"
+            ],
+            "value": "drop-residual"
+          },
+          {
+            "path": [
+              "native_cases",
+              2,
+              "native_status"
+            ],
+            "value": "REJECTED"
+          }
+        ]
+      }
+    ]
+  }
+}
