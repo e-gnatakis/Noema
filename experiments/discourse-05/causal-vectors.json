@@ -1,0 +1,788 @@
+{
+  "profile": "NOEMA-CAUSAL-VECTOR-FREEZE/0.1",
+  "spec_sha256": "29faef4ee1f1844f68eb8872a83e3a3b1a49f6c7fcb0983a639467c9a8afb1de",
+  "author_sha256": "19fd3a9f92df5a826165784cfe9b7d14e17bcb2a42f7562ab82dc368e5b3f3f3",
+  "method": "24 independent grammar-only fictional cases and 24 prespecified boundary cases before codec; authored expectations not runtime output.",
+  "cases": [
+    {
+      "name": "affirmed_report_independent_scopes_certainty",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "affirm"
+          }
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "denied_relation_does_not_deny_anchors",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c4 b Analyst observed s1 certain (causal c1 c2 deny) (evidence e1))\n(open q1 b s1 (causal c1 c2) unknown_evidence)",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c4": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          },
+          "q1": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2"
+          }
+        },
+        "causal_endpoint_states": {
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c4": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "explicit_denied_answer_resolves_question",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(open q1 b s1 (causal c1 c2) unknown_evidence)\n(claim c4 b Analyst observed s1 certain (causal c1 c2 deny) (evidence e1))\n(answer a1 a q1 c4)\n(depend d1 a s1 followup resolved q1)",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "q1": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2"
+          },
+          "c4": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          }
+        },
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c4": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "reversed_pair_distinct_no_inferred_conflict",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(claim c4 b Analyst reported s1 certain (causal c2 c1 deny) (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "affirm"
+          },
+          "c4": {
+            "kind": "causal",
+            "cause_claim": "c2",
+            "effect_claim": "c1",
+            "polarity": "deny"
+          }
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active",
+          "c4": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "withdrawn_endpoint_before_causal_claim_and_question",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(withdraw w1 b Team c1 (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(open q1 b s1 (causal c1 c2) unknown_evidence)",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "affirm"
+          },
+          "q1": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2"
+          }
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "withdrawn",
+            "effect": "active"
+          },
+          "q1": {
+            "cause": "withdrawn",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "withdrawn",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "endpoint_correction_after_answer_keeps_exact_resolution",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(open q1 b s1 (causal c1 c2) unknown_evidence)\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(answer a1 a q1 c3)\n(depend d1 a s1 followup resolved q1)\n(claim c5 b Team reported s1 uncertain (occurrence (event opened valve s2) affirm) (evidence e1))\n(correct r2 b Team c1 c5 (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "q1": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2"
+          },
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "affirm"
+          }
+        },
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "superseded",
+            "effect": "active"
+          },
+          "c3": {
+            "cause": "superseded",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "superseded",
+          "c2": "active",
+          "c3": "active",
+          "c5": "active"
+        },
+        "successors": {
+          "c1": "c5"
+        },
+        "conflict_states": {},
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "causal_correction_stales_answer_preserves_stance",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(open q1 b s1 (causal c1 c2) unknown_evidence)\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(answer a1 a q1 c3)\n(depend d1 a s1 followup resolved q1)\n(stance t1 b Reviewer reported s1 certain c3 withhold (evidence e1))\n(claim c4 b Analyst observed s1 certain (causal c1 c2 deny) (evidence e1))\n(correct r1 a Analyst c3 c4 (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "q1": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2"
+          },
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "affirm"
+          },
+          "c4": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          }
+        },
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "superseded",
+          "c4": "active"
+        },
+        "successors": {
+          "c3": "c4"
+        },
+        "conflict_states": {},
+        "open_states": {
+          "q1": "stale"
+        },
+        "dependency_states": {
+          "d1": "unknown"
+        },
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "superseded"
+        }
+      }
+    },
+    {
+      "name": "explicit_causal_reanswer_and_conflict",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(open q1 b s1 (causal c1 c2) unknown_evidence)\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(answer a1 a q1 c3)\n(depend d1 a s1 followup resolved q1)\n(stance t1 b Reviewer reported s1 certain c3 withhold (evidence e1))\n(claim c4 b Analyst observed s1 certain (causal c1 c2 deny) (evidence e1))\n(conflict f1 a c3 c4)\n(correct r1 a Analyst c3 c4 (evidence e1))\n(answer a2 a q1 c4)\n(withdraw w2 a Witness c2 (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "q1": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2"
+          },
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "affirm"
+          },
+          "c4": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          }
+        },
+        "causal_endpoint_states": {
+          "q1": {
+            "cause": "active",
+            "effect": "withdrawn"
+          },
+          "c3": {
+            "cause": "active",
+            "effect": "withdrawn"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "withdrawn"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "withdrawn",
+          "c3": "superseded",
+          "c4": "active"
+        },
+        "successors": {
+          "c3": "c4"
+        },
+        "conflict_states": {
+          "f1": "historical"
+        },
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "superseded"
+        }
+      }
+    },
+    {
+      "name": "wrong_outer_scope",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s2 certain (causal c1 c2 affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "forward_endpoint",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "source_endpoint",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal e1 c2 affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "observation_not_occurrence",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (observation Lab s3 (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "fact_not_occurrence",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (fact heated sample affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "denied_anchor",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) deny) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "identical_endpoint",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c1 affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "reversed_answer",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(open q1 b s1 (causal c1 c2) unknown_evidence)\n(claim c3 a Analyst reported s1 certain (causal c2 c1 affirm) (evidence e1))\n(answer a1 a q1 c3)",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "direct_causal_affirm_dependency",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(depend d1 a s1 followup affirm c3)",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "direct_causal_allpass_dependency",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(depend d1 a s1 followup all-pass c3)",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "malformed_causal_extra_field",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm strong) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "recursive_causal_endpoint",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(claim c4 b Analyst reported s1 certain (causal c3 c2 affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "query_forward_endpoint",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(open q1 b s1 (causal c1 c2) unknown_evidence)\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "unbound_causal_source",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e2))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "wrong_endpoint_scope_despite_valid_references",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s2 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(claim c3 a Analyst reported s1 certain (causal c1 c2 affirm) (evidence e1))",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "uncertain_causal_answer",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 b context sample)\n(scope s2 b event earlier)\n(scope s3 b event later)\n(source e1 b https://example.org/fictional)\n(claim c1 b Team reported s1 certain (occurrence (event opened valve s2) affirm) (evidence e1))\n(claim c2 a Witness alleged s1 uncertain (occurrence (event heated sample s3) affirm) (evidence e1))\n(open q1 b s1 (causal c1 c2) unknown_evidence)\n(claim c3 a Analyst reported s1 uncertain (causal c1 c2 affirm) (evidence e1))\n(answer a1 a q1 c3)",
+      "valid": false,
+      "expect": null
+    },
+    {
+      "name": "boundary_uncertain_occurrence_anchor_allowed",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          }
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "boundary_query_requires_explicit_answer",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(open q1 a s1 (causal c1 c2) unknown_evidence)",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          },
+          "q1": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2"
+          }
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "q1": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "unresolved"
+        },
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "boundary_reverse_signature_is_distinct",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(claim c4 a Reporter alleged s1 certain (causal c2 c1 affirm) (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          },
+          "c4": {
+            "kind": "causal",
+            "cause_claim": "c2",
+            "effect_claim": "c1",
+            "polarity": "affirm"
+          }
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          },
+          "c4": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active",
+          "c4": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "boundary_endpoint_withdraw_does_not_stale_answer",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(open q1 a s1 (causal c1 c2) unknown_evidence)\n(answer a1 b q1 c3)\n(depend d1 a s1 report resolved q1)\n(withdraw w1 b Author c2 (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          },
+          "q1": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2"
+          }
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "withdrawn"
+          },
+          "q1": {
+            "cause": "active",
+            "effect": "withdrawn"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "withdrawn",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {
+          "q1": "resolved"
+        },
+        "dependency_states": {
+          "d1": "met"
+        },
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "boundary_stance_on_causal_claim",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c3 withhold (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          }
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false,
+        "stance_target_states": {
+          "t1": "active"
+        }
+      }
+    },
+    {
+      "name": "boundary_no_self_coreference_for_identical_descriptions",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))",
+      "valid": true,
+      "expect": {
+        "causal": {
+          "c3": {
+            "kind": "causal",
+            "cause_claim": "c1",
+            "effect_claim": "c2",
+            "polarity": "deny"
+          }
+        },
+        "causal_endpoint_states": {
+          "c3": {
+            "cause": "active",
+            "effect": "active"
+          }
+        },
+        "claim_states": {
+          "c1": "active",
+          "c2": "active",
+          "c3": "active"
+        },
+        "successors": {},
+        "conflict_states": {},
+        "open_states": {},
+        "dependency_states": {},
+        "authorization_established": false
+      }
+    },
+    {
+      "name": "boundary_ref_to_other_relation",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(claim c4 a Reporter alleged s1 certain (causal c3 c2 deny) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_ref_to_scope",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal s2 c2 deny) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_ref_to_source",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal e1 c2 deny) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_missing_future_claim",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_ref_to_stance",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(stance t1 a Reviewer reported s1 certain c1 withhold (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal t1 c2 deny) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_duplicate_endpoint",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c1 deny) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_query_denied_endpoint",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) deny) (evidence e1))\n(open q1 a s1 (causal c1 c2) unknown_evidence)",
+      "valid": false
+    },
+    {
+      "name": "boundary_quant_anchor",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (quantity metric sample (rational 1 1) g (uncertainty not-stated)) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_observation_anchor",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (observation Lab s2 (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_wrong_causal_scope",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s2 certain (causal c1 c2 deny) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_unknown_relation_polarity",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 uncertain) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_query_polarity_not_legal",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(open q1 a s1 (causal c1 c2 deny) unknown_evidence)",
+      "valid": false
+    },
+    {
+      "name": "boundary_relation_claim_missing_polarity",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2) (evidence e1))",
+      "valid": false
+    },
+    {
+      "name": "boundary_wrong_answer_signature",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(open q1 a s1 (causal c2 c1) unknown_evidence)\n(answer a1 b q1 c3)",
+      "valid": false
+    },
+    {
+      "name": "boundary_uncertain_answer",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 uncertain (causal c1 c2 deny) (evidence e1))\n(open q1 a s1 (causal c1 c2) unknown_evidence)\n(answer a1 b q1 c3)",
+      "valid": false
+    },
+    {
+      "name": "boundary_direct_all_pass",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(depend d1 a s1 report all-pass c3)",
+      "valid": false
+    },
+    {
+      "name": "boundary_direct_affirm",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(depend d1 a s1 report affirm c3)",
+      "valid": false
+    },
+    {
+      "name": "boundary_wrong_actor_correction",
+      "transcript": "(hello NOEMA-DISCOURSE/0.5 demo a b)\n(scope s1 b report sample-A)\n(scope s2 b occurrence run-A)\n(scope s3 b occurrence run-B)\n(source e1 b https://example.org/report)\n(claim c1 b Author reported s1 certain (occurrence (event raised input s2) affirm) (evidence e1))\n(claim c2 b Author reported s1 uncertain (occurrence (event changed output s3) affirm) (evidence e1))\n(claim c3 a Reporter alleged s1 certain (causal c1 c2 deny) (evidence e1))\n(claim c4 a Reporter alleged s1 certain (causal c1 c2 affirm) (evidence e1))\n(correct r1 a Stranger c3 c4 (evidence e1))",
+      "valid": false
+    }
+  ]
+}
