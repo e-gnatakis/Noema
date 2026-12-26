@@ -47,3 +47,7 @@ Cold row accounting includes the complete explicit 2,390-byte schema and suffici
 A hypothetical installed-context calculation replaces each full legend by an explicit installed reference (486 and 401 bytes). Per task: sender prompt 4,432, reply 1,224, receiver prompt 7,830, reply 1,720, wrappers 510 = 15,716 bytes. This assumes both participants already received exactly the reusable schema and grammar. One-time installation cost for each: 3,968 prompt + 261 wrapper + 89 assumed acknowledgment = 4,318 bytes; total 8,636. The amortized row estimate is 15,716 + 8,636/N (N equivalent-volume tasks).
 
 This is only an optimistic comparison against the original **cold** baselines: 5 tasks to fall strictly below original cold JSON, 33 for cold English. They too can reuse instructions; no fair warm advantage has been established. No new model calls, no installed-context result, no token/provider cost estimate, and no new semantic or scientific conclusion. A fresh comparison would require genuinely distinct tasks using the same installed schema and giving natural baselines the same reusable instruction opportunity.
+
+## Subsequent actual reuse trial
+
+[Real008](real-reuse-008.md) tested genuine installed-schema reuse across three separate source tasks with matched reuse opportunity for ordinary JSON and natural English. Native raw replies were smaller, but actual complete application bytes remained larger than both. Native and JSON achieved exact receiving answers; English exhibited a repeated missing identity field. No general superiority established.
