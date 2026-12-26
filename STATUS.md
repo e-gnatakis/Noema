@@ -63,3 +63,5 @@ See the [roadmap](ROADMAP.md) for phase exit criteria. A test count is evidence 
 ## Separate finite B11 canonical checkpoint
 
 [Executable proposed checkpoint /0.1](experiments/b11-canonical-01/README.md) checks an independently reviewed synthetic source-case fixture (37 objects, 38 facts, 37 object origins). 172 preimplementation mutation controls: 2 accepted,170 rejected at expected stages. This is separate from the still-open #26/#29 historical draft contract; it does not establish their conformance, candidate carrier provenance, model ranking, general semantic fidelity or telemetry truth. Actual A/B/C projection and trace validation remain open.
+
+[Separate finite migrated graph carrier /0.1](experiments/b11-graph-01/README.md) projects 83 local nodes/266 edges to the exact reviewed B11 canonical case, with 75 real local record traces and 9 independent selected trace matches. 82 frozen controls (2 accepted/80 rejected). This is one authored graph migration, not validation of historical Candidate A or actual DRT/AST migrations, not scientific truth or provider ranking.
