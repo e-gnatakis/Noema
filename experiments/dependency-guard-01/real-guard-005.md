@@ -14,7 +14,7 @@ Three fresh internal first-hop agents received equivalent tasks and format-speci
 
 ## Results
 
-- First hop: **3/3** exact canonical records and state against independent ideal source reference. The two exact source-reported witnesses were 1/6 and -1/1; INCONCLUSIVE did not become a mathematical counterexample or an implied false validity claim.
+- First hop: **3/3** exact canonical records and state against independent ideal source reference. The two exact source-reported witness conclusion values were 1/6 and -1/1; INCONCLUSIVE did not become a mathematical counterexample or an implied false validity claim.
 - Second hop: **6/6** exact dynamic policy decisions and full new-turn records; **6/6** cumulative exact ideal records and state. All three manual/guard reply pairs were byte-identical.
 - Each branch had 3/10 satisfied policy gates, 3 blocked by explicit live conflict on the supporting claim, 2 unknown and 2 unmet; both Library rows were unreviewed and publication authorization was false. A historical conflict on superseded support did not count as live. The unresolved implication-validity question was not silently filled.
 - The additional deterministic guard output therefore **did not improve observed model fidelity in this one matched task**. It added 1,786 application bytes to every paired condition. The full report remains an optional audit/decision aid, not a default model prompt or authority.
