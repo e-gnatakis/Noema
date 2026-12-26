@@ -1,0 +1,56 @@
+{
+  "Q1": {
+    "record_node": "n035",
+    "node_ids": ["n006", "n007", "n019", "n035"],
+    "edge_ids": ["e065", "e066", "e067", "e131", "e132"],
+    "source_node_ids": ["n006", "n007"]
+  },
+  "B11:update:1": {
+    "record_node": "n032",
+    "node_ids": ["n001", "n007", "n014", "n017", "n018", "n030", "n032"],
+    "edge_ids": ["e052", "e053", "e054", "e055", "e056", "e057", "e128"],
+    "source_node_ids": ["n007"]
+  },
+  "SC7": {
+    "record_node": "n029",
+    "node_ids": ["n010", "n021", "n027", "n029"],
+    "edge_ids": ["e040", "e041", "e042", "e125"],
+    "source_node_ids": ["n010"]
+  },
+  "T7": {
+    "record_node": "n026",
+    "node_ids": ["n010", "n012", "n022", "n024", "n025", "n026", "n076", "n077"],
+    "edge_ids": ["e027", "e028", "e029", "e030", "e031", "e032", "e120", "e121"],
+    "source_node_ids": ["n010", "n012"]
+  },
+  "B11:current:8": {
+    "record_node": "n037",
+    "node_ids": ["n002", "n011", "n012", "n016", "n018", "n019", "n021", "n023", "n035", "n037", "n082", "n083"],
+    "edge_ids": ["e072", "e073", "e074", "e075", "e076", "e077", "e078", "e079", "e080", "e081", "e082", "e083", "e084", "e085", "e086", "e135", "e136"],
+    "source_node_ids": ["n011", "n012"]
+  },
+  "B11:report:2": {
+    "record_node": "n034",
+    "node_ids": ["n002", "n011", "n034", "n037"],
+    "edge_ids": ["e062", "e063", "e064", "e130"],
+    "source_node_ids": ["n011"]
+  },
+  "B11:fact:current-report": {
+    "record_node": "n075",
+    "node_ids": ["n002", "n011", "n034", "n037", "n075"],
+    "edge_ids": ["e262", "e263", "e264", "e265", "e266"],
+    "source_node_ids": ["n011"]
+  },
+  "B11:fact:initial-report": {
+    "record_node": "n041",
+    "node_ids": ["n001", "n002", "n005", "n017", "n033", "n041"],
+    "edge_ids": ["e147", "e148", "e149", "e150", "e151", "e152"],
+    "source_node_ids": ["n005"]
+  },
+  "B11:fact:recorded-scope-limit": {
+    "record_node": "n047",
+    "node_ids": ["n006", "n016", "n019", "n020", "n047"],
+    "edge_ids": ["e169", "e170", "e171", "e172"],
+    "source_node_ids": ["n006"]
+  }
+}
