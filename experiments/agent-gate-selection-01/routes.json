@@ -1,0 +1,182 @@
+{
+  "profile": "NOEMA-AGENT-GATE-SELECTION/0.1",
+  "selection": "explicit_caller_choice_only",
+  "no_route": "Stop or use separate documented workflow; do not infer a task kind, fallback, permission or success.",
+  "trust_boundary": "Recipient freezes exact task contracts and requirements before projection; caller separately authorizes raw bytes; no gate establishes permission, truth, source authentication or canonical promotion.",
+  "routes": [
+    {
+      "task_kind": "reported_source_literals",
+      "eligibility": [
+        "Explicit independently frozen role and literal contracts; normalized typed prior/append.",
+        "Authorized raw source bytes in supported strict integer-only JSON; exact role, reference, SHA-256, length and source paths."
+      ],
+      "do_not_route_if": [
+        "Only private opaque bytes need identity.",
+        "Source JSON is unsupported, missing or not independently pinned.",
+        "No exact role/literal mapping has been declared."
+      ],
+      "frozen_inputs": [
+        "role_contract (includes canonical prior pin)",
+        "literal_contract (includes exact role-contract pin, sources and literal mappings)"
+      ],
+      "api": {
+        "file": "experiments/source-literal-guard-01/literal_guard.py",
+        "function": "check_typed",
+        "parameters": [
+          "prior",
+          "append",
+          "role_contract",
+          "literal_contract",
+          "raw_sources"
+        ]
+      },
+      "cli": {
+        "file": "experiments/source-literal-guard-01/literal_guard.py",
+        "input": "Explicit task JSON on stdin; --source ROLE=FILE for caller-authorized files."
+      },
+      "result": {
+        "format": "NOEMA-SOURCE-LITERAL-GUARD-RESULT/0.1",
+        "status_field": "literal_status",
+        "statuses": {
+          "MATCH": {
+            "exit": 0,
+            "meaning": "Exact declared role and scoped literal checks match; no source truth."
+          },
+          "REFUSE": {
+            "exit": 2,
+            "meaning": "Literal check refused."
+          },
+          "NOT_RUN": {
+            "exit": 2,
+            "meaning": "Role gate refused; literal check not run."
+          }
+        },
+        "additional_fields": [
+          "role_check",
+          "errors"
+        ],
+        "false_fields": [
+          "truth_verified",
+          "source_identity_authenticated",
+          "authorization_established"
+        ]
+      },
+      "malformed": "API input error; CLI exit 2 without result object."
+    },
+    {
+      "task_kind": "lost_required_premise",
+      "eligibility": [
+        "A nonempty loss of a declared required premise invalidates the historical expression.",
+        "Independently frozen predecessor and transition contract, next premise list, distinct expression identity and declared dependencies; fresh source/report linkage required for revalidation."
+      ],
+      "do_not_route_if": [
+        "No declared required premise was lost (not applicable).",
+        "Only a new claim, unchanged premise, generic correction or arbitrary implication is involved.",
+        "Task attempts to infer dependencies or accepts old expression as revalidated."
+      ],
+      "frozen_inputs": [
+        "predecessor canonical JSON SHA-256",
+        "transition contract (next scope, expression identity and dependency declaration, exact literal-task SHA-256 and source/report linkage)"
+      ],
+      "api": {
+        "file": "experiments/premise-revalidation-01/premise_revalidation.py",
+        "function": "check_transition",
+        "parameters": [
+          "prior",
+          "proposal",
+          "contract",
+          "literal_task",
+          "raw_sources"
+        ]
+      },
+      "cli": {
+        "file": "experiments/premise-revalidation-01/premise_revalidation.py",
+        "input": "Explicit transition JSON on stdin; --source ROLE=FILE for revalidated result. OPEN requires no literal task and empty source map."
+      },
+      "result": {
+        "format": "NOEMA-PREMISE-REVALIDATION-RESULT/0.1",
+        "status_field": "transition_status",
+        "statuses": {
+          "REVALIDATED_REPORTED": {
+            "exit": 0,
+            "meaning": "Declared transition and freshly pinned reported evidence agree; not a mathematical proof."
+          },
+          "OPEN": {
+            "exit": 3,
+            "meaning": "NOT_RUN or BLOCKED obligation remains open (null result)."
+          },
+          "REFUSE": {
+            "exit": 2,
+            "meaning": "Transition refused."
+          }
+        },
+        "additional_fields": [
+          "invalidated_premise_ids",
+          "errors",
+          "literal_result",
+          "recorded_validation_state",
+          "declared_blocker"
+        ],
+        "false_fields": [
+          "truth_verified",
+          "source_identity_authenticated",
+          "authorization_established",
+          "canonical_promotion_authorized"
+        ]
+      },
+      "malformed": "API input error; CLI exit 2 without result object."
+    },
+    {
+      "task_kind": "local_artifact_bytes",
+      "eligibility": [
+        "Exact separately authorized bytes keyed by explicit role and typed content ID; artifact content may be opaque.",
+        "Independently frozen raw manifest SHA-256 and exact role/content ID mapping."
+      ],
+      "do_not_route_if": [
+        "Need source literal, proof, rights, permission or public/source identity verification.",
+        "Caller cannot supply independently pinned manifest or separately authorized exact bytes.",
+        "Need path resolution, fetch, execution or invented public URL."
+      ],
+      "frozen_inputs": [
+        "exact raw manifest",
+        "independently recorded expected manifest SHA-256"
+      ],
+      "api": {
+        "file": "experiments/local-artifact-sidecar-01/local_artifact_sidecar.py",
+        "function": "check_artifacts",
+        "parameters": [
+          "manifest_raw",
+          "expected_manifest_sha256",
+          "supplied"
+        ]
+      },
+      "cli": null,
+      "result": {
+        "format": "NOEMA-LOCAL-ARTIFACT-SIDECAR-RESULT/0.1",
+        "status_field": "status",
+        "statuses": {
+          "MATCH": {
+            "exit": null,
+            "meaning": "All declared role/content byte identities match; not source identity or semantics."
+          },
+          "REFUSE": {
+            "exit": null,
+            "meaning": "Byte-identity check refused; no partial accepted count."
+          }
+        },
+        "additional_fields": [
+          "errors",
+          "matched_artifact_count"
+        ],
+        "false_fields": [
+          "truth_verified",
+          "source_identity_authenticated",
+          "authorization_established",
+          "public_visibility_established",
+          "canonical_promotion_authorized"
+        ]
+      },
+      "malformed": "API bounded input error; no CLI."
+    }
+  ]
+}
