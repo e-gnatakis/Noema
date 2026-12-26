@@ -37,3 +37,8 @@ jobs:
 
       - run: python experiments/discourse-02/freeze_js_quantity_reference.py | cmp - experiments/discourse-02/quantity-js-reference.json
       - run: node --test experiments/discourse-02/test_quantity_decoder.mjs
+
+      - run: python experiments/discourse-02/export_palmer_report.py sx | cmp - experiments/discourse-02/examples/palmer-reported-quantity.sx
+      - run: python experiments/discourse-02/export_palmer_report.py json | cmp - experiments/discourse-02/examples/palmer-reported-quantity.json
+      - run: python experiments/discourse-02/quantity_cli.py decode < experiments/discourse-02/examples/palmer-reported-quantity.sx | cmp - experiments/discourse-02/examples/palmer-reported-quantity.json
+      - run: node experiments/discourse-02/quantity_decoder.mjs encode < experiments/discourse-02/examples/palmer-reported-quantity.json | cmp - experiments/discourse-02/examples/palmer-reported-quantity.sx
