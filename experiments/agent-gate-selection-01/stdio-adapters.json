@@ -1,0 +1,61 @@
+{
+  "profile": "NOEMA-AGENT-GATE-STDIN-ADAPTERS/0.1",
+  "adapters": [
+    {
+      "task_kind": "local_artifact_bytes",
+      "script": "experiments/local-artifact-sidecar-01/sidecar_stdin.py",
+      "runtime": "Python 3.12+ standard library",
+      "trusted_argument": "--expected-manifest-sha256",
+      "input": {
+        "encoding": "UTF-8 JSON",
+        "exact_fields": [
+          "manifest_base64",
+          "supplied"
+        ],
+        "supplied_entry_fields": [
+          "role",
+          "content_id",
+          "raw_base64"
+        ],
+        "content_id_fields": [
+          "algorithm",
+          "digest",
+          "size_bytes"
+        ],
+        "base64": "canonical-standard-base64",
+        "max_artifact_bytes": 1048576,
+        "max_manifest_bytes": 65536,
+        "max_total_artifact_bytes": 8388608,
+        "max_artifacts": 16
+      },
+      "example": {
+        "file": "experiments/local-artifact-sidecar-01/synthetic-stdin-envelope.json",
+        "expected_manifest_sha256": "5d1c8d8da54e87b8c0a4b792fdfaf58c688b6e8d37cdf605403fd000211d05da"
+      },
+      "result": {
+        "format": "NOEMA-LOCAL-ARTIFACT-SIDECAR-RESULT/0.1",
+        "status_field": "status",
+        "statuses": {
+          "MATCH": {
+            "exit": 0,
+            "stdout": "one exact receipt JSON object"
+          },
+          "REFUSE": {
+            "exit": 2,
+            "stdout": "one exact receipt JSON object"
+          }
+        },
+        "malformed": {
+          "exit": 2,
+          "stdout": "empty",
+          "stderr": "generic bounded input error"
+        }
+      },
+      "limitations": [
+        "Caller supplies independently frozen expected pin separately from untrusted stdin.",
+        "No paths, URLs, file resolution, network, code execution or artifact semantics.",
+        "No authentication, permission, public visibility, truth or canonical promotion. Original API and receipt unchanged."
+      ]
+    }
+  ]
+}

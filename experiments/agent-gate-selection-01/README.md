@@ -22,6 +22,11 @@ artifact identity, including Markdown/code, without an invented public URL
 or any path inside the manifest. These are selection examples, not evidence
 that the runbook has already been independently adopted.
 
+The original module interfaces and `routes.json` remain unchanged. The separate
+[versioned stdin adapter index](stdio-adapters.json) discovers an optional
+bytes-only subprocess adapter for the local-artifact API; it is not a
+filesystem CLI, dispatcher, or automatic fallback.
+
 This index does not run code, resolve paths, fetch, infer semantics,
 authenticate source identity, establish rights or authorization, decide
 scientific truth, promote a canonical claim, or normalize statuses.
