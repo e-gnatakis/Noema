@@ -1,3 +1,11 @@
+# NOEMA Licensing Policy
+
+**Phase-one status:** A narrowly scoped grant is effective only on merge of the reviewed phase-one licensing change into `main`. See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) for the exact 14 path/blob pairs, licensor, terms, and exclusions. The official legal texts are in [LICENSES/](LICENSES/). The draft itself is not a grant. No root blanket license, repository-wide SPDX classification, expanded scope, or public package release is implied.
+
+The following historical proposal remains as a record of the earlier policy direction. It is not a separate license grant and does not override the exact phase-one scope. Broader adoption, scope of additional files, contributor policy, third-party rights, dataset/participant consent, and any package release remain open. The historical checklist is preserved as written, rather than represented as completed.
+
+---
+
 # NOEMA Licensing Policy Proposal
 
 **Status:** Proposed — not yet adopted.  
