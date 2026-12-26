@@ -1,0 +1,41 @@
+{
+  "prior": "(hello NOEMA-DISCOURSE/0.1 example a b)\n(scope s1 b registry sample)",
+  "append": "(source src b https://example.org/fixture/relations)\n(open ask b s1 (count endpoint-count relations) unknown_evidence)\n(depend gate b s1 scope-check resolved ask)",
+  "contract": {
+    "profile": "NOEMA-TASK-CONTRACT/0.2",
+    "speaker": "b",
+    "records": [
+      {
+        "type": "source",
+        "equals": {
+          "url": "https://example.org/fixture/relations"
+        },
+        "refs": {}
+      },
+      {
+        "type": "open",
+        "equals": {
+          "scope": "s1",
+          "query": {
+            "kind": "count",
+            "metric": "endpoint-count",
+            "unit": "relations"
+          },
+          "reason": "unknown_evidence"
+        },
+        "refs": {}
+      },
+      {
+        "type": "depend",
+        "equals": {
+          "scope": "s1",
+          "target": "scope-check",
+          "condition": "resolved"
+        },
+        "refs": {
+          "prerequisite": "open"
+        }
+      }
+    ]
+  }
+}
