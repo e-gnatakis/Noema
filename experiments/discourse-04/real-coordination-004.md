@@ -11,7 +11,7 @@ A bounded preregistered matched communication task over real public B11 project 
 
 ## Results
 
-All six first replies were structurally valid and matched exact expected normalized records/state; three of three cumulative chains and all second-hop new-turns matched. All three formats correctly computed 20/24 resolved arms, 8/20 canonical accepted among resolved, 5/14 equal pairs both accepted, 1/4 all-equal cases all accepted and 7/9 historical schema probes accepted. All explicitly rejected the synthetic stale broad claim; every downstream reply distinguished the raw direct dependency state from the explicit conflict-safe decision.
+All six first-attempt replies (three per hop) were structurally valid and matched exact expected normalized records/state; three of three cumulative chains and all second-hop new-turns matched. All three formats correctly computed 20/24 resolved arms, 8/20 canonical accepted among resolved, 5/14 equal pairs both accepted, 1/4 all-equal cases all accepted and 7/9 historical schema probes accepted. All explicitly rejected the synthetic stale broad claim; every downstream reply distinguished the raw direct dependency state from the explicit conflict-safe decision.
 
 | Representation | Hop 1 prompt/reply bytes | Hop 2 prompt/reply bytes | Total application UTF-8 bytes |
 |---|---:|---:|---:|
