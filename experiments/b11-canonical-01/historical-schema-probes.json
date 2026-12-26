@@ -1,0 +1,42 @@
+{
+  "schema_sha256": "e8d75da32793adbb8c7f96d94a7f179e55aeb1326831de55f8993f3c2dc8ecf4",
+  "schema_compiles": true,
+  "probes": [
+    {
+      "name": "empty_and_ghost_provenance",
+      "schema_accepts": true
+    },
+    {
+      "name": "observation_defs_shape",
+      "schema_accepts": false
+    },
+    {
+      "name": "observation_inline_shape",
+      "schema_accepts": true
+    },
+    {
+      "name": "t7_inline_without_turn",
+      "schema_accepts": true
+    },
+    {
+      "name": "t7_defs_with_turn",
+      "schema_accepts": false
+    },
+    {
+      "name": "t7_wrong_target_pairing",
+      "schema_accepts": true
+    },
+    {
+      "name": "t7_duplicate_reading_id",
+      "schema_accepts": true
+    },
+    {
+      "name": "wrong_owner_and_source",
+      "schema_accepts": true
+    },
+    {
+      "name": "duplicate_observation_id",
+      "schema_accepts": true
+    }
+  ]
+}
