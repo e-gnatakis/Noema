@@ -1,0 +1,373 @@
+[
+  {
+    "name": "direct_met_conflict_blocks",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 a c1 c2)\n(depend d1 a s1 release affirm c1)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "met"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "met",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [
+            "f1"
+          ],
+          "guarded_state": "blocked_live_conflict",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "direct_unmet_conflict_diagnostic",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 a c1 c2)\n(depend d1 a s1 release affirm c2)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "unmet"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "unmet",
+          "supporting_claim": "c2",
+          "live_conflict_ids": [
+            "f1"
+          ],
+          "guarded_state": "unmet",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "direct_unknown_uncertain_conflict_diagnostic",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 uncertain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 a c1 c2)\n(depend d1 a s1 release affirm c1)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "unknown"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "unknown",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [
+            "f1"
+          ],
+          "guarded_state": "unknown",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "allpass_met_conflict_blocks",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (count checks 5 5 tests) (evidence e1))\n(claim c2 b Other reported s1 certain (count checks 4 5 tests) (evidence e1))\n(conflict f1 a c1 c2)\n(depend d1 a s1 release all-pass c1)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "met"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "met",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [
+            "f1"
+          ],
+          "guarded_state": "blocked_live_conflict",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "allpass_unknown_zero_diagnostic",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (count checks 0 0 tests) (evidence e1))\n(claim c2 b Other reported s1 certain (count checks 4 5 tests) (evidence e1))\n(conflict f1 a c1 c2)\n(depend d1 a s1 release all-pass c1)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "unknown"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "unknown",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [
+            "f1"
+          ],
+          "guarded_state": "unknown",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "multiple_conflicts_lexical_sort_and_exact_targets",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(claim c3 a Author reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f9 a c3 c1)\n(conflict f2 b c1 c2)\n(depend d1 a s1 release affirm c1)\n(depend d2 b s1 check affirm c2)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "met",
+        "d2": "unmet"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "met",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [
+            "f2",
+            "f9"
+          ],
+          "guarded_state": "blocked_live_conflict",
+          "policy_satisfied": false
+        },
+        "d2": {
+          "raw_state": "unmet",
+          "supporting_claim": "c2",
+          "live_conflict_ids": [
+            "f2"
+          ],
+          "guarded_state": "unmet",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "opposite_withdrawal_makes_conflict_historical",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 a c1 c2)\n(depend d1 a s1 release affirm c1)\n(withdraw w1 b Other c2 (evidence e1))",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "met"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "met",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [],
+          "guarded_state": "met",
+          "policy_satisfied": true
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "original_superseded_no_redirect",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 a c1 c2)\n(depend d1 a s1 release affirm c1)\n(claim c3 a Author reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(correct r1 a Author c1 c3 (evidence e1))",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "unknown"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "unknown",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [],
+          "guarded_state": "unknown",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "resolved_answer_live_conflict_blocks",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact calibrated sensor) unknown_evidence)\n(answer a1 b q1 c1)\n(depend d1 a s1 followup resolved q1)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "met"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "met",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [
+            "f1"
+          ],
+          "guarded_state": "blocked_live_conflict",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "no_answer_unknown_support_null",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(open q1 a s1 (fact calibrated sensor) unknown_evidence)\n(depend d1 a s1 followup resolved q1)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "unknown"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "unknown",
+          "supporting_claim": null,
+          "live_conflict_ids": [],
+          "guarded_state": "unknown",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "stale_answer_stays_exact_old_claim",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact calibrated sensor) unknown_evidence)\n(answer a1 b q1 c1)\n(depend d1 a s1 followup resolved q1)\n(claim c3 a Author reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(correct r1 a Author c1 c3 (evidence e1))",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "unknown"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "unknown",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [],
+          "guarded_state": "unknown",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "explicit_reanswer_to_denial_resolves",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 a c1 c2)\n(open q1 a s1 (fact calibrated sensor) unknown_evidence)\n(answer a1 b q1 c1)\n(depend d1 a s1 followup resolved q1)\n(claim c3 a Author reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(correct r1 a Author c1 c3 (evidence e1))\n(answer a2 b q1 c3)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "met"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "met",
+          "supporting_claim": "c3",
+          "live_conflict_ids": [],
+          "guarded_state": "met",
+          "policy_satisfied": true
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "opposite_no_explicit_conflict_and_stance_not_conflict",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(stance t1 b Reviewer reported s1 certain c1 reject (evidence e1))\n(depend d1 a s1 release affirm c1)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "met"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "met",
+          "supporting_claim": "c1",
+          "live_conflict_ids": [],
+          "guarded_state": "met",
+          "policy_satisfied": true
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "no_dependencies",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (fact calibrated sensor deny) (evidence e1))\n(conflict f1 a c1 c2)\n(stance t1 b Reviewer reported s1 certain c1 reject (evidence e1))",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {},
+      "decisions": {},
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "causal_query_exact_answer_live_conflict",
+    "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (occurrence (event opened valve s1) affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (occurrence (event heated sample s1) affirm) (evidence e1))\n(claim c3 a Author reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(claim c4 b Other reported s1 certain (causal c1 c2 deny) (evidence e1))\n(conflict f1 a c3 c4)\n(open q1 a s1 (causal c1 c2) unknown_evidence)\n(answer a1 a q1 c3)\n(depend d1 a s1 followup resolved q1)",
+    "valid": true,
+    "expect": {
+      "raw_dependency_states": {
+        "d1": "met"
+      },
+      "decisions": {
+        "d1": {
+          "raw_state": "met",
+          "supporting_claim": "c3",
+          "live_conflict_ids": [
+            "f1"
+          ],
+          "guarded_state": "blocked_live_conflict",
+          "policy_satisfied": false
+        }
+      },
+      "authorization_established": false
+    }
+  },
+  {
+    "name": "unsupported_old_profile",
+    "transcript": "(hello NOEMA-DISCOURSE/0.3 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(depend d1 a s1 release affirm c1)",
+    "valid": false,
+    "expect": null
+  },
+  {
+    "name": "unknown_future_profile",
+    "transcript": "(hello NOEMA-DISCOURSE/0.9 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(depend d1 a s1 release affirm c1)",
+    "valid": false,
+    "expect": null
+  },
+  {
+    "name": "forward_dependency",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(depend d1 a s1 release affirm c1)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))",
+    "valid": false,
+    "expect": null
+  },
+  {
+    "name": "missing_support",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(depend d1 a s1 release affirm missing)",
+    "valid": false,
+    "expect": null
+  },
+  {
+    "name": "wrong_support_kind",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(depend d1 a s1 release affirm e1)",
+    "valid": false,
+    "expect": null
+  },
+  {
+    "name": "stance_not_prerequisite",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(stance t1 b Reviewer reported s1 certain c1 reject (evidence e1))\n(depend d1 a s1 release affirm t1)",
+    "valid": false,
+    "expect": null
+  },
+  {
+    "name": "resolved_not_claim",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(depend d1 a s1 followup resolved c1)",
+    "valid": false,
+    "expect": null
+  },
+  {
+    "name": "direct_causal_claim_not_fact",
+    "transcript": "(hello NOEMA-DISCOURSE/0.5 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (occurrence (event opened valve s1) affirm) (evidence e1))\n(claim c2 b Other reported s1 certain (occurrence (event heated sample s1) affirm) (evidence e1))\n(claim c3 a Author reported s1 certain (causal c1 c2 affirm) (evidence e1))\n(depend d1 a s1 release affirm c3)",
+    "valid": false,
+    "expect": null
+  },
+  {
+    "name": "malformed_dependency_arity",
+    "transcript": "(hello NOEMA-DISCOURSE/0.4 fictional a b)\n(scope s1 a sample sample-A)\n(source e1 a https://example.org/fictional)\n(claim c1 a Author reported s1 certain (fact calibrated sensor affirm) (evidence e1))\n(depend d1 a s1 release affirm c1 extra)",
+    "valid": false,
+    "expect": null
+  }
+]
