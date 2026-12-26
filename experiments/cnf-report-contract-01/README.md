@@ -39,7 +39,7 @@ python experiments/cnf-report-contract-01/report_cli.py reports \
 python -m unittest discover -s experiments/cnf-report-contract-01 -v
 ```
 
-The two bound result files are byte-identical. The last command prints VALID and attribution NOT_EVALUATED (legacy ordinary JSON did not explicitly transmit the bound attribution envelope), plus separate recorded-report comparison MATCH for the provided exact files. It does not fabricate the missing attribution or independently execute AXIOM. The new named-field bound envelope explicitly supplies the same attribution and source metadata as the native projection.
+The two bound result files are byte-identical. The reports command prints VALID and attribution NOT_EVALUATED (legacy ordinary JSON did not explicitly transmit the bound attribution envelope), plus separate recorded-report comparison MATCH for the provided exact files. It does not fabricate the missing attribution or independently execute AXIOM. The new named-field bound envelope explicitly supplies the same attribution and source metadata as the native projection.
 
 ## What is checked
 
@@ -57,7 +57,7 @@ Exit 0 means the contract is valid and any requested provided-report comparison 
 
 Independent author froze a public pinned three-report fixture with 199 outcomes (178 expected ValueError and 21 successful validation/comparison outcomes), before implementation. The fixture includes a 51-claim native append authored by hand, equivalent bound JSON, explicit old unrelated prior claim, wrong identity/actor/scope/source, null/zero, malformed nested objects and coherent false count controls. Written comparison shape and wrong-recorded-identity semantics were clarified before freeze, preserving the initial author note. The final independent fixture SHA-256 is `fe0c6406fe5e16f94d5652d8980d59b92ffe98feeb5c2c689fbf11134a5ef4b1`. Existing native/row codecs unchanged. Additional tests cover malformed API types, metadata result parity, CLI validation-before-stdin and failure paths. The formal structural schema's four positive objects were separately validated with a Draft 2020-12 validator.
 
-Actual unchanged Real008 inputs were replayed offline with an independently frozen binding/outcome expectation derived from pinned source identities, not the model answer gold:
+Actual unchanged Real008 inputs were replayed offline with a separately preregistered binding/outcome expectation derived from pinned source identities, not the model answer gold:
 
 | Actual retained input | Contract result | Attribution | Provided raw report comparison |
 |---|---|---|---|
