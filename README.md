@@ -80,6 +80,7 @@ This is a fictional reported quantity, preserving the exact fraction 7/3 g, the 
 | [B11 migrated graph carrier](experiments/b11-graph-01/README.md) | Actual graph-only canonical projection and resolved local role/reading/source traces; finite migrated profile, not historical Candidate A conformance |
 | [B11 migrated DRT-like carrier](experiments/b11-drt-01/README.md) | Actual ordered update chain and positional conditions reconstruct finite canonical checkpoint with local provenance trace; no historical Candidate B conformance |
 | [B11 migrated typed AST carrier](experiments/b11-ast-01/README.md) | Recursive typed named role trees and actual node/path traces reconstruct finite canonical checkpoint; no historical Candidate C conformance |
+| [B11 actual cross-carrier comparison](experiments/b11-cross-carrier-01/README.md) | Three migrated carriers exactly agree on correct AND shared wrong projections; source fidelity is a separate positive gate |
 | [Task contract and local evidence](experiments/discourse-01/task-contract.md) | Distinguish structural validity, task compliance and bounded independent metadata count comparison; keep proof/authority separate |
 | [Replayable task receipt](experiments/discourse-01/task-receipt.md) | Exact input-bound Python replay and separate JS integrity consumer; self-hash is not authenticity |
 | [Actual cross-project handoff](experiments/discourse-01/palmer-handoff.md) | Native SX internal exchange over pinned public Library packet; independently checked literal path membership, not scientific verification |
