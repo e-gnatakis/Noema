@@ -1,0 +1,2527 @@
+{
+  "profile": "NOEMA-B11-GRAPH-CARRIER/0.1",
+  "case_id": "B11",
+  "nodes": [
+    {
+      "id": "n001",
+      "kind": "Participant",
+      "canonical_key": "A",
+      "attributes": {}
+    },
+    {
+      "id": "n002",
+      "kind": "Participant",
+      "canonical_key": "B",
+      "attributes": {}
+    },
+    {
+      "id": "n003",
+      "kind": "Participant",
+      "canonical_key": "C",
+      "attributes": {}
+    },
+    {
+      "id": "n004",
+      "kind": "Turn",
+      "canonical_key": "t1",
+      "attributes": {
+        "sequence": 1
+      }
+    },
+    {
+      "id": "n005",
+      "kind": "Turn",
+      "canonical_key": "t2",
+      "attributes": {
+        "sequence": 2
+      }
+    },
+    {
+      "id": "n006",
+      "kind": "Turn",
+      "canonical_key": "t3",
+      "attributes": {
+        "sequence": 3
+      }
+    },
+    {
+      "id": "n007",
+      "kind": "Turn",
+      "canonical_key": "t4",
+      "attributes": {
+        "sequence": 4
+      }
+    },
+    {
+      "id": "n008",
+      "kind": "Turn",
+      "canonical_key": "t5",
+      "attributes": {
+        "sequence": 5
+      }
+    },
+    {
+      "id": "n009",
+      "kind": "Turn",
+      "canonical_key": "t6",
+      "attributes": {
+        "sequence": 6
+      }
+    },
+    {
+      "id": "n010",
+      "kind": "Turn",
+      "canonical_key": "t7",
+      "attributes": {
+        "sequence": 7
+      }
+    },
+    {
+      "id": "n011",
+      "kind": "Turn",
+      "canonical_key": "t8",
+      "attributes": {
+        "sequence": 8
+      }
+    },
+    {
+      "id": "n012",
+      "kind": "SourceAnnotation",
+      "canonical_key": "B11:plural-gold-v0.1",
+      "attributes": {
+        "packet_sections": "I,III,IV"
+      }
+    },
+    {
+      "id": "n013",
+      "kind": "SourceAnnotation",
+      "canonical_key": "B11:evidence-boundary-v0.1",
+      "attributes": {
+        "packet_sections": "I"
+      }
+    },
+    {
+      "id": "n014",
+      "kind": "TargetContext",
+      "canonical_key": "B11:claim-slot:staging-reduction",
+      "attributes": {
+        "description": "claim-slot-for-staging-reduction-correction-chain"
+      }
+    },
+    {
+      "id": "n015",
+      "kind": "Proposition",
+      "canonical_key": "P1",
+      "attributes": {
+        "predicate": "causal_reduction",
+        "arguments.policy": "new_routing_policy",
+        "arguments.metric": "failed_handshakes",
+        "arguments.scope": "staging"
+      }
+    },
+    {
+      "id": "n016",
+      "kind": "Proposition",
+      "canonical_key": "P2",
+      "attributes": {
+        "predicate": "recorded_reduction",
+        "arguments.metric": "failed_handshakes"
+      }
+    },
+    {
+      "id": "n017",
+      "kind": "ClaimVersion",
+      "canonical_key": "claim_1",
+      "attributes": {}
+    },
+    {
+      "id": "n018",
+      "kind": "ClaimVersion",
+      "canonical_key": "claim_2",
+      "attributes": {}
+    },
+    {
+      "id": "n019",
+      "kind": "Observation",
+      "canonical_key": "O2",
+      "attributes": {}
+    },
+    {
+      "id": "n020",
+      "kind": "TestRun",
+      "canonical_key": "RUN2",
+      "attributes": {
+        "name": "staging_run_2"
+      }
+    },
+    {
+      "id": "n021",
+      "kind": "Export",
+      "canonical_key": "E2",
+      "attributes": {
+        "completeness": "incomplete"
+      }
+    },
+    {
+      "id": "n022",
+      "kind": "MeasurementAspect",
+      "canonical_key": "MAG2",
+      "attributes": {
+        "aspect_kind": "magnitude"
+      }
+    },
+    {
+      "id": "n023",
+      "kind": "MagnitudeUnresolvedQualification",
+      "canonical_key": "G6",
+      "attributes": {}
+    },
+    {
+      "id": "n024",
+      "kind": "MeasurementMention",
+      "canonical_key": "M7",
+      "attributes": {}
+    },
+    {
+      "id": "n025",
+      "kind": "BroaderMeasurementScopeDescriptor",
+      "canonical_key": "BMS7",
+      "attributes": {
+        "descriptor_kind": "broader_than_magnitude",
+        "resolution_state": "unresolved"
+      }
+    },
+    {
+      "id": "n026",
+      "kind": "MeasurementTargetAlternatives",
+      "canonical_key": "T7",
+      "attributes": {
+        "selection_state": "unresolved",
+        "selected_reading": null
+      }
+    },
+    {
+      "id": "n027",
+      "kind": "AttributedStatus",
+      "canonical_key": "S7",
+      "attributes": {
+        "label": "disputed"
+      }
+    },
+    {
+      "id": "n028",
+      "kind": "DisputedStatusAlternatives",
+      "canonical_key": "D7",
+      "attributes": {
+        "selection_state": "unresolved",
+        "selected_reading": null
+      }
+    },
+    {
+      "id": "n029",
+      "kind": "StatusCondition",
+      "canonical_key": "SC7",
+      "attributes": {
+        "condition_kind": "pending_on"
+      }
+    },
+    {
+      "id": "n030",
+      "kind": "CorrectionEvent",
+      "canonical_key": "B11:corr:1",
+      "attributes": {}
+    },
+    {
+      "id": "n031",
+      "kind": "InitialCurrent",
+      "canonical_key": "B11:initial:A:staging-reduction",
+      "attributes": {}
+    },
+    {
+      "id": "n032",
+      "kind": "CurrentUseUpdate",
+      "canonical_key": "B11:update:1",
+      "attributes": {}
+    },
+    {
+      "id": "n033",
+      "kind": "ReportEvent",
+      "canonical_key": "B11:report:1",
+      "attributes": {}
+    },
+    {
+      "id": "n034",
+      "kind": "CurrentReportEvent",
+      "canonical_key": "B11:report:2",
+      "attributes": {}
+    },
+    {
+      "id": "n035",
+      "kind": "OpenCausalQuestion",
+      "canonical_key": "Q1",
+      "attributes": {
+        "cause_literal": "new_routing_policy",
+        "status": "open"
+      }
+    },
+    {
+      "id": "n036",
+      "kind": "ScopeAlternatives",
+      "canonical_key": "B11:scope:3",
+      "attributes": {
+        "selection_state": "unresolved",
+        "selected_reading": null
+      }
+    },
+    {
+      "id": "n037",
+      "kind": "CurrentReferentAlternatives",
+      "canonical_key": "B11:current:8",
+      "attributes": {
+        "selection_state": "unresolved",
+        "selected_reading": null
+      }
+    },
+    {
+      "id": "n038",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:broad-content",
+      "attributes": {
+        "predicate": "causal_reduction_claim",
+        "arguments.policy_literal": "new_routing_policy",
+        "arguments.metric_literal": "failed_handshakes",
+        "arguments.scope_literal": "staging"
+      }
+    },
+    {
+      "id": "n039",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:broad-assertion",
+      "attributes": {
+        "predicate": "asserts"
+      }
+    },
+    {
+      "id": "n040",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:initial-current",
+      "attributes": {
+        "predicate": "initial_current"
+      }
+    },
+    {
+      "id": "n041",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:initial-report",
+      "attributes": {
+        "predicate": "reports"
+      }
+    },
+    {
+      "id": "n042",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:not-checked-t2",
+      "attributes": {
+        "predicate": "self_reports_not_checked",
+        "arguments.domain": "telemetry"
+      }
+    },
+    {
+      "id": "n043",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:narrow-content",
+      "attributes": {
+        "predicate": "recorded_reduction"
+      }
+    },
+    {
+      "id": "n044",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:narrow-assertion",
+      "attributes": {
+        "predicate": "asserts"
+      }
+    },
+    {
+      "id": "n045",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:describes-observation",
+      "attributes": {
+        "predicate": "describes"
+      }
+    },
+    {
+      "id": "n046",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:run-scope",
+      "attributes": {
+        "predicate": "recorded_in"
+      }
+    },
+    {
+      "id": "n047",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:recorded-scope-limit",
+      "attributes": {
+        "predicate": "reported_recording_scope_limited_to"
+      }
+    },
+    {
+      "id": "n048",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:independent-check-absent",
+      "attributes": {
+        "predicate": "not_independently_verified"
+      }
+    },
+    {
+      "id": "n049",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:correction-proposal",
+      "attributes": {
+        "predicate": "correction_proposed"
+      }
+    },
+    {
+      "id": "n050",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:causal-open",
+      "attributes": {
+        "predicate": "open_causal_question",
+        "arguments.status": "open"
+      }
+    },
+    {
+      "id": "n051",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:causal-about",
+      "attributes": {
+        "predicate": "causal_question_about",
+        "arguments.cause": "new_routing_policy"
+      }
+    },
+    {
+      "id": "n052",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:scope-owner",
+      "attributes": {
+        "predicate": "alternative_set_owner"
+      }
+    },
+    {
+      "id": "n053",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:current-update",
+      "attributes": {
+        "predicate": "current_use_update"
+      }
+    },
+    {
+      "id": "n054",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:adoption-turn",
+      "attributes": {
+        "predicate": "adopted_at"
+      }
+    },
+    {
+      "id": "n055",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:adoption-proposal",
+      "attributes": {
+        "predicate": "adopts_correction"
+      }
+    },
+    {
+      "id": "n056",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:causal-reaffirmed",
+      "attributes": {
+        "predicate": "reaffirmed_open"
+      }
+    },
+    {
+      "id": "n057",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:nonendorsement-original",
+      "attributes": {
+        "predicate": "does_not_endorse"
+      }
+    },
+    {
+      "id": "n058",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:not-checked-t5",
+      "attributes": {
+        "predicate": "self_reports_not_checked",
+        "arguments.domain": "telemetry"
+      }
+    },
+    {
+      "id": "n059",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:incomplete-export",
+      "attributes": {
+        "predicate": "incomplete"
+      }
+    },
+    {
+      "id": "n060",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:magnitude-aspect",
+      "attributes": {
+        "predicate": "aspect_of"
+      }
+    },
+    {
+      "id": "n061",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:magnitude-qualification",
+      "attributes": {
+        "predicate": "qualifies"
+      }
+    },
+    {
+      "id": "n062",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:magnitude-of",
+      "attributes": {
+        "predicate": "magnitude_of"
+      }
+    },
+    {
+      "id": "n063",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:magnitude-evidence",
+      "attributes": {
+        "predicate": "supported_by"
+      }
+    },
+    {
+      "id": "n064",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:retained-history",
+      "attributes": {
+        "predicate": "retained_in_history"
+      }
+    },
+    {
+      "id": "n065",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:measurement-context",
+      "attributes": {
+        "predicate": "occurs_in_context"
+      }
+    },
+    {
+      "id": "n066",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:measurement-target",
+      "attributes": {
+        "predicate": "has_target"
+      }
+    },
+    {
+      "id": "n067",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:target-owner",
+      "attributes": {
+        "predicate": "alternative_set_owner"
+      }
+    },
+    {
+      "id": "n068",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:disputed-owner",
+      "attributes": {
+        "predicate": "alternative_set_owner"
+      }
+    },
+    {
+      "id": "n069",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:attributed-status",
+      "attributes": {
+        "predicate": "status_attribution",
+        "arguments.label": "disputed"
+      }
+    },
+    {
+      "id": "n070",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:status-condition",
+      "attributes": {
+        "predicate": "status_condition",
+        "arguments.condition_kind": "pending_on"
+      }
+    },
+    {
+      "id": "n071",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:current-owner",
+      "attributes": {
+        "predicate": "alternative_set_owner"
+      }
+    },
+    {
+      "id": "n072",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:current-reference",
+      "attributes": {
+        "predicate": "refers_to_current"
+      }
+    },
+    {
+      "id": "n073",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:excludes-original",
+      "attributes": {
+        "predicate": "excludes"
+      }
+    },
+    {
+      "id": "n074",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:nonendorsement-current",
+      "attributes": {
+        "predicate": "does_not_endorse"
+      }
+    },
+    {
+      "id": "n075",
+      "kind": "Fact",
+      "canonical_key": "B11:fact:current-report",
+      "attributes": {
+        "predicate": "reports_current"
+      }
+    },
+    {
+      "id": "n076",
+      "kind": "Reading",
+      "canonical_key": "B11:T7:magnitude_only",
+      "attributes": {
+        "reading_label": "magnitude_only"
+      }
+    },
+    {
+      "id": "n077",
+      "kind": "Reading",
+      "canonical_key": "B11:T7:broader_measurement_status",
+      "attributes": {
+        "reading_label": "broader_measurement_status"
+      }
+    },
+    {
+      "id": "n078",
+      "kind": "Reading",
+      "canonical_key": "B11:D7:unresolved_pending_data",
+      "attributes": {
+        "reading_label": "unresolved_pending_data"
+      }
+    },
+    {
+      "id": "n079",
+      "kind": "Reading",
+      "canonical_key": "B11:D7:actively_contested",
+      "attributes": {
+        "reading_label": "actively_contested"
+      }
+    },
+    {
+      "id": "n080",
+      "kind": "Reading",
+      "canonical_key": "B11:S3:other_runs_checked",
+      "attributes": {
+        "reading_label": "other_runs_checked"
+      }
+    },
+    {
+      "id": "n081",
+      "kind": "Reading",
+      "canonical_key": "B11:S3:other_runs_not_established",
+      "attributes": {
+        "reading_label": "other_run_results_not_established"
+      }
+    },
+    {
+      "id": "n082",
+      "kind": "Reading",
+      "canonical_key": "B11:R8:observation_plus_qualification",
+      "attributes": {
+        "reading_label": "observation_plus_qualification"
+      }
+    },
+    {
+      "id": "n083",
+      "kind": "Reading",
+      "canonical_key": "B11:R8:plus_open_causal_question",
+      "attributes": {
+        "reading_label": "observation_plus_qualification_plus_open_causal_question"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e001",
+      "kind": "role",
+      "from": "n004",
+      "to": "n001",
+      "role": "speaker_id"
+    },
+    {
+      "id": "e002",
+      "kind": "role",
+      "from": "n005",
+      "to": "n002",
+      "role": "speaker_id"
+    },
+    {
+      "id": "e003",
+      "kind": "role",
+      "from": "n006",
+      "to": "n003",
+      "role": "speaker_id"
+    },
+    {
+      "id": "e004",
+      "kind": "role",
+      "from": "n007",
+      "to": "n001",
+      "role": "speaker_id"
+    },
+    {
+      "id": "e005",
+      "kind": "role",
+      "from": "n008",
+      "to": "n002",
+      "role": "speaker_id"
+    },
+    {
+      "id": "e006",
+      "kind": "role",
+      "from": "n009",
+      "to": "n003",
+      "role": "speaker_id"
+    },
+    {
+      "id": "e007",
+      "kind": "role",
+      "from": "n010",
+      "to": "n001",
+      "role": "speaker_id"
+    },
+    {
+      "id": "e008",
+      "kind": "role",
+      "from": "n011",
+      "to": "n002",
+      "role": "speaker_id"
+    },
+    {
+      "id": "e009",
+      "kind": "role",
+      "from": "n016",
+      "to": "n019",
+      "role": "arguments.observation_ref"
+    },
+    {
+      "id": "e010",
+      "kind": "role",
+      "from": "n017",
+      "to": "n015",
+      "role": "content_ref"
+    },
+    {
+      "id": "e011",
+      "kind": "role",
+      "from": "n017",
+      "to": "n001",
+      "role": "introduced_by"
+    },
+    {
+      "id": "e012",
+      "kind": "role",
+      "from": "n017",
+      "to": "n004",
+      "role": "source_turn"
+    },
+    {
+      "id": "e013",
+      "kind": "role",
+      "from": "n018",
+      "to": "n016",
+      "role": "content_ref"
+    },
+    {
+      "id": "e014",
+      "kind": "role",
+      "from": "n018",
+      "to": "n003",
+      "role": "introduced_by"
+    },
+    {
+      "id": "e015",
+      "kind": "role",
+      "from": "n018",
+      "to": "n006",
+      "role": "source_turn"
+    },
+    {
+      "id": "e016",
+      "kind": "role",
+      "from": "n019",
+      "to": "n020",
+      "role": "run_ref"
+    },
+    {
+      "id": "e017",
+      "kind": "role",
+      "from": "n021",
+      "to": "n020",
+      "role": "run_ref"
+    },
+    {
+      "id": "e018",
+      "kind": "role",
+      "from": "n021",
+      "to": "n003",
+      "role": "introduced_by"
+    },
+    {
+      "id": "e019",
+      "kind": "role",
+      "from": "n021",
+      "to": "n009",
+      "role": "source_turn"
+    },
+    {
+      "id": "e020",
+      "kind": "role",
+      "from": "n023",
+      "to": "n016",
+      "role": "target_proposition_ref"
+    },
+    {
+      "id": "e021",
+      "kind": "role",
+      "from": "n023",
+      "to": "n019",
+      "role": "target_observation_ref"
+    },
+    {
+      "id": "e022",
+      "kind": "role",
+      "from": "n023",
+      "to": "n021",
+      "role": "evidence_ref"
+    },
+    {
+      "id": "e023",
+      "kind": "role",
+      "from": "n023",
+      "to": "n009",
+      "role": "source_turn"
+    },
+    {
+      "id": "e024",
+      "kind": "role",
+      "from": "n024",
+      "to": "n019",
+      "role": "anchor_ref"
+    },
+    {
+      "id": "e025",
+      "kind": "role",
+      "from": "n024",
+      "to": "n010",
+      "role": "source_turn"
+    },
+    {
+      "id": "e026",
+      "kind": "role",
+      "from": "n025",
+      "to": "n024",
+      "role": "anchored_to_mention"
+    },
+    {
+      "id": "e027",
+      "kind": "role",
+      "from": "n026",
+      "to": "n024",
+      "role": "owner_ref"
+    },
+    {
+      "id": "e028",
+      "kind": "role",
+      "from": "n026",
+      "to": "n010",
+      "role": "source_turn"
+    },
+    {
+      "id": "e029",
+      "kind": "role",
+      "from": "n026",
+      "to": "n076",
+      "role": "readings"
+    },
+    {
+      "id": "e030",
+      "kind": "role",
+      "from": "n076",
+      "to": "n022",
+      "role": "target_ref"
+    },
+    {
+      "id": "e031",
+      "kind": "role",
+      "from": "n026",
+      "to": "n077",
+      "role": "readings"
+    },
+    {
+      "id": "e032",
+      "kind": "role",
+      "from": "n077",
+      "to": "n025",
+      "role": "target_ref"
+    },
+    {
+      "id": "e033",
+      "kind": "role",
+      "from": "n027",
+      "to": "n001",
+      "role": "holder_id"
+    },
+    {
+      "id": "e034",
+      "kind": "role",
+      "from": "n027",
+      "to": "n024",
+      "role": "target_ref"
+    },
+    {
+      "id": "e035",
+      "kind": "role",
+      "from": "n027",
+      "to": "n010",
+      "role": "source_turn"
+    },
+    {
+      "id": "e036",
+      "kind": "role",
+      "from": "n028",
+      "to": "n027",
+      "role": "owner_ref"
+    },
+    {
+      "id": "e037",
+      "kind": "role",
+      "from": "n028",
+      "to": "n010",
+      "role": "source_turn"
+    },
+    {
+      "id": "e038",
+      "kind": "role",
+      "from": "n028",
+      "to": "n078",
+      "role": "readings"
+    },
+    {
+      "id": "e039",
+      "kind": "role",
+      "from": "n028",
+      "to": "n079",
+      "role": "readings"
+    },
+    {
+      "id": "e040",
+      "kind": "role",
+      "from": "n029",
+      "to": "n027",
+      "role": "status_ref"
+    },
+    {
+      "id": "e041",
+      "kind": "role",
+      "from": "n029",
+      "to": "n021",
+      "role": "evidence_ref"
+    },
+    {
+      "id": "e042",
+      "kind": "role",
+      "from": "n029",
+      "to": "n010",
+      "role": "source_turn"
+    },
+    {
+      "id": "e043",
+      "kind": "role",
+      "from": "n030",
+      "to": "n003",
+      "role": "author"
+    },
+    {
+      "id": "e044",
+      "kind": "role",
+      "from": "n030",
+      "to": "n001",
+      "role": "tracked_participant"
+    },
+    {
+      "id": "e045",
+      "kind": "role",
+      "from": "n030",
+      "to": "n014",
+      "role": "target_context_id"
+    },
+    {
+      "id": "e046",
+      "kind": "role",
+      "from": "n030",
+      "to": "n017",
+      "role": "old_version_ref"
+    },
+    {
+      "id": "e047",
+      "kind": "role",
+      "from": "n030",
+      "to": "n018",
+      "role": "proposed_replacement_ref"
+    },
+    {
+      "id": "e048",
+      "kind": "role",
+      "from": "n030",
+      "to": "n006",
+      "role": "source_turn"
+    },
+    {
+      "id": "e049",
+      "kind": "role",
+      "from": "n031",
+      "to": "n001",
+      "role": "participant"
+    },
+    {
+      "id": "e050",
+      "kind": "role",
+      "from": "n031",
+      "to": "n014",
+      "role": "target_context_id"
+    },
+    {
+      "id": "e051",
+      "kind": "role",
+      "from": "n031",
+      "to": "n017",
+      "role": "version_ref"
+    },
+    {
+      "id": "e052",
+      "kind": "role",
+      "from": "n032",
+      "to": "n001",
+      "role": "participant"
+    },
+    {
+      "id": "e053",
+      "kind": "role",
+      "from": "n032",
+      "to": "n014",
+      "role": "target_context_id"
+    },
+    {
+      "id": "e054",
+      "kind": "role",
+      "from": "n032",
+      "to": "n017",
+      "role": "prior_version_ref"
+    },
+    {
+      "id": "e055",
+      "kind": "role",
+      "from": "n032",
+      "to": "n018",
+      "role": "new_version_ref"
+    },
+    {
+      "id": "e056",
+      "kind": "role",
+      "from": "n032",
+      "to": "n007",
+      "role": "source_turn"
+    },
+    {
+      "id": "e057",
+      "kind": "role",
+      "from": "n032",
+      "to": "n030",
+      "role": "correction_event_ref"
+    },
+    {
+      "id": "e058",
+      "kind": "role",
+      "from": "n033",
+      "to": "n002",
+      "role": "reporter"
+    },
+    {
+      "id": "e059",
+      "kind": "role",
+      "from": "n033",
+      "to": "n001",
+      "role": "source"
+    },
+    {
+      "id": "e060",
+      "kind": "role",
+      "from": "n033",
+      "to": "n017",
+      "role": "content_ref"
+    },
+    {
+      "id": "e061",
+      "kind": "role",
+      "from": "n033",
+      "to": "n005",
+      "role": "source_turn"
+    },
+    {
+      "id": "e062",
+      "kind": "role",
+      "from": "n034",
+      "to": "n002",
+      "role": "reporter"
+    },
+    {
+      "id": "e063",
+      "kind": "role",
+      "from": "n034",
+      "to": "n037",
+      "role": "content_ref"
+    },
+    {
+      "id": "e064",
+      "kind": "role",
+      "from": "n034",
+      "to": "n011",
+      "role": "source_turn"
+    },
+    {
+      "id": "e065",
+      "kind": "role",
+      "from": "n035",
+      "to": "n019",
+      "role": "effect_ref"
+    },
+    {
+      "id": "e066",
+      "kind": "role",
+      "from": "n035",
+      "to": "n006",
+      "role": "introduced_at"
+    },
+    {
+      "id": "e067",
+      "kind": "role",
+      "from": "n035",
+      "to": "n007",
+      "role": "reaffirmed_at"
+    },
+    {
+      "id": "e068",
+      "kind": "role",
+      "from": "n036",
+      "to": "n019",
+      "role": "owner_ref"
+    },
+    {
+      "id": "e069",
+      "kind": "role",
+      "from": "n036",
+      "to": "n006",
+      "role": "source_turn"
+    },
+    {
+      "id": "e070",
+      "kind": "role",
+      "from": "n036",
+      "to": "n080",
+      "role": "readings"
+    },
+    {
+      "id": "e071",
+      "kind": "role",
+      "from": "n036",
+      "to": "n081",
+      "role": "readings"
+    },
+    {
+      "id": "e072",
+      "kind": "role",
+      "from": "n037",
+      "to": "n002",
+      "role": "owner_ref"
+    },
+    {
+      "id": "e073",
+      "kind": "role",
+      "from": "n037",
+      "to": "n011",
+      "role": "source_turn"
+    },
+    {
+      "id": "e074",
+      "kind": "role",
+      "from": "n037",
+      "to": "n082",
+      "role": "readings"
+    },
+    {
+      "id": "e075",
+      "kind": "role",
+      "from": "n082",
+      "to": "n018",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e076",
+      "kind": "role",
+      "from": "n082",
+      "to": "n016",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e077",
+      "kind": "role",
+      "from": "n082",
+      "to": "n019",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e078",
+      "kind": "role",
+      "from": "n082",
+      "to": "n021",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e079",
+      "kind": "role",
+      "from": "n082",
+      "to": "n023",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e080",
+      "kind": "role",
+      "from": "n037",
+      "to": "n083",
+      "role": "readings"
+    },
+    {
+      "id": "e081",
+      "kind": "role",
+      "from": "n083",
+      "to": "n018",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e082",
+      "kind": "role",
+      "from": "n083",
+      "to": "n016",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e083",
+      "kind": "role",
+      "from": "n083",
+      "to": "n019",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e084",
+      "kind": "role",
+      "from": "n083",
+      "to": "n021",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e085",
+      "kind": "role",
+      "from": "n083",
+      "to": "n023",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e086",
+      "kind": "role",
+      "from": "n083",
+      "to": "n035",
+      "role": "included_fact_refs"
+    },
+    {
+      "id": "e087",
+      "kind": "object_origin",
+      "from": "n001",
+      "to": "n004",
+      "role": "origin"
+    },
+    {
+      "id": "e088",
+      "kind": "object_origin",
+      "from": "n001",
+      "to": "n007",
+      "role": "origin"
+    },
+    {
+      "id": "e089",
+      "kind": "object_origin",
+      "from": "n001",
+      "to": "n010",
+      "role": "origin"
+    },
+    {
+      "id": "e090",
+      "kind": "object_origin",
+      "from": "n002",
+      "to": "n005",
+      "role": "origin"
+    },
+    {
+      "id": "e091",
+      "kind": "object_origin",
+      "from": "n002",
+      "to": "n008",
+      "role": "origin"
+    },
+    {
+      "id": "e092",
+      "kind": "object_origin",
+      "from": "n002",
+      "to": "n011",
+      "role": "origin"
+    },
+    {
+      "id": "e093",
+      "kind": "object_origin",
+      "from": "n003",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e094",
+      "kind": "object_origin",
+      "from": "n003",
+      "to": "n009",
+      "role": "origin"
+    },
+    {
+      "id": "e095",
+      "kind": "object_origin",
+      "from": "n004",
+      "to": "n004",
+      "role": "origin"
+    },
+    {
+      "id": "e096",
+      "kind": "object_origin",
+      "from": "n005",
+      "to": "n005",
+      "role": "origin"
+    },
+    {
+      "id": "e097",
+      "kind": "object_origin",
+      "from": "n006",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e098",
+      "kind": "object_origin",
+      "from": "n007",
+      "to": "n007",
+      "role": "origin"
+    },
+    {
+      "id": "e099",
+      "kind": "object_origin",
+      "from": "n008",
+      "to": "n008",
+      "role": "origin"
+    },
+    {
+      "id": "e100",
+      "kind": "object_origin",
+      "from": "n009",
+      "to": "n009",
+      "role": "origin"
+    },
+    {
+      "id": "e101",
+      "kind": "object_origin",
+      "from": "n010",
+      "to": "n010",
+      "role": "origin"
+    },
+    {
+      "id": "e102",
+      "kind": "object_origin",
+      "from": "n011",
+      "to": "n011",
+      "role": "origin"
+    },
+    {
+      "id": "e103",
+      "kind": "object_origin",
+      "from": "n012",
+      "to": "n012",
+      "role": "origin"
+    },
+    {
+      "id": "e104",
+      "kind": "object_origin",
+      "from": "n013",
+      "to": "n013",
+      "role": "origin"
+    },
+    {
+      "id": "e105",
+      "kind": "object_origin",
+      "from": "n014",
+      "to": "n004",
+      "role": "origin"
+    },
+    {
+      "id": "e106",
+      "kind": "object_origin",
+      "from": "n014",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e107",
+      "kind": "object_origin",
+      "from": "n014",
+      "to": "n007",
+      "role": "origin"
+    },
+    {
+      "id": "e108",
+      "kind": "object_origin",
+      "from": "n015",
+      "to": "n004",
+      "role": "origin"
+    },
+    {
+      "id": "e109",
+      "kind": "object_origin",
+      "from": "n016",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e110",
+      "kind": "object_origin",
+      "from": "n017",
+      "to": "n004",
+      "role": "origin"
+    },
+    {
+      "id": "e111",
+      "kind": "object_origin",
+      "from": "n018",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e112",
+      "kind": "object_origin",
+      "from": "n019",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e113",
+      "kind": "object_origin",
+      "from": "n020",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e114",
+      "kind": "object_origin",
+      "from": "n021",
+      "to": "n009",
+      "role": "origin"
+    },
+    {
+      "id": "e115",
+      "kind": "object_origin",
+      "from": "n022",
+      "to": "n009",
+      "role": "origin"
+    },
+    {
+      "id": "e116",
+      "kind": "object_origin",
+      "from": "n023",
+      "to": "n009",
+      "role": "origin"
+    },
+    {
+      "id": "e117",
+      "kind": "object_origin",
+      "from": "n024",
+      "to": "n010",
+      "role": "origin"
+    },
+    {
+      "id": "e118",
+      "kind": "object_origin",
+      "from": "n024",
+      "to": "n012",
+      "role": "origin"
+    },
+    {
+      "id": "e119",
+      "kind": "object_origin",
+      "from": "n025",
+      "to": "n012",
+      "role": "origin"
+    },
+    {
+      "id": "e120",
+      "kind": "object_origin",
+      "from": "n026",
+      "to": "n010",
+      "role": "origin"
+    },
+    {
+      "id": "e121",
+      "kind": "object_origin",
+      "from": "n026",
+      "to": "n012",
+      "role": "origin"
+    },
+    {
+      "id": "e122",
+      "kind": "object_origin",
+      "from": "n027",
+      "to": "n010",
+      "role": "origin"
+    },
+    {
+      "id": "e123",
+      "kind": "object_origin",
+      "from": "n028",
+      "to": "n010",
+      "role": "origin"
+    },
+    {
+      "id": "e124",
+      "kind": "object_origin",
+      "from": "n028",
+      "to": "n012",
+      "role": "origin"
+    },
+    {
+      "id": "e125",
+      "kind": "object_origin",
+      "from": "n029",
+      "to": "n010",
+      "role": "origin"
+    },
+    {
+      "id": "e126",
+      "kind": "object_origin",
+      "from": "n030",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e127",
+      "kind": "object_origin",
+      "from": "n031",
+      "to": "n004",
+      "role": "origin"
+    },
+    {
+      "id": "e128",
+      "kind": "object_origin",
+      "from": "n032",
+      "to": "n007",
+      "role": "origin"
+    },
+    {
+      "id": "e129",
+      "kind": "object_origin",
+      "from": "n033",
+      "to": "n005",
+      "role": "origin"
+    },
+    {
+      "id": "e130",
+      "kind": "object_origin",
+      "from": "n034",
+      "to": "n011",
+      "role": "origin"
+    },
+    {
+      "id": "e131",
+      "kind": "object_origin",
+      "from": "n035",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e132",
+      "kind": "object_origin",
+      "from": "n035",
+      "to": "n007",
+      "role": "origin"
+    },
+    {
+      "id": "e133",
+      "kind": "object_origin",
+      "from": "n036",
+      "to": "n006",
+      "role": "origin"
+    },
+    {
+      "id": "e134",
+      "kind": "object_origin",
+      "from": "n036",
+      "to": "n012",
+      "role": "origin"
+    },
+    {
+      "id": "e135",
+      "kind": "object_origin",
+      "from": "n037",
+      "to": "n011",
+      "role": "origin"
+    },
+    {
+      "id": "e136",
+      "kind": "object_origin",
+      "from": "n037",
+      "to": "n012",
+      "role": "origin"
+    },
+    {
+      "id": "e137",
+      "kind": "role",
+      "from": "n038",
+      "to": "n015",
+      "role": "arguments.proposition_ref"
+    },
+    {
+      "id": "e138",
+      "kind": "fact_source",
+      "from": "n038",
+      "to": "n004",
+      "role": "source"
+    },
+    {
+      "id": "e139",
+      "kind": "role",
+      "from": "n039",
+      "to": "n001",
+      "role": "arguments.participant"
+    },
+    {
+      "id": "e140",
+      "kind": "role",
+      "from": "n039",
+      "to": "n015",
+      "role": "arguments.proposition"
+    },
+    {
+      "id": "e141",
+      "kind": "role",
+      "from": "n039",
+      "to": "n004",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e142",
+      "kind": "fact_source",
+      "from": "n039",
+      "to": "n004",
+      "role": "source"
+    },
+    {
+      "id": "e143",
+      "kind": "role",
+      "from": "n040",
+      "to": "n001",
+      "role": "arguments.participant"
+    },
+    {
+      "id": "e144",
+      "kind": "role",
+      "from": "n040",
+      "to": "n014",
+      "role": "arguments.target_context_id"
+    },
+    {
+      "id": "e145",
+      "kind": "role",
+      "from": "n040",
+      "to": "n017",
+      "role": "arguments.version_ref"
+    },
+    {
+      "id": "e146",
+      "kind": "fact_source",
+      "from": "n040",
+      "to": "n004",
+      "role": "source"
+    },
+    {
+      "id": "e147",
+      "kind": "role",
+      "from": "n041",
+      "to": "n033",
+      "role": "arguments.report_id"
+    },
+    {
+      "id": "e148",
+      "kind": "role",
+      "from": "n041",
+      "to": "n002",
+      "role": "arguments.reporter"
+    },
+    {
+      "id": "e149",
+      "kind": "role",
+      "from": "n041",
+      "to": "n001",
+      "role": "arguments.source"
+    },
+    {
+      "id": "e150",
+      "kind": "role",
+      "from": "n041",
+      "to": "n017",
+      "role": "arguments.content_ref"
+    },
+    {
+      "id": "e151",
+      "kind": "role",
+      "from": "n041",
+      "to": "n005",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e152",
+      "kind": "fact_source",
+      "from": "n041",
+      "to": "n005",
+      "role": "source"
+    },
+    {
+      "id": "e153",
+      "kind": "role",
+      "from": "n042",
+      "to": "n002",
+      "role": "arguments.participant"
+    },
+    {
+      "id": "e154",
+      "kind": "role",
+      "from": "n042",
+      "to": "n005",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e155",
+      "kind": "fact_source",
+      "from": "n042",
+      "to": "n005",
+      "role": "source"
+    },
+    {
+      "id": "e156",
+      "kind": "role",
+      "from": "n043",
+      "to": "n016",
+      "role": "arguments.proposition_ref"
+    },
+    {
+      "id": "e157",
+      "kind": "role",
+      "from": "n043",
+      "to": "n019",
+      "role": "arguments.observation_ref"
+    },
+    {
+      "id": "e158",
+      "kind": "fact_source",
+      "from": "n043",
+      "to": "n006",
+      "role": "source"
+    },
+    {
+      "id": "e159",
+      "kind": "role",
+      "from": "n044",
+      "to": "n003",
+      "role": "arguments.participant"
+    },
+    {
+      "id": "e160",
+      "kind": "role",
+      "from": "n044",
+      "to": "n016",
+      "role": "arguments.proposition"
+    },
+    {
+      "id": "e161",
+      "kind": "role",
+      "from": "n044",
+      "to": "n006",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e162",
+      "kind": "fact_source",
+      "from": "n044",
+      "to": "n006",
+      "role": "source"
+    },
+    {
+      "id": "e163",
+      "kind": "role",
+      "from": "n045",
+      "to": "n016",
+      "role": "arguments.proposition"
+    },
+    {
+      "id": "e164",
+      "kind": "role",
+      "from": "n045",
+      "to": "n019",
+      "role": "arguments.observation"
+    },
+    {
+      "id": "e165",
+      "kind": "fact_source",
+      "from": "n045",
+      "to": "n006",
+      "role": "source"
+    },
+    {
+      "id": "e166",
+      "kind": "role",
+      "from": "n046",
+      "to": "n019",
+      "role": "arguments.observation"
+    },
+    {
+      "id": "e167",
+      "kind": "role",
+      "from": "n046",
+      "to": "n020",
+      "role": "arguments.run"
+    },
+    {
+      "id": "e168",
+      "kind": "fact_source",
+      "from": "n046",
+      "to": "n006",
+      "role": "source"
+    },
+    {
+      "id": "e169",
+      "kind": "role",
+      "from": "n047",
+      "to": "n016",
+      "role": "arguments.proposition"
+    },
+    {
+      "id": "e170",
+      "kind": "role",
+      "from": "n047",
+      "to": "n019",
+      "role": "arguments.observation"
+    },
+    {
+      "id": "e171",
+      "kind": "role",
+      "from": "n047",
+      "to": "n020",
+      "role": "arguments.run"
+    },
+    {
+      "id": "e172",
+      "kind": "fact_source",
+      "from": "n047",
+      "to": "n006",
+      "role": "source"
+    },
+    {
+      "id": "e173",
+      "kind": "role",
+      "from": "n048",
+      "to": "n016",
+      "role": "arguments.proposition"
+    },
+    {
+      "id": "e174",
+      "kind": "fact_source",
+      "from": "n048",
+      "to": "n013",
+      "role": "source"
+    },
+    {
+      "id": "e175",
+      "kind": "role",
+      "from": "n049",
+      "to": "n030",
+      "role": "arguments.event_id"
+    },
+    {
+      "id": "e176",
+      "kind": "role",
+      "from": "n049",
+      "to": "n003",
+      "role": "arguments.author"
+    },
+    {
+      "id": "e177",
+      "kind": "role",
+      "from": "n049",
+      "to": "n001",
+      "role": "arguments.tracked_participant"
+    },
+    {
+      "id": "e178",
+      "kind": "role",
+      "from": "n049",
+      "to": "n014",
+      "role": "arguments.target_context_id"
+    },
+    {
+      "id": "e179",
+      "kind": "role",
+      "from": "n049",
+      "to": "n017",
+      "role": "arguments.old_version_ref"
+    },
+    {
+      "id": "e180",
+      "kind": "role",
+      "from": "n049",
+      "to": "n018",
+      "role": "arguments.proposed_replacement_ref"
+    },
+    {
+      "id": "e181",
+      "kind": "role",
+      "from": "n049",
+      "to": "n006",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e182",
+      "kind": "fact_source",
+      "from": "n049",
+      "to": "n006",
+      "role": "source"
+    },
+    {
+      "id": "e183",
+      "kind": "role",
+      "from": "n050",
+      "to": "n035",
+      "role": "arguments.question"
+    },
+    {
+      "id": "e184",
+      "kind": "fact_source",
+      "from": "n050",
+      "to": "n006",
+      "role": "source"
+    },
+    {
+      "id": "e185",
+      "kind": "role",
+      "from": "n051",
+      "to": "n035",
+      "role": "arguments.question"
+    },
+    {
+      "id": "e186",
+      "kind": "role",
+      "from": "n051",
+      "to": "n019",
+      "role": "arguments.effect"
+    },
+    {
+      "id": "e187",
+      "kind": "fact_source",
+      "from": "n051",
+      "to": "n006",
+      "role": "source"
+    },
+    {
+      "id": "e188",
+      "kind": "role",
+      "from": "n052",
+      "to": "n036",
+      "role": "arguments.set_id"
+    },
+    {
+      "id": "e189",
+      "kind": "role",
+      "from": "n052",
+      "to": "n019",
+      "role": "arguments.owner_ref"
+    },
+    {
+      "id": "e190",
+      "kind": "fact_source",
+      "from": "n052",
+      "to": "n012",
+      "role": "source"
+    },
+    {
+      "id": "e191",
+      "kind": "role",
+      "from": "n053",
+      "to": "n032",
+      "role": "arguments.update_id"
+    },
+    {
+      "id": "e192",
+      "kind": "role",
+      "from": "n053",
+      "to": "n001",
+      "role": "arguments.participant"
+    },
+    {
+      "id": "e193",
+      "kind": "role",
+      "from": "n053",
+      "to": "n014",
+      "role": "arguments.target_context_id"
+    },
+    {
+      "id": "e194",
+      "kind": "role",
+      "from": "n053",
+      "to": "n017",
+      "role": "arguments.prior_version_ref"
+    },
+    {
+      "id": "e195",
+      "kind": "role",
+      "from": "n053",
+      "to": "n018",
+      "role": "arguments.new_version_ref"
+    },
+    {
+      "id": "e196",
+      "kind": "fact_source",
+      "from": "n053",
+      "to": "n007",
+      "role": "source"
+    },
+    {
+      "id": "e197",
+      "kind": "role",
+      "from": "n054",
+      "to": "n032",
+      "role": "arguments.update_id"
+    },
+    {
+      "id": "e198",
+      "kind": "role",
+      "from": "n054",
+      "to": "n007",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e199",
+      "kind": "fact_source",
+      "from": "n054",
+      "to": "n007",
+      "role": "source"
+    },
+    {
+      "id": "e200",
+      "kind": "role",
+      "from": "n055",
+      "to": "n032",
+      "role": "arguments.update_id"
+    },
+    {
+      "id": "e201",
+      "kind": "role",
+      "from": "n055",
+      "to": "n030",
+      "role": "arguments.correction_ref"
+    },
+    {
+      "id": "e202",
+      "kind": "fact_source",
+      "from": "n055",
+      "to": "n007",
+      "role": "source"
+    },
+    {
+      "id": "e203",
+      "kind": "role",
+      "from": "n056",
+      "to": "n035",
+      "role": "arguments.question"
+    },
+    {
+      "id": "e204",
+      "kind": "role",
+      "from": "n056",
+      "to": "n007",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e205",
+      "kind": "fact_source",
+      "from": "n056",
+      "to": "n007",
+      "role": "source"
+    },
+    {
+      "id": "e206",
+      "kind": "role",
+      "from": "n057",
+      "to": "n002",
+      "role": "arguments.participant"
+    },
+    {
+      "id": "e207",
+      "kind": "role",
+      "from": "n057",
+      "to": "n017",
+      "role": "arguments.target"
+    },
+    {
+      "id": "e208",
+      "kind": "fact_source",
+      "from": "n057",
+      "to": "n008",
+      "role": "source"
+    },
+    {
+      "id": "e209",
+      "kind": "role",
+      "from": "n058",
+      "to": "n002",
+      "role": "arguments.participant"
+    },
+    {
+      "id": "e210",
+      "kind": "role",
+      "from": "n058",
+      "to": "n008",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e211",
+      "kind": "fact_source",
+      "from": "n058",
+      "to": "n008",
+      "role": "source"
+    },
+    {
+      "id": "e212",
+      "kind": "role",
+      "from": "n059",
+      "to": "n021",
+      "role": "arguments.export"
+    },
+    {
+      "id": "e213",
+      "kind": "role",
+      "from": "n059",
+      "to": "n009",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e214",
+      "kind": "fact_source",
+      "from": "n059",
+      "to": "n009",
+      "role": "source"
+    },
+    {
+      "id": "e215",
+      "kind": "role",
+      "from": "n060",
+      "to": "n022",
+      "role": "arguments.aspect"
+    },
+    {
+      "id": "e216",
+      "kind": "role",
+      "from": "n060",
+      "to": "n019",
+      "role": "arguments.observation"
+    },
+    {
+      "id": "e217",
+      "kind": "fact_source",
+      "from": "n060",
+      "to": "n009",
+      "role": "source"
+    },
+    {
+      "id": "e218",
+      "kind": "role",
+      "from": "n061",
+      "to": "n023",
+      "role": "arguments.qualification"
+    },
+    {
+      "id": "e219",
+      "kind": "role",
+      "from": "n061",
+      "to": "n016",
+      "role": "arguments.proposition"
+    },
+    {
+      "id": "e220",
+      "kind": "fact_source",
+      "from": "n061",
+      "to": "n009",
+      "role": "source"
+    },
+    {
+      "id": "e221",
+      "kind": "role",
+      "from": "n062",
+      "to": "n023",
+      "role": "arguments.qualification"
+    },
+    {
+      "id": "e222",
+      "kind": "role",
+      "from": "n062",
+      "to": "n019",
+      "role": "arguments.observation"
+    },
+    {
+      "id": "e223",
+      "kind": "fact_source",
+      "from": "n062",
+      "to": "n009",
+      "role": "source"
+    },
+    {
+      "id": "e224",
+      "kind": "role",
+      "from": "n063",
+      "to": "n023",
+      "role": "arguments.qualification"
+    },
+    {
+      "id": "e225",
+      "kind": "role",
+      "from": "n063",
+      "to": "n021",
+      "role": "arguments.export"
+    },
+    {
+      "id": "e226",
+      "kind": "fact_source",
+      "from": "n063",
+      "to": "n009",
+      "role": "source"
+    },
+    {
+      "id": "e227",
+      "kind": "role",
+      "from": "n064",
+      "to": "n017",
+      "role": "arguments.version_ref"
+    },
+    {
+      "id": "e228",
+      "kind": "fact_source",
+      "from": "n064",
+      "to": "n010",
+      "role": "source"
+    },
+    {
+      "id": "e229",
+      "kind": "role",
+      "from": "n065",
+      "to": "n024",
+      "role": "arguments.mention"
+    },
+    {
+      "id": "e230",
+      "kind": "role",
+      "from": "n065",
+      "to": "n019",
+      "role": "arguments.context"
+    },
+    {
+      "id": "e231",
+      "kind": "fact_source",
+      "from": "n065",
+      "to": "n012",
+      "role": "source"
+    },
+    {
+      "id": "e232",
+      "kind": "role",
+      "from": "n066",
+      "to": "n024",
+      "role": "arguments.mention"
+    },
+    {
+      "id": "e233",
+      "kind": "role",
+      "from": "n066",
+      "to": "n026",
+      "role": "arguments.alternative_set"
+    },
+    {
+      "id": "e234",
+      "kind": "fact_source",
+      "from": "n066",
+      "to": "n012",
+      "role": "source"
+    },
+    {
+      "id": "e235",
+      "kind": "role",
+      "from": "n067",
+      "to": "n026",
+      "role": "arguments.set_id"
+    },
+    {
+      "id": "e236",
+      "kind": "role",
+      "from": "n067",
+      "to": "n024",
+      "role": "arguments.owner_ref"
+    },
+    {
+      "id": "e237",
+      "kind": "fact_source",
+      "from": "n067",
+      "to": "n012",
+      "role": "source"
+    },
+    {
+      "id": "e238",
+      "kind": "role",
+      "from": "n068",
+      "to": "n028",
+      "role": "arguments.set_id"
+    },
+    {
+      "id": "e239",
+      "kind": "role",
+      "from": "n068",
+      "to": "n027",
+      "role": "arguments.owner_ref"
+    },
+    {
+      "id": "e240",
+      "kind": "fact_source",
+      "from": "n068",
+      "to": "n012",
+      "role": "source"
+    },
+    {
+      "id": "e241",
+      "kind": "role",
+      "from": "n069",
+      "to": "n001",
+      "role": "arguments.holder"
+    },
+    {
+      "id": "e242",
+      "kind": "role",
+      "from": "n069",
+      "to": "n027",
+      "role": "arguments.status_id"
+    },
+    {
+      "id": "e243",
+      "kind": "role",
+      "from": "n069",
+      "to": "n024",
+      "role": "arguments.target"
+    },
+    {
+      "id": "e244",
+      "kind": "fact_source",
+      "from": "n069",
+      "to": "n010",
+      "role": "source"
+    },
+    {
+      "id": "e245",
+      "kind": "role",
+      "from": "n070",
+      "to": "n029",
+      "role": "arguments.id"
+    },
+    {
+      "id": "e246",
+      "kind": "role",
+      "from": "n070",
+      "to": "n027",
+      "role": "arguments.status_ref"
+    },
+    {
+      "id": "e247",
+      "kind": "role",
+      "from": "n070",
+      "to": "n021",
+      "role": "arguments.evidence_ref"
+    },
+    {
+      "id": "e248",
+      "kind": "fact_source",
+      "from": "n070",
+      "to": "n010",
+      "role": "source"
+    },
+    {
+      "id": "e249",
+      "kind": "role",
+      "from": "n071",
+      "to": "n037",
+      "role": "arguments.set_id"
+    },
+    {
+      "id": "e250",
+      "kind": "role",
+      "from": "n071",
+      "to": "n002",
+      "role": "arguments.owner_ref"
+    },
+    {
+      "id": "e251",
+      "kind": "fact_source",
+      "from": "n071",
+      "to": "n012",
+      "role": "source"
+    },
+    {
+      "id": "e252",
+      "kind": "role",
+      "from": "n072",
+      "to": "n002",
+      "role": "arguments.participant"
+    },
+    {
+      "id": "e253",
+      "kind": "role",
+      "from": "n072",
+      "to": "n037",
+      "role": "arguments.current_referent_set"
+    },
+    {
+      "id": "e254",
+      "kind": "role",
+      "from": "n072",
+      "to": "n011",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e255",
+      "kind": "fact_source",
+      "from": "n072",
+      "to": "n011",
+      "role": "source"
+    },
+    {
+      "id": "e256",
+      "kind": "role",
+      "from": "n073",
+      "to": "n037",
+      "role": "arguments.current_referent_set"
+    },
+    {
+      "id": "e257",
+      "kind": "role",
+      "from": "n073",
+      "to": "n017",
+      "role": "arguments.excluded_version_ref"
+    },
+    {
+      "id": "e258",
+      "kind": "fact_source",
+      "from": "n073",
+      "to": "n011",
+      "role": "source"
+    },
+    {
+      "id": "e259",
+      "kind": "role",
+      "from": "n074",
+      "to": "n002",
+      "role": "arguments.participant"
+    },
+    {
+      "id": "e260",
+      "kind": "role",
+      "from": "n074",
+      "to": "n037",
+      "role": "arguments.target"
+    },
+    {
+      "id": "e261",
+      "kind": "fact_source",
+      "from": "n074",
+      "to": "n011",
+      "role": "source"
+    },
+    {
+      "id": "e262",
+      "kind": "role",
+      "from": "n075",
+      "to": "n034",
+      "role": "arguments.report_id"
+    },
+    {
+      "id": "e263",
+      "kind": "role",
+      "from": "n075",
+      "to": "n002",
+      "role": "arguments.reporter"
+    },
+    {
+      "id": "e264",
+      "kind": "role",
+      "from": "n075",
+      "to": "n037",
+      "role": "arguments.content_ref"
+    },
+    {
+      "id": "e265",
+      "kind": "role",
+      "from": "n075",
+      "to": "n011",
+      "role": "arguments.source_turn"
+    },
+    {
+      "id": "e266",
+      "kind": "fact_source",
+      "from": "n075",
+      "to": "n011",
+      "role": "source"
+    }
+  ]
+}
