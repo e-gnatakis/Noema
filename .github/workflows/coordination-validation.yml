@@ -8,6 +8,7 @@ on:
       - "experiments/discourse-01/**"
       - "experiments/discourse-02/**"
       - "experiments/discourse-03/**"
+      - "experiments/discourse-04/**"
       - "tools/noema_sx02_validate.py"
       - ".github/workflows/coordination-validation.yml"
 permissions:
@@ -49,3 +50,6 @@ jobs:
 
       - run: python experiments/discourse-03/freeze_js_event_reference.py | cmp - experiments/discourse-03/event-js-reference.json
       - run: node --test experiments/discourse-03/test_event_decoder.mjs
+
+      - run: python experiments/discourse-04/freeze_stance_vectors.py | cmp - experiments/discourse-04/stance-vectors.json
+      - run: PYTHONPATH=. python -m unittest discover -s experiments/discourse-04 -v
