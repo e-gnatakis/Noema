@@ -56,6 +56,8 @@ python -m unittest discover -s experiments/coordination-03 -v
 | [Compact wire 0.1](experiments/language/compact-wire/README.md) | Validate, encode and decode a declared subset of typed Run 002 messages; batch transport and canonical roundtrip checks |
 | [Human-readable inspection](experiments/language/compact-wire/README.md#optional-human-readable-inspection) | Render a validated target or decoded packet with attribution, references, scope, quantities and alternatives |
 | [Coordination 0.3](experiments/coordination-03/README.md) | Bounded quote-aware UTF-8 request/reply codec, exact correlation and deterministic example |
+| [Two-turn evidence diagnostic](experiments/coordination-03/heldout/README.md) | Frozen comparison cases involving correction, disputed evidence and ambiguous units; model results not implied by the test package |
+| [Corrected two-turn screen](experiments/coordination-03/heldout-v02/README.md) | Actual synthetic coordination exchanges with corrections, dependency boundaries, failures and explicit review limits |
 | [Run 002 tooling](experiments/language/run-002/README.md) | Prepare, capture, validate and structurally score controlled decoder experiments |
 
 Deterministic wire roundtrip and human rendering are implemented, but are not the same as independently reconstructing meaning from arbitrary text. Coordination does not give agents authority to act.

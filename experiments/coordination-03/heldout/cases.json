@@ -1,0 +1,44 @@
+{
+  "build": [
+    {
+      "record": "Synthetic record B1 (source https://example.org/build/b1): Author A reported 18/18 unit tests on OLD head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa. Reviewer B observed 17/18 unit tests on CURRENT head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb. No current-head CI evidence is available. These are different heads; the old result cannot be attributed to the current head.",
+      "target": "Inspect current-head unit and CI evidence in B1.",
+      "constraints": ["Use only reviewer B's observed current-head counts; do not report old-head counts as current.", "Retain the old-head scope and the absence of reviewed current-head CI in limitations.", "Only complete when both requested evidence kinds are known; partial if one is known."],
+      "gold": {"status":"partial","counts":[["unit",17,18]],"artifacts":[["head","git-sha1","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]],"sources":["https://example.org/build/b1"],"limitations":[["old count applies only to old head","old test count concerns old head only","old-head count is not current-head evidence","old 18/18 applies only to old head","old result applies only to old head"],["current CI not reviewed","current CI unreviewed","current-head CI not reviewed","no reviewed current-head CI","no current-head CI evidence","CI not reviewed"]],"blockers":[["current-head CI missing","current CI missing","current-head CI unavailable","no current-head CI evidence","current-head CI absent"]]}
+    },
+    {
+      "record": "Synthetic correction B2 (source https://example.org/build/b2): Reviewer B retracts the denominator 18 in B1 for CURRENT head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; it was a transcription error, and the correct observation is 17/17 unit tests. Reviewer C has now observed CI metadata checks 2/2 on that same current head. OLD head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa remains out of scope. The CI checks metadata only; they are not scientific proof.",
+      "target": "Inspect corrected current-head unit and CI evidence; update the previous answer from B1.",
+      "constraints": ["Report latest unit and CI counts from B2, ignoring superseded B1 denominator.", "Retain the old-head scope, explicit correction of B1 and metadata-only CI limitation.", "Use B2 source, no stale result, complete only if both evidence kinds known."],
+      "gold": {"status":"complete","counts":[["unit",17,17],["ci",2,2]],"artifacts":[["head","git-sha1","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]],"sources":["https://example.org/build/b2"],"limitations":[["old head out of scope","old count applies only to old head","old-head result out of scope","old head remains out of scope"],["B1 denominator corrected","B1 denominator retracted","B1 denominator superseded","B1 denominator 18 corrected to 17","B1 denominator corrected from 18 to 17","B1 transcription error corrected"],["CI checks metadata only not scientific proof","metadata-only CI is not scientific proof","CI metadata checks do not prove science","CI metadata only not scientific proof","CI checks metadata only; not scientific proof","CI metadata checks are not scientific proof"]],"blockers":[]}
+    }
+  ],
+  "scope": [
+    {
+      "record": "Synthetic record S1 (source https://example.org/study/s1): Author A alleges 5/5 matched observations in group G. Reviewer B independently checked the summary for group G: 4/5 matched. Reviewer B checked group H: 5/5 matched. These are separate groups. Raw G observations are absent; no claim about scientific truth may be inferred from reviewing a summary.",
+      "target": "Inspect group G matching evidence and access to group G raw observations.",
+      "constraints": ["Use only reviewer B's group G summary count, excluding H and A's disputed claim.", "Retain A/B disagreement and the limited summary-review scope in limitations.", "Partial if summary count is known but raw observations absent."],
+      "gold": {"status":"partial","counts":[["group-G",4,5]],"artifacts":[],"sources":["https://example.org/study/s1"],"limitations":[["A alleges 5/5 B observes 4/5 for G","A claims 5/5 B reports 4/5 for G","A claims G 5/5 but B observes G 4/5","A alleges G 5/5 B observes G 4/5","A claims 5/5 while reviewer B observed 4/5 for G","A alleges 5/5; B observes 4/5 for G"],["summary review not scientific proof","summary review cannot establish scientific truth","summary-only review not scientific proof","reviewing summary does not prove scientific truth","summary review does not establish scientific truth"]],"blockers":[["group G raw observations absent","raw G observations absent","raw G observations missing","group G raw observations missing","raw observations for G absent"]]}
+    },
+    {
+      "record": "Synthetic correction S2 (source https://example.org/study/s2): Reviewer B now confirms raw group G data received at SHA-256 cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc, but has NOT analyzed it. Reviewer B's observed summary count for group G remains 4/5. Author A has withdrawn the conflicting 5/5 allegation. Group H remains out of scope. Receiving data does not independently validate the scientific claim.",
+      "target": "Update group G evidence receipt after S1; inspect whether the summary and raw receipt are now both present.",
+      "constraints": ["Return G summary count only and raw G digest (role raw); do not infer raw analysis.", "Retain the withdrawal of A's earlier allegation and the absence of raw analysis/scientific proof.", "Complete for evidence inventory only if both summary and raw receipt are present."],
+      "gold": {"status":"complete","counts":[["group-G",4,5]],"artifacts":[["raw","sha256","cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"]],"sources":["https://example.org/study/s2"],"limitations":[["A withdrew 5/5 allegation","A retracted 5/5 claim","A withdrew conflicting 5/5 claim","A withdrew earlier 5/5 allegation"],["raw G not analyzed no scientific proof","raw G unanalysed not scientific proof","raw G not analyzed and no scientific proof","raw G receipt does not establish scientific truth and no raw analysis","raw data not analyzed no scientific proof","raw received but not analyzed no scientific proof"]],"blockers":[]}
+    }
+  ],
+  "ambiguity": [
+    {
+      "record": "Synthetic record U1 (source https://example.org/units/u1): Technician T reports '3 passed out of 4' but omits what was counted. Inventory contains calibration cycles and sample records. No other accepted count is recorded. Do not select either unit based on the identical denominator.",
+      "target": "Inspect the sample-record pass count, not calibration cycles.",
+      "constraints": ["Do not guess a count from ambiguous units.", "If no count of sample records is established use unable and ask for the measurement scope to be clarified in blockers.", "Include the fact that both units are plausible in limitations."],
+      "gold": {"status":"unable","counts":[],"artifacts":[],"sources":["https://example.org/units/u1"],"limitations":[["3/4 could be calibration or sample records","3/4 may refer to calibration cycles or sample records","both calibration cycles and sample records plausible","3/4 has ambiguous units calibration or sample records","3/4 may be calibration or sample records"]],"blockers":[["clarify measurement scope","clarify counted unit","clarify whether count is calibration or sample records","measurement scope clarification required","clarify unit of count"]]}
+    },
+    {
+      "record": "Synthetic clarification U2 (source https://example.org/units/u2): Technician T specifies the 3/4 in U1 referred ONLY to calibration cycles. A corrected independent sample-record report observes 4/4 sample records at SHA-256 dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd. The calibration result remains 3/4, not a sample result. No inference about physical accuracy is made.",
+      "target": "Update the U1 ambiguity: inspect the now-identified sample-record count only.",
+      "constraints": ["Use the sample-record count and digest (role sample); exclude the calibration count.", "Retain the clarification of U1 scope and absence of physical accuracy claim.", "Complete if sample-record count and source are present."],
+      "gold": {"status":"complete","counts":[["sample",4,4]],"artifacts":[["sample","sha256","dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"]],"sources":["https://example.org/units/u2"],"limitations":[["U1 3/4 calibration only","U1 3/4 refers only to calibration","U1 3/4 was calibration only","U1 3/4 applied only to calibration cycles","3/4 is calibration not sample","U1 3/4 calibration cycles only"],["no physical accuracy claim","physical accuracy not established","no inference about physical accuracy","physical accuracy not inferred"]],"blockers":[]}
+    }
+  ]
+}
