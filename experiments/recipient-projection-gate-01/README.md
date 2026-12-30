@@ -164,3 +164,47 @@ must separately retain the original independent digest and input bytes,
 and must not substitute old trusted inputs or treat a receipt as a
 permission. There are no network calls, new dependencies or new
 license grants.
+
+## Optional selected CI-run routing coherence (experimental)
+
+The fixed generic gate deliberately compares the caller's expected decision;
+it does not infer a review route. For one selected GitHub Actions workflow
+run, the additive Python API in `ci_routing_policy.py` checks the caller's
+decision against a separately pinned raw CI-state snapshot:
+
+    check_ci_route(reply_raw, contract_raw, expected_contract_sha256,
+                   ci_state_raw=state_raw, expected_ci_state_sha256=state_pin)
+
+The state is strict bounded JSON (4 KiB) with exactly
+`profile` (`NOEMA-CI-ROUTING-STATE/0.1`), `repo`, `pr`, `head`, `run_id`,
+`run_status` and `run_conclusion`. Repository name, positive safe-integer
+IDs, and lowercase 40-hex head are checked. The caller selects the snapshot
+and supplies both independent raw pins; the policy checks the state pin
+before parsing. The generic contract's `pins` object must equal the six
+state fields other than profile exactly; `gate_context` is unsupported
+by this opt-in profile.
+
+The bounded routing table is:
+
+| run status | conclusion | derived decision |
+| --- | --- | --- |
+| queued or in_progress | null | WAIT_FOR_CURRENT_HEAD_CI |
+| completed | failure | HOLD_CURRENT_HEAD_GATE |
+| completed | success | READY_FOR_REVIEW |
+
+Other status/conclusion pairs are refused. The existing generic checks still
+apply. A generic BOUND_MATCH may appear as a nested diagnostic on an outer
+REFUSE if the trusted caller chose the wrong decision or a different tuple.
+Only POLICY_BOUND_MATCH is success for this extra policy; it grants no
+authorization and produces no upgraded receipt. The previous generic API,
+legacy behavior, and receipt bytes are unchanged.
+
+The word CURRENT in the decision labels is a routing convention, not a
+claim that the source is current: the caller must determine freshness,
+source authenticity, relevant workflow(s), head, and run attempt separately.
+This profile checks one reported run, not all CI, source identity,
+attempt-specific uniqueness, correctness of claim content, scientific truth,
+or permission to merge. A historical state can match under its own correctly
+selected pins; that is not rollback prevention. Recompute the extra policy
+using independently retained state, contract, and reply bytes rather than
+trusting a saved generic receipt.
