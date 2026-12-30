@@ -46,6 +46,33 @@ class QueryTests(unittest.TestCase):
         with patch('projection_gate.strict',side_effect=AssertionError('parse before trusted pin')):
             self.assertEqual(q.preflight(c+b' ',h)['reason'],'CONTRACT_PIN_MISMATCH');self.assertEqual(q.check(enc(r),c+b' ',h)['reason'],'CONTRACT_PIN_MISMATCH')
         r['request']['contract_sha256']='0'*64;self.assertEqual(q.check(enc(r),c,h)['reason'],'REQUEST_BINDING_MISMATCH')
+    def test_preflight_checks_bound_reply_byte_budget(self):
+        c,_,_=query_fixture();contract=gate.strict(c)
+        for i in range(7):contract['expected_projection']['pins'][f'pad{i}']='a'*8192
+        contract['expected_projection']['pins']['tail']=''
+        compact=lambda obj:json.dumps(obj,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf-8')
+        pad=gate.MAX_BYTES-len(compact(contract))
+        for trim,ok in [(0,False),(30,False),(31,True),(32,True)]:
+            with self.subTest(trim=trim):
+                contract['expected_projection']['pins']['tail']='b'*(pad-trim)
+                raw=compact(contract);h=digest(raw);reply=compact({'request':{'task_id':contract['task_id'],'contract_sha256':h},'projection':contract['expected_projection']})
+                pre=q.preflight(raw,h);check=q.check(reply,raw,h)
+                self.assertEqual(pre['valid'],ok)
+                self.assertTrue(pre['contract_pin_matched'])
+                self.assertEqual(pre['reason'],None if ok else 'EXPECTED_REPLY_LIMIT')
+                self.assertEqual(check['status'],'BOUND_MATCH' if ok else 'REFUSE')
+                self.assertTrue(all(pre[k] is False for k in ('authorization_established','producer_authenticated','truth_verified')))
+    def test_preflight_checks_bound_reply_token_budget(self):
+        raw,_,_=query_fixture();contract=gate.strict(raw)
+        compact=lambda obj:json.dumps(obj,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf-8')
+        for n in (8128,8129,8130,8131,8132):
+            with self.subTest(n=n):
+                contract['expected_projection']['pins']['tokens']=[0]*n
+                raw=compact(contract);h=digest(raw);reply=compact({'request':{'task_id':contract['task_id'],'contract_sha256':h},'projection':contract['expected_projection']})
+                pre=q.preflight(raw,h);check=q.check(reply,raw,h)
+                self.assertEqual(pre['valid'],n<=8128)
+                self.assertEqual(pre['reason'],None if n<=8128 else 'EXPECTED_REPLY_LIMIT' if n<=8131 else 'INVALID_TRUSTED_CONTRACT')
+                self.assertEqual(check['status'],'BOUND_MATCH' if n<=8128 else 'REFUSE')
     def test_receipt_separation_and_exact_bytes(self):
         c,h,r=query_fixture();raw=enc(r);ar=q.make_receipt(raw,c,h);self.assertIsNotNone(ar);self.assertEqual(q.verify_receipt(ar,raw,c,h),ar);self.assertIsNone(old_receipt.verify_receipt(ar,raw,c,h));self.assertIsNone(q.verify_receipt(ar,raw+b' ',c,h));self.assertIsNone(q.verify_receipt(ar+b' ',raw,c,h))
     def test_cli_preflight_and_check(self):
