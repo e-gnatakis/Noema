@@ -208,3 +208,73 @@ or permission to merge. A historical state can match under its own correctly
 selected pins; that is not rollback prevention. Recompute the extra policy
 using independently retained state, contract, and reply bytes rather than
 trusting a saved generic receipt.
+
+## Optional single-source line locator coherence (experimental)
+
+The generic gate compares `gate_context` as opaque exact-valued data. It
+does not check whether a reported claim's source locator points to the
+separately intended file bytes or line range. Direct URL fragments such as
+`#L2` remain outside the existing evidence URL grammar. Do not repair those
+URLs or reinterpret the old gate result as a locator check.
+
+The additive Python API in `line_locator_policy.py` runs the **unchanged**
+generic request-bound check first, then checks one separately selected
+source/locator state:
+
+    check_line_locator(reply_raw, contract_raw, expected_contract_sha256,
+                       locator_state_raw=locator_state_raw,
+                       expected_locator_state_sha256=locator_state_pin,
+                       source_raw=source_raw)
+
+The caller independently retains the raw contract pin and the raw,
+strict UTF-8 JSON locator-state pin; the received projection cannot supply
+either. The separately selected state is at most 4 KiB, with exactly:
+
+| Field | Meaning |
+| --- | --- |
+| `profile` | `NOEMA-LINE-LOCATOR-STATE/0.1` |
+| `claim_id` | Existing native claim identifier |
+| `source_url` | Existing native whole-document HTTPS evidence URL |
+| `source_blob_sha1` | Lowercase 40-hex Git blob-format digest of the bytes |
+| `source_sha256` | Lowercase 64-hex SHA-256 of exact source bytes |
+| `line_start`, `line_end` | One-based inclusive integer range (not booleans) |
+| `excerpt_sha256` | Lowercase 64-hex SHA-256 of the exact selected bytes |
+
+The already-matching projection must contain exactly
+`gate_context={"evidence_locator": {...}}` for this policy, with the
+seven locator fields (all fields of the state other than profile), equal
+including types to the independently pinned state. The specified claim
+must exist exactly once and its evidence list must include the same
+source URL. No URL nor filesystem path is opened by the policy.
+
+`source_raw` is a caller-selected immutable `bytes` value, nonempty,
+bounded to 1,000,000 bytes, and must decode as UTF-8. Both full-source
+digests must agree with the state. Git blob-format SHA-1 is the hash of
+`b"blob " + ASCII_decimal_byte_length + b"\0" + source_raw`; this is
+an additional content-format identifier, not authentication or a substitute
+for the SHA-256 pin. A source may be provided without a Git checkout.
+Line boundaries are **LF bytes**, not Unicode display wrapping;
+CR before LF is kept, a bare CR is not a line separator, and an
+unterminated final line is valid. A terminal LF does not create an
+extra empty line. At most 100 inclusive lines are permitted. Every byte
+in the requested slice, including any terminal LF and CR, is hashed
+without normalization or decoding/re-encoding.
+
+Only `LOCATOR_BOUND_MATCH` is success for this opt-in locator policy.
+An outer REFUSE may contain a generic BOUND_MATCH diagnostic, and an
+ordinary generic receipt for the opaque projection may still reverify.
+Do not treat either as locator success. The policy does not issue a
+replacement receipt, disclose the excerpt text or alter the native
+grammar, generic gate API, legacy mode, or archival receipt format.
+Recheck with independently retained state/contract pins and the same
+caller-selected source bytes, not a received diagnostic.
+
+The synthetic source tests deliberately include a reported claim that is
+not supported by the selected synthetic paragraph. The locator still
+matches the exact byte range. This is intentional evidence of the
+**semantic boundary**: a byte match does not establish that the text
+supports the claim, that the claim is true, that the URL published those
+bytes, or that the source is current, authentic, licensed for reuse or
+scientifically verified. Historical bytes can match under their own trusted
+pins; this does not prevent rollback. No authority follows, no external
+data is fetched, and no new license grant is implied.
