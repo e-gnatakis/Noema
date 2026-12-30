@@ -298,3 +298,11 @@ or semantic entailment check. There is no aggregate receipt. Historical
 pairs may still match; no source/currentness/authorship, scientific truth,
 authorization or publication is established. Tests use synthetic sources
 and independently pinned synthetic contracts only.
+
+### Opt-in query-reference policy (experimental)
+
+`query_reference_policy.py` adds a **separate** contract, result and receipt profile for exact opaque HTTPS evidence references containing a bounded query. It does not change the existing generic checker, legacy audit, locator contracts or original receipts. A caller must explicitly select the new profile and independently pin the exact contract before requesting any response. `preflight` checks the trusted contract before dispatch, and `check` checks the request binding and exact projection. `make_receipt` and `verify_receipt` bind exact raw bytes under their own separate receipt profile.
+
+The narrow ASCII lexical grammar is a nonempty `key=value` list separated by `&`, with unreserved ASCII keys, values containing unreserved ASCII or well-formed percent escapes decoding to UTF-8, max 1024 query characters; case-folded duplicate keys, fragments, multiple literal `?`, raw `+`, credentials in authority, a conservative list of credential-like parameter names, and decoded control/format characters are rejected. Query spelling and order remain exact; no sorting, normalization, double-decode, network request, redirect, canonicalization, or semantic URL equivalence is inferred. Encoded delimiters remain opaque. **Lexical validation cannot determine if a URL is public, non-secret, safe to dereference, or authentic.** The caller must independently verify a reference is non-secret and appropriate to share; never put credential-bearing URLs in a contract or archive. Do not fetch a URL based on this check. A stricter per-application endpoint/key allowlist belongs in the caller's policy.
+
+Example CLI: `python query_reference_policy.py preflight --contract contract.json --expected-contract-sha256 <independently retained digest>`; use `check` with the actual reply JSON on stdin. The original CLI remains unmodified. Result and receipts remain consistency checks with all authorization, producer authentication and truth flags false. This pragmatic query profile is not a general RFC URL parser or a native NOEMA grammar update.

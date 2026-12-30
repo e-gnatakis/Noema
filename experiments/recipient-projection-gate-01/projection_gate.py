@@ -112,7 +112,7 @@ def opaque(v):
     else:
         need(type(v) in (int,bool,type(None)), "OPAQUE_TYPE")
 
-def projection(v):
+def _projection(v, evidence_validator):
     need(type(v) is dict and set(v) in (ROOT,ROOT|{"gate_context"}), "ROOT_SHAPE")
     need(type(v["decision"]) is str and DECISION.fullmatch(v["decision"]) is not None, "DECISION_ENUM")
     need(v["merge_authorized"] is False and v["scientific_truth_established"] is False, "AUTHORITY_FLAGS")
@@ -145,12 +145,20 @@ def projection(v):
         need(type(es) is list and 1<=len(es)<=16,"EVIDENCE_SHAPE")
         for e in es:
             atom(e)
-            discourse.lex.url(e)
+            evidence_validator(e)
         need(len(set(es))==len(es),"DUPLICATE_EVIDENCE")
+
+def projection(v):
+    return _projection(v, discourse.lex.url)
 
 def check(reply_raw, contract_raw, expected_contract_sha256, *, legacy=False):
     """Independently pinned caller contract; legacy audit is explicit, never a fallback."""
-    result={"format":RESULT,"status":"REFUSE","reason":None,"contract_pin_matched":False,
+    return _check(reply_raw, contract_raw, expected_contract_sha256, legacy=legacy,
+                  contract_profile=PROFILE, result_profile=RESULT, validate_projection=projection)
+
+def _check(reply_raw, contract_raw, expected_contract_sha256, *, legacy, contract_profile,
+           result_profile, validate_projection):
+    result={"format":result_profile,"status":"REFUSE","reason":None,"contract_pin_matched":False,
             "request_binding_matched":False,"schema_valid":False,"projection_match":False,
             "legacy_audit":legacy is True,"authorization_established":False,
             "producer_authenticated":False,"truth_verified":False}
@@ -169,9 +177,9 @@ def check(reply_raw, contract_raw, expected_contract_sha256, *, legacy=False):
     try:
         contract=strict(contract_raw)
         closed(contract,{"profile","task_id","expected_projection"},"CONTRACT_SHAPE")
-        need(contract["profile"]==PROFILE,"CONTRACT_PROFILE")
+        need(contract["profile"]==contract_profile,"CONTRACT_PROFILE")
         need(type(contract["task_id"]) is str and TASK.fullmatch(contract["task_id"]),"TASK_ID")
-        projection(contract["expected_projection"])
+        validate_projection(contract["expected_projection"])
     except (ValueError,TypeError,UnicodeError,OverflowError,RecursionError):
         return refuse("INVALID_TRUSTED_CONTRACT")
     try:
@@ -191,7 +199,7 @@ def check(reply_raw, contract_raw, expected_contract_sha256, *, legacy=False):
         result["request_binding_matched"]=True
         candidate=reply["projection"]
     try:
-        projection(candidate)
+        validate_projection(candidate)
     except (ValueError,TypeError,UnicodeError,OverflowError,RecursionError) as exc:
         # Do not echo arbitrary untrusted values or lexical validator messages.
         known={"ROOT_SHAPE","DECISION_ENUM","AUTHORITY_FLAGS","PIN_SHAPE","GATE_CONTEXT_SHAPE",
