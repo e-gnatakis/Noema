@@ -278,3 +278,23 @@ bytes, or that the source is current, authentic, licensed for reuse or
 scientifically verified. Historical bytes can match under their own trusted
 pins; this does not prevent rollback. No authority follows, no external
 data is fetched, and no new license grant is implied.
+
+## Optional two-locator coherence policy (0.1)
+
+`check_two_locators(items, expected_pairs)` accepts exactly two ordered tuples
+of independently selected contract/state SHA-256 pins and corresponding
+closed dictionaries of raw reply, contract, locator state and source bytes.
+Both pins are checked before either locator check executes. Existing
+single-locator limits and semantics are unchanged. Both checks must match;
+source URLs and source SHA-256 values must differ. Distinct URL/content
+does not establish independent sourcing or authenticity.
+
+The two exact typed reply projections must agree on every field other than
+the separately bound locator context. List order remains significant. This
+refuses cases where two independently pinned local contracts each match
+their reply but disagree in polarity or routing. The ordered pair is a
+caller-side policy, not a new grammar, receipt, source discovery mechanism
+or semantic entailment check. There is no aggregate receipt. Historical
+pairs may still match; no source/currentness/authorship, scientific truth,
+authorization or publication is established. Tests use synthetic sources
+and independently pinned synthetic contracts only.
