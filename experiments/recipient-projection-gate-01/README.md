@@ -112,3 +112,55 @@ Only synthetic fixtures and new original experiment code, tests and prose
 are included. Existing license scope remains unchanged and no new grant
 is implied. No authentication, truth, permission or canonical promotion
 follows from a matching projection.
+
+## Optional archival receipt (experimental)
+
+The original 0.1 live gate result is deliberately unchanged. It contains
+no task, contract or reply identifier: two different valid requests
+produce identical successful diagnostic bytes. Saving this diagnostic
+alone therefore loses the request association on restart, even though
+the live gate rejects an old reply under a new contract.
+
+Use the additive `bound_receipt.py` wrapper when keeping an archive
+receipt, rather than relabelling an old diagnostic as a new receipt:
+
+    python -B experiments/recipient-projection-gate-01/bound_receipt.py create \
+      --contract authorized-contract.json \
+      --expected-contract-sha256 EXPECTED_SHA256 \
+      < exact-reply.json > receipt.json
+
+In another process the caller supplies the same independently retained
+contract digest, exact contract and reply bytes, and saved receipt:
+
+    python -B experiments/recipient-projection-gate-01/bound_receipt.py verify \
+      --contract authorized-contract.json \
+      --expected-contract-sha256 EXPECTED_SHA256 \
+      --receipt receipt.json < exact-reply.json
+
+The new `NOEMA-BOUND-PROJECTION-RECEIPT/0.1` contains the exact task ID
+and contract SHA-256, SHA-256 of the **raw** reply, and the unchanged
+live gate result. Successful creation and verification print the same
+deterministic sorted ASCII JSON with a trailing LF (exit 0). Verification
+recomputes the original gate against the caller's independent pin and
+both raw inputs, then compares the entire canonical receipt byte for
+byte. It does not derive trust from the saved receipt. A changed receipt,
+an old receipt for a different request, a different raw reply (even
+identical semantics with changed whitespace), an invalid pin, and a
+historical bare projection all refuse (exit 2, no successful output).
+The wrapper has no legacy mode. Its receipt input limit is 4 KiB; the
+existing gate's contract and reply limits remain unchanged. For explicit
+contract/receipt files this wrapper checks the regular leaf with lstat,
+no-follow/nonblocking open and before/after descriptor and leaf
+identity/metadata checks. FIFO, directory and symlink leaves refuse.
+This POSIX local check is not a trusted-root parent traversal guard, an
+atomic archive store or a guarantee against every concurrent mutation.
+
+This checks local consistency with the exact archived inputs, not
+identity, signature, timestamp, prior execution, one-use delivery,
+durable storage, rollback resistance, external verification, scientific
+truth, authorization or carrier superiority. An untrusted party who
+has all the correct inputs can construct the same receipt. An archive
+must separately retain the original independent digest and input bytes,
+and must not substitute old trusted inputs or treat a receipt as a
+permission. There are no network calls, new dependencies or new
+license grants.
