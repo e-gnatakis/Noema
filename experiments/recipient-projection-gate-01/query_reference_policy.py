@@ -66,6 +66,16 @@ def preflight(contract_raw, expected_contract_sha256):
         projection(contract['expected_projection'])
     except (ValueError,TypeError,UnicodeError,OverflowError,RecursionError):
         return result|{"reason":"INVALID_TRUSTED_CONTRACT"}
+    # The bound reply envelope has a different byte/token cost than its contract.
+    # Require that a compact exact reply can pass the actual shared input limits.
+    try:
+        expected_reply={"request":{"task_id":contract['task_id'],
+                                   "contract_sha256":expected_contract_sha256},
+                        "projection":contract['expected_projection']}
+        reply_raw=json.dumps(expected_reply,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf-8')
+        gate.strict(reply_raw)
+    except (ValueError,TypeError,UnicodeError,OverflowError,RecursionError):
+        return result|{"reason":"EXPECTED_REPLY_LIMIT"}
     return result|{"valid":True}
 
 def check(reply_raw,contract_raw,expected_contract_sha256):
