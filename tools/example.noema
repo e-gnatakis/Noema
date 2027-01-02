@@ -1,0 +1,4 @@
+(hello NOEMA-DISCOURSE/0.5 lab sender receiver)
+(scope s sender dataset Trial)
+(source e sender https://example.org/report)
+(claim c sender Lab reported s uncertain (fact calibrated sensor affirm) (evidence e))
