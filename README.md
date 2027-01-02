@@ -6,6 +6,8 @@
 
 **An AI-native communication language, under research.**
 
+[Offline message lab](lab/README.md) · [Open completion criteria](EVALUATION.md)
+
 NOEMA investigates how AI models, autonomous agents and other artificial systems can exchange meaning reliably, even when they use different internal representations or providers. The aim is to preserve not just the content of a message, but who said it, what it refers to, what is uncertain, and how its meaning changes over time.
 
 Humans can continue to use their own languages. A human-readable inspection tool is already available for structured messages; automatic translation between natural language and NOEMA remains a research objective. Learning NOEMA is not a requirement.
