@@ -1,0 +1,13 @@
+{
+  "dictionary": 697,
+  "messages": 73,
+  "named": 82930,
+  "named_gzip": 27977,
+  "native": 34482,
+  "native_gzip": 16816,
+  "native_gzip_smaller_than_short": 73,
+  "native_smaller_than_short": 73,
+  "short": 64046,
+  "short_cold_batch": 64743,
+  "short_gzip": 23399
+}
