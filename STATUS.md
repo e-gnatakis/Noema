@@ -1,6 +1,6 @@
 # NOEMA Project Status
 
-**Last updated:** 2026-12-26  
+**Last updated:** 2027-01-02  
 **Overall state:** Experimental language research with working local reference tools, bounded internal-agent exchanges and heterogeneous-runtime conformance for one profile. No ratified language or broad model/semantic-superiority result.
 
 This page distinguishes what runs, what was measured, and what remains open. Passing structural tests does not establish semantic truth, scientific proof, authorization, production readiness or better model understanding.
@@ -56,7 +56,7 @@ B11 compares four candidate representations of one synthetic eight-turn dialogue
 - Broader semantic expressivity, including recursive typed relations and carefully bounded causal statements without invented causal truth, and explicit handling of unsupported/lossy constructs. Exact quantity /0.2, occurrence/observation /0.3 and attributed stance /0.4 and reported causal claims/open queries /0.5 are bounded steps, not completion of this aim.
 - Further independent implementations/conformance of the bounded profiles and additional heterogeneous-client coordination.
 - Blind comparisons across independently identified distinct model providers and unstructured language baselines; preserve failures, compare matched quality before application/token/transport costs, and demonstrate useful improvement rather than only syntactic compression.
-- Natural-language translation without arbitrary-text parsing claims, security/release hardening, external maintainership and adopted license/governance. [LICENSING.md](LICENSING.md) remains a proposal and is not a license grant.
+- Natural-language translation without arbitrary-text parsing claims, security/release hardening, external maintainership and wider governance. See [scoped licenses](LICENSING.md) and the [Toolkit 0.2.0 audit](tools/AUDIT-0.2.0.md).
 
 See the [roadmap](ROADMAP.md) for phase exit criteria. A test count is evidence for its scoped behavior, not a percentage of research completion.
 

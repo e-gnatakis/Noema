@@ -83,3 +83,7 @@ The caller uses only the Python standard library, the existing NOEMA
 sidecar, and Library's existing dependency declaration. Reproduction
 requires authorized local source bytes; public availability and a
 matching content hash do not grant redistribution rights.
+
+## Toolkit distribution boundary
+
+This pinned cross-repository experiment is a checkout-only check. Its caller, Library checkout, source reports and metadata are outside the [Toolkit 0.2.0 manifest](../../tools/release.json). Run the [dedicated workflow](../../.github/workflows/public-library-handoff-017.yml) for the integration result. A portable toolkit pass cannot establish this result.

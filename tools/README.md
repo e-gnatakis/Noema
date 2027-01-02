@@ -1,3 +1,5 @@
+See [Toolkit 0.2.0](TOOLKIT.md) for the standalone product and [scoped grants](../LICENSING.md) for license coverage. The historical integration plan below does not evaluate licensing.
+
 # One local NOEMA acceptance command
 
 Run from a checked-out NOEMA repository with **Python 3.12 or newer** and **Node.js 22 or newer**:

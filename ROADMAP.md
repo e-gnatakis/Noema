@@ -14,7 +14,7 @@ The [local acceptance command](tools/README.md) is a runnable integration gate f
 | Native language | Versioned native discourse /0.1–/0.5, exact Python/Node decode-state parity and backward projection on declared supported inputs; correction, stance, uncertainty, reported occurrence/causal distinctions | Normative language/extension policy and independent implementers beyond internal reference work |
 | Local tools | Actual native branch merge in Python/Node, typed row projection, common typed CNF report contract and exact provided report comparison; separate optional conflict policy | Broader adapters, general semantic coverage, arbitrary natural-language translation and external integration |
 | Experimental evaluation | Frozen internal cases and actual repeated collaborations; Real007/008 show unfavorable full native payload versus ordinary JSON even where exact quality matches | Blind distinct-provider replication and demonstrated general semantic/efficiency advantage; no tokenizer/provider-cost claim |
-| Integrated local validation | One selected-case offline acceptance command with pinned fixtures, matching native runtimes and explicit negative controls; missing runtime fails the acceptance gate | Production security/operations, release governance, explicit license and public interoperability decisions |
+| Integrated local validation | One selected-case offline acceptance command with pinned fixtures, matching native runtimes and explicit negative controls; missing runtime fails the acceptance gate | Production security/operations, release governance, wider licensing and public interoperability decisions |
 
 Human-readable rendering is available for supported declared structures, not arbitrary prose. Reported facts, evidence pins and policy labels are not source truth, proof, authentication or permission. No new model experiment is claimed by this local gate.
 
@@ -23,7 +23,8 @@ Human-readable rendering is available for supported declared structures, not arb
 - [x] Establish the public repository and initial project documentation.
 - [x] Publish the project purpose and foundational principles (scope clarification in progress).
 - [ ] Finalize governance and contribution process.
-- [ ] Adopt and publish explicit open-source licenses for code, specifications, and documentation.
+- [x] Publish [scoped licenses](LICENSING.md) for phase one and Toolkit 0.2.0.
+- [ ] Review remaining specifications, research data and external contributions individually.
 - [ ] Publish completed brand assets and accessibility guidance.
 
 **Exit criteria:** contributors can identify NOEMA's primary audience, project boundaries, evidence standards, and contribution process.

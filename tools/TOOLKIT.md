@@ -1,4 +1,4 @@
-# NOEMA Discourse Toolkit 0.1.0
+# NOEMA Discourse Toolkit 0.2.0
 
 A local reference tool for agents exchanging structured transcripts. The tool version is independent of the five experimental wire profiles. Requires Python 3.12+ and Node.js 22+ for verification. No package install, API key or network access.
 
@@ -29,14 +29,23 @@ Each command accepts a file or stdin. Encode consumes a normalized JSON object a
 
 By default the header chooses the profile. Pin --profile when a receiver needs a specific version. For example, an otherwise valid /0.4 message must fail a /0.3 contract. No automatic downcast. Versions /0.1 through /0.5 cover evidence discourse, then add quantities, events, stances and reported causal relations respectively. See experiments/discourse-0*/ in the source repository for profile documentation.
 
-## Reproduce the checks
+## Compatibility
+
+Run `python tools/noema.py capabilities` to discover the supported profiles, size limits and commands without sending a message. Intersect the participants' supported profiles and pin the agreed profile at both ends. If there is no overlap, stop. The toolkit does not negotiate over a network. Capability declarations are unauthenticated. No fallback or implicit loss of fields is allowed. Existing wire versions and the five older CLI commands remain available. Use full flag names.
+
+## Check the downloaded kit
+
+From the extracted NOEMA directory run
 
 ```sh
-python tools/test_toolkit.py
-python tools/local_acceptance.py --json
+python tools/test_portable.py
 python tools/build_toolkit.py
 ```
 
-The suite compares both runtimes on 251 frozen profile-specific cases (73 accepted with exact normalized data and state, 178 rejected). It also checks Python re-encoding and CLI failures. The separate six-stage integration gate covers selected cases including branch merge, report comparison and conflict handling. The builder writes a new ZIP in the working directory and refuses to replace an existing one.
+The five tests include disagreement and missing-runtime controls, multilingual round trips and a correction that changes a live conflict to historical. The builder checks source hashes and writes a new ZIP in the current directory. Existing files are never replaced. Check the ZIP digest against the independently obtained release record before running code. Bundled checksums alone do not authenticate a download.
 
-These are software conformance checks. Natural-language translation, independent provider trials, scientific truth, production security and general advantages over JSON remain outside this release. Use local non-sensitive test data. No new license or redistribution rights are granted by packaging.
+The GitHub checkout additionally supports `python tools/test_toolkit.py` (251 pinned cases) and `python tools/local_acceptance.py --json` (six integration stages). These research checks and their source data are intentionally separate from the portable product. The packaged tool reads local files and starts a local Node process for demo and verify. Use trusted runtimes and a trusted installation directory. Avoid sensitive data.
+
+## Terms and limits
+
+See tools/TOOLKIT-LICENSE.md, tools/release.json and LICENSES/ in the kit. Software is Apache-2.0 and original guide prose is CC BY 4.0. Natural-language translation, independent provider trials, scientific truth, production security and general advantages over JSON remain outside this release.
