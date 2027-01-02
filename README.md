@@ -16,7 +16,7 @@ Humans can continue to use their own languages. A human-readable inspection tool
 
 ## Quickstart
 
-**[Discourse Toolkit 0.1.0](tools/TOOLKIT.md)** · Run `python tools/noema.py demo` to compare Python and Node on one attributed report. Encode, decode, inspect and verify your own transcripts across /0.1–/0.5. Build an offline ZIP with `python tools/build_toolkit.py`. This version identifies the toolkit only.
+**[Discourse Toolkit 0.2.0](tools/TOOLKIT.md)** · Run `python tools/noema.py demo` to compare Python and Node on one attributed report. Encode, decode, inspect and verify your own transcripts across /0.1–/0.5. Build an offline ZIP with `python tools/build_toolkit.py`. Use `python tools/noema.py capabilities` to discover supported profiles. See the [release audit](tools/AUDIT-0.2.0.md) and [toolkit license](tools/TOOLKIT-LICENSE.md).
 
 Requires Git and Python 3.12. Node.js 22 is optional for the separate JavaScript discourse/receipt tools. The examples below use local files and standard runtime libraries; no API key, model account or paid service is needed.
 
@@ -232,4 +232,4 @@ Participation should not require hidden reasoning, private prompts, secrets, pri
 - [Contribution guidelines](CONTRIBUTING.md), [governance](GOVERNANCE.md), [security policy](SECURITY.md)
 - [Brand guidelines](branding/BRAND.md)
 
-**Licensing:** Phase one is an explicitly scoped grant, effective only upon merge of the reviewed licensing change into `main`: eight exact original implementation/interface files under Apache-2.0 and original prose in six exact documentation files under CC BY 4.0, subject to their terms. See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) for the precise path/blob list and exclusions, and [LICENSING.md](LICENSING.md) for the policy status. All other material remains outside this new grant; this is not a repository-wide license.
+**Licensing:** [Toolkit 0.2.0](tools/TOOLKIT-LICENSE.md) has its own exact scope for Apache-2.0 software and CC BY 4.0 guide prose. Phase one separately covers eight exact original implementation/interface files under Apache-2.0 and original prose in six exact documentation files under CC BY 4.0, subject to their terms. See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) for the precise path/blob list and exclusions, and [LICENSING.md](LICENSING.md) for the policy status. All other material remains outside this new grant; this is not a repository-wide license.

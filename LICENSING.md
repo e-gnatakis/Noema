@@ -1,12 +1,28 @@
 # NOEMA Licensing Policy
 
+## Toolkit 0.2.0
+
+The [toolkit grant](tools/TOOLKIT-LICENSE.md) takes effect on merge to main. It covers the original material identified in [the release manifest](tools/release.json) with SHA-256 `23c7464c12a24fc3c82442020932b7d060a3808127c78219d805b595c15ed9fe`, plus the metadata and identical guide copy described in the grant. Code uses Apache-2.0 and original guide prose uses CC BY 4.0. This release adds a scoped grant alongside phase one. No blanket repository license applies. The ZIP for 0.1.0 should be replaced with this build for distribution.
+
+## Earlier grants
+
+Phase one was merged in [PR 98](https://github.com/e-gnatakis/Noema/pull/98). Its 14 exact pairs remain covered.
+
 **Phase-one status:** A narrowly scoped grant is effective only on merge of the reviewed phase-one licensing change into `main`. See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) for the exact 14 path/blob pairs, licensor, terms, and exclusions. The official legal texts are in [LICENSES/](LICENSES/). The draft itself is not a grant. No root blanket license, repository-wide SPDX classification, expanded scope, or public package release is implied.
 
 The following historical proposal remains as a record of the earlier policy direction. It is not a separate license grant and does not override the exact phase-one scope. Broader adoption, scope of additional files, contributor policy, third-party rights, dataset/participant consent, and any package release remain open. The historical checklist is preserved as written, rather than represented as completed.
 
 ---
 
-# NOEMA Licensing Policy Proposal
+# NOEMA Licensing Policy
+
+## Toolkit 0.2.0
+
+The [toolkit grant](tools/TOOLKIT-LICENSE.md) takes effect on merge to main. It covers the original material identified in [the release manifest](tools/release.json) with SHA-256 `23c7464c12a24fc3c82442020932b7d060a3808127c78219d805b595c15ed9fe`, plus the metadata and identical guide copy described in the grant. Code uses Apache-2.0 and original guide prose uses CC BY 4.0. This release adds a scoped grant alongside phase one. No blanket repository license applies. The ZIP for 0.1.0 should be replaced with this build for distribution.
+
+## Earlier grants
+
+Phase one was merged in [PR 98](https://github.com/e-gnatakis/Noema/pull/98). Its 14 exact pairs remain covered. Proposal
 
 **Status:** Proposed — not yet adopted.  
 **Important:** This document is not itself a license grant.

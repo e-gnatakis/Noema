@@ -5,6 +5,7 @@ import sys
 import unittest
 
 import noema as kit
+import local_acceptance as gate
 
 PEER = """
 import fs from 'node:fs';
@@ -25,7 +26,7 @@ def cli(*args, data=b""):
 
 class Toolkit(unittest.TestCase):
     def test_vectors(self):
-        plan, files = kit.gate.fixture_set(kit.ROOT)
+        plan, files = gate.fixture_set(kit.ROOT)
         counts = [0, 0]
         for profile in plan["native_profiles"]:
             rows = files[profile["vectors"]]["cases"]

@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "sha256": {
+    "LICENSES/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "LICENSES/CC-BY-4.0.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "experiments/coordination-03/coord_v03.py": "4dd3c40912c99a87ee554aa2a16317bf3c0bcdd50f7b8d116b7632268f0c808f",
+    "experiments/discourse-01/discourse.py": "398f3132d24265284b7ee7932d182c51e9e3b6ceab93ee475ec798dbcdec3aca",
+    "experiments/discourse-01/discourse_decoder.mjs": "d947e4028f1860a01aca322a353b43da1daecd1298fdc778917364af8a7c2639",
+    "experiments/discourse-01/receipt_consumer.mjs": "0b34a4e82bc2a7e4cf3c012149a8303ee766d58de62f25b7b94b922f88d78735",
+    "experiments/discourse-02/quantity_decoder.mjs": "3e153dbfd93212f96e7cde0bff4576fd8fb49197c2eb1c20a935d705342ca970",
+    "experiments/discourse-02/quantity_discourse.py": "1a18adf5d53584407c0a94b937e45fd38b71094a6c44a1ffe8c2bc25d8a4bdf7",
+    "experiments/discourse-03/event_decoder.mjs": "42a4af01175579fd5c6757c20a63bcee76023d4dd889f11cd088647918818b55",
+    "experiments/discourse-03/event_discourse.py": "6830c6328c29aee33335179c50b5812cd69dd047f1185d38e074cf49ad878dd6",
+    "experiments/discourse-04/stance_decoder.mjs": "03a989c8ff7a9d15eb933ba08002ca3e64cceb001432778d104b7fc02be262db",
+    "experiments/discourse-04/stance_discourse.py": "5d713055b8022b69ac4f64f48e00d99349ed294f2fb08e79df01d419671f9463",
+    "experiments/discourse-05/causal_decoder.mjs": "757e69157d2e7067b4fff55949a9a6d56e84e9cc3b666e4b9f0f211d4cc63b86",
+    "experiments/discourse-05/causal_discourse.py": "59bbb0a44acaad1be5a6293e1e430aa36159c111d38c1b4401e4084e49c81b87",
+    "tools/TOOLKIT-LICENSE.md": "72694c030d11c07c032609a9940830d6a1f73ddd7109a985cc3b82113dc6ffc4",
+    "tools/TOOLKIT.md": "f98737c2b1418f7f569fa9c3f278fd34981d2fdcba310722e71502b2969d0c6d",
+    "tools/build_toolkit.py": "2970b0fdf12927f9667858939c63bafc3b94d50d2771f863636e9085f9bb0fa2",
+    "tools/example.noema": "3f0aea05861209a7e166eff2502df2474a31d12742f2cb65a9db174a9d1f12fa",
+    "tools/noema.py": "c07302b0fc3107d99ac64e06403ed434a7711d488cf17a41086f81a63e2e9539",
+    "tools/test_portable.py": "7e1f4769316917366a8ecbae1973480c8e74e6e81f0308c6aafb08d12d683bcd"
+  }
+}

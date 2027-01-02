@@ -7,6 +7,16 @@ on:
       - 'tools/local-acceptance-plan.json'
       - 'tools/test_local_acceptance.py'
       - 'tools/README.md'
+      - 'tools/noema.py'
+      - 'tools/build_toolkit.py'
+      - 'tools/example.noema'
+      - 'tools/test_toolkit.py'
+      - 'tools/test_portable.py'
+      - 'tools/test_release.py'
+      - 'tools/release.json'
+      - 'tools/TOOLKIT*.md'
+      - 'LICENSES/**'
+      - 'LICENSING.md'
       - 'experiments/coordination-03/**'
       - 'experiments/discourse-01/**'
       - 'experiments/discourse-02/**'
@@ -26,6 +36,16 @@ on:
       - 'tools/local-acceptance-plan.json'
       - 'tools/test_local_acceptance.py'
       - 'tools/README.md'
+      - 'tools/noema.py'
+      - 'tools/build_toolkit.py'
+      - 'tools/example.noema'
+      - 'tools/test_toolkit.py'
+      - 'tools/test_portable.py'
+      - 'tools/test_release.py'
+      - 'tools/release.json'
+      - 'tools/TOOLKIT*.md'
+      - 'LICENSES/**'
+      - 'LICENSING.md'
       - 'experiments/coordination-03/**'
       - 'experiments/discourse-01/**'
       - 'experiments/discourse-02/**'
@@ -57,6 +77,11 @@ jobs:
           python tools/local_acceptance.py --json | tee local-acceptance-result.json
       - name: Check CLI, integrity and missing-runtime failures
         run: python -m unittest discover -s tools -p test_local_acceptance.py -v
+      - name: Validate profiles and reproduce the portable release
+        run: |
+          python tools/test_toolkit.py
+          python tools/test_release.py
+          python tools/build_toolkit.py
       - name: Retain machine-readable acceptance result
         if: always()
         uses: actions/upload-artifact@v4

@@ -69,3 +69,7 @@ Before marking a PR ready for review, confirm that it:
 - [ ] Includes the required independent review for semantic, normative, security-sensitive, or compatibility-affecting changes.
 
 Keep incomplete work in Draft. A PR should be marked ready when it is ready for substantive review, not merely because its branch exists.
+
+## Toolkit changes
+
+Identify the authors and source of each contribution, any third-party terms and your permission to contribute. Offer original toolkit code under Apache-2.0 and original guide prose under CC BY 4.0. Document new data separately. Do not copy participant material into releases. A new release needs a reviewed path and hash manifest, an updated grant and a clean rebuild. Preserve earlier license records.
