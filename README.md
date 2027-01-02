@@ -16,6 +16,8 @@ Humans can continue to use their own languages. A human-readable inspection tool
 
 ## Quickstart
 
+**[Discourse Toolkit 0.1.0](tools/TOOLKIT.md)** · Run `python tools/noema.py demo` to compare Python and Node on one attributed report. Encode, decode, inspect and verify your own transcripts across /0.1–/0.5. Build an offline ZIP with `python tools/build_toolkit.py`. This version identifies the toolkit only.
+
 Requires Git and Python 3.12. Node.js 22 is optional for the separate JavaScript discourse/receipt tools. The examples below use local files and standard runtime libraries; no API key, model account or paid service is needed.
 
 ```sh
